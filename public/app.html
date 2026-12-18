@@ -1149,7 +1149,7 @@
     </div>
     <div>
       <h1 class="logo-word">AI <b>MIXMASTER</b></h1>
-      <p class="logo-sub" data-i18n="app.sub">K-AI MUSIC · 믹싱·마스터링 콘솔</p>
+      <p class="logo-sub" data-i18n="app.sub">AI 믹싱·마스터링 스튜디오</p>
     </div>
   </div>
   <div class="top-right">
@@ -2253,7 +2253,7 @@ var I18N = {
     "dist.fmt": "파일 형식",
     "dist.list": "<li>업로드 전 파일 이름을 <b>곡 제목_아티스트</b>로 맞추세요.</li><li>폰 스피커에서 한 번, 이어폰에서 한 번 더 들어보세요.</li><li>유통사마다 요구 음압이 다르니 원본 WAV를 보관하세요.</li>",
     "toast.saved": "저장 화면이 열렸습니다. ‘파일 저장’을 눌러 마무리하세요.",
-    "app.sub": "K-AI MUSIC · 믹싱·마스터링 콘솔",
+    "app.sub": "AI 믹싱·마스터링 스튜디오",
     "warn.title": "이 화면에서는 Web Audio 엔진을 사용할 수 없습니다.",
     "warn.body": "아이폰 피클 앱에서는 브라우저 오디오 엔진이 열리지 않아 음원 처리·재생이 되지 않습니다. 안드로이드 피클 앱이나 PC·태블릿 브라우저에서 열어 주세요.",
     "lang.ko": "한국어",
@@ -3005,7 +3005,7 @@ var I18N = {
     "dist.fmt": "File format",
     "dist.list": "<li>Name the file <b>Title_Artist</b> before uploading.</li><li>Check once on a phone speaker and once on earphones.</li><li>Each distributor asks for a different level — keep the original WAV.</li>",
     "toast.saved": "The save screen opened. Tap Save file to finish.",
-    "app.sub": "K-AI MUSIC · Mixing & Mastering Console",
+    "app.sub": "AI Mixing & Mastering Studio",
     "warn.title": "The Web Audio engine is not available on this screen.",
     "warn.body": "In the iPhone Pickle app the browser audio engine does not open, so audio cannot be processed or played. Open it in the Android Pickle app or a PC/tablet browser.",
     "lang.ko": "한국어",
@@ -3757,7 +3757,7 @@ var I18N = {
     "dist.fmt": "ファイル形式",
     "dist.list": "<li>アップロード前にファイル名を<b>曲名_アーティスト</b>にしてください。</li><li>スマホのスピーカーとイヤホンで一度ずつ確認しましょう。</li><li>配信先ごとに音量の指定が違うので、元の WAV は保管してください。</li>",
     "toast.saved": "保存画面が開きました。「ファイルを保存」を押して完了してください。",
-    "app.sub": "K-AI MUSIC · ミキシング・マスタリング コンソール",
+    "app.sub": "AI ミキシング・マスタリング スタジオ",
     "warn.title": "この画面では Web Audio エンジンを使用できません。",
     "warn.body": "iPhone の Pickle アプリではブラウザのオーディオエンジンが起動しないため、音源の処理・再生ができません。Android の Pickle アプリか PC・タブレットのブラウザで開いてください。",
     "lang.ko": "한국어",
@@ -4509,7 +4509,7 @@ var I18N = {
     "dist.fmt": "文件格式",
     "dist.list": "<li>上传前把文件名改为<b>曲名_歌手</b>。</li><li>在手机扬声器和耳机上各听一次。</li><li>各发行平台要求的音量不同，请保留原始 WAV。</li>",
     "toast.saved": "已打开保存界面，请点击“保存文件”完成。",
-    "app.sub": "K-AI MUSIC · 混音 · 母带控制台",
+    "app.sub": "AI 混音 · 母带工作室",
     "warn.title": "此界面无法使用 Web Audio 引擎。",
     "warn.body": "在 iPhone 的 Pickle 应用中浏览器音频引擎无法启动，因此无法处理或播放音频。请在 Android 版 Pickle 应用或电脑、平板浏览器中打开。",
     "lang.ko": "한국어",
@@ -5261,7 +5261,7 @@ var I18N = {
     "dist.fmt": "Formato de archivo",
     "dist.list": "<li>Antes de subir, nombra el archivo <b>Título_Artista</b>.</li><li>Escúchalo una vez en el altavoz del móvil y otra con auriculares.</li><li>Guarda el WAV original: cada distribuidor pide un nivel distinto.</li>",
     "toast.saved": "Se abrió la pantalla de guardado. Pulsa Guardar archivo para terminar.",
-    "app.sub": "K-AI MUSIC · Consola de mezcla y masterización",
+    "app.sub": "Estudio de mezcla y masterización con IA",
     "warn.title": "El motor Web Audio no está disponible en esta pantalla.",
     "warn.body": "En la app Pickle para iPhone el motor de audio del navegador no se inicia, así que no se puede procesar ni reproducir audio. Ábrela en la app Pickle para Android o en un navegador de PC o tablet.",
     "lang.ko": "한국어",
@@ -6720,12 +6720,14 @@ function submitSurvey(){
     if (d && d.ok){
       SV.responded = true;
       SV.required = false;
+      var wasPending = SV.pending;
+      SV.pending = false;
+      var rf = SV.resume; SV.resume = null;
       renderSurvey();
+      closeModal('surveyModal');
       toast(t('sv.thanks'));
       if (typeof refreshServerMe === 'function') refreshServerMe();
-      if (SV.pending){
-        SV.pending = false;
-        var rf = SV.resume; SV.resume = null;
+      if (wasPending){
         if (typeof rf === 'function') rf();
         else if (typeof window.__aimxRunAfterSurvey === 'function') window.__aimxRunAfterSurvey();
       }
@@ -6740,14 +6742,18 @@ function submitSurvey(){
       if (code === 'survey_done'){
         SV.responded = true;
         SV.required = false;
-        if (SV.pending){
-          SV.pending = false;
-          var rf2 = SV.resume; SV.resume = null;
+        var wasPending2 = SV.pending;
+        SV.pending = false;
+        var rf2 = SV.resume; SV.resume = null;
+        renderSurvey();
+        closeModal('surveyModal');
+        if (wasPending2){
           if (typeof rf2 === 'function') rf2();
           else if (typeof window.__aimxRunAfterSurvey === 'function') window.__aimxRunAfterSurvey();
         }
+      } else {
+        renderSurvey();
       }
-      renderSurvey();
       toast(msg);
     }
   }).catch(function(){ SV.busy = false; renderSurvey(); toast(t('sv.err.send')); });
@@ -9634,6 +9640,7 @@ window.openSurvey = openSurvey;
 window.__aimmIsLoggedIn = function(){ return !!account; };
 window.__aimmOpenAuth = function(msg){ openAuth('login', msg); };
 window.__aimmToast = toast;
+window.__aimmRefreshServerMe = refreshServerMe;
 
 function syncAll(){
   var i;
@@ -10440,6 +10447,7 @@ if (document.readyState === 'loading'){
     updateRunBtn();
     loadSongs();
     loadSurvey();
+    if (typeof window.__aimmRefreshServerMe === 'function') window.__aimmRefreshServerMe();
     renderResult();
     window.__aimxGpuDone = true;
     if (window.__aimxGoTab) window.__aimxGoTab('save', { scrollTo: 'gpuResult' });
