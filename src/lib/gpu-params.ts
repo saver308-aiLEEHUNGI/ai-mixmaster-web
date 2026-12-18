@@ -1,0 +1,271 @@
+import { PRESET } from "./beta";
+
+/**
+ * 화면 설정(public/app.html · mini-apps/mastering-pro) → Modal GPU 워커
+ * (`projects/k-aimusic-web/audio-engine/main.py` 의 ProcessRequest/RenderParams) 변환.
+ *
+ * 프런트는 지금 화면에 적용 중인 설정 스냅샷을 `settings` 로 보낸다. 여기서는
+ * 값을 범위 안으로 clamp 하고, 워커가 아는 필드 이름·타입으로만 payload 를 만든다.
+ * `settings` 가 없거나 비어 있으면 예전처럼 PRESET(황금 밸런스) 로 폴백한다.
+ *
+ * 워커(master_pro)가 지원하는 범위
+ *   - genre(프리셋 이름), key_shift, target_lufs, true_peak_dbtp
+ *   - eq_bands [{type, freq, gain_db, q}]  (type: high_pass | low_shelf | peak | high_shelf)
+ *   - multiband {low, mid, high}  (컴프 비율)
+ *   - stems [{name, gain_db, muted, pan}]  (Demucs 6스템: vocals·chorus·drums·bass·guitar·keys)
+ *   - add_instruments ["drum"|"bass"|"strings"|"piano"|"brass"|"perc"]
+ *   - phase_mode "linear" | "analog"  (analog = 소프트 새츄레이션 + 최소위상 EQ)
+ *   - mode "simple"(스탠다드) | "quick_pro" | "master_pro"(전문가)
+ * 워커에 없어 보내지 않는 화면 설정: 스테레오 폭(master_pro 경로 미지원),
+ * 새츄레이션 강도(analog/linear 이분법으로만 근사).
+ */
+
+const GENRE_LABEL: Record<string, string> = {
+  kpop: "K-POP",
+  ballad: "발라드",
+  trot: "트로트",
+  ccm: "CCM",
+};
+
+/** 화면 6밴드 EQ (public/app.html EQ_BANDS 와 같은 순서·주파수·Q) */
+const UI_EQ: Array<{ type: "low_shelf" | "peak" | "high_shelf"; freq: number; q: number }> = [
+  { type: "low_shelf", freq: 35, q: 0.7 },
+  { type: "peak", freq: 110, q: 1.0 },
+  { type: "peak", freq: 400, q: 0.9 },
+  { type: "peak", freq: 2500, q: 1.1 },
+  { type: "peak", freq: 6500, q: 2.2 },
+  { type: "high_shelf", freq: 12000, q: 0.7 },
+];
+
+/** 화면 4스템 순서(보컬·드럼·베이스·기타) → 워커 스템 이름 */
+const UI_STEM_NAMES = ["vocals", "drums", "bass", "guitar"] as const;
+/** 화면 세션 악기 순서(리얼 드럼·딥 서브베이스·스트링·피아노) → 워커 add_instruments */
+const UI_SESSION_NAMES = ["drum", "bass", "strings", "piano"] as const;
+
+const SETTINGS_KEYS = [
+  "master_mode", "genre", "key_shift", "target_lufs", "true_peak_dbtp",
+  "eq_bands", "saturation", "multiband", "stereo_width", "stem_mode",
+  "stems", "muted", "solo", "sessions", "bit", "sample_rate",
+];
+
+export interface NormalizedGpuSettings {
+  master_mode: "standard" | "expert";
+  genre: string; // 워커 프리셋 이름
+  ui_genre: string;
+  character: string;
+  intensity: number;
+  key_shift: number;
+  target_lufs: number;
+  true_peak_dbtp: number;
+  eq_bands: number[] | null;
+  saturation: number;
+  multiband: number[] | null; // 화면 컴프 세기 % (0~100)
+  stereo_width: number;
+  stem_mode: boolean;
+  stems: number[] | null; // dB
+  muted: boolean[];
+  solo: boolean[];
+  sessions: Array<number | null>; // dB, null = 꺼짐
+  bit: 16 | 24;
+  sample_rate: 44100 | 48000;
+}
+
+export interface WorkerRenderParams {
+  genre: string;
+  key_shift: number;
+  output_mode: string;
+  target_lufs: number;
+  true_peak_dbtp: number;
+  eq_bands: Array<{ type: string; freq: number; gain_db: number; q: number }>;
+  multiband: { low: number; mid: number; high: number };
+  stems: Array<{ name: string; gain_db: number; muted: boolean; pan: number }>;
+  quick_pro: null;
+  add_instruments: string[];
+  phase_mode: "linear" | "analog";
+  reference_url: null;
+  match_strength: number;
+}
+
+export interface WorkerRequest {
+  mode: "simple" | "master_pro";
+  params: WorkerRenderParams;
+}
+
+function isObj(v: unknown): v is Record<string, unknown> {
+  return !!v && typeof v === "object" && !Array.isArray(v);
+}
+
+function num(v: unknown, fallback: number, lo: number, hi: number): number {
+  const n = typeof v === "number" ? v : parseFloat(String(v ?? ""));
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(hi, Math.max(lo, n));
+}
+
+function round(v: number, digits = 2): number {
+  const k = 10 ** digits;
+  return Math.round(v * k) / k;
+}
+
+function numList(v: unknown, n: number): number[] | null {
+  if (!Array.isArray(v) || v.length < n) return null;
+  const out: number[] = [];
+  for (let i = 0; i < n; i += 1) {
+    const x = typeof v[i] === "number" ? (v[i] as number) : parseFloat(String(v[i] ?? ""));
+    if (!Number.isFinite(x)) return null;
+    out.push(x);
+  }
+  return out;
+}
+
+function boolList(v: unknown, n: number): boolean[] | null {
+  if (!Array.isArray(v) || v.length < n) return null;
+  const out: boolean[] = [];
+  for (let i = 0; i < n; i += 1) out.push(!!v[i]);
+  return out;
+}
+
+/** 프런트가 보낸 settings 를 검증·clamp 해 정규화한다. 쓸 만한 값이 없으면 null. */
+export function normalizeGpuSettings(raw: unknown): NormalizedGpuSettings | null {
+  if (!isObj(raw)) return null;
+  const hasAny = SETTINGS_KEYS.some((k) => raw[k] !== undefined && raw[k] !== null);
+  if (!hasAny) return null;
+
+  const uiGenre = String(raw.genre ?? "").trim().toLowerCase();
+  const genreLabel = GENRE_LABEL[uiGenre] ?? "그 외";
+  const eq = numList(raw.eq_bands, 6);
+  const mb = numList(raw.multiband, 3);
+  const stems = numList(raw.stems, 4);
+  const muted = boolList(raw.muted, 4) ?? [false, false, false, false];
+  const solo = boolList(raw.solo, 4) ?? [false, false, false, false];
+  const sessionsRaw = Array.isArray(raw.sessions) ? raw.sessions.slice(0, 4) : [];
+  const sessions: Array<number | null> = [];
+  for (let i = 0; i < 4; i += 1) {
+    const v = sessionsRaw[i];
+    if (typeof v === "number" && Number.isFinite(v) && v > -59) sessions.push(Math.min(6, Math.max(-40, v)));
+    else sessions.push(null);
+  }
+
+  const masterMode = String(raw.master_mode ?? raw.mode ?? "").toLowerCase();
+  const bitRaw = Number(raw.bit);
+  const srRaw = Number(raw.sample_rate);
+
+  return {
+    master_mode: masterMode === "standard" ? "standard" : "expert",
+    genre: genreLabel,
+    ui_genre: uiGenre || "unknown",
+    character: String(raw.character ?? "").slice(0, 16),
+    intensity: Math.round(num(raw.intensity, 60, 0, 100)),
+    key_shift: round(num(raw.key_shift, 0, -3, 3), 2),
+    target_lufs: round(num(raw.target_lufs, PRESET.target_lufs, -24, -6), 1),
+    true_peak_dbtp: round(num(raw.true_peak_dbtp, PRESET.true_peak_dbtp, -3, -0.1), 2),
+    eq_bands: eq ? eq.map((g) => round(Math.min(12, Math.max(-12, g)), 1)) : null,
+    saturation: Math.round(num(raw.saturation, 0, 0, 100)),
+    multiband: mb ? mb.map((p) => round(Math.min(100, Math.max(0, p)), 1)) : null,
+    stereo_width: Math.round(num(raw.stereo_width, 100, 80, 150)),
+    stem_mode: !!raw.stem_mode,
+    stems: stems ? stems.map((g) => round(Math.min(6, Math.max(-30, g)), 1)) : null,
+    muted,
+    solo,
+    sessions,
+    bit: bitRaw === 16 ? 16 : 24,
+    sample_rate: srRaw === 44100 ? 44100 : 48000,
+  };
+}
+
+/** 화면 설정이 없을 때의 예전 기본값(황금 밸런스 프리셋) 그대로 */
+function presetRequest(): WorkerRequest {
+  return {
+    mode: "master_pro",
+    params: {
+      genre: "그 외",
+      key_shift: 0,
+      output_mode: PRESET.output_mode,
+      target_lufs: PRESET.target_lufs,
+      true_peak_dbtp: PRESET.true_peak_dbtp,
+      eq_bands: PRESET.eq.map((b) => ({ type: b.type, freq: b.freq, gain_db: b.gain_db, q: b.q })),
+      multiband: { ...PRESET.multiband },
+      stems: PRESET.stems.map((s) => ({ name: s.name, gain_db: s.gain_db, muted: false, pan: 0 })),
+      quick_pro: null,
+      add_instruments: [],
+      phase_mode: String(PRESET.phase_mode) === "analog" ? "analog" : "linear",
+      reference_url: null,
+      match_strength: 0.0,
+    },
+  };
+}
+
+/** 정규화된 설정(또는 원본 settings)으로 워커 mode·params 를 만든다. */
+export function buildWorkerRequest(rawSettings: unknown): WorkerRequest {
+  const s = normalizeGpuSettings(rawSettings);
+  if (!s) return presetRequest();
+
+  const mode: WorkerRequest["mode"] = s.master_mode === "standard" ? "simple" : "master_pro";
+
+  // 6밴드 EQ: 화면에 없는 30Hz 하이패스 럼블 컷은 PRESET 과 같은 기본값으로 앞에 둔다.
+  let eqBands: WorkerRenderParams["eq_bands"];
+  if (s.eq_bands) {
+    eqBands = [
+      { type: "high_pass", freq: 30, gain_db: 0, q: 0.707 },
+      ...UI_EQ.map((b, i) => ({ type: b.type, freq: b.freq, gain_db: s.eq_bands![i], q: b.q })),
+    ];
+  } else {
+    eqBands = PRESET.eq.map((b) => ({ type: b.type, freq: b.freq, gain_db: b.gain_db, q: b.q }));
+  }
+
+  // 화면은 3밴드 컴프 "세기 %" — 워커는 비율(ratio). 웹 오디오 setCompParams 와 같은 1 + 5×세기.
+  let multiband: WorkerRenderParams["multiband"];
+  if (s.multiband) {
+    const ratio = (pct: number) => round(1 + (pct / 100) * 5, 2);
+    multiband = { low: ratio(s.multiband[0]), mid: ratio(s.multiband[1]), high: ratio(s.multiband[2]) };
+  } else {
+    multiband = { ...PRESET.multiband };
+  }
+
+  let stems: WorkerRenderParams["stems"];
+  if (s.stems) {
+    if (!s.stem_mode) {
+      // 스템 밸런서가 꺼져 있으면 0dB — 워커가 스템 분리 없이 원음 그대로 진행한다.
+      stems = UI_STEM_NAMES.map((name) => ({ name, gain_db: 0, muted: false, pan: 0 }));
+    } else {
+      const anySolo = s.solo.some(Boolean);
+      stems = UI_STEM_NAMES.map((name, i) => ({
+        name,
+        gain_db: s.stems![i],
+        muted: anySolo ? !s.solo[i] : s.muted[i],
+        pan: 0,
+      }));
+      if (anySolo) {
+        // 솔로는 "그 스템만" — 화면에 없는 나머지 Demucs 스템(코러스·건반)도 함께 뮤트
+        stems.push({ name: "chorus", gain_db: 0, muted: true, pan: 0 });
+        stems.push({ name: "keys", gain_db: 0, muted: true, pan: 0 });
+      }
+    }
+  } else {
+    stems = PRESET.stems.map((st) => ({ name: st.name, gain_db: st.gain_db, muted: false, pan: 0 }));
+  }
+
+  const addInstruments: string[] = [];
+  s.sessions.forEach((v, i) => {
+    if (v !== null && !addInstruments.includes(UI_SESSION_NAMES[i])) addInstruments.push(UI_SESSION_NAMES[i]);
+  });
+
+  return {
+    mode,
+    params: {
+      genre: s.genre,
+      key_shift: s.key_shift,
+      output_mode: PRESET.output_mode,
+      target_lufs: s.target_lufs,
+      true_peak_dbtp: s.true_peak_dbtp,
+      eq_bands: eqBands,
+      multiband,
+      stems,
+      quick_pro: null,
+      add_instruments: addInstruments,
+      // 새츄레이션: 화면 안전 경고 기준(35%) 이상이면 워커의 아날로그 새츄레이션 경로를 쓴다.
+      phase_mode: s.saturation >= 35 ? "analog" : "linear",
+      reference_url: null,
+      match_strength: 0.0,
+    },
+  };
+}

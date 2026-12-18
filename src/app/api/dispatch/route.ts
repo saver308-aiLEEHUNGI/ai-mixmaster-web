@@ -4,7 +4,7 @@ import { getServiceClient } from "@/lib/supabase";
 import { getUsageSummary } from "@/lib/usage";
 import { headObject, presignGet, presignPut, readObjectPrefix, monthKst } from "@/lib/r2";
 import { dispatchToEngine } from "@/lib/engine";
-import { PRESET } from "@/lib/beta";
+import { buildWorkerRequest } from "@/lib/gpu-params";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -115,25 +115,14 @@ export async function POST(req: Request) {
     const inputUrl = await presignGet(job.input_key, 7200);
     const uploadUrl = await presignPut(job.result_key, "audio/wav", 7200);
 
+    // 화면 설정(dispatch 요청 body.settings)을 검증·정규화해 Modal RenderParams 로 옮긴다.
+    // settings 가 없거나 비어 있을 때만 buildWorkerRequest 가 PRESET(황금 밸런스)로 폴백한다.
+    const workerReq = buildWorkerRequest(body.settings ?? null);
     const payload = {
       job_id: job.id,
-      mode: "master_pro",
+      mode: workerReq.mode,
       inputs: [{ url: inputUrl, kind: "master" }],
-      params: {
-        genre: "그 외",
-        key_shift: 0,
-        output_mode: PRESET.output_mode,
-        target_lufs: PRESET.target_lufs,
-        true_peak_dbtp: PRESET.true_peak_dbtp,
-        eq_bands: PRESET.eq.map((b) => ({ ...b })),
-        multiband: { ...PRESET.multiband },
-        stems: PRESET.stems.map((s) => ({ name: s.name, gain_db: s.gain_db, muted: false, pan: 0 })),
-        quick_pro: null,
-        add_instruments: [],
-        phase_mode: PRESET.phase_mode,
-        reference_url: null,
-        match_strength: 0.0,
-      },
+      params: workerReq.params,
       output: {
         sample_rate: job.sample_rate,
         bit_depth: job.bit_depth,

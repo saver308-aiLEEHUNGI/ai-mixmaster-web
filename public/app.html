@@ -1747,7 +1747,7 @@
     <div class="gpu-cell"><span data-i18n="gpu.strip.left">이번 달 남은 곡</span><b id="gpuQuota">-</b></div>
   </div>
   <div class="gpu-preset">
-    <div class="gp-t" id="gpTitle" data-i18n="gpu.preset.title">황금 밸런스 프리셋</div>
+    <div class="gp-t" id="gpTitle" data-i18n="gpu.preset.title">지금 화면 설정 (GPU 적용)</div>
     <div class="gp-chips" id="gpuPresetChips"></div>
   </div>
   <div class="subhead"><span data-i18n="gpu.pickSong">곡 파일 선택 (WAV)</span> <em id="gpuSongCount" style="font-style:normal;font-size:.7rem;color:var(--muted);"></em></div>
@@ -1759,8 +1759,8 @@
   <div class="gpu-songs" id="gpuSongs"></div>
   <button class="btn btn-emerald" id="gpuRunBtn" type="button" style="width:100%;justify-content:center;" disabled data-i18n="gpu.run">▶ 이 곡을 GPU로 믹싱·마스터링</button>
   <div class="bar"><i id="gpuBar"></i></div>
-  <p class="p-note" id="gpuMsg" style="margin-top:7px;" data-i18n="gpu.msg.idle">곡을 고르면 R2에 올린 뒤 GPU 서버가 황금 밸런스 프리셋으로 다시 뽑아 줍니다.</p>
-  <p class="gpu-note" data-i18n-html="gpu.note.studio">업로드한 WAV는 Cloudflare R2에 저장된 뒤 GPU 서버가 황금 밸런스 프리셋으로 처리합니다. 결과 링크는 6시간 동안 유효합니다.</p>
+  <p class="p-note" id="gpuMsg" style="margin-top:7px;" data-i18n="gpu.msg.idle">곡을 고르면 R2에 올린 뒤 GPU 서버가 지금 화면 설정 그대로 다시 뽑아 줍니다.</p>
+  <p class="gpu-note" data-i18n-html="gpu.note.studio">업로드한 WAV는 Cloudflare R2에 저장된 뒤 GPU 서버가 지금 화면 설정(장르·키·EQ·밸런스·음압)대로 처리합니다. 결과 링크는 6시간 동안 유효합니다.</p>
   <p class="gpu-note" data-i18n-html="gpu.note.resultTab">결과와 저장 버튼은 <b>3단계 · 결과 · 저장</b> 탭에 나옵니다.</p>
 </section>
   <div class="next-row">
@@ -2307,7 +2307,7 @@ var I18N = {
     "gpu.hw.waiting": "대기 중",
     "gpu.hw.fail": "연결 실패",
     "gpu.engine.cold": "콜드 스타트",
-    "gpu.preset.title": "황금 밸런스 프리셋",
+    "gpu.preset.title": "지금 화면 설정 (GPU 적용)",
     "gpu.stem.vocals": "보컬",
     "gpu.stem.drums": "드럼",
     "gpu.stem.bass": "베이스",
@@ -2320,15 +2320,15 @@ var I18N = {
     "gpu.song.made": "가공",
     "gpu.run": "▶ 이 곡을 GPU로 믹싱·마스터링",
     "gpu.run.busy": "GPU가 처리 중…",
-    "gpu.msg.idle": "곡을 고르면 R2에 올린 뒤 GPU 서버가 황금 밸런스 프리셋으로 다시 뽑아 줍니다.",
-    "gpu.note.studio": "업로드한 WAV는 Cloudflare R2에 저장된 뒤 GPU 서버가 황금 밸런스 프리셋으로 처리합니다. 결과 링크는 6시간 동안 유효합니다.",
+    "gpu.msg.idle": "곡을 고르면 R2에 올린 뒤 GPU 서버가 지금 화면 설정 그대로 다시 뽑아 줍니다.",
+    "gpu.note.studio": "업로드한 WAV는 Cloudflare R2에 저장된 뒤 GPU 서버가 지금 화면 설정(장르·키·EQ·밸런스·음압)대로 처리합니다. 결과 링크는 6시간 동안 유효합니다.",
     "gpu.note.resultTab": "결과와 저장 버튼은 <b>3단계 · 결과 · 저장</b> 탭에 나옵니다.",
     "gpu.quota": "{left} / {limit}곡",
     "gpu.msg.upload": "R2에 올리는 중… {up} / {total}MB ({pct}%)",
     "gpu.msg.uploadPct": "업로드 {pct}%",
     "gpu.msg.warmup": "GPU 서버를 깨우는 중입니다… (콜드 스타트는 30~60초 걸립니다)",
     "gpu.msg.handoff": "GPU 서버로 넘기는 중…",
-    "gpu.msg.processing": "GPU 서버가 스템을 나누고 황금 밸런스로 다시 뽑는 중… {elapsed}",
+    "gpu.msg.processing": "GPU 서버가 스템을 나누고 지금 화면 설정대로 다시 뽑는 중… {elapsed}",
     "gpu.msg.elapsed": "{sec}초 경과",
     "gpu.msg.analyzing": "결과 WAV가 도착했습니다. GPU 청음 리포트를 만드는 중…",
     "gpu.msg.done": "완료 · 결과와 저장 버튼이 3단계 저장 탭에 있습니다.",
@@ -3074,7 +3074,7 @@ var I18N = {
     "gpu.hw.waiting": "Standby",
     "gpu.hw.fail": "Not reachable",
     "gpu.engine.cold": "Cold start",
-    "gpu.preset.title": "Golden balance preset",
+    "gpu.preset.title": "Current screen settings (applied to GPU)",
     "gpu.stem.vocals": "Vocals",
     "gpu.stem.drums": "Drums",
     "gpu.stem.bass": "Bass",
@@ -3087,15 +3087,15 @@ var I18N = {
     "gpu.song.made": "Processed",
     "gpu.run": "▶ Mix & master this track on the GPU",
     "gpu.run.busy": "GPU is working…",
-    "gpu.msg.idle": "Pick a track: it is uploaded to R2, then the GPU server re-renders it with the golden balance preset.",
-    "gpu.note.studio": "Your WAV is stored in Cloudflare R2 and processed by the GPU server with the Golden Balance preset. The result link stays valid for 6 hours.",
+    "gpu.msg.idle": "Pick a track: it is uploaded to R2, then the GPU server re-renders it with your current screen settings.",
+    "gpu.note.studio": "Your WAV is stored in Cloudflare R2 and processed by the GPU server with your current screen settings (genre, key, EQ, balance, loudness). The result link stays valid for 6 hours.",
     "gpu.note.resultTab": "The result and its save button appear in the <b>Step 3 · Result · Save</b> tab.",
     "gpu.quota": "{left} / {limit} tracks",
     "gpu.msg.upload": "Uploading to R2… {up} / {total} MB ({pct}%)",
     "gpu.msg.uploadPct": "Upload {pct}%",
     "gpu.msg.warmup": "Waking the GPU server… (a cold start takes 30–60 s)",
     "gpu.msg.handoff": "Handing over to the GPU server…",
-    "gpu.msg.processing": "The GPU server is splitting stems and re-rendering with the golden balance… {elapsed}",
+    "gpu.msg.processing": "The GPU server is splitting stems and re-rendering with your current screen settings… {elapsed}",
     "gpu.msg.elapsed": "{sec} s elapsed",
     "gpu.msg.analyzing": "The result WAV has arrived. Building the GPU listening report…",
     "gpu.msg.done": "Done · the result and its save button are in the Step 3 save tab.",
@@ -3841,7 +3841,7 @@ var I18N = {
     "gpu.hw.waiting": "待機中",
     "gpu.hw.fail": "接続できません",
     "gpu.engine.cold": "コールドスタート",
-    "gpu.preset.title": "ゴールデンバランス プリセット",
+    "gpu.preset.title": "現在の画面設定（GPU に適用）",
     "gpu.stem.vocals": "ボーカル",
     "gpu.stem.drums": "ドラム",
     "gpu.stem.bass": "ベース",
@@ -3854,15 +3854,15 @@ var I18N = {
     "gpu.song.made": "加工",
     "gpu.run": "▶ この曲を GPU でミックス・マスタリング",
     "gpu.run.busy": "GPU が処理中…",
-    "gpu.msg.idle": "曲を選ぶと R2 にアップロードし、GPU サーバーがゴールデンバランス プリセットで描き直します。",
-    "gpu.note.studio": "アップロードしたWAVはCloudflare R2に保存され、GPUサーバーがゴールデンバランスのプリセットで処理します。結果リンクは6時間有効です。",
+    "gpu.msg.idle": "曲を選ぶと R2 にアップロードし、GPU サーバーが現在の画面設定のまま描き直します。",
+    "gpu.note.studio": "アップロードしたWAVはCloudflare R2に保存され、GPUサーバーが現在の画面設定（ジャンル・キー・EQ・バランス・音量）で処理します。結果リンクは6時間有効です。",
     "gpu.note.resultTab": "結果と保存ボタンは<b>ステップ3 · 結果 · 保存</b>タブに表示されます。",
     "gpu.quota": "{left} / {limit}曲",
     "gpu.msg.upload": "R2 へアップロード中… {up} / {total}MB（{pct}%）",
     "gpu.msg.uploadPct": "アップロード {pct}%",
     "gpu.msg.warmup": "GPU サーバーを起動しています…（コールドスタートは30〜60秒）",
     "gpu.msg.handoff": "GPU サーバーへ渡しています…",
-    "gpu.msg.processing": "GPU サーバーがステムを分けてゴールデンバランスで描き直しています… {elapsed}",
+    "gpu.msg.processing": "GPU サーバーがステムを分けて現在の画面設定で描き直しています… {elapsed}",
     "gpu.msg.elapsed": "{sec}秒経過",
     "gpu.msg.analyzing": "結果 WAV が届きました。GPU 試聴レポートを作成中…",
     "gpu.msg.done": "完了 · 結果と保存ボタンはステップ3の保存タブにあります。",
@@ -4608,7 +4608,7 @@ var I18N = {
     "gpu.hw.waiting": "待机中",
     "gpu.hw.fail": "连接失败",
     "gpu.engine.cold": "冷启动",
-    "gpu.preset.title": "黄金平衡预设",
+    "gpu.preset.title": "当前画面设置（应用于 GPU）",
     "gpu.stem.vocals": "人声",
     "gpu.stem.drums": "鼓",
     "gpu.stem.bass": "贝斯",
@@ -4621,15 +4621,15 @@ var I18N = {
     "gpu.song.made": "加工",
     "gpu.run": "▶ 用 GPU 混音 · 母带处理这首",
     "gpu.run.busy": "GPU 处理中…",
-    "gpu.msg.idle": "选择歌曲后会先上传到 R2，再由 GPU 服务器按黄金平衡预设重新渲染。",
-    "gpu.note.studio": "上传的 WAV 会保存到 Cloudflare R2，由 GPU 服务器按黄金平衡预设处理。结果链接 6 小时内有效。",
+    "gpu.msg.idle": "选择歌曲后会先上传到 R2，再由 GPU 服务器按当前画面设置重新渲染。",
+    "gpu.note.studio": "上传的 WAV 会保存到 Cloudflare R2，由 GPU 服务器按当前画面设置（曲风、调性、EQ、平衡、响度）处理。结果链接 6 小时内有效。",
     "gpu.note.resultTab": "结果和保存按钮在<b>第3步 · 结果 · 保存</b>标签页中。",
     "gpu.quota": "{left} / {limit} 首",
     "gpu.msg.upload": "正在上传到 R2… {up} / {total}MB（{pct}%）",
     "gpu.msg.uploadPct": "上传 {pct}%",
     "gpu.msg.warmup": "正在唤醒 GPU 服务器…（冷启动需要 30~60 秒）",
     "gpu.msg.handoff": "正在交给 GPU 服务器…",
-    "gpu.msg.processing": "GPU 服务器正在分离分轨并按黄金平衡重新渲染… {elapsed}",
+    "gpu.msg.processing": "GPU 服务器正在分离分轨并按当前画面设置重新渲染… {elapsed}",
     "gpu.msg.elapsed": "已过 {sec} 秒",
     "gpu.msg.analyzing": "结果 WAV 已到达，正在生成 GPU 试听报告…",
     "gpu.msg.done": "完成 · 结果和保存按钮在第3步的保存标签页里。",
@@ -5375,7 +5375,7 @@ var I18N = {
     "gpu.hw.waiting": "En espera",
     "gpu.hw.fail": "Sin conexión",
     "gpu.engine.cold": "Arranque en frío",
-    "gpu.preset.title": "Preset de balance dorado",
+    "gpu.preset.title": "Ajustes actuales de pantalla (aplicados a la GPU)",
     "gpu.stem.vocals": "Voz",
     "gpu.stem.drums": "Batería",
     "gpu.stem.bass": "Bajo",
@@ -5388,15 +5388,15 @@ var I18N = {
     "gpu.song.made": "Procesada",
     "gpu.run": "▶ Mezclar y masterizar esta pista en la GPU",
     "gpu.run.busy": "La GPU está procesando…",
-    "gpu.msg.idle": "Al elegir una pista se sube a R2 y el servidor GPU la vuelve a renderizar con el preset de balance dorado.",
-    "gpu.note.studio": "Tu WAV se guarda en Cloudflare R2 y el servidor GPU lo procesa con el preajuste Balance Dorado. El enlace del resultado es válido por 6 horas.",
+    "gpu.msg.idle": "Al elegir una pista se sube a R2 y el servidor GPU la vuelve a renderizar con los ajustes actuales de tu pantalla.",
+    "gpu.note.studio": "Tu WAV se guarda en Cloudflare R2 y el servidor GPU lo procesa con los ajustes actuales de tu pantalla (género, tono, EQ, balance, volumen). El enlace del resultado es válido por 6 horas.",
     "gpu.note.resultTab": "El resultado y su botón de guardado aparecen en la pestaña <b>Paso 3 · Resultado · Guardar</b>.",
     "gpu.quota": "{left} / {limit} pistas",
     "gpu.msg.upload": "Subiendo a R2… {up} / {total} MB ({pct}%)",
     "gpu.msg.uploadPct": "Subida {pct}%",
     "gpu.msg.warmup": "Despertando el servidor GPU… (el arranque en frío tarda 30–60 s)",
     "gpu.msg.handoff": "Pasando al servidor GPU…",
-    "gpu.msg.processing": "El servidor GPU está separando los stems y volviendo a renderizar con el balance dorado… {elapsed}",
+    "gpu.msg.processing": "El servidor GPU está separando los stems y volviendo a renderizar con los ajustes actuales… {elapsed}",
     "gpu.msg.elapsed": "{sec} s transcurridos",
     "gpu.msg.analyzing": "Ya llegó el WAV del resultado. Creando el informe de escucha de la GPU…",
     "gpu.msg.done": "Listo · el resultado y su botón de guardado están en la pestaña de guardado del paso 3.",
@@ -7465,16 +7465,25 @@ function measureTruePeak(buf){
   var coefs = truePeakCoefs();
   var nCh = Math.min(2, buf.numberOfChannels);
   var best = 0;
+  var PAD = 6;                  /* 12탭 커널이 중심 ±6 샘플을 본다 */
   for (var c = 0; c < nCh; c++){
     var x = buf.getChannelData(c), len = x.length;
+    if (!len) continue;
+    /* 정수 샘플 위치 피크 */
     for (var i = 0; i < len; i++){
       var v = x[i] < 0 ? -x[i] : x[i];
       if (v > best) best = v;
     }
-    for (var n = 14; n < len; n++){
+    /* 4x 오버샘플(페이즈 1~3) 피크. 커널 폭만큼 앞뒤를 0으로 패딩해
+       곡 시작(0~5 샘플)과 끝(len-6~len-1 샘플)의 반샘플 위치까지 전 구간을 측정한다.
+       xp[PAD + i] = x[i] 이고, 보간 위치 t = n - 6 + p/4 (0 <= t <= len-1) 은 n = PAD .. len+4. */
+    var xp = new Float32Array(len + PAD * 2);
+    xp.set(x, PAD);
+    var lastN = len + 4;
+    for (var n = PAD; n <= lastN; n++){
       for (var p = 1; p < 4; p++){
         var a = coefs[p], s = 0, al = a.length;
-        for (var k = 0; k < al; k++) s += a[k] * x[n - k];
+        for (var k = 0; k < al; k++) s += a[k] * xp[n - k + PAD];
         if (s < 0) s = -s;
         if (s > best) best = s;
       }
@@ -7992,19 +8001,27 @@ function buildGraph(ac, dest, offset, offline){
   var obuf0 = audio.orig || audio.work;
   /* 렌더 완료 후에는 B가 실제 저장될 최종 버퍼를 재생 (미리듣기 = 저장본) */
   if (!offline && renderState === 'done' && lastRender && lastRender.buf){
-    var fn = { srcs: [], eq: [], stems: [], comp: [], final: true };
+    offset = Math.max(0, Number(offset) || 0);
+    /* finalLufs: 이 그래프가 들려주는 완성본(B)의 음압 — A/B 음량 매칭 기준 */
+    var fn = { srcs: [], eq: [], stems: [], comp: [], final: true, finalLufs: lastRender.lufs };
     var fo = ac.createGain(); fo.gain.value = 0;
     var fm = ac.createGain(); fm.gain.value = 0;
     var fx = ac.createGain();
     fo.connect(fx); fm.connect(fx); fx.connect(dest);
     fn.origBus = fo; fn.mastBus = fm; fn.out = fx;
-    var fso = ac.createBufferSource(); fso.buffer = obuf0;
-    var fsm = ac.createBufferSource(); fsm.buffer = lastRender.buf;
-    fso.connect(fo); fsm.connect(fm);
     var doo = obuf0.duration || 0, dmm = lastRender.buf.duration || 0;
-    fso.start(0, doo > 0 ? (offset % doo) : 0);
-    fsm.start(0, Math.min(Math.max(0, offset), Math.max(0, dmm - 0.005)));
-    fn.srcs.push(fso, fsm);
+    if (doo > 0){
+      var fso = ac.createBufferSource(); fso.buffer = obuf0;
+      fso.connect(fo);
+      fso.start(0, offset % doo);
+      fn.srcs.push(fso);
+    }
+    if (dmm > 0){
+      var fsm = ac.createBufferSource(); fsm.buffer = lastRender.buf;
+      fsm.connect(fm);
+      fsm.start(0, Math.min(offset, Math.max(0, dmm - 0.01)));
+      fn.srcs.push(fsm);
+    }
     return fn;
   }
   var n = { srcs: [], eq: [], stems: [], comp: [] };
@@ -8156,14 +8173,21 @@ function getAC(){
   return audio.ctx;
 }
 
+/* 지금 재생 중인 그래프가 완성본(final)이면 그 완성본의 음압을, 아니면 null */
+function abFinalLufs(){
+  if (player.nodes && player.nodes.final && isFinite(player.nodes.finalLufs)) return player.nodes.finalLufs;
+  if (renderState === 'done' && lastRender && lastRender.buf && isFinite(lastRender.lufs)) return lastRender.lufs;
+  return null;
+}
 function abTargets(mode){
   /* A·B 두 버스는 동시에 재생되므로 한쪽 gain만 올리고 다른 쪽은 0으로 둔다 */
-  var hasFinal = (renderState === 'done' && lastRender && lastRender.buf && audio.an && isFinite(lastRender.lufs));
+  var fl = abFinalLufs();
+  var hasFinal = (fl !== null && !!audio.an);
   if (mode === 'orig'){
     if (!S.loudMatch || !audio.an) return { orig: 1, mast: 0 };
     if (hasFinal){
       /* 실제 완성본 음량과 비교해 원음이 더 크면 원음을 줄여 맞춤 */
-      var cut = Math.min(0, lastRender.lufs - audio.an.lufs);
+      var cut = Math.min(0, fl - audio.an.lufs);
       return { orig: dbToGain(clamp(cut, -18, 0)), mast: 0 };
     }
     var want = S.target - audio.an.lufs;
@@ -8173,7 +8197,7 @@ function abTargets(mode){
   }
   if (hasFinal && S.loudMatch){
     /* 완성본이 원음보다 크면 완성본을 줄여 같은 음량으로 비교 */
-    var cutM = Math.min(0, audio.an.lufs - lastRender.lufs);
+    var cutM = Math.min(0, audio.an.lufs - fl);
     return { orig: 0, mast: dbToGain(clamp(cutM, -18, 0)) };
   }
   return { orig: 0, mast: 1 };
@@ -8219,7 +8243,18 @@ function stopGraph(){
       try { player.nodes.srcs[i].disconnect(); } catch(e){}
     }
   }
+  if (player.nodes && player.nodes.out){
+    try { player.nodes.out.disconnect(); } catch(e){}
+  }
   player.nodes = null;
+  /* 출력(마스터) 버스와 분석 노드도 끊어 이전 그래프가 오디오 그래프에 남지 않게 한다 */
+  if (player.outNode){
+    try { player.outNode.disconnect(); } catch(e){}
+    player.outNode = null;
+  }
+  try { if (player.analyser) player.analyser.disconnect(); } catch(e){}
+  try { if (player.meterL) player.meterL.disconnect(); } catch(e){}
+  try { if (player.meterR) player.meterR.disconnect(); } catch(e){}
   player.analyser = null;
   player.meterL = null;
   player.meterR = null;
@@ -8246,7 +8281,8 @@ function startPlay(){
     sp.connect(anL, 0); sp.connect(anR, 1);
     masterOut.connect(ac.destination);
     nodes = buildGraph(ac, masterOut, player.offset, false);
-    if (!nodes) return;
+    if (!nodes){ try { masterOut.disconnect(); } catch(e2){} return; }
+    player.outNode = masterOut;
     player.analyser = an; player.meterL = anL; player.meterR = anR;
     player.nodes = nodes;
   } catch (err){
@@ -8268,6 +8304,7 @@ function toasterr(err){
 function tick(){
   if (!player.playing || !audio.ctx) return;
   var cur = audio.ctx.currentTime - player.startAt;
+  if (!(cur > 0)) cur = 0;
   var dur = audio.work ? audio.work.duration : 0;
   if (cur >= dur){ stopPlay(true); return; }
   player.offset = cur;
@@ -9228,6 +9265,7 @@ function enableControls(on){
 function loadTrack(file){
   if (!file) return;
   clearRender();
+  if (player.playing) stopPlay(true);
   var ac = getAC();
   if (!ac){ toast(t('toast.noAudio')); return; }
   audio.state = 'reading';
@@ -9350,6 +9388,9 @@ function updateLiveParams(){
   updateSafety();
   var n = player.nodes;
   if (!n || !audio.ctx) return;
+  /* 완성본(final) 그래프는 실시간 제어 노드가 없다 — 설정이 바뀌면 invalidateRender 가
+     실시간 그래프로 다시 시작하므로 여기서는 아무것도 하지 않는다 */
+  if (n.final) return;
   updateStemGains();
   var t = audio.ctx.currentTime;
   var i = 0;
@@ -9574,8 +9615,19 @@ function invalidateRender(){
   if (dl){ dl.className = 'save-hero pending'; dl.removeAttribute('href'); }
   updateRenderLabels();
   updateLmNote();
+  /* 완성본(final) 그래프를 듣는 중에 설정이 바뀌면, 이전 완성본 소리가 남지 않도록
+     곧바로 실시간 그래프(새 설정 반영)로 다시 시작한다.
+     호출한 설정 핸들러가 곧 reliveIfPlaying() 을 부르면 이 예약은 아무 일도 하지 않는다. */
+  if (player.playing && player.nodes && player.nodes.final){
+    clearTimeout(window.__aimxReliveT);
+    window.__aimxReliveT = setTimeout(function(){
+      if (player.playing && player.nodes && player.nodes.final) reliveIfPlaying();
+    }, 0);
+  }
 }
 function clearRender(){
+  clearTimeout(window.__aimxReliveT);
+  if (player.playing && player.nodes && player.nodes.final) stopPlay(true);
   renderState = 'idle';
   if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} lastUrl = null; }
   lastRender = { lufs: 0, peak: 0, err: '', buf: null, bits: 0 };
@@ -9595,6 +9647,7 @@ function discardRender(){
 /* 확인 후 렌더 결과를 비우고 1단계 믹싱으로 이동해 다시 조정하게 한다 */
 function discardRenderNow(){
   if (renderState !== 'done') return;
+  clearTimeout(window.__aimxReliveT);
   if (player.playing) stopPlay(true);
   clearRender();
   window.__aimxSaved = false;
@@ -9651,6 +9704,8 @@ function updateTransportLabels(){
     var pb = el(ids[i]);
     if (pb) pb.textContent = player.playing ? t('tp.pause') : t('tp.play');
   }
+  var pb0 = el('playBtn');
+  if (pb0) pb0.setAttribute('aria-pressed', player.playing ? 'true' : 'false');
 }
 function updateRenderLabels(){
   var note = el('renderNote');
@@ -9701,6 +9756,9 @@ function doRenderCore(){
   }
   renderBusy = true;
   renderState = 'busy';
+  clearTimeout(window.__aimxReliveT);
+  /* 이전 완성본 그래프를 듣고 있었다면 렌더 중에는 실시간 그래프로 전환한다 */
+  if (player.playing && player.nodes && player.nodes.final) reliveIfPlaying();
   var btn = el('renderBtn');
   if (btn) btn.disabled = true;
   updateRenderLabels();
@@ -9784,10 +9842,15 @@ function doRenderCore(){
     })
     .catch(function(err){
       renderState = 'error';
-      lastRender.err = (err && err.message) ? err.message : t('err.unknown');
+      /* 실패하면 이전 렌더의 버퍼·다운로드 링크가 남지 않게 정리한다 */
+      if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} lastUrl = null; }
+      lastRender = { lufs: 0, peak: 0, err: (err && err.message) ? err.message : t('err.unknown'), buf: null, bits: S.bit };
+      var dl2 = el('dlBtn');
+      if (dl2){ dl2.className = 'save-hero pending'; dl2.removeAttribute('href'); }
       el('renderBar').style.width = '0%';
       el('stateText').textContent = 'READY';
       updateRenderLabels();
+      updateLmNote();
       renderBusy = false;
       if (btn) btn.disabled = false;
     });
@@ -9853,6 +9916,7 @@ function goTab(name, opts){
     btns[j].setAttribute('aria-selected', on ? 'true' : 'false');
   }
   try { sessionStorage.setItem(TAB_KEY, name); } catch(e){}
+  if (typeof window.__aimxGpuRefreshChips === 'function'){ try { window.__aimxGpuRefreshChips(); } catch(e){} }
   /* 캔버스는 숨은 동안 크기가 0이라, 탭을 열 때 다시 그린다 */
   setTimeout(function(){
     themeCache = null;
@@ -9907,6 +9971,39 @@ window.loadSurvey = loadSurvey;
 window.openSurvey = openSurvey;
 window.__aimxToast = toast;
 window.__aimxOpenReadjust = openReadjustConfirm;
+/* GPU 서버(/api/dispatch) 요청에 담는 현재 화면 설정 스냅샷.
+   서버(src/lib/gpu-params.ts · app.py build_engine_request)가 검증·clamp 후 Modal RenderParams 로 옮긴다. */
+window.__aimxGpuSettings = function(){
+  var i, eq = [], mb = [], stems = [], muted = [], solo = [], sess = [];
+  for (i = 0; i < 6; i++) eq.push(Math.round(clamp(S.eq[i] + charOffset(i), -12, 12) * 10) / 10);
+  for (i = 0; i < 3; i++) mb.push(Math.round(effComp(i)));
+  for (i = 0; i < 4; i++){
+    stems.push(Math.round(S.stems[i] * 10) / 10);
+    muted.push(!!S.mute[i]);
+    solo.push(!!S.solo[i]);
+  }
+  for (i = 0; i < 4; i++) sess.push(S.sess[i] > -59 ? Math.round(S.sess[i]) : null);
+  return {
+    master_mode: S.masterMode === 'expert' ? 'expert' : 'standard',
+    genre: S.genre || 'kpop',
+    character: S.character,
+    intensity: Math.round(S.intensity),
+    key_shift: Math.round(S.pitch * 10) / 10,
+    target_lufs: Math.round(S.target * 10) / 10,
+    true_peak_dbtp: CEIL_DB,
+    eq_bands: eq,
+    saturation: Math.round(effDrive()),
+    multiband: mb,
+    stereo_width: Math.round(effWidth()),
+    stem_mode: !!S.stemMode,
+    stems: stems,
+    muted: muted,
+    solo: solo,
+    sessions: sess,
+    bit: S.bit === 24 ? 24 : 16,
+    sample_rate: (audio.orig && audio.orig.sampleRate === 44100) ? 44100 : 48000
+  };
+};
 window.__aimmIsLoggedIn = function(){ return !!account; };
 window.__aimmOpenAuth = function(msg){ openAuth('login', msg); };
 window.__aimmToast = toast;
@@ -10434,8 +10531,9 @@ if (document.readyState === 'loading'){
 /* ================= GPU 서버 패널 (R2 presigned PUT → Modal GPU → 결과 다운로드) ================= */
 (function(){
   var LS = 'aimx_gpu_job';
+  var LS_SET = 'aimx_gpu_settings';
   var S = {
-    file: null, sel: null, job: null, busy: false, quota: null,
+    file: null, sel: null, job: null, busy: false, quota: null, settings: null,
     beta: null, stage: { k: 'gpu.stage.checking' }, msg: { k: 'gpu.msg.idle' },
     hw: { cls: '', k: 'gpu.hw.checking' }, engine: null, result: null
   };
@@ -10526,6 +10624,22 @@ if (document.readyState === 'loading'){
     });
   }
 
+  /* 지금 화면(1·2단계)에 적용된 설정 스냅샷 — 없으면 null(서버가 황금 밸런스 프리셋으로 폴백) */
+  function currentSettings(){
+    try { return (typeof window.__aimxGpuSettings === 'function') ? window.__aimxGpuSettings() : null; }
+    catch(e){ return null; }
+  }
+  function saveSettings(gs){
+    S.settings = gs || null;
+    try {
+      if (gs) localStorage.setItem(LS_SET, JSON.stringify(gs));
+      else localStorage.removeItem(LS_SET);
+    } catch(e){}
+  }
+  function loadSettings(){
+    try { var raw = localStorage.getItem(LS_SET); S.settings = raw ? JSON.parse(raw) : null; }
+    catch(e){ S.settings = null; }
+  }
   function chip(txt){ var i = document.createElement('i'); i.textContent = txt; return i; }
   function signGain(v){
     var n = Math.round((Number(v) || 0) * 10) / 10;
@@ -10537,11 +10651,39 @@ if (document.readyState === 'loading'){
   }
 
   function renderPreset(){
-    var p = (D && D.preset) || null;
     var box = el('gpuPresetChips');
     if (!box) return;
     box.innerHTML = '';
     var items = [];
+    var gs = currentSettings();
+    if (gs){
+      /* 지금 화면(1·2단계) 설정 그대로가 GPU 서버로 넘어간다 */
+      if (gs.genre && has('genre.' + gs.genre)) items.push(tt('genre.' + gs.genre));
+      if (gs.master_mode === 'expert' && has('mm.m.pro.t')) items.push(tt('mm.m.pro.t'));
+      items.push(tt('pill.target') + ' ' + Math.round(gs.target_lufs) + ' LUFS');
+      if (gs.key_shift) items.push(tt('ctl.pitch') + ' ' + (gs.key_shift > 0 ? '+' : '') + gs.key_shift + tt('ctl.keyUnit'));
+      if (gs.eq_bands){
+        var tags = ['30Hz', '110Hz', '400Hz', '2.5kHz', '6.5kHz', '12kHz'];
+        for (var e = 0; e < gs.eq_bands.length && e < tags.length; e++){
+          if (Math.abs(gs.eq_bands[e]) >= 0.05) items.push(tags[e] + ' ' + signGain(gs.eq_bands[e]));
+        }
+      }
+      if (gs.stem_mode && gs.stems){
+        var sk = ['stem.vocal', 'stem.drums', 'stem.bass', 'stem.guitar'];
+        for (var s = 0; s < gs.stems.length && s < 4; s++){
+          var off = (gs.solo && gs.solo.indexOf(true) >= 0) ? !gs.solo[s] : (gs.muted && gs.muted[s]);
+          items.push(tt(sk[s]) + ' ' + (off ? 'MUTE' : signGain(gs.stems[s])));
+        }
+      }
+      if (gs.multiband){
+        items.push(tt('pill.comp') + ' ' + gs.multiband.map(function(v){ return Math.round(v) + '%'; }).join('/'));
+      }
+      items.push(tt('pill.sat') + ' ' + Math.round(gs.saturation) + '%');
+      items.push(tt('pill.width') + ' ' + Math.round(gs.stereo_width) + '%');
+      for (var k = 0; k < items.length; k++) box.appendChild(chip(items[k]));
+      return;
+    }
+    var p = (D && D.preset) || null;
     if (p && p.stems){
       for (var i = 0; i < p.stems.length; i++){
         var st = p.stems[i];
@@ -10562,7 +10704,7 @@ if (document.readyState === 'loading'){
         '300Hz -1.2 dB', '3.2kHz +0.8 dB', '6.5kHz -1.0 dB', '10.5kHz +1.5 dB'
       ];
     }
-    for (var k = 0; k < items.length; k++) box.appendChild(chip(items[k]));
+    for (var k2 = 0; k2 < items.length; k2++) box.appendChild(chip(items[k2]));
   }
 
   function renderSongs(){
@@ -10668,7 +10810,7 @@ if (document.readyState === 'loading'){
 
   function dispatchLoop(tries){
     tries = tries || 0;
-    return api('/api/dispatch', { job_id: S.job }).then(function(d){
+    return api('/api/dispatch', { job_id: S.job, settings: S.settings || currentSettings() }).then(function(d){
       if (d.ok && d.dispatched) return true;
       if (d && d.code === 'survey_required'){
         S.busy = false; updateRunBtn(); setBar(0); setStage('gpu.stage.wait');
@@ -10774,6 +10916,8 @@ if (document.readyState === 'loading'){
     S.result = null;
     S.job = null;
     try { localStorage.removeItem(LS); } catch(e){}
+    try { localStorage.removeItem(LS_SET); } catch(e){}
+    S.settings = null;
     if (box){ box.hidden = true; box.innerHTML = ''; }
     var en = el('gpuResultEmpty');
     if (en) en.hidden = false;
@@ -10830,7 +10974,12 @@ if (document.readyState === 'loading'){
     var resBox = el('gpuResult'); if (resBox) resBox.hidden = true;
     var emptyNote = el('gpuResultEmpty'); if (emptyNote) emptyNote.hidden = false;
     setMsg('gpu.msg.prep');
-    api('/api/job', { filename: S.file.name, size: S.file.size, bit_depth: 24, sample_rate: 48000 }).then(function(d){
+    var gs = currentSettings();
+    saveSettings(gs);
+    renderPreset();
+    var bit = (gs && gs.bit === 16) ? 16 : 24;
+    var sr = (gs && gs.sample_rate === 44100) ? 44100 : 48000;
+    api('/api/job', { filename: S.file.name, size: S.file.size, bit_depth: bit, sample_rate: sr }).then(function(d){
       if (d && d.survey_required){
         S.busy = false; updateRunBtn(); setBar(0); setStage('gpu.stage.wait');
         loadSurvey(); openSurvey(true);
@@ -10873,6 +11022,7 @@ if (document.readyState === 'loading'){
     if (S.result) renderResult();
   }
   window.__aimxGpuRelang = relang;
+  window.__aimxGpuRefreshChips = renderPreset;
 
   function init(){
     var panel = el('gpuPanel');
@@ -10930,6 +11080,7 @@ if (document.readyState === 'loading'){
     loadSurvey();
     renderSongs();
     updateRunBtn();
+    loadSettings();
     var prev = null;
     try { prev = localStorage.getItem(LS); } catch(e){ prev = null; }
     if (prev && isLoggedIn()){
