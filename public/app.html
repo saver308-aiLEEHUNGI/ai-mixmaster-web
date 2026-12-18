@@ -1102,6 +1102,20 @@
   .sv-actions{ display:flex; gap:8px; margin-top:13px; }
   .sv-actions .btn{ flex:1; justify-content:center; }
   .sv-actions .btn-sub{ flex:.8; justify-content:center; }
+  /* 다시 조정 확인 모달 */
+  .readjust-sheet{ max-width:460px; }
+  .readjust-body{
+    margin:2px 0 0; padding:13px 14px; border:1px solid var(--line-2);
+    border-radius:12px; background:var(--panel-2); color:var(--txt);
+    font-size:.88rem; line-height:1.65; white-space:pre-line;
+  }
+  .readjust-actions{ display:flex; gap:8px; margin-top:13px; }
+  .readjust-actions .btn{ flex:1; justify-content:center; min-height:46px; padding:10px 8px; font-size:.82rem; line-height:1.25; }
+  .readjust-actions .btn-gold{ flex:1.25; }
+  @media (max-width:360px){
+    .readjust-actions{ flex-direction:column; }
+    .readjust-actions .btn, .readjust-actions .btn-gold{ flex:none; width:100%; }
+  }
   .sv-note{ font-size:.62rem; color:var(--dim); line-height:1.5; margin-top:9px; }
   .sv-plans{ display:grid; gap:6px; margin:-2px 0 12px; }
   .sv-plans-head{ font-size:.64rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
@@ -1241,41 +1255,42 @@
   .gpu-audio{ display:block; width:100%; height:40px; border-radius:9px; }
   .gpu-audio-err{ font-size:.7rem; color:var(--red); margin-top:6px; line-height:1.5; }
   .gpu-audio-err[hidden]{ display:none !important; }
-  /* 결과 버리기 — 선명한 붉은 강조 버튼 */
+  /* 다시 조정하기 — 재조정에 어울리는 선명한 앰버 강조 버튼 */
   .gpu-discard,
   .save-discard{
     width:100%; justify-content:center; gap:6px; min-height:46px;
     font-weight:800; letter-spacing:-.01em;
-    color:#f87171; border:1.5px solid rgba(248,113,113,.62);
-    background:linear-gradient(180deg, rgba(220,38,38,.26), rgba(220,38,38,.12));
-    box-shadow:0 8px 18px -14px rgba(220,38,38,.9), inset 0 1px 0 rgba(255,255,255,.06);
+    color:#ffc857; border:1.5px solid rgba(255,186,64,.72);
+    background:linear-gradient(180deg, rgba(255,170,32,.24), rgba(255,170,32,.10));
+    box-shadow:0 8px 18px -14px rgba(255,170,32,.95), inset 0 1px 0 rgba(255,255,255,.06);
     transition:background .15s, border-color .15s, transform .1s;
   }
   .gpu-discard{ margin-top:8px; font-size:.86rem; }
   .save-discard{ margin-top:8px; font-size:.88rem; }
   .gpu-discard:not(:disabled):hover,
   .save-discard:not(:disabled):hover{
-    border-color:rgba(248,113,113,.9);
-    background:linear-gradient(180deg, rgba(220,38,38,.36), rgba(220,38,38,.2));
+    border-color:rgba(255,209,120,.95);
+    background:linear-gradient(180deg, rgba(255,170,32,.36), rgba(255,170,32,.18));
   }
   .gpu-discard:not(:disabled):active,
   .save-discard:not(:disabled):active{ transform:translateY(1px); }
   .gpu-discard:disabled,
   .save-discard:disabled{
     opacity:.62; cursor:not-allowed;
-    color:#f87171; border-color:rgba(248,113,113,.45);
-    background:linear-gradient(180deg, rgba(220,38,38,.14), rgba(220,38,38,.06));
+    color:#ffc857; border-color:rgba(255,186,64,.45);
+    background:linear-gradient(180deg, rgba(255,170,32,.12), rgba(255,170,32,.05));
     box-shadow:none;
   }
   @media (prefers-color-scheme: light){
     .gpu-discard,
-    .save-discard{ color:#dc2626; border-color:rgba(220,38,38,.55); background:linear-gradient(180deg, rgba(220,38,38,.16), rgba(220,38,38,.07)); }
+    .save-discard{ color:#9a4b00; border-color:rgba(184,112,0,.62); background:linear-gradient(180deg, rgba(255,150,20,.20), rgba(255,150,20,.08)); }
     .gpu-discard:not(:disabled):hover,
-    .save-discard:not(:disabled):hover{ border-color:rgba(220,38,38,.85); background:linear-gradient(180deg, rgba(220,38,38,.24), rgba(220,38,38,.13)); }
+    .save-discard:not(:disabled):hover{ border-color:rgba(154,75,0,.9); background:linear-gradient(180deg, rgba(255,150,20,.30), rgba(255,150,20,.14)); }
     .gpu-discard:disabled,
-    .save-discard:disabled{ color:#dc2626; border-color:rgba(220,38,38,.42); background:linear-gradient(180deg, rgba(220,38,38,.09), rgba(220,38,38,.04)); }
+    .save-discard:disabled{ color:#9a4b00; border-color:rgba(184,112,0,.45); background:linear-gradient(180deg, rgba(255,150,20,.12), rgba(255,150,20,.05)); }
   }
   .gpu-discard-note{ margin-top:6px; }
+  .save-discard-note{ margin-top:6px; text-align:center; line-height:1.45; color:var(--muted); }
   /* 저장 · 결과 버리기 나란히 배치 */
   .save-actions{
     display:grid; grid-template-columns:1.5fr 1fr; gap:8px; align-items:stretch;
@@ -1791,7 +1806,7 @@
       </div>
       <button class="sw on" id="svLmSw" type="button" role="switch" aria-checked="true" aria-label="Loudness match" data-i18n-aria="tp.lm"><i></i></button>
     </div>
-    <p class="hintbox" data-i18n-html="tp.save.hint">렌더를 마치면 <b>B · 마스터</b>로 저장될 WAV를 바로 들어보고, 마음에 안 들면 바로 아래에서 버릴 수 있어요.</p>
+    <p class="hintbox" data-i18n-html="tp.save.hint">렌더를 마치면 <b>B · 마스터</b>로 저장될 WAV를 바로 들어보고, 마음에 안 들면 아래 <b>다시 조정하기</b>로 1단계에서 다시 만질 수 있어요(이미 처리한 1곡은 사용에 포함).</p>
   </section>
 
   <section class="panel save-panel" id="savePanel">
@@ -1807,8 +1822,9 @@
       <a class="save-hero pending" id="dlBtn" download="AI_MIXMASTER.wav">
         <span class="sh-ico" aria-hidden="true">💾</span><span id="dlBtnLabel">WAV 파일 저장</span>
       </a>
-      <button class="btn save-discard" id="discardRenderBtn" type="button" disabled>🗑️ <span data-i18n="save.discard">결과 버리기</span></button>
+      <button class="btn save-discard" id="discardRenderBtn" type="button" disabled>🔄 <span data-i18n="save.discard">다시 조정하기</span></button>
     </div>
+    <p class="p-note save-discard-note" data-i18n="save.discardNote">이미 생성한 결과는 1곡 사용에 포함되며, 다시 조정 후 실행하면 1곡이 새로 사용됩니다.</p>
     <div class="bit-row" style="margin-top:8px;">
       <button data-bit="16" class="on" type="button">16-bit</button>
       <button data-bit="24" type="button">24-bit <span class="lock-tag" data-plan-tag="bit24" hidden>PRO</span></button>
@@ -2091,6 +2107,26 @@
   </div>
 </div>
 
+<!-- ================= READJUST CONFIRM ================= -->
+<div class="modal" id="readjustModal" role="dialog" aria-modal="true" aria-labelledby="readjustTitle" aria-describedby="readjustBody">
+  <div class="sheet readjust-sheet">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title" id="readjustTitle">🔄 <span data-i18n="readjust.title">다시 조정하시겠어요?</span></div>
+        <div class="sheet-sub" data-i18n="readjust.sub">잠시만 확인해 주세요 · 이미 처리한 1곡은 이용 횟수에 포함됩니다</div>
+      </div>
+      <button class="x-btn" type="button" data-close="readjustModal" aria-label="Close">×</button>
+    </div>
+    <p class="readjust-body" id="readjustBody" data-i18n="readjust.body">이미 생성된 결과는 이번 달 이용 횟수 1곡에 포함됩니다. 1단계 믹싱으로 돌아가 새로 실행하시면 1곡이 추가로 차감됩니다.
+
+현재 결과를 비우고 1단계로 이동하시겠습니까?</p>
+    <div class="readjust-actions">
+      <button class="btn" id="readjustCancelBtn" type="button" data-close="readjustModal" data-i18n="readjust.cancel">현재 결과 유지</button>
+      <button class="btn btn-gold" id="readjustConfirmBtn" type="button" data-i18n="readjust.confirm">네, 1단계로 이동</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= SETTLE ================= -->
 <div class="modal" id="settleModal" role="dialog" aria-modal="true" aria-labelledby="settleTitle">
   <div class="sheet" style="max-width:560px;">
@@ -2311,14 +2347,20 @@ var I18N = {
     "gpu.res.save": "💾 결과 WAV 저장 · 듣기 ({bit}bit · {khz}kHz)",
     "gpu.res.saveNote": "위 버튼을 누르면 브라우저에서 결과를 열어 듣고 저장할 수 있습니다 (링크 6시간 유효).",
     "tp.save.title": "미리듣기 · A/B 비교",
-    "tp.save.hint": "렌더를 마치면 <b>B · 마스터</b>로 저장될 WAV를 바로 들어보고, 마음에 안 들면 바로 아래에서 버릴 수 있어요.",
-    "save.discard": "결과 버리기",
-    "save.discardToast": "결과를 버렸습니다. 1·2단계에서 다시 조정해 보세요.",
+    "tp.save.hint": "렌더를 마치면 <b>B · 마스터</b>로 저장될 WAV를 바로 들어보고, 마음에 안 들면 아래 <b>다시 조정하기</b>로 1단계에서 다시 만질 수 있어요(이미 처리한 1곡은 사용에 포함).",
+    "save.discard": "다시 조정하기",
+    "save.discardToast": "1단계 믹싱으로 이동했습니다. 다시 조정한 뒤 실행해 보세요.",
+    "save.discardNote": "이미 생성한 결과는 1곡 사용에 포함되며, 다시 조정 후 실행하면 1곡이 새로 사용됩니다.",
+    "readjust.title": "다시 조정하시겠어요?",
+    "readjust.sub": "잠시만 확인해 주세요 · 이미 처리한 1곡은 이용 횟수에 포함됩니다",
+    "readjust.body": "이미 생성된 결과는 이번 달 이용 횟수 1곡에 포함됩니다. 1단계 믹싱으로 돌아가 새로 실행하시면 1곡이 추가로 차감됩니다.\n\n현재 결과를 비우고 1단계로 이동하시겠습니까?",
+    "readjust.cancel": "현재 결과 유지",
+    "readjust.confirm": "네, 1단계로 이동",
     "gpu.res.preview": "결과 미리듣기 (저장 전 확인)",
     "gpu.res.previewErr": "재생할 수 없습니다. 링크가 만료되었거나 네트워크 문제일 수 있어요. 아래 저장 버튼으로 받아 들어보세요.",
-    "gpu.res.discard": "이 결과 버리기",
-    "gpu.res.discardToast": "GPU 결과를 버렸습니다. 다시 실행하거나 1·2단계에서 조정해 보세요.",
-    "gpu.res.discardNote": "이미 사용한 이번 달 무료 베타 횟수는 돌아오지 않습니다.",
+    "gpu.res.discard": "다시 조정하기",
+    "gpu.res.discardToast": "1단계 믹싱으로 이동했습니다. 다시 조정하거나 다시 실행해 보세요.",
+    "gpu.res.discardNote": "이미 처리한 결과는 1곡 사용에 포함되며, 다시 조정 후 실행하면 1곡이 새로 사용됩니다.",
     "gpu.err.file_not_found": "곡 파일을 찾을 수 없습니다.",
     "gpu.err.too_large": "200MB 이하 파일만 베타에서 처리합니다.",
     "gpu.err.survey_required": "짧은 의견을 먼저 들려주세요. 응답을 제출하면 바로 이어서 진행됩니다.",
@@ -3072,14 +3114,20 @@ var I18N = {
     "gpu.res.save": "💾 Save & listen to the result WAV ({bit}bit · {khz}kHz)",
     "gpu.res.saveNote": "That button opens the result in your browser so you can listen and save it (link valid for 6 hours).",
     "tp.save.title": "Preview · A/B compare",
-    "tp.save.hint": "After rendering, preview the WAV as <b>B · Master</b>; if you don't like it, discard it right below.",
-    "save.discard": "Discard",
-    "save.discardToast": "Result discarded. Go back to Steps 1–2 and adjust again.",
+    "tp.save.hint": "After rendering, preview the WAV as <b>B · Master</b>; if you don't like it, tap <b>Readjust</b> below to tweak it again in Step 1 (the track already processed still counts as used).",
+    "save.discard": "Readjust",
+    "save.discardToast": "Moved to Step 1 Mixing. Adjust again and run it once more.",
+    "save.discardNote": "A result you already generated counts as 1 track used, and running again after readjusting uses 1 new track.",
+    "readjust.title": "Would you like to readjust?",
+    "readjust.sub": "Just a quick check · The track already processed counts as used",
+    "readjust.body": "The result already generated counts toward your 1 track used this month. If you go back to Step 1 Mixing and run it again, 1 more track will be used.\n\nWould you like to clear the current result and go to Step 1?",
+    "readjust.cancel": "Keep current result",
+    "readjust.confirm": "Yes, go to Step 1",
     "gpu.res.preview": "Preview the result (listen before saving)",
     "gpu.res.previewErr": "Can't play this audio. The link may have expired or the network may be down. Use the save button below to download and listen.",
-    "gpu.res.discard": "Discard this result",
-    "gpu.res.discardToast": "GPU result discarded. Run it again or adjust in Steps 1–2.",
-    "gpu.res.discardNote": "Uses already counted this month in the free beta are not restored.",
+    "gpu.res.discard": "Readjust",
+    "gpu.res.discardToast": "Moved to Step 1 Mixing. Readjust or run it again.",
+    "gpu.res.discardNote": "A result already processed counts as 1 track used, and running again after readjusting uses 1 new track.",
     "gpu.err.file_not_found": "Could not find the track file.",
     "gpu.err.too_large": "The beta processes files up to 200 MB.",
     "gpu.err.survey_required": "Please share a short answer first. Once you send it, the run continues right away.",
@@ -3833,14 +3881,20 @@ var I18N = {
     "gpu.res.save": "💾 結果 WAV を保存・試聴（{bit}bit · {khz}kHz）",
     "gpu.res.saveNote": "上のボタンで結果をブラウザで開いて試聴・保存できます（リンクは6時間有効）。",
     "tp.save.title": "試聴・A/B 比較",
-    "tp.save.hint": "レンダー後は保存されるWAVを<b>B・マスター</b>で試聴し、気に入らなければすぐ下のボタンで破棄できます。",
-    "save.discard": "結果を破棄",
-    "save.discardToast": "結果を破棄しました。ステップ1・2で調整し直してください。",
+    "tp.save.hint": "レンダー後は保存されるWAVを<b>B・マスター</b>で試聴し、気に入らなければ下の<b>再調整する</b>からステップ1でもう一度調整できます（すでに処理した1曲は使用に含まれます）。",
+    "save.discard": "再調整する",
+    "save.discardToast": "ステップ1・ミックスに移動しました。もう一度調整してから実行してください。",
+    "save.discardNote": "すでに生成した結果は1曲の使用に含まれ、再調整してから実行すると新たに1曲分使用されます。",
+    "readjust.title": "再調整しますか？",
+    "readjust.sub": "確認のお願い · すでに処理した1曲は使用回数に含まれます",
+    "readjust.body": "すでに生成した結果は今月の利用回数1曲に含まれています。ステップ1・ミックスに戻って新たに実行すると、1曲分が追加で消費されます。\n\n現在の結果を消去してステップ1へ移動しますか？",
+    "readjust.cancel": "今の結果を残す",
+    "readjust.confirm": "はい、ステップ1へ",
     "gpu.res.preview": "結果を試聴（保存前に確認）",
     "gpu.res.previewErr": "再生できません。リンクの有効期限切れかネットワークの問題の可能性があります。下の保存ボタンからダウンロードして聴いてください。",
-    "gpu.res.discard": "この結果を破棄",
-    "gpu.res.discardToast": "GPUの結果を破棄しました。もう一度実行するか、ステップ1・2で調整してください。",
-    "gpu.res.discardNote": "すでに消費した今月の無料ベータ回数は戻りません。",
+    "gpu.res.discard": "再調整する",
+    "gpu.res.discardToast": "ステップ1・ミックスに移動しました。もう一度調整するか、再実行してください。",
+    "gpu.res.discardNote": "すでに処理した結果は1曲の使用に含まれ、再調整してから実行すると新たに1曲分使用されます。",
     "gpu.err.file_not_found": "曲ファイルが見つかりません。",
     "gpu.err.too_large": "ベータで処理できるのは200MB以下のファイルです。",
     "gpu.err.survey_required": "先に短い意見を聞かせてください。送信するとすぐに続行します。",
@@ -4594,14 +4648,20 @@ var I18N = {
     "gpu.res.save": "💾 保存并试听结果 WAV（{bit}bit · {khz}kHz）",
     "gpu.res.saveNote": "点击上面的按钮可在浏览器中打开结果试听并保存（链接 6 小时有效）。",
     "tp.save.title": "试听 · A/B 比较",
-    "tp.save.hint": "渲染后可用 <b>B · 母带</b> 试听将保存的 WAV；不满意可在下方直接丢弃。",
-    "save.discard": "丢弃结果",
-    "save.discardToast": "已丢弃结果。请回到第 1、2 步重新调整。",
+    "tp.save.hint": "渲染后可用 <b>B · 母带</b> 试听将保存的 WAV；不满意可点下方<b>重新调整</b>，回到第 1 步再次调整（已处理的 1 首仍计入使用次数）。",
+    "save.discard": "重新调整",
+    "save.discardToast": "已前往第 1 步·混音。请重新调整后再运行。",
+    "save.discardNote": "已生成的结果计入 1 首使用次数，重新调整后再次运行将再使用 1 首。",
+    "readjust.title": "要重新调整吗？",
+    "readjust.sub": "请确认 · 已处理的 1 首仍计入使用次数",
+    "readjust.body": "已生成的结果已计入本月 1 首的使用次数。回到第 1 步·混音后重新运行，将再扣除 1 首。\n\n要清除当前结果并前往第 1 步吗？",
+    "readjust.cancel": "保留当前结果",
+    "readjust.confirm": "是的，前往第 1 步",
     "gpu.res.preview": "试听结果（保存前确认）",
     "gpu.res.previewErr": "无法播放。链接可能已过期或网络有问题。请用下方的保存按钮下载后收听。",
-    "gpu.res.discard": "丢弃此结果",
-    "gpu.res.discardToast": "已丢弃 GPU 结果。可重新运行，或回到第 1、2 步调整。",
-    "gpu.res.discardNote": "本月免费测试已消耗的次数不会恢复。",
+    "gpu.res.discard": "重新调整",
+    "gpu.res.discardToast": "已前往第 1 步·混音。请重新调整或重新运行。",
+    "gpu.res.discardNote": "已处理的结果计入 1 首使用次数，重新调整后再次运行将再使用 1 首。",
     "gpu.err.file_not_found": "找不到歌曲文件。",
     "gpu.err.too_large": "公测仅处理 200MB 以下的文件。",
     "gpu.err.survey_required": "请先告诉我们简短的看法，提交后会立即继续。",
@@ -5355,14 +5415,20 @@ var I18N = {
     "gpu.res.save": "💾 Guardar y escuchar el WAV ({bit}bit · {khz}kHz)",
     "gpu.res.saveNote": "Ese botón abre el resultado en el navegador para escucharlo y guardarlo (enlace válido 6 h).",
     "tp.save.title": "Vista previa · Comparar A/B",
-    "tp.save.hint": "Escucha como <b>B · Máster</b> el WAV que se guardará; si no te gusta, descártalo justo debajo.",
-    "save.discard": "Descartar",
-    "save.discardToast": "Resultado descartado. Vuelve a los pasos 1 y 2 para ajustar de nuevo.",
+    "tp.save.hint": "Escucha como <b>B · Máster</b> el WAV que se guardará; si no te gusta, pulsa <b>Reajustar</b> abajo para volver a ajustarlo en el paso 1 (la pista ya procesada sigue contando como usada).",
+    "save.discard": "Reajustar",
+    "save.discardToast": "Te llevamos al paso 1 · Mezcla. Vuelve a ajustar y ejecútalo de nuevo.",
+    "save.discardNote": "El resultado ya generado cuenta como 1 pista usada, y volver a ejecutar tras reajustar usa 1 pista nueva.",
+    "readjust.title": "¿Quieres reajustar?",
+    "readjust.sub": "Solo una confirmación · La pista ya procesada cuenta como usada",
+    "readjust.body": "El resultado ya generado cuenta como 1 de las pistas usadas este mes. Si vuelves al paso 1 · Mezcla y lo ejecutas de nuevo, se usará 1 pista más.\n\n¿Quieres borrar el resultado actual e ir al paso 1?",
+    "readjust.cancel": "Mantener resultado actual",
+    "readjust.confirm": "Sí, ir al paso 1",
     "gpu.res.preview": "Escuchar el resultado (antes de guardar)",
     "gpu.res.previewErr": "No se puede reproducir. Puede que el enlace haya caducado o falle la red. Usa el botón de guardar de abajo para descargarlo y escucharlo.",
-    "gpu.res.discard": "Descartar este resultado",
-    "gpu.res.discardToast": "Resultado GPU descartado. Vuelve a ejecutarlo o ajusta en los pasos 1 y 2.",
-    "gpu.res.discardNote": "Los usos ya consumidos de la beta gratuita de este mes no se recuperan.",
+    "gpu.res.discard": "Reajustar",
+    "gpu.res.discardToast": "Te llevamos al paso 1 · Mezcla. Reajusta o vuelve a ejecutarlo.",
+    "gpu.res.discardNote": "El resultado ya procesado cuenta como 1 pista usada, y volver a ejecutar tras reajustar usa 1 pista nueva.",
     "gpu.err.file_not_found": "No se encuentra el archivo de la pista.",
     "gpu.err.too_large": "La beta procesa archivos de hasta 200 MB.",
     "gpu.err.survey_required": "Cuéntanos primero tu opinión breve; al enviarla el proceso continúa al instante.",
@@ -6929,7 +6995,7 @@ function renderSettle(){
 }
 
 /* ---------- 모달 ---------- */
-var MODAL_IDS = ['pricingModal','legalModal','historyModal','authModal','acctModal','payModal','settleModal','surveyModal'];
+var MODAL_IDS = ['pricingModal','legalModal','historyModal','authModal','acctModal','payModal','settleModal','surveyModal','readjustModal'];
 function syncModalLock(){
   var any = false;
   for (var i = 0; i < MODAL_IDS.length; i++){
@@ -6939,11 +7005,31 @@ function syncModalLock(){
   try { document.body.classList.toggle('modal-open', any); } catch(e){}
 }
 function openModal(id){ var m = el(id); if (m){ m.classList.add('show'); syncModalLock(); } }
-function closeModal(id){ var m = el(id); if (m){ m.classList.remove('show'); syncModalLock(); } }
+function closeModal(id){ var m = el(id); if (m){ m.classList.remove('show'); syncModalLock(); } if (id === 'readjustModal') readjustPending = ''; }
 function closeAllModals(){ for (var i = 0; i < MODAL_IDS.length; i++) closeModal(MODAL_IDS[i]); }
 function openPricing(){ buildPlans(); updatePlanUI(); openModal('pricingModal'); }
 function openHistory(){ renderHistory(); openModal('historyModal'); }
 function openLegal(kind){ legalKind = kind || 'terms'; renderLegal(legalKind); openModal('legalModal'); }
+/* 다시 조정 확인 모달: 버튼을 누르면 먼저 동의를 받은 뒤에만 결과를 비운다 */
+var readjustPending = '';
+function openReadjustConfirm(kind){
+  readjustPending = (kind === 'gpu') ? 'gpu' : 'render';
+  var m = el('readjustModal');
+  if (m){ try { m.scrollTop = 0; } catch(e){} }
+  openModal('readjustModal');
+  var c = el('readjustCancelBtn');
+  if (c){ try { setTimeout(function(){ try { c.focus(); } catch(e){} }, 60); } catch(e){} }
+}
+function confirmReadjust(){
+  var kind = readjustPending;
+  if (!kind) return;
+  closeModal('readjustModal');
+  if (kind === 'gpu'){
+    if (typeof window.__aimxGpuDiscardConfirm === 'function') window.__aimxGpuDiscardConfirm();
+  } else if (typeof discardRenderNow === 'function') {
+    discardRenderNow();
+  }
+}
 
 /* ---------- 작업 기록 ---------- */
 var HIST_KEY = 'aimm_history';
@@ -9501,19 +9587,20 @@ function clearRender(){
   updateRenderLabels();
   updateLmNote();
 }
-/* 3단계 저장 카드: 마음에 안 드는 렌더 결과를 버리고 1·2단계에서 다시 조정하도록 안내 */
+/* 3단계 저장 카드: 버튼을 누르면 먼저 확인 모달을 띄운다 */
 function discardRender(){
+  if (renderState !== 'done') return;
+  openReadjustConfirm('render');
+}
+/* 확인 후 렌더 결과를 비우고 1단계 믹싱으로 이동해 다시 조정하게 한다 */
+function discardRenderNow(){
   if (renderState !== 'done') return;
   if (player.playing) stopPlay(true);
   clearRender();
   window.__aimxSaved = false;
   updateStepper();
   toast(t('save.discardToast'));
-  if (window.__aimxCurTab && window.__aimxCurTab() === 'save' && window.__aimxGoTab){
-    setTimeout(function(){
-      if (window.__aimxCurTab && window.__aimxCurTab() === 'save') window.__aimxGoTab('master', { top: true });
-    }, 450);
-  }
+  if (window.__aimxGoTab) window.__aimxGoTab('mix', { top: true });
 }
 function reencodeDownload(){
   if (renderState !== 'done' || !lastRender || !lastRender.buf) return;
@@ -9819,6 +9906,7 @@ window.SV = SV;
 window.loadSurvey = loadSurvey;
 window.openSurvey = openSurvey;
 window.__aimxToast = toast;
+window.__aimxOpenReadjust = openReadjustConfirm;
 window.__aimmIsLoggedIn = function(){ return !!account; };
 window.__aimmOpenAuth = function(msg){ openAuth('login', msg); };
 window.__aimmToast = toast;
@@ -10089,6 +10177,8 @@ function bindEvents(){
       if (m) m.addEventListener('click', function(ev){ if (ev.target === m) closeModal(id); });
     })(MODAL_IDS[i]);
   }
+  var rdcConfirm = el('readjustConfirmBtn');
+  if (rdcConfirm) rdcConfirm.addEventListener('click', confirmReadjust);
   document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeAllModals(); });
   document.addEventListener('click', function(e){
     var tgt = e.target;
@@ -10651,7 +10741,7 @@ if (document.readyState === 'loading'){
     html += '<a class="gpu-dl" href="' + esc(d.download_url || '#') + '" target="_blank" rel="noopener" download="' + esc(d.filename || 'AI_MIXMASTER.wav') + '">' +
             esc(tt('gpu.res.save', { bit: d.bit_depth, khz: khz })) + '</a>';
     html += '<p class="gpu-note">' + esc(tt('gpu.res.saveNote')) + '</p>';
-    html += '<button class="btn gpu-discard" id="gpuDiscardBtn" type="button">🗑️ ' + esc(tt('gpu.res.discard')) + '</button>';
+    html += '<button class="btn gpu-discard" id="gpuDiscardBtn" type="button">🔄 ' + esc(tt('gpu.res.discard')) + '</button>';
     html += '<p class="gpu-note gpu-discard-note">' + esc(tt('gpu.res.discardNote')) + '</p>';
     box.hidden = false;
     box.innerHTML = html;
@@ -10668,8 +10758,12 @@ if (document.readyState === 'loading'){
     if (emptyNote) emptyNote.hidden = true;
   }
 
-  /* 3단계 GPU 결과 카드: 결과를 버리고 결과 카드를 초기 상태로 되돌린다 */
+  /* 3단계 GPU 결과 카드: 버튼을 누르면 먼저 확인 모달을 띄운다 */
   function discardResult(){
+    if (window.__aimxOpenReadjust) window.__aimxOpenReadjust('gpu');
+  }
+  /* 확인 후 GPU 결과를 비우고 1단계 믹싱으로 이동해 다시 조정하게 한다 */
+  function discardResultNow(){
     var box = el('gpuResult');
     var au = box ? box.querySelector('audio') : null;
     if (au){
@@ -10690,10 +10784,12 @@ if (document.readyState === 'loading'){
     setMsg('gpu.msg.idle');
     updateRunBtn();
     if (window.__aimxStep) window.__aimxStep();
+    if (window.__aimxGoTab) window.__aimxGoTab('mix', { top: true });
     var msg = tt('gpu.res.discardToast');
     if (window.__aimxToast) window.__aimxToast(msg);
     else if (window.__aimmToast) window.__aimmToast(msg);
   }
+  window.__aimxGpuDiscardConfirm = discardResultNow;
 
   function showResult(d){
     S.result = d;
