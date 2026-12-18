@@ -1,0 +1,27 @@
+{
+  "name": "ai-mixmaster-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI MIXMASTER — 독립 믹싱·마스터링 웹앱 (Supabase Auth · Cloudflare R2 · Modal GPU)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -p ${PORT:-3000}",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1191.0",
+    "@aws-sdk/s3-request-presigner": "^3.1191.0",
+    "@supabase/supabase-js": "^2.120.1",
+    "next": "15.5.31",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.9.3"
+  }
+}

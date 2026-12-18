@@ -1,0 +1,144 @@
+import { resolveAuth } from "@/lib/auth";
+import { json, err, readBody } from "@/lib/http";
+import { getServiceClient } from "@/lib/supabase";
+import { headObject, presignGet } from "@/lib/r2";
+import { analyzeResult } from "@/lib/engine";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
+interface JobRow {
+  id: string;
+  user_id: string;
+  filename: string;
+  name: string | null;
+  file_size_bytes: number;
+  result_key: string;
+  bit_depth: number;
+  sample_rate: number;
+  status: string;
+  dispatched_at: string | null;
+  dispatch_started_at: string | null;
+  finished_at: string | null;
+  analysis: Record<string, unknown> | null;
+  analyze_tries: number | null;
+  error: string | null;
+}
+
+async function jobIdFrom(req: Request): Promise<string> {
+  const url = new URL(req.url);
+  const q = url.searchParams.get("job_id");
+  if (q) return q.trim();
+  const body = await readBody(req);
+  return String(body.job_id ?? "").trim();
+}
+
+/** GET|POST /api/status — R2 결과 파일 확인 → /analyze 리포트 → 다운로드 URL */
+export async function GET(req: Request) {
+  return handle(req);
+}
+export async function POST(req: Request) {
+  return handle(req);
+}
+
+async function handle(req: Request) {
+  const auth = await resolveAuth(req);
+  if (auth.kind !== "user") return err("unauthorized", "로그인이 필요합니다.", 401);
+  const jobId = await jobIdFrom(req);
+  if (!jobId) return err("job_not_found", "작업을 찾을 수 없습니다.", 404);
+
+  const db = getServiceClient();
+  const { data, error } = await db
+    .from("aimm_jobs")
+    .select("*")
+    .eq("id", jobId)
+    .eq("user_id", auth.user.id)
+    .maybeSingle();
+  if (error) return err("status_failed", error.message, 500);
+  const job = data as JobRow | null;
+  if (!job) return err("job_not_found", "작업을 찾을 수 없습니다.", 404);
+
+  const name = job.name || job.filename.replace(/\.[^.]+$/, "");
+  const base = {
+    ok: true as const,
+    job_id: job.id,
+    name,
+    bytes: job.file_size_bytes,
+    bit_depth: job.bit_depth,
+    sample_rate: job.sample_rate,
+  };
+
+  if (job.status === "created") {
+    return json({ ...base, stage: "uploading", pct: 0 });
+  }
+  if (job.status === "failed") {
+    return err("engine_error", job.error || "GPU 처리에 실패했습니다.", 502);
+  }
+
+  const resultSize = await headObject(job.result_key);
+  if (resultSize === null) {
+    if (!job.dispatched_at && job.status !== "dispatching") {
+      return json({ ...base, stage: "ready" });
+    }
+    const ref = job.dispatched_at || job.dispatch_started_at;
+    const elapsed = ref ? Math.max(0, Math.round((Date.now() - new Date(ref).getTime()) / 1000)) : null;
+    return json({ ...base, stage: "processing", elapsed_sec: elapsed });
+  }
+
+  let analysis = (job.analysis ?? null) as Record<string, unknown> | null;
+  if (job.status !== "done" || !analysis) {
+    const tries = (job.analyze_tries ?? 0) + 1;
+    if (tries <= 3) {
+      try {
+        const url = await presignGet(job.result_key, 3600);
+        const an = await analyzeResult(job.id, url, 25_000);
+        if (an.ok && an.data) {
+          analysis = an.data;
+          await db
+            .from("aimm_jobs")
+            .update({ status: "done", finished_at: new Date().toISOString(), analysis, analyze_tries: tries })
+            .eq("id", job.id);
+        } else {
+          await db.from("aimm_jobs").update({ analyze_tries: tries }).eq("id", job.id);
+          return json({ ...base, stage: "analyzing", result_bytes: resultSize });
+        }
+      } catch {
+        await db.from("aimm_jobs").update({ analyze_tries: tries }).eq("id", job.id);
+        return json({ ...base, stage: "analyzing", result_bytes: resultSize });
+      }
+    } else {
+      analysis = {};
+      await db
+        .from("aimm_jobs")
+        .update({ status: "done", finished_at: new Date().toISOString(), analysis, analyze_tries: tries })
+        .eq("id", job.id);
+    }
+  }
+
+  const detail = ((analysis as Record<string, unknown>)?.detail ?? {}) as Record<string, unknown>;
+  const metrics = (detail.metrics ?? {}) as Record<string, unknown>;
+  const notes = Array.isArray(detail.notes) ? (detail.notes as unknown[]).slice(0, 4) : [];
+  const downloadUrl = await presignGet(job.result_key, 21600);
+
+  return json({
+    ...base,
+    stage: "done",
+    result_bytes: resultSize,
+    score: (analysis as Record<string, unknown>)?.score ?? null,
+    label: (analysis as Record<string, unknown>)?.label ?? null,
+    metrics: {
+      lufs: metrics.lufs ?? null,
+      true_peak_dbtp: metrics.true_peak_dbtp ?? null,
+      crest_db: metrics.crest_db ?? null,
+      low_share: metrics.low_share ?? null,
+      mid_share: metrics.mid_share ?? null,
+      high_share: metrics.high_share ?? null,
+      sample_rate: metrics.sample_rate ?? job.sample_rate,
+      duration_sec: metrics.duration_sec ?? null,
+    },
+    notes,
+    download_url: downloadUrl,
+    filename: `${name}_AI-MIXMASTER_${job.bit_depth}bit.wav`,
+  });
+}
