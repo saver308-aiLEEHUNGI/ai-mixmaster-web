@@ -7006,8 +7006,8 @@ if (rawGet('aimx_stem4mig', '') !== '1'){
 }
 
 /* 요금제 · 언어 · 사용량은 aimm_ 접두어 없이 따로 저장한다 (brief 규격) */
-S.plan = rawGet('aimm_plan', 'pro');
-if (!PLANS[S.plan]) S.plan = 'pro';
+S.plan = rawGet('aimm_plan', 'free');
+if (!PLANS[S.plan]) S.plan = 'free';
 
 /* 음원 · 분석 결과 */
 var audio = {
