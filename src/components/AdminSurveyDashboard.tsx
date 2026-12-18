@@ -277,7 +277,7 @@ export default function AdminSurveyDashboard() {
                         </div>
                       </div>
                       <div className="stat">
-                        <span>Pro · 월 ₩12,900 ($9.90) · 무제한</span>
+                        <span>Pro · 월 ₩12,900 ($9.90) · 월 80곡</span>
                         <b>
                           {p} <small>({pct(p)}%)</small>
                         </b>

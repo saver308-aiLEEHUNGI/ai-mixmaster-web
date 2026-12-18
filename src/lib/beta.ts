@@ -12,7 +12,7 @@ export const BETA = {
 export const PLANS = {
   free: { id: "free", monthly: 2, total: 2, price: "$0", krw: "₩0" },
   starter: { id: "starter", monthly: 30, total: 30, price: "$4.90", krw: "₩6,900" },
-  pro: { id: "pro", monthly: -1, total: -1, price: "$9.90", krw: "₩12,900" },
+  pro: { id: "pro", monthly: 80, total: 80, price: "$9.90", krw: "₩12,900" },
 } as const;
 
 export function betaActive(now = new Date()): boolean {
