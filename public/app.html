@@ -1279,7 +1279,7 @@
   /* 저장 · 결과 버리기 나란히 배치 */
   .save-actions{
     display:grid; grid-template-columns:1.4fr 1fr; gap:8px; align-items:stretch;
-    margin-top:10px;
+    margin-top:8px;
   }
   .save-actions .save-hero{
     margin-top:0; padding:14px 10px; min-height:52px;
@@ -1791,7 +1791,7 @@
       </div>
       <button class="sw on" id="svLmSw" type="button" role="switch" aria-checked="true" aria-label="Loudness match" data-i18n-aria="tp.lm"><i></i></button>
     </div>
-    <p class="hintbox" data-i18n-html="tp.save.hint">1단계 트랜스포트와 같은 재생 상태입니다. 렌더를 마치면 <b>B · 마스터</b>로 저장될 WAV를 바로 들어보고, 마음에 안 들면 아래에서 결과를 버릴 수 있어요.</p>
+    <p class="hintbox" data-i18n-html="tp.save.hint">렌더를 마치면 <b>B · 마스터</b>로 저장될 WAV를 바로 들어보고, 마음에 안 들면 바로 아래에서 버릴 수 있어요.</p>
   </section>
 
   <section class="panel save-panel" id="savePanel">
@@ -1803,18 +1803,18 @@
       <span id="ssRender" class="on" data-i18n="rn.step1">① 마스터 렌더</span>
       <span id="ssSave" data-i18n="rn.step2">② WAV 저장</span>
     </div>
-    <button class="btn btn-gold" id="renderBtn" type="button" style="width:100%;justify-content:center;" disabled>◉ 마스터 렌더링</button>
-    <div class="bar"><i id="renderBar"></i></div>
-    <div class="bit-row" style="margin-top:9px;">
-      <button data-bit="16" class="on" type="button">16-bit</button>
-      <button data-bit="24" type="button">24-bit <span class="lock-tag" data-plan-tag="bit24" hidden>PRO</span></button>
-    </div>
     <div class="save-actions">
       <a class="save-hero pending" id="dlBtn" download="AI_MIXMASTER.wav">
         <span class="sh-ico" aria-hidden="true">💾</span><span id="dlBtnLabel">WAV 파일 저장</span>
       </a>
       <button class="btn save-discard" id="discardRenderBtn" type="button" disabled>🗑️ <span data-i18n="save.discard">결과 버리기</span></button>
     </div>
+    <div class="bit-row" style="margin-top:8px;">
+      <button data-bit="16" class="on" type="button">16-bit</button>
+      <button data-bit="24" type="button">24-bit <span class="lock-tag" data-plan-tag="bit24" hidden>PRO</span></button>
+    </div>
+    <button class="btn btn-gold" id="renderBtn" type="button" style="width:100%;justify-content:center;margin-top:10px;" disabled>◉ 마스터 렌더링</button>
+    <div class="bar"><i id="renderBar"></i></div>
     <div class="ab-compare" id="abCompare">
       <div class="abc"><span data-i18n="save.before">원음 (Before)</span><b id="cmpBefore">-- LUFS</b></div>
       <div class="arrow" aria-hidden="true">→</div>
@@ -2311,7 +2311,7 @@ var I18N = {
     "gpu.res.save": "💾 결과 WAV 저장 · 듣기 ({bit}bit · {khz}kHz)",
     "gpu.res.saveNote": "위 버튼을 누르면 브라우저에서 결과를 열어 듣고 저장할 수 있습니다 (링크 6시간 유효).",
     "tp.save.title": "미리듣기 · A/B 비교",
-    "tp.save.hint": "1단계 트랜스포트와 같은 재생 상태입니다. 렌더를 마치면 <b>B · 마스터</b>로 저장될 WAV를 바로 들어보고, 마음에 안 들면 아래에서 결과를 버릴 수 있어요.",
+    "tp.save.hint": "렌더를 마치면 <b>B · 마스터</b>로 저장될 WAV를 바로 들어보고, 마음에 안 들면 바로 아래에서 버릴 수 있어요.",
     "save.discard": "결과 버리기",
     "save.discardToast": "결과를 버렸습니다. 1·2단계에서 다시 조정해 보세요.",
     "gpu.res.preview": "결과 미리듣기 (저장 전 확인)",
@@ -3072,7 +3072,7 @@ var I18N = {
     "gpu.res.save": "💾 Save & listen to the result WAV ({bit}bit · {khz}kHz)",
     "gpu.res.saveNote": "That button opens the result in your browser so you can listen and save it (link valid for 6 hours).",
     "tp.save.title": "Preview · A/B compare",
-    "tp.save.hint": "This is the same playback state as the Step 1 transport. After rendering, listen right away to the WAV that will be saved as <b>B · Master</b>; if you don't like it, discard the result below.",
+    "tp.save.hint": "After rendering, preview the WAV as <b>B · Master</b>; if you don't like it, discard it right below.",
     "save.discard": "Discard",
     "save.discardToast": "Result discarded. Go back to Steps 1–2 and adjust again.",
     "gpu.res.preview": "Preview the result (listen before saving)",
@@ -3833,7 +3833,7 @@ var I18N = {
     "gpu.res.save": "💾 結果 WAV を保存・試聴（{bit}bit · {khz}kHz）",
     "gpu.res.saveNote": "上のボタンで結果をブラウザで開いて試聴・保存できます（リンクは6時間有効）。",
     "tp.save.title": "試聴・A/B 比較",
-    "tp.save.hint": "ステップ1のトランスポートと同じ再生状態です。レンダー後は保存されるWAVを<b>B・マスター</b>でそのまま試聴でき、気に入らなければ下のボタンで結果を破棄できます。",
+    "tp.save.hint": "レンダー後は保存されるWAVを<b>B・マスター</b>で試聴し、気に入らなければすぐ下のボタンで破棄できます。",
     "save.discard": "結果を破棄",
     "save.discardToast": "結果を破棄しました。ステップ1・2で調整し直してください。",
     "gpu.res.preview": "結果を試聴（保存前に確認）",
@@ -4594,7 +4594,7 @@ var I18N = {
     "gpu.res.save": "💾 保存并试听结果 WAV（{bit}bit · {khz}kHz）",
     "gpu.res.saveNote": "点击上面的按钮可在浏览器中打开结果试听并保存（链接 6 小时有效）。",
     "tp.save.title": "试听 · A/B 比较",
-    "tp.save.hint": "与第1步的播放控制同步。渲染完成后，可用 <b>B · 母带</b> 直接试听将要保存的 WAV；如果不满意，可在下方丢弃结果。",
+    "tp.save.hint": "渲染后可用 <b>B · 母带</b> 试听将保存的 WAV；不满意可在下方直接丢弃。",
     "save.discard": "丢弃结果",
     "save.discardToast": "已丢弃结果。请回到第 1、2 步重新调整。",
     "gpu.res.preview": "试听结果（保存前确认）",
@@ -5355,7 +5355,7 @@ var I18N = {
     "gpu.res.save": "💾 Guardar y escuchar el WAV ({bit}bit · {khz}kHz)",
     "gpu.res.saveNote": "Ese botón abre el resultado en el navegador para escucharlo y guardarlo (enlace válido 6 h).",
     "tp.save.title": "Vista previa · Comparar A/B",
-    "tp.save.hint": "Es el mismo estado de reproducción que el transporte del paso 1. Tras renderizar, escucha directamente como <b>B · Máster</b> el WAV que se guardará; si no te gusta, descarta el resultado abajo.",
+    "tp.save.hint": "Escucha como <b>B · Máster</b> el WAV que se guardará; si no te gusta, descártalo justo debajo.",
     "save.discard": "Descartar",
     "save.discardToast": "Resultado descartado. Vuelve a los pasos 1 y 2 para ajustar de nuevo.",
     "gpu.res.preview": "Escuchar el resultado (antes de guardar)",
