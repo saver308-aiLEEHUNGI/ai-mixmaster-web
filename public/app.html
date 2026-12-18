@@ -1601,7 +1601,7 @@
         <div class="ctl-hint" data-i18n="st.hint">부드럽게 ← → 강하게 · 캐릭터 톤·컴프·새츄레이션에 함께 반영됩니다</div>
       </div>
       <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr));">
-        <div class="tile"><span data-i18n="st.target">목표 음압</span><b id="styleLu">-14 LUFS</b></div>
+        <div class="tile"><span data-i18n="st.target">목표 음압</span><b id="styleLu">-11 LUFS</b></div>
         <div class="tile"><span data-i18n="st.comp">평균 컴프</span><b id="styleComp">23%</b></div>
         <div class="tile"><span data-i18n="st.width">스테레오 폭</span><b id="styleW">100%</b></div>
         <div class="tile"><span data-i18n="st.char">캐릭터</span><b id="styleCh">Balanced</b></div>
@@ -2491,6 +2491,7 @@ var I18N = {
     "tile.mid": "중역",
     "tile.high": "고역",
     "genre.recommend": "추천",
+    "genre.recTarget": "권장 {v} LUFS",
     "genre.kpop": "K-POP",
     "genre.kpop.sub": "아이돌 · 댄스 팝",
     "genre.ballad": "발라드",
@@ -3258,6 +3259,7 @@ var I18N = {
     "tile.mid": "Mid",
     "tile.high": "High",
     "genre.recommend": "Pick",
+    "genre.recTarget": "Rec. {v} LUFS",
     "genre.kpop": "K-POP",
     "genre.kpop.sub": "Idol · dance pop",
     "genre.ballad": "Ballad",
@@ -4025,6 +4027,7 @@ var I18N = {
     "tile.mid": "中域",
     "tile.high": "高域",
     "genre.recommend": "おすすめ",
+    "genre.recTarget": "おすすめ {v} LUFS",
     "genre.kpop": "K-POP",
     "genre.kpop.sub": "アイドル · ダンスポップ",
     "genre.ballad": "バラード",
@@ -4792,6 +4795,7 @@ var I18N = {
     "tile.mid": "中频",
     "tile.high": "高频",
     "genre.recommend": "推荐",
+    "genre.recTarget": "推荐 {v} LUFS",
     "genre.kpop": "K-POP",
     "genre.kpop.sub": "偶像 · 舞曲流行",
     "genre.ballad": "抒情",
@@ -5559,6 +5563,7 @@ var I18N = {
     "tile.mid": "Medios",
     "tile.high": "Agudos",
     "genre.recommend": "Sugerido",
+    "genre.recTarget": "Rec. {v} LUFS",
     "genre.kpop": "K-POP",
     "genre.kpop.sub": "Idol · dance pop",
     "genre.ballad": "Balada",
@@ -7186,15 +7191,20 @@ function lsGet(k, d){ try { var v = localStorage.getItem(PREFIX + k); return v =
 function lsSet(k, v){ try { localStorage.setItem(PREFIX + k, String(v)); } catch(e){} }
 function lsNum(k, d){ var v = parseFloat(lsGet(k, d)); return isNaN(v) ? d : v; }
 function lsBool(k, d){ return lsGet(k, d ? '1' : '0') === '1'; }
+/* 저장된 타깃이 없으면 지금 선택된 장르의 권장 음압을 그대로 쓴다 (예: K-POP → -11 LUFS) */
+function genreDefaultTarget(id){
+  for (var i = 0; i < GENRES.length; i++){ if (GENRES[i].id === id) return GENRES[i].target; }
+  return GENRES[0].target;
+}
 
 var S = {
   mode: lsGet('mode', 'auto'),
   mixMode: lsGet('mixMode', 'standard') === 'expert' ? 'expert' : 'standard',
   masterMode: lsGet('masterMode', 'standard') === 'expert' ? 'expert' : 'standard',
-  genre: lsGet('genre', 'kpop'),
+  genre: (function(){ var g0 = lsGet('genre', 'kpop'); for (var gi = 0; gi < GENRES.length; gi++){ if (GENRES[gi].id === g0) return g0; } return GENRES[0].id; })(),
   character: lsGet('char', 'balanced'),
   intensity: lsNum('intensity', 60),
-  target: lsNum('target', -14),
+  target: lsNum('target', genreDefaultTarget(lsGet('genre', 'kpop'))),
   eq: [ lsNum('eq0',0), lsNum('eq1',0), lsNum('eq2',0), lsNum('eq3',0), lsNum('eq4',0), lsNum('eq5',0) ],
   drive: lsNum('drive', 18),
   comp: [ lsNum('comp0',25), lsNum('comp1',30), lsNum('comp2',15) ],
@@ -8824,7 +8834,7 @@ function buildTargets(){
 function setTarget(v){
   S.target = v; lsSet('target', v);
   invalidateRender();
-  buildTargets(); updateLmNote(); updateStyleTiles();
+  buildTargets(); updateLmNote(); updateStyleTiles(); updateGenrePills();
   if (player.nodes) updateLiveParams();
   toast(t('toast.target', { v: v }));
 }
@@ -8850,7 +8860,7 @@ function buildGenres(){
     b.innerHTML = (rec === g.id ? '<span class="g-rec">' + esc(t('genre.recommend')) + '</span>' : '') +
       '<div class="g-name">' + esc(t('genre.' + g.id)) + '</div>' +
       '<div class="g-sub">' + esc(t('genre.' + g.id + '.sub')) + '</div>' +
-      '<div class="g-lu">' + g.target + ' LUFS</div>';
+      '<div class="g-lu">' + esc(t('genre.recTarget', { v: g.target })) + '</div>';
     b.addEventListener('click', (function(id){ return function(){ selectGenre(id, true); }; })(g.id));
     host.appendChild(b);
   }
@@ -8888,13 +8898,16 @@ function updateGenrePills(){
   if (!host) return;
   var g = genreObj();
   var ch = charObj();
+  var offRec = Math.abs(S.target - g.target) > 0.01;
   host.innerHTML =
     '<span class="pill hot">' + esc(t('genre.' + g.id)) + '</span>' +
-    '<span class="pill">' + esc(t('pill.target')) + ' ' + g.target + ' LUFS</span>' +
+    '<span class="pill">' + esc(t('pill.target')) + ' ' + S.target + ' LUFS</span>' +
+    (offRec ? '<span class="pill">' + esc(t('genre.recTarget', { v: g.target })) + '</span>' : '') +
     '<span class="pill">' + esc(t('pill.char')) + ' ' + esc(t('char.' + ch.id + '.name')) + '</span>' +
     '<span class="pill">' + esc(t('pill.intensity')) + ' ' + Math.round(S.intensity) + '%</span>' +
     '<span class="pill">' + esc(t('pill.sat')) + ' ' + Math.round(effDrive()) + '%</span>' +
     '<span class="pill">' + esc(t('pill.width')) + ' ' + Math.round(effWidth()) + '%</span>';
+  if (typeof window.__aimxGpuRefreshChips === 'function'){ try { window.__aimxGpuRefreshChips(); } catch(e){} }
 }
 
 function buildStyle(){
