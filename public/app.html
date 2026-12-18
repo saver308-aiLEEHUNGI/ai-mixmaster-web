@@ -1241,14 +1241,57 @@
   .gpu-audio{ display:block; width:100%; height:40px; border-radius:9px; }
   .gpu-audio-err{ font-size:.7rem; color:var(--red); margin-top:6px; line-height:1.5; }
   .gpu-audio-err[hidden]{ display:none !important; }
-  .gpu-discard{
-    width:100%; justify-content:center; margin-top:8px; min-height:44px;
-    color:var(--muted); border-color:var(--line-2); background:transparent;
+  /* 결과 버리기 — 선명한 붉은 강조 버튼 */
+  .gpu-discard,
+  .save-discard{
+    width:100%; justify-content:center; gap:6px; min-height:46px;
+    font-weight:800; letter-spacing:-.01em;
+    color:#f87171; border:1.5px solid rgba(248,113,113,.62);
+    background:linear-gradient(180deg, rgba(220,38,38,.26), rgba(220,38,38,.12));
+    box-shadow:0 8px 18px -14px rgba(220,38,38,.9), inset 0 1px 0 rgba(255,255,255,.06);
+    transition:background .15s, border-color .15s, transform .1s;
+  }
+  .gpu-discard{ margin-top:8px; font-size:.86rem; }
+  .save-discard{ margin-top:8px; font-size:.88rem; }
+  .gpu-discard:not(:disabled):hover,
+  .save-discard:not(:disabled):hover{
+    border-color:rgba(248,113,113,.9);
+    background:linear-gradient(180deg, rgba(220,38,38,.36), rgba(220,38,38,.2));
+  }
+  .gpu-discard:not(:disabled):active,
+  .save-discard:not(:disabled):active{ transform:translateY(1px); }
+  .gpu-discard:disabled,
+  .save-discard:disabled{
+    opacity:.62; cursor:not-allowed;
+    color:#f87171; border-color:rgba(248,113,113,.45);
+    background:linear-gradient(180deg, rgba(220,38,38,.14), rgba(220,38,38,.06));
+    box-shadow:none;
+  }
+  @media (prefers-color-scheme: light){
+    .gpu-discard,
+    .save-discard{ color:#dc2626; border-color:rgba(220,38,38,.55); background:linear-gradient(180deg, rgba(220,38,38,.16), rgba(220,38,38,.07)); }
+    .gpu-discard:not(:disabled):hover,
+    .save-discard:not(:disabled):hover{ border-color:rgba(220,38,38,.85); background:linear-gradient(180deg, rgba(220,38,38,.24), rgba(220,38,38,.13)); }
+    .gpu-discard:disabled,
+    .save-discard:disabled{ color:#dc2626; border-color:rgba(220,38,38,.42); background:linear-gradient(180deg, rgba(220,38,38,.09), rgba(220,38,38,.04)); }
   }
   .gpu-discard-note{ margin-top:6px; }
-  .save-discard{
-    width:100%; justify-content:center; margin-top:8px; min-height:46px;
-    color:var(--muted); border-color:var(--line-2); background:transparent;
+  /* 저장 · 결과 버리기 나란히 배치 */
+  .save-actions{
+    display:grid; grid-template-columns:1.4fr 1fr; gap:8px; align-items:stretch;
+    margin-top:10px;
+  }
+  .save-actions .save-hero{
+    margin-top:0; padding:14px 10px; min-height:52px;
+    font-size:.96rem; border-radius:14px; gap:7px; line-height:1.2;
+  }
+  .save-actions .save-hero.pending{ font-size:.84rem; }
+  .save-actions .save-hero .sh-ico{ font-size:1.18rem; }
+  .save-actions .save-discard{
+    margin-top:0; min-height:52px; padding:10px 8px; font-size:.82rem; line-height:1.2;
+  }
+  @media (max-width:340px){
+    .save-actions{ grid-template-columns:1fr; }
   }
 
   /* ---------- 스탠다드 / 전문가 2모드 선택 카드 ---------- */
@@ -1762,6 +1805,16 @@
     </div>
     <button class="btn btn-gold" id="renderBtn" type="button" style="width:100%;justify-content:center;" disabled>◉ 마스터 렌더링</button>
     <div class="bar"><i id="renderBar"></i></div>
+    <div class="bit-row" style="margin-top:9px;">
+      <button data-bit="16" class="on" type="button">16-bit</button>
+      <button data-bit="24" type="button">24-bit <span class="lock-tag" data-plan-tag="bit24" hidden>PRO</span></button>
+    </div>
+    <div class="save-actions">
+      <a class="save-hero pending" id="dlBtn" download="AI_MIXMASTER.wav">
+        <span class="sh-ico" aria-hidden="true">💾</span><span id="dlBtnLabel">WAV 파일 저장</span>
+      </a>
+      <button class="btn save-discard" id="discardRenderBtn" type="button" disabled>🗑️ <span data-i18n="save.discard">결과 버리기</span></button>
+    </div>
     <div class="ab-compare" id="abCompare">
       <div class="abc"><span data-i18n="save.before">원음 (Before)</span><b id="cmpBefore">-- LUFS</b></div>
       <div class="arrow" aria-hidden="true">→</div>
@@ -1774,14 +1827,6 @@
       <div><span data-i18n="rn.crest">다이내믹</span><b id="rCrest">-- dB</b></div>
       <div><span data-i18n="rn.dur">길이</span><b id="rDur">--:--</b></div>
     </div>
-    <div class="bit-row" style="margin-top:9px;">
-      <button data-bit="16" class="on" type="button">16-bit</button>
-      <button data-bit="24" type="button">24-bit <span class="lock-tag" data-plan-tag="bit24" hidden>PRO</span></button>
-    </div>
-    <a class="save-hero pending" id="dlBtn" download="AI_MIXMASTER.wav">
-      <span class="sh-ico" aria-hidden="true">💾</span><span id="dlBtnLabel">WAV 파일 저장</span>
-    </a>
-    <button class="btn save-discard" id="discardRenderBtn" type="button" disabled>🗑️ <span data-i18n="save.discard">이 결과 버리기 (다시 조정하기)</span></button>
     <p class="p-note" id="renderMsg" style="margin-top:9px;">음원을 올리고 렌더링하면 다운로드가 열립니다.</p>
     <p class="next-note" style="text-align:left;margin-top:6px;" data-i18n="save.hint">저장을 누르면 폰의 저장·공유 화면이 열립니다. PC에서는 다운로드 폴더에 저장됩니다.</p>
     <details class="exp" id="plainTerms" style="margin-top:9px;text-align:left;">
@@ -2267,7 +2312,7 @@ var I18N = {
     "gpu.res.saveNote": "위 버튼을 누르면 브라우저에서 결과를 열어 듣고 저장할 수 있습니다 (링크 6시간 유효).",
     "tp.save.title": "미리듣기 · A/B 비교",
     "tp.save.hint": "1단계 트랜스포트와 같은 재생 상태입니다. 렌더를 마치면 <b>B · 마스터</b>로 저장될 WAV를 바로 들어보고, 마음에 안 들면 아래에서 결과를 버릴 수 있어요.",
-    "save.discard": "이 결과 버리기 (다시 조정하기)",
+    "save.discard": "결과 버리기",
     "save.discardToast": "결과를 버렸습니다. 1·2단계에서 다시 조정해 보세요.",
     "gpu.res.preview": "결과 미리듣기 (저장 전 확인)",
     "gpu.res.previewErr": "재생할 수 없습니다. 링크가 만료되었거나 네트워크 문제일 수 있어요. 아래 저장 버튼으로 받아 들어보세요.",
@@ -3028,7 +3073,7 @@ var I18N = {
     "gpu.res.saveNote": "That button opens the result in your browser so you can listen and save it (link valid for 6 hours).",
     "tp.save.title": "Preview · A/B compare",
     "tp.save.hint": "This is the same playback state as the Step 1 transport. After rendering, listen right away to the WAV that will be saved as <b>B · Master</b>; if you don't like it, discard the result below.",
-    "save.discard": "Discard this result (adjust again)",
+    "save.discard": "Discard",
     "save.discardToast": "Result discarded. Go back to Steps 1–2 and adjust again.",
     "gpu.res.preview": "Preview the result (listen before saving)",
     "gpu.res.previewErr": "Can't play this audio. The link may have expired or the network may be down. Use the save button below to download and listen.",
@@ -3789,7 +3834,7 @@ var I18N = {
     "gpu.res.saveNote": "上のボタンで結果をブラウザで開いて試聴・保存できます（リンクは6時間有効）。",
     "tp.save.title": "試聴・A/B 比較",
     "tp.save.hint": "ステップ1のトランスポートと同じ再生状態です。レンダー後は保存されるWAVを<b>B・マスター</b>でそのまま試聴でき、気に入らなければ下のボタンで結果を破棄できます。",
-    "save.discard": "この結果を破棄（調整し直す）",
+    "save.discard": "結果を破棄",
     "save.discardToast": "結果を破棄しました。ステップ1・2で調整し直してください。",
     "gpu.res.preview": "結果を試聴（保存前に確認）",
     "gpu.res.previewErr": "再生できません。リンクの有効期限切れかネットワークの問題の可能性があります。下の保存ボタンからダウンロードして聴いてください。",
@@ -4550,7 +4595,7 @@ var I18N = {
     "gpu.res.saveNote": "点击上面的按钮可在浏览器中打开结果试听并保存（链接 6 小时有效）。",
     "tp.save.title": "试听 · A/B 比较",
     "tp.save.hint": "与第1步的播放控制同步。渲染完成后，可用 <b>B · 母带</b> 直接试听将要保存的 WAV；如果不满意，可在下方丢弃结果。",
-    "save.discard": "丢弃此结果（重新调整）",
+    "save.discard": "丢弃结果",
     "save.discardToast": "已丢弃结果。请回到第 1、2 步重新调整。",
     "gpu.res.preview": "试听结果（保存前确认）",
     "gpu.res.previewErr": "无法播放。链接可能已过期或网络有问题。请用下方的保存按钮下载后收听。",
@@ -5311,7 +5356,7 @@ var I18N = {
     "gpu.res.saveNote": "Ese botón abre el resultado en el navegador para escucharlo y guardarlo (enlace válido 6 h).",
     "tp.save.title": "Vista previa · Comparar A/B",
     "tp.save.hint": "Es el mismo estado de reproducción que el transporte del paso 1. Tras renderizar, escucha directamente como <b>B · Máster</b> el WAV que se guardará; si no te gusta, descarta el resultado abajo.",
-    "save.discard": "Descartar este resultado (ajustar de nuevo)",
+    "save.discard": "Descartar",
     "save.discardToast": "Resultado descartado. Vuelve a los pasos 1 y 2 para ajustar de nuevo.",
     "gpu.res.preview": "Escuchar el resultado (antes de guardar)",
     "gpu.res.previewErr": "No se puede reproducir. Puede que el enlace haya caducado o falle la red. Usa el botón de guardar de abajo para descargarlo y escucharlo.",
