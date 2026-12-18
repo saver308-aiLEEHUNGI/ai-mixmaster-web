@@ -678,14 +678,6 @@
   }
   .plan-tag.green{ background:linear-gradient(180deg,#7bf3c6,#2ac48c); color:#04231a; border-color:#0d6c4d; }
   .plan-card .btn{ width:100%; justify-content:center; margin-top:10px; }
-  .trial-box{ margin-top:12px; border:1px dashed var(--line-2); border-radius:12px; padding:10px 11px; background:rgba(95,216,232,.05); }
-  .trial-head{ font-size:.63rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--cyan); }
-  .trial-seg{ display:flex; gap:5px; margin-top:8px; }
-  .trial-seg button{
-    flex:1; min-width:0; border:1px solid var(--line-2); background:var(--panel-3);
-    border-radius:9px; padding:7px 4px; font-size:.68rem; font-weight:700; color:var(--muted); cursor:pointer;
-  }
-  .trial-seg button.on{ color:#1a1204; background:linear-gradient(180deg,#ffe6a2,#dcae54); border-color:#7c5a17; }
   .notice{
     margin-top:10px; font-size:.62rem; line-height:1.6; color:var(--dim);
     border-left:2px solid var(--amber); padding:1px 0 1px 9px;
@@ -914,14 +906,6 @@
   .hintbox{ border-left-color:rgba(226,183,106,.65); padding:3px 0 3px 10px; }
   .bar{ height:6px; border-radius:4px; border:0; }
   @media (prefers-color-scheme: light){ .chip{ background:rgba(0,0,0,.03); border-color:var(--line); } .tile, .result-grid div{ background:var(--panel-2); } }
-
-  /* ---------- 정산 보고 ---------- */
-  .settle-tabs{ display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px; }
-  .settle-tabs button{ flex:1 1 auto; min-width:62px; border:1px solid var(--line-2); background:var(--panel-2); color:var(--muted); border-radius:10px; padding:8px 6px; font-size:.72rem; font-weight:700; cursor:pointer; }
-  .settle-tabs button.on{ color:#1a1204; background:linear-gradient(180deg,#ffe6a2,#dcae54); border-color:#7c5a17; }
-  .settle-range{ font-family:'JetBrains Mono', ui-monospace, monospace; font-size:.72rem; color:var(--gold); margin-bottom:8px; letter-spacing:.02em; }
-  .settle-net{ display:flex; justify-content:space-between; align-items:center; gap:8px; border:1px solid rgba(226,183,106,.45); border-radius:14px; padding:12px 14px; background:rgba(226,183,106,.08); font-size:.84rem; }
-  .settle-net b{ font-family:'JetBrains Mono', ui-monospace, monospace; font-size:1.05rem; color:var(--gold-2); }
 
   /* ================= v5 — 단계별 4탭 (믹싱 → 마스터링 → 저장 → 플랜) ================= */
   body{ padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
@@ -1183,7 +1167,6 @@
       </select>
     </label>
     <button class="chip icon-chip" id="historyBtn" type="button" aria-haspopup="dialog" aria-controls="historyModal" data-i18n-title="history.open" title="작업 기록"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></button>
-    <button class="chip icon-chip" id="settleBtn" type="button" aria-haspopup="dialog" aria-controls="settleModal" data-i18n-title="settle.open" title="정산 보고">📊</button>
     <button class="chip acct-chip" id="acctBtn" type="button" aria-haspopup="dialog" aria-controls="acctModal"><span class="acct-dot" aria-hidden="true"></span> <span id="acctLabel" data-i18n="acct.login">로그인</span></button>
     <button class="btn btn-gold plan-btn" id="planBtn" type="button" aria-haspopup="dialog" aria-controls="pricingModal"><span data-i18n="plan.open">요금제</span></button>
   </div>
@@ -1964,15 +1947,7 @@
     <p class="notice" style="margin:0 0 10px;" data-i18n="beta.note"></p>
     <div class="plan-grid" id="planGrid"></div>
     <div class="usage-line"><span data-i18n="price.usage">이번 달 렌더 사용량</span><b id="planUsage">0 / 2</b></div>
-    <div class="trial-box">
-      <div class="trial-head" data-i18n="price.trial">시제품 체험 · 플랜 한도 동작 확인</div>
-      <div class="trial-seg" id="trialSeg">
-        <button type="button" data-trial="free">Free</button>
-        <button type="button" data-trial="starter">Starter</button>
-        <button type="button" data-trial="pro">Pro</button>
-      </div>
-      <p class="notice" data-i18n-html="price.notice"></p>
-    </div>
+    <p class="notice" style="margin-top:10px;" data-i18n-html="price.notice"></p>
   </div>
 </div>
 
@@ -2124,28 +2099,6 @@
       <button class="btn" id="readjustCancelBtn" type="button" data-close="readjustModal" data-i18n="readjust.cancel">현재 결과 유지</button>
       <button class="btn btn-gold" id="readjustConfirmBtn" type="button" data-i18n="readjust.confirm">네, 1단계로 이동</button>
     </div>
-  </div>
-</div>
-
-<!-- ================= SETTLE ================= -->
-<div class="modal" id="settleModal" role="dialog" aria-modal="true" aria-labelledby="settleTitle">
-  <div class="sheet" style="max-width:560px;">
-    <div class="sheet-head">
-      <div>
-        <div class="sheet-title" id="settleTitle">📊 <span data-i18n="settle.title">정산 보고</span></div>
-        <div class="sheet-sub" data-i18n="settle.sub">시제품 예시 데이터 · 주기별 자동 집계</div>
-      </div>
-      <button class="x-btn" type="button" data-close="settleModal" aria-label="Close">×</button>
-    </div>
-    <div class="settle-tabs" id="settleTabs">
-      <button type="button" class="on" data-settle="daily" data-i18n="settle.tab.daily">매일</button>
-      <button type="button" data-settle="week" data-i18n="settle.tab.week">주말</button>
-      <button type="button" data-settle="month" data-i18n="settle.tab.month">월말</button>
-      <button type="button" data-settle="quarter" data-i18n="settle.tab.quarter">분기</button>
-      <button type="button" data-settle="half" data-i18n="settle.tab.half">반기</button>
-      <button type="button" data-settle="year" data-i18n="settle.tab.year">년말</button>
-    </div>
-    <div id="settleBody"></div>
   </div>
 </div>
 
@@ -2700,11 +2653,11 @@ var I18N = {
     "legal.refund": "환불·해지 정책",
     "legal.ai": "AI 비학습 보증",
     "legal.operator": "사업자 정보",
-    "legal.terms.body": "<h4>1. 서비스</h4><ul><li>본 서비스 <b>AI MIXMASTER</b>는 음원 마스터링을 돕는 소프트웨어입니다. 처리는 이용자의 기기 안에서 실행됩니다.</li><li>자동 마스터링은 창작의 보조 수단이며, 최종 품질 확인과 발매 판단은 이용자의 몫입니다.</li></ul><h4>2. 이용자의 권리와 의무</h4><ul><li>이용자는 <b>본인이 권리를 가진 음원만</b> 업로드해야 합니다. 타인의 저작물·음원을 무단으로 사용해서는 안 됩니다.</li><li>렌더 결과물의 사용·배포·수익화 책임은 이용자에게 있습니다.</li></ul><h4>3. 유료 플랜</h4><ul><li>유료 플랜은 월 단위로 제공되고 사용량은 매월 1일에 초기화됩니다.</li><li>결제 금액과 결제 일시는 청구 전에 앱과 이메일로 먼저 알립니다.</li><li>약관이 바뀌면 시행 7일 전 앱 안에서 공지합니다.</li></ul><h4>4. 서비스 변경·중단</h4><ul><li>기능 개선이나 점검으로 일부 기능이 일시 중단될 수 있으며, 이 경우 앱 안에서 안내합니다.</li></ul>",
+    "legal.terms.body": "<h4>1. 서비스</h4><ul><li>본 서비스 <b>AI MIXMASTER</b>는 음원 마스터링을 돕는 소프트웨어입니다. 처리는 기본적으로 이용자의 브라우저(기기) 안에서 실행되며, 이용자가 <b>GPU 서버 믹싱·마스터링</b>을 선택한 경우에만 업로드한 음원이 저장소(Cloudflare R2)와 GPU 서버(Modal)로 전송되어 처리됩니다.</li><li>자동 마스터링은 창작의 보조 수단이며, 최종 품질 확인과 발매 판단은 이용자의 몫입니다.</li></ul><h4>2. 이용자의 권리와 의무</h4><ul><li>이용자는 <b>본인이 권리를 가진 음원만</b> 업로드해야 합니다. 타인의 저작물·음원을 무단으로 사용해서는 안 됩니다.</li><li>렌더 결과물의 사용·배포·수익화 책임은 이용자에게 있습니다.</li></ul><h4>3. 유료 플랜</h4><ul><li>유료 플랜은 월 단위로 제공되고 사용량은 매월 1일에 초기화됩니다.</li><li>결제 금액과 결제 일시는 청구 전에 앱과 이메일로 먼저 알립니다.</li><li>약관이 바뀌면 시행 7일 전 앱 안에서 공지합니다.</li></ul><h4>4. 서비스 변경·중단</h4><ul><li>기능 개선이나 점검으로 일부 기능이 일시 중단될 수 있으며, 이 경우 앱 안에서 안내합니다.</li></ul>",
     "legal.privacy.body": "<h4>수집하는 정보</h4><ul><li>계정 이메일, 결제 대행사가 처리하는 결제 정보(카드 정보는 당사가 저장하지 않습니다), 렌더 사용량, 작업 기록(곡 제목·음압·날짜).</li><li>기기 안 렌더는 브라우저 안에서만 처리됩니다. 다만 <b>GPU 서버 믹싱·마스터링을 실행하면</b> 업로드한 WAV와 결과 파일이 처리를 위해 저장소(Cloudflare R2)와 GPU 서버(Modal)로 전송되어 보관되며, 결과 링크는 6시간 뒤 만료됩니다.</li></ul><h4>이용 목적</h4><ul><li>서비스 제공, 사용량 한도 관리, 결제·환불 처리, 문의 응대.</li></ul><h4>보관과 파기</h4><ul><li>회원 탈퇴 시 지체 없이 파기하며, 법령상 보존이 필요한 항목만 해당 기간 동안 보관합니다.</li><li>작업 기록은 기기 안 저장소에만 남고 이용자가 언제든 직접 지울 수 있습니다.</li></ul><h4>제3자 제공</h4><ul><li>이용자 정보를 판매하지 않습니다. 결제는 PG·Stripe 등 결제대행사를 통해 처리됩니다.</li></ul><h4>이용자의 권리</h4><ul><li>열람·정정·삭제·처리정지를 언제든 요청할 수 있습니다.</li><li>개인정보 보호 책임자: 이헌기 · 문의: saver308@gmail.com</li></ul>",
     "legal.refund.body": "<h4>자동결제 전 고지</h4><ul><li>정기 결제가 시작되기 <b>3일 전</b>에 금액·결제일·플랜을 앱 알림과 이메일로 알립니다.</li><li>고지된 금액이 바뀌면 다시 동의를 받습니다.</li></ul><h4>원클릭 해지</h4><ul><li>앱의 <b>[요금제] 화면에서 한 번의 탭</b>으로 해지됩니다. 전화 상담이나 추가 확인 단계를 요구하지 않습니다.</li><li>해지 후에도 이미 결제한 기간이 끝날 때까지 사용할 수 있고, 자동 갱신되지 않습니다.</li></ul><h4>청약철회 · 환불</h4><ul><li>디지털 음원이라도 <b>렌더링·다운로드를 시작하기 전</b>에는 결제 후 <b>7일 이내</b> 전액 환불합니다.</li><li>렌더링·다운로드 후에는 이미 사용한 크레딧과 경과 기간을 제외한 금액을 환불합니다.</li><li>결제 오류나 중복 결제는 확인 후 전액 환불합니다.</li></ul><h4>문의</h4><ul><li>환불·해지 문의: saver308@gmail.com (영업일 기준 3일 이내 회신)</li></ul>",
-    "legal.ai.body": "<h4>학습에 쓰지 않습니다</h4><ul><li>업로드하거나 렌더링한 음원은 <b>AI 모델 학습에 절대 사용하지 않습니다</b>.</li><li>학습·품질개선 목적의 별도 수집, 판매, 제3자 제공을 하지 않습니다.</li><li>렌더 결과물은 이용자 소유이며, 서비스가 별도로 보관하지 않습니다(기기 내 처리).</li></ul><h4>앞으로도</h4><ul><li>학습 활용이 필요해지는 경우에도 <b>사전 동의 없이 도입하지 않습니다</b>.</li><li>정책이 바뀌면 시행 전에 앱에서 알리고, 동의하지 않으면 기존처럼 사용할 수 있습니다.</li></ul>",
-    "legal.operator.body": "<b>운영</b> · 이지코리아 주식회사 (EZ KOREA Co., Ltd.)<br><b>책임자</b> · 이헌기<br><b>소재지</b> · 경기도 평택<br><b>문의</b> · <b>saver308@gmail.com</b><br><b>사업자등록번호 · 통신판매업 신고번호</b> · 결제(PG) 연동 시 표기<br><span style=\"color:var(--dim);\">본 화면은 시제품으로, 실제 결제는 PG/Stripe 연동 후 활성화됩니다.</span>",
+    "legal.ai.body": "<h4>학습에 쓰지 않습니다</h4><ul><li>업로드하거나 렌더링한 음원은 <b>AI 모델 학습에 절대 사용하지 않습니다</b>.</li><li>학습·품질개선 목적의 별도 수집, 판매, 제3자 제공을 하지 않습니다.</li><li>렌더 결과물은 이용자 소유입니다. 기기 안 렌더 결과는 기기에만 남고, GPU 서버 렌더의 업로드 파일과 결과는 처리·전달 목적으로만 Cloudflare R2에 6시간 보관된 뒤 만료·삭제됩니다.</li></ul><h4>앞으로도</h4><ul><li>학습 활용이 필요해지는 경우에도 <b>사전 동의 없이 도입하지 않습니다</b>.</li><li>정책이 바뀌면 시행 전에 앱에서 알리고, 동의하지 않으면 기존처럼 사용할 수 있습니다.</li></ul>",
+    "legal.operator.body": "<b>운영</b> · 이지코리아 주식회사 (EZ KOREA Co., Ltd.)<br><b>책임자</b> · 이헌기<br><b>소재지</b> · 경기도 평택<br><b>문의</b> · <b>saver308@gmail.com</b><br><b>사업자등록번호 · 통신판매업 신고번호</b> · 결제(PG) 연동 시 표기<br><span style=\"color:var(--dim);\">현재는 무료 오픈 베타 기간이며, 실제 결제는 PG/Stripe 연동 후 활성화됩니다.</span>",
     "diag.noHeadroom": "헤드룸 없음",
     "diag.noHeadroom.d": "피크 {peak} dBFS — 이미 0dB에 붙어 있습니다. SNS·유튜브 변환 시 왜곡됩니다.",
     "diag.noHeadroom.f": "타깃 −14 LUFS로 낮추기",
@@ -2754,15 +2707,15 @@ var I18N = {
     "plan.left": "{n}곡 남음",
     "rp.autoBtn": "✨ 분석 기반 자동 보정 적용",
     "stem.vocal": "보컬",
-    "stem.vocal.tag": "1.1kHz 중심",
+    "stem.vocal.tag": "700Hz~2.6kHz",
     "stem.chorus": "코러스",
     "stem.chorus.tag": "2kHz · 기본 -8dB",
     "stem.drums": "드럼",
-    "stem.drums.tag": "킥 + 심벌",
+    "stem.drums.tag": "고역 · 2.6kHz 이상",
     "stem.bass": "베이스",
     "stem.bass.tag": "110Hz 이하",
     "stem.guitar": "기타",
-    "stem.guitar.tag": "620Hz 중심",
+    "stem.guitar.tag": "중저역 · 110~700Hz",
     "stem.keys": "건반",
     "stem.keys.tag": "3.2kHz 중심",
     "rn.state.stale": "다시 렌더 필요",
@@ -3468,11 +3421,11 @@ var I18N = {
     "legal.refund": "Refunds & cancellation",
     "legal.ai": "No AI training",
     "legal.operator": "Business info",
-    "legal.terms.body": "<h4>1. Service</h4><ul><li><b>AI MIXMASTER</b> is software that helps master audio. Processing runs on the user's own device.</li><li>Automatic mastering is an aid to creativity; the final quality check and release decision are the user's.</li></ul><h4>2. Rights and duties</h4><ul><li>You may upload <b>only audio you hold the rights to</b>. Do not use other people's recordings without permission.</li><li>You are responsible for how rendered files are used, distributed or monetised.</li></ul><h4>3. Paid plans</h4><ul><li>Paid plans run monthly and usage resets on the 1st of each month.</li><li>We tell you the amount and charge date in the app and by email before billing.</li><li>Changes to these terms are announced in the app 7 days before they take effect.</li></ul><h4>4. Changes and downtime</h4><ul><li>Features may be paused for improvement or maintenance, with a notice in the app.</li></ul>",
+    "legal.terms.body": "<h4>1. Service</h4><ul><li><b>AI MIXMASTER</b> is software that helps master audio. Processing runs in the user's browser (on their device); only when the user chooses <b>GPU server mixing/mastering</b> is the uploaded audio sent to Cloudflare R2 storage and the Modal GPU server for processing.</li><li>Automatic mastering is an aid to creativity; the final quality check and release decision are the user's.</li></ul><h4>2. Rights and duties</h4><ul><li>You may upload <b>only audio you hold the rights to</b>. Do not use other people's recordings without permission.</li><li>You are responsible for how rendered files are used, distributed or monetised.</li></ul><h4>3. Paid plans</h4><ul><li>Paid plans run monthly and usage resets on the 1st of each month.</li><li>We tell you the amount and charge date in the app and by email before billing.</li><li>Changes to these terms are announced in the app 7 days before they take effect.</li></ul><h4>4. Changes and downtime</h4><ul><li>Features may be paused for improvement or maintenance, with a notice in the app.</li></ul>",
     "legal.privacy.body": "<h4>What we collect</h4><ul><li>Account email, payment details handled by the payment provider (we never store card numbers), render usage, and history entries (title, loudness, date).</li><li>Device renders are processed in your browser only. However, when you run <b>GPU server mixing/mastering</b>, the uploaded WAV and the result are sent to Cloudflare R2 storage and the Modal GPU server for processing; result links expire after 6 hours.</li></ul><h4>Why we use it</h4><ul><li>To provide the service, enforce plan limits, process payments and refunds, and answer support requests.</li></ul><h4>Retention</h4><ul><li>Deleted on account closure without delay, except where law requires retention.</li><li>History stays in your device storage and you can delete it yourself at any time.</li></ul><h4>Third parties</h4><ul><li>We do not sell your data. Payments run through providers such as PG or Stripe.</li></ul><h4>Your rights</h4><ul><li>You may request access, correction, deletion or restriction at any time.</li><li>Data protection contact: Lee Heon-gi · saver308@gmail.com</li></ul>",
     "legal.refund.body": "<h4>Before recurring billing</h4><ul><li><b>Three days before</b> a recurring charge we tell you the amount, the date and the plan in the app and by email.</li><li>If the amount changes we ask for consent again.</li></ul><h4>One-tap cancellation</h4><ul><li>Cancellation takes <b>one tap on the Plans screen</b>. No phone call or extra confirmation step.</li><li>You keep access until the paid period ends and the plan does not renew.</li></ul><h4>Withdrawal and refunds</h4><ul><li>Even for digital audio, you get a <b>full refund within 7 days</b> of payment as long as <b>rendering or downloading has not started</b>.</li><li>After rendering or downloading, we refund the amount minus credits used and elapsed time.</li><li>Payment errors and duplicate charges are refunded in full.</li></ul><h4>Contact</h4><ul><li>Refunds and cancellation: saver308@gmail.com (reply within 3 business days)</li></ul>",
-    "legal.ai.body": "<h4>Never used for training</h4><ul><li>Audio you upload or render is <b>never used to train AI models</b>.</li><li>We do not collect, sell or share it for training or model improvement.</li><li>Rendered files belong to you; the service keeps no copy (processing is on your device).</li></ul><h4>Going forward</h4><ul><li>Even if training use were ever needed, we would <b>not introduce it without prior consent</b>.</li><li>Any policy change is announced in the app before it applies, and you can keep using the service as before if you disagree.</li></ul>",
-    "legal.operator.body": "<b>Operated by</b> · EZ KOREA Co., Ltd.<br><b>Responsible</b> · Lee Heon-gi<br><b>Location</b> · Pyeongtaek, Gyeonggi-do, Korea<br><b>Contact</b> · <b>saver308@gmail.com</b><br><b>Business registration / e-commerce licence</b> · shown once PG integration is live<br><span style=\"color:var(--dim);\">This screen is a prototype; real payments activate after PG/Stripe integration.</span>",
+    "legal.ai.body": "<h4>Never used for training</h4><ul><li>Audio you upload or render is <b>never used to train AI models</b>.</li><li>We do not collect, sell or share it for training or model improvement.</li><li>Rendered files belong to you. Device renders stay on your device; for GPU server renders, the uploaded file and the result are kept in Cloudflare R2 for 6 hours only for processing and delivery, then expire and are deleted.</li></ul><h4>Going forward</h4><ul><li>Even if training use were ever needed, we would <b>not introduce it without prior consent</b>.</li><li>Any policy change is announced in the app before it applies, and you can keep using the service as before if you disagree.</li></ul>",
+    "legal.operator.body": "<b>Operated by</b> · EZ KOREA Co., Ltd.<br><b>Responsible</b> · Lee Heon-gi<br><b>Location</b> · Pyeongtaek, Gyeonggi-do, Korea<br><b>Contact</b> · <b>saver308@gmail.com</b><br><b>Business registration / e-commerce licence</b> · shown once PG integration is live<br><span style=\"color:var(--dim);\">The service is in free open beta; real payments activate after PG/Stripe integration.</span>",
     "diag.noHeadroom": "No headroom",
     "diag.noHeadroom.d": "Peak {peak} dBFS — already touching 0 dB. It will distort after SNS/YouTube conversion.",
     "diag.noHeadroom.f": "Lower the target to −14 LUFS",
@@ -3522,15 +3475,15 @@ var I18N = {
     "plan.left": "{n} left",
     "rp.autoBtn": "✨ Apply analysis-based correction",
     "stem.vocal": "Vocal",
-    "stem.vocal.tag": "around 1.1 kHz",
+    "stem.vocal.tag": "700 Hz – 2.6 kHz",
     "stem.chorus": "Chorus",
     "stem.chorus.tag": "2 kHz · −8 dB default",
     "stem.drums": "Drums",
-    "stem.drums.tag": "Kick + cymbals",
+    "stem.drums.tag": "High band · above 2.6 kHz",
     "stem.bass": "Bass",
     "stem.bass.tag": "below 110 Hz",
     "stem.guitar": "Guitar",
-    "stem.guitar.tag": "around 620 Hz",
+    "stem.guitar.tag": "Low-mid · 110–700 Hz",
     "stem.keys": "Keys",
     "stem.keys.tag": "around 3.2 kHz",
     "rn.state.stale": "Re-render needed",
@@ -4236,11 +4189,11 @@ var I18N = {
     "legal.refund": "返金・解約ポリシー",
     "legal.ai": "AI 非学習保証",
     "legal.operator": "事業者情報",
-    "legal.terms.body": "<h4>1. サービス</h4><ul><li>本サービス <b>AI MIXMASTER</b> は音源マスタリングを支援するソフトウェアです。処理は利用者の端末内で実行されます。</li><li>自動マスタリングは制作の補助であり、最終的な品質確認とリリース判断は利用者の責任です。</li></ul><h4>2. 利用者の権利と義務</h4><ul><li>利用者は<b>自ら権利を持つ音源のみ</b>をアップロードしてください。他者の著作物・音源を無断で使用してはなりません。</li><li>レンダー結果の利用・配布・収益化の責任は利用者にあります。</li></ul><h4>3. 有料プラン</h4><ul><li>有料プランは月単位で、使用量は毎月1日にリセットされます。</li><li>請求前に金額と請求日をアプリとメールでお知らせします。</li><li>規約の変更は施行7日前にアプリ内で告知します。</li></ul><h4>4. サービス変更・停止</h4><ul><li>機能改善やメンテナンスのため一部機能を一時停止する場合があり、その際はアプリ内でご案内します。</li></ul>",
+    "legal.terms.body": "<h4>1. サービス</h4><ul><li>本サービス <b>AI MIXMASTER</b> は音源マスタリングを支援するソフトウェアです。処理は原則として利用者のブラウザ（端末）内で実行され、利用者が<b>GPUサーバーでのミックス・マスタリング</b>を選んだ場合にのみ、アップロードした音源がCloudflare R2とGPUサーバー(Modal)に送信され処理されます。</li><li>自動マスタリングは制作の補助であり、最終的な品質確認とリリース判断は利用者の責任です。</li></ul><h4>2. 利用者の権利と義務</h4><ul><li>利用者は<b>自ら権利を持つ音源のみ</b>をアップロードしてください。他者の著作物・音源を無断で使用してはなりません。</li><li>レンダー結果の利用・配布・収益化の責任は利用者にあります。</li></ul><h4>3. 有料プラン</h4><ul><li>有料プランは月単位で、使用量は毎月1日にリセットされます。</li><li>請求前に金額と請求日をアプリとメールでお知らせします。</li><li>規約の変更は施行7日前にアプリ内で告知します。</li></ul><h4>4. サービス変更・停止</h4><ul><li>機能改善やメンテナンスのため一部機能を一時停止する場合があり、その際はアプリ内でご案内します。</li></ul>",
     "legal.privacy.body": "<h4>取得する情報</h4><ul><li>アカウントのメール、決済代行会社が処理する決済情報（カード情報は当社では保存しません）、レンダー使用量、作業履歴（曲名・ラウドネス・日付）。</li><li>端末内レンダーはブラウザ内でのみ処理されます。ただし<b>GPUサーバーでのミックス・マスタリングを実行すると</b>、アップロードしたWAVと結果ファイルは処理のためCloudflare R2とGPUサーバー(Modal)に送信・保存され、結果リンクは6時間で失効します。</li></ul><h4>利用目的</h4><ul><li>サービス提供、利用上限の管理、決済・返金処理、お問い合わせ対応。</li></ul><h4>保存と削除</h4><ul><li>退会時は遅滞なく削除し、法令上保存が必要な項目のみ期間中保管します。</li><li>作業履歴は端末内の保存領域にのみ残り、利用者がいつでも削除できます。</li></ul><h4>第三者提供</h4><ul><li>利用者情報を販売しません。決済は PG・Stripe などの決済代行会社を通じて処理されます。</li></ul><h4>利用者の権利</h4><ul><li>開示・訂正・削除・利用停止をいつでも請求できます。</li><li>個人情報保護責任者: イ・ホンギ · 連絡先: saver308@gmail.com</li></ul>",
     "legal.refund.body": "<h4>定期課金の事前通知</h4><ul><li>定期課金の<b>3日前</b>に金額・請求日・プランをアプリ通知とメールでお知らせします。</li><li>金額が変わる場合は改めて同意をいただきます。</li></ul><h4>ワンタップ解約</h4><ul><li>アプリの<b>[料金プラン] 画面で1タップ</b>で解約できます。電話や追加確認は求めません。</li><li>解約後も支払い済み期間の終了までは利用でき、自動更新はされません。</li></ul><h4>撤回・返金</h4><ul><li>デジタル音源でも<b>レンダー・ダウンロードを開始する前</b>であれば、決済後<b>7日以内</b>に全額返金します。</li><li>レンダー・ダウンロード後は、使用済みクレジットと経過期間を除いた金額を返金します。</li><li>決済エラーや二重請求は確認のうえ全額返金します。</li></ul><h4>お問い合わせ</h4><ul><li>返金・解約: saver308@gmail.com（営業日3日以内に返信）</li></ul>",
-    "legal.ai.body": "<h4>学習には使いません</h4><ul><li>アップロード・レンダーした音源を<b>AI モデルの学習に使用することは絶対にありません</b>。</li><li>学習・品質改善目的の収集、販売、第三者提供は行いません。</li><li>レンダー結果は利用者の所有物で、サービス側では保管しません（端末内処理）。</li></ul><h4>今後も</h4><ul><li>学習利用が必要になった場合も<b>事前同意なく導入しません</b>。</li><li>方針を変える場合は施行前にアプリで告知し、同意しない場合は従来どおり利用できます。</li></ul>",
-    "legal.operator.body": "<b>運営</b> · EZ KOREA Co., Ltd.<br><b>責任者</b> · イ・ホンギ<br><b>所在地</b> · 韓国 京畿道 平沢<br><b>お問い合わせ</b> · <b>saver308@gmail.com</b><br><b>事業者登録番号・通信販売業届出番号</b> · 決済（PG）連携時に表示<br><span style=\"color:var(--dim);\">この画面は試作版で、実際の決済は PG/Stripe 連携後に有効になります。</span>",
+    "legal.ai.body": "<h4>学習には使いません</h4><ul><li>アップロード・レンダーした音源を<b>AI モデルの学習に使用することは絶対にありません</b>。</li><li>学習・品質改善目的の収集、販売、第三者提供は行いません。</li><li>レンダー結果は利用者の所有物です。端末内レンダーは端末にのみ残り、GPUサーバーレンダーのアップロード音源と結果は処理・受け渡しのためだけにCloudflare R2へ6時間保管され、期限後に失効・削除されます。</li></ul><h4>今後も</h4><ul><li>学習利用が必要になった場合も<b>事前同意なく導入しません</b>。</li><li>方針を変える場合は施行前にアプリで告知し、同意しない場合は従来どおり利用できます。</li></ul>",
+    "legal.operator.body": "<b>運営</b> · EZ KOREA Co., Ltd.<br><b>責任者</b> · イ・ホンギ<br><b>所在地</b> · 韓国 京畿道 平沢<br><b>お問い合わせ</b> · <b>saver308@gmail.com</b><br><b>事業者登録番号・通信販売業届出番号</b> · 決済（PG）連携時に表示<br><span style=\"color:var(--dim);\">現在は無料オープンベータ期間で、実際の決済は PG/Stripe 連携後に有効になります。</span>",
     "diag.noHeadroom": "ヘッドルームなし",
     "diag.noHeadroom.d": "ピーク {peak} dBFS — すでに 0dB に張り付いています。SNS・YouTube 変換で歪みます。",
     "diag.noHeadroom.f": "目標を −14 LUFS に下げる",
@@ -4290,15 +4243,15 @@ var I18N = {
     "plan.left": "残り{n}曲",
     "rp.autoBtn": "✨ 解析ベースの自動補正を適用",
     "stem.vocal": "ボーカル",
-    "stem.vocal.tag": "1.1kHz 中心",
+    "stem.vocal.tag": "700Hz〜2.6kHz",
     "stem.chorus": "コーラス",
     "stem.chorus.tag": "2kHz · 既定 −8dB",
     "stem.drums": "ドラム",
-    "stem.drums.tag": "キック + シンバル",
+    "stem.drums.tag": "高域 · 2.6kHz 以上",
     "stem.bass": "ベース",
     "stem.bass.tag": "110Hz 以下",
     "stem.guitar": "ギター",
-    "stem.guitar.tag": "620Hz 中心",
+    "stem.guitar.tag": "中低域 · 110〜700Hz",
     "stem.keys": "キーボード",
     "stem.keys.tag": "3.2kHz 中心",
     "rn.state.stale": "再レンダーが必要",
@@ -5004,11 +4957,11 @@ var I18N = {
     "legal.refund": "退款与取消政策",
     "legal.ai": "不用于 AI 训练保证",
     "legal.operator": "营业信息",
-    "legal.terms.body": "<h4>1. 服务</h4><ul><li>本服务 <b>AI MIXMASTER</b> 是辅助音频母带处理的软件，处理在用户本机执行。</li><li>自动母带是创作的辅助手段，最终质量确认与发行决定由用户负责。</li></ul><h4>2. 用户的权利与义务</h4><ul><li>用户只能上传<b>自己拥有权利的音频</b>，不得擅自使用他人作品或录音。</li><li>渲染结果的使用、分发与变现责任由用户承担。</li></ul><h4>3. 付费套餐</h4><ul><li>付费套餐按月提供，使用量于每月 1 日重置。</li><li>扣费前会通过应用和邮件先告知金额与扣费时间。</li><li>条款变更将在生效 7 天前在应用内公告。</li></ul><h4>4. 服务变更与中断</h4><ul><li>因功能改进或维护可能暂停部分功能，届时会在应用内说明。</li></ul>",
+    "legal.terms.body": "<h4>1. 服务</h4><ul><li>本服务 <b>AI MIXMASTER</b> 是辅助音频母带处理的软件。处理默认在用户的浏览器（本机）中执行，仅当用户选择<b>GPU 服务器混音/母带处理</b>时，上传的音频才会发送到 Cloudflare R2 存储与 Modal GPU 服务器进行处理。</li><li>自动母带是创作的辅助手段，最终质量确认与发行决定由用户负责。</li></ul><h4>2. 用户的权利与义务</h4><ul><li>用户只能上传<b>自己拥有权利的音频</b>，不得擅自使用他人作品或录音。</li><li>渲染结果的使用、分发与变现责任由用户承担。</li></ul><h4>3. 付费套餐</h4><ul><li>付费套餐按月提供，使用量于每月 1 日重置。</li><li>扣费前会通过应用和邮件先告知金额与扣费时间。</li><li>条款变更将在生效 7 天前在应用内公告。</li></ul><h4>4. 服务变更与中断</h4><ul><li>因功能改进或维护可能暂停部分功能，届时会在应用内说明。</li></ul>",
     "legal.privacy.body": "<h4>收集的信息</h4><ul><li>账户邮箱、支付机构处理的支付信息（我们不保存卡号）、渲染使用量、工作记录（曲名、响度、日期）。</li><li>本机渲染仅在浏览器内处理。但执行<b>GPU 服务器混音/母带处理时</b>，上传的 WAV 与结果文件会发送并保存到 Cloudflare R2 存储与 Modal GPU 服务器用于处理，结果链接 6 小时后失效。</li></ul><h4>使用目的</h4><ul><li>提供服务、管理使用上限、处理支付与退款、答复咨询。</li></ul><h4>保存与删除</h4><ul><li>注销账户后立即删除，仅法律要求保留的项目在规定期限内保管。</li><li>工作记录只保存在本机存储中，用户可随时自行删除。</li></ul><h4>第三方提供</h4><ul><li>我们不出售用户信息。支付通过 PG、Stripe 等支付机构处理。</li></ul><h4>用户权利</h4><ul><li>可随时请求查阅、更正、删除或停止处理。</li><li>个人信息保护负责人：李宪基 · 联系：saver308@gmail.com</li></ul>",
     "legal.refund.body": "<h4>自动扣费前告知</h4><ul><li>定期扣费<b>前 3 天</b>，通过应用通知和邮件告知金额、扣费日期与套餐。</li><li>金额变更时会再次征得同意。</li></ul><h4>一键取消</h4><ul><li>在应用的<b>[套餐方案] 页面一键</b>即可取消，不需要电话或额外确认步骤。</li><li>取消后仍可使用到已付费期结束，且不会自动续费。</li></ul><h4>撤销与退款</h4><ul><li>即使是数字音频，只要<b>尚未开始渲染或下载</b>，付款后 <b>7 天内</b>全额退款。</li><li>渲染或下载后，扣除已使用额度和已过期间后部分退款。</li><li>支付错误或重复扣款经核实后全额退款。</li></ul><h4>咨询</h4><ul><li>退款与取消：saver308@gmail.com（3 个工作日内回复）</li></ul>",
-    "legal.ai.body": "<h4>绝不用于训练</h4><ul><li>上传或渲染的音频<b>绝不会用于 AI 模型训练</b>。</li><li>不会为训练或质量改进而另行收集、出售或提供给第三方。</li><li>渲染结果归用户所有，服务方不另行保存（在本机处理）。</li></ul><h4>今后</h4><ul><li>即使将来需要用于训练，也<b>不会在未事先同意的情况下引入</b>。</li><li>政策变更会在生效前于应用内告知；不同意也可按原方式继续使用。</li></ul>",
-    "legal.operator.body": "<b>运营</b> · EZ KOREA Co., Ltd.<br><b>负责人</b> · 李宪基<br><b>所在地</b> · 韩国 京畿道 平泽<br><b>联系</b> · <b>saver308@gmail.com</b><br><b>营业执照号 · 通信销售业申报号</b> · 接入支付（PG）后标注<br><span style=\"color:var(--dim);\">本页面为试用版，实际支付将在接入 PG/Stripe 后启用。</span>",
+    "legal.ai.body": "<h4>绝不用于训练</h4><ul><li>上传或渲染的音频<b>绝不会用于 AI 模型训练</b>。</li><li>不会为训练或质量改进而另行收集、出售或提供给第三方。</li><li>渲染结果归用户所有。本机渲染只留在用户设备上；GPU 服务器渲染的上传文件与结果仅为处理和交付目的保存在 Cloudflare R2 6 小时，到期后失效并删除。</li></ul><h4>今后</h4><ul><li>即使将来需要用于训练，也<b>不会在未事先同意的情况下引入</b>。</li><li>政策变更会在生效前于应用内告知；不同意也可按原方式继续使用。</li></ul>",
+    "legal.operator.body": "<b>运营</b> · EZ KOREA Co., Ltd.<br><b>负责人</b> · 李宪基<br><b>所在地</b> · 韩国 京畿道 平泽<br><b>联系</b> · <b>saver308@gmail.com</b><br><b>营业执照号 · 通信销售业申报号</b> · 接入支付（PG）后标注<br><span style=\"color:var(--dim);\">当前为免费开放测试期间，实际支付将在接入 PG/Stripe 后启用。</span>",
     "diag.noHeadroom": "无余量",
     "diag.noHeadroom.d": "峰值 {peak} dBFS — 已贴到 0dB，社交平台与 YouTube 转码后会失真。",
     "diag.noHeadroom.f": "把目标降到 −14 LUFS",
@@ -5058,15 +5011,15 @@ var I18N = {
     "plan.left": "剩 {n} 首",
     "rp.autoBtn": "✨ 应用基于分析的自纠",
     "stem.vocal": "人声",
-    "stem.vocal.tag": "1.1kHz 附近",
+    "stem.vocal.tag": "700Hz~2.6kHz",
     "stem.chorus": "和声",
     "stem.chorus.tag": "2kHz · 默认 −8dB",
     "stem.drums": "鼓组",
-    "stem.drums.tag": "底鼓 + 镲片",
+    "stem.drums.tag": "高频 · 2.6kHz 以上",
     "stem.bass": "贝斯",
     "stem.bass.tag": "110Hz 以下",
     "stem.guitar": "吉他",
-    "stem.guitar.tag": "620Hz 附近",
+    "stem.guitar.tag": "中低频 · 110~700Hz",
     "stem.keys": "键盘",
     "stem.keys.tag": "3.2kHz 附近",
     "rn.state.stale": "需要重新渲染",
@@ -5772,11 +5725,11 @@ var I18N = {
     "legal.refund": "Reembolsos y cancelación",
     "legal.ai": "Sin entrenamiento IA",
     "legal.operator": "Datos del negocio",
-    "legal.terms.body": "<h4>1. Servicio</h4><ul><li><b>AI MIXMASTER</b> es un software que ayuda a masterizar audio. El procesado se ejecuta en el dispositivo del usuario.</li><li>El máster automático es una ayuda creativa; la comprobación final y la decisión de publicar son del usuario.</li></ul><h4>2. Derechos y deberes</h4><ul><li>Solo puedes subir <b>audio cuyos derechos tengas</b>. No uses grabaciones ajenas sin permiso.</li><li>Eres responsable del uso, la distribución y la monetización de los archivos renderizados.</li></ul><h4>3. Planes de pago</h4><ul><li>Los planes de pago son mensuales y el uso se reinicia el día 1 de cada mes.</li><li>Antes de cobrar te informamos del importe y la fecha en la app y por correo.</li><li>Los cambios en estos términos se anuncian en la app 7 días antes.</li></ul><h4>4. Cambios e interrupciones</h4><ul><li>Algunas funciones pueden pausarse por mejoras o mantenimiento, avisando en la app.</li></ul>",
+    "legal.terms.body": "<h4>1. Servicio</h4><ul><li><b>AI MIXMASTER</b> es un software que ayuda a masterizar audio. El procesado se ejecuta en el navegador del usuario (en su dispositivo); solo cuando el usuario elige <b>mezcla/masterización en el servidor GPU</b>, el audio subido se envía a Cloudflare R2 y al servidor GPU Modal para su procesamiento.</li><li>El máster automático es una ayuda creativa; la comprobación final y la decisión de publicar son del usuario.</li></ul><h4>2. Derechos y deberes</h4><ul><li>Solo puedes subir <b>audio cuyos derechos tengas</b>. No uses grabaciones ajenas sin permiso.</li><li>Eres responsable del uso, la distribución y la monetización de los archivos renderizados.</li></ul><h4>3. Planes de pago</h4><ul><li>Los planes de pago son mensuales y el uso se reinicia el día 1 de cada mes.</li><li>Antes de cobrar te informamos del importe y la fecha en la app y por correo.</li><li>Los cambios en estos términos se anuncian en la app 7 días antes.</li></ul><h4>4. Cambios e interrupciones</h4><ul><li>Algunas funciones pueden pausarse por mejoras o mantenimiento, avisando en la app.</li></ul>",
     "legal.privacy.body": "<h4>Qué recogemos</h4><ul><li>Correo de la cuenta, datos de pago gestionados por la pasarela (nunca guardamos el número de tarjeta), uso de renders e historial (título, sonoridad, fecha).</li><li>Los renders en el dispositivo se procesan solo en tu navegador. Sin embargo, al ejecutar <b>mezcla/masterización en el servidor GPU</b>, el WAV subido y el resultado se envían a Cloudflare R2 y al servidor GPU Modal para su procesamiento; los enlaces del resultado caducan en 6 horas.</li></ul><h4>Para qué</h4><ul><li>Prestar el servicio, aplicar los límites del plan, gestionar pagos y reembolsos, y atender consultas.</li></ul><h4>Conservación</h4><ul><li>Se eliminan al cerrar la cuenta sin demora, salvo lo que exija la ley.</li><li>El historial queda en el almacenamiento del dispositivo y puedes borrarlo tú mismo.</li></ul><h4>Terceros</h4><ul><li>No vendemos tus datos. Los pagos se gestionan con pasarelas como PG o Stripe.</li></ul><h4>Tus derechos</h4><ul><li>Puedes solicitar acceso, rectificación, supresión o limitación cuando quieras.</li><li>Contacto de protección de datos: Lee Heon-gi · saver308@gmail.com</li></ul>",
     "legal.refund.body": "<h4>Antes del cobro recurrente</h4><ul><li><b>Tres días antes</b> de un cobro recurrente te decimos el importe, la fecha y el plan en la app y por correo.</li><li>Si el importe cambia, pedimos consentimiento de nuevo.</li></ul><h4>Cancelación en un toque</h4><ul><li>Se cancela <b>con un toque en la pantalla de Planes</b>, sin llamadas ni pasos extra.</li><li>Mantienes el acceso hasta el final del periodo pagado y el plan no se renueva.</li></ul><h4>Desistimiento y reembolsos</h4><ul><li>Aunque sea audio digital, hay <b>reembolso completo dentro de 7 días</b> desde el pago siempre que <b>no haya empezado el render o la descarga</b>.</li><li>Tras renderizar o descargar, se reembolsa el importe menos los créditos usados y el tiempo transcurrido.</li><li>Errores de pago y cobros duplicados se devuelven íntegros.</li></ul><h4>Contacto</h4><ul><li>Reembolsos y cancelación: saver308@gmail.com (respuesta en 3 días laborables)</li></ul>",
-    "legal.ai.body": "<h4>Nunca para entrenar</h4><ul><li>El audio que subes o renderizas <b>nunca se usa para entrenar modelos de IA</b>.</li><li>No lo recogemos, vendemos ni compartimos para entrenamiento o mejora del modelo.</li><li>Los renders son tuyos; el servicio no guarda copia (el procesado es en tu dispositivo).</li></ul><h4>En adelante</h4><ul><li>Aunque algún día hiciera falta usarlo para entrenar, <b>no lo introduciríamos sin consentimiento previo</b>.</li><li>Cualquier cambio de política se anuncia en la app antes de aplicarse y, si no lo aceptas, puedes seguir usándolo como antes.</li></ul>",
-    "legal.operator.body": "<b>Operado por</b> · EZ KOREA Co., Ltd.<br><b>Responsable</b> · Lee Heon-gi<br><b>Ubicación</b> · Pyeongtaek, Gyeonggi, Corea<br><b>Contacto</b> · <b>saver308@gmail.com</b><br><b>Registro mercantil / licencia de venta online</b> · se muestra al integrar la pasarela<br><span style=\"color:var(--dim);\">Esta pantalla es un prototipo; el pago real se activa tras integrar PG/Stripe.</span>",
+    "legal.ai.body": "<h4>Nunca para entrenar</h4><ul><li>El audio que subes o renderizas <b>nunca se usa para entrenar modelos de IA</b>.</li><li>No lo recogemos, vendemos ni compartimos para entrenamiento o mejora del modelo.</li><li>Los renders son tuyos. Los renders en el dispositivo se quedan en él; en los renders del servidor GPU, el archivo subido y el resultado se guardan en Cloudflare R2 durante 6 horas solo para procesarlos y entregarlos, y luego caducan y se borran.</li></ul><h4>En adelante</h4><ul><li>Aunque algún día hiciera falta usarlo para entrenar, <b>no lo introduciríamos sin consentimiento previo</b>.</li><li>Cualquier cambio de política se anuncia en la app antes de aplicarse y, si no lo aceptas, puedes seguir usándolo como antes.</li></ul>",
+    "legal.operator.body": "<b>Operado por</b> · EZ KOREA Co., Ltd.<br><b>Responsable</b> · Lee Heon-gi<br><b>Ubicación</b> · Pyeongtaek, Gyeonggi, Corea<br><b>Contacto</b> · <b>saver308@gmail.com</b><br><b>Registro mercantil / licencia de venta online</b> · se muestra al integrar la pasarela<br><span style=\"color:var(--dim);\">El servicio está en beta abierta gratuita; el pago real se activa tras integrar PG/Stripe.</span>",
     "diag.noHeadroom": "Sin margen",
     "diag.noHeadroom.d": "Pico {peak} dBFS: ya toca 0 dB y distorsionará al convertir en redes o YouTube.",
     "diag.noHeadroom.f": "Baja el objetivo a −14 LUFS",
@@ -5826,15 +5779,15 @@ var I18N = {
     "plan.left": "quedan {n}",
     "rp.autoBtn": "✨ Aplicar corrección basada en análisis",
     "stem.vocal": "Voz",
-    "stem.vocal.tag": "centro en 1.1 kHz",
+    "stem.vocal.tag": "700 Hz – 2.6 kHz",
     "stem.chorus": "Coro",
     "stem.chorus.tag": "2 kHz · −8 dB por defecto",
     "stem.drums": "Batería",
-    "stem.drums.tag": "Bombo + platillos",
+    "stem.drums.tag": "Agudos · más de 2.6 kHz",
     "stem.bass": "Bajo",
     "stem.bass.tag": "por debajo de 110 Hz",
     "stem.guitar": "Guitarra",
-    "stem.guitar.tag": "centro en 620 Hz",
+    "stem.guitar.tag": "Medios-graves · 110–700 Hz",
     "stem.keys": "Teclados",
     "stem.keys.tag": "centro en 3.2 kHz",
     "rn.state.stale": "Falta volver a renderizar",
@@ -6157,7 +6110,6 @@ function refreshLangUI(){
   if (typeof updateAccountUI === 'function') updateAccountUI();
   if (typeof renderAuthTab === 'function') renderAuthTab();
   renderAccount();
-  if (typeof renderSettle === 'function') renderSettle();
   if (typeof renderSurvey === 'function' && el('surveyModal')) renderSurvey();
   if (typeof window.__aimxGpuRelang === 'function') window.__aimxGpuRelang();
   if (!player.playing) drawScope();
@@ -6224,15 +6176,6 @@ function consumeRender(){
   updatePlanUI();
 }
 
-function setPlan(id){
-  if (!PLANS[id]) return;
-  S.plan = id;
-  rawSet('aimm_plan', id);
-  updatePlanUI();
-  applyPlanGates();
-  invalidateRender();
-  toast(t('plan.switched', { plan: t('plan.' + id) }));
-}
 function applyPlanGates(){
   var p = PREVIEW_ALL ? PLANS.pro : planDef();
   if (!p.bits24 && S.bit === 24){ S.bit = 16; lsSet('bit', 16); }
@@ -6299,12 +6242,6 @@ function updatePlanUI(){
   var bwUse = el('betaWebUsed');
   if (bwUse) bwUse.textContent = usageText();
 
-  var seg = document.querySelectorAll('[data-trial]');
-  for (i = 0; i < seg.length; i++){
-    var on = seg[i].getAttribute('data-trial') === p.id;
-    seg[i].className = on ? 'on' : '';
-    seg[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
   var pc = document.querySelectorAll('[data-plan-pick]');
   for (i = 0; i < pc.length; i++){
     var id = pc[i].getAttribute('data-plan-pick');
@@ -6350,11 +6287,6 @@ function buildPlans(){
       '<button class="btn btn-sm ' + (cur ? 'btn-ghost' : 'btn-gold') + '" type="button" data-plan-pick="' + id + '"' + (cur ? ' disabled' : '') + '>' +
         esc(cur ? t('price.current') : t('price.pick')) + '</button>';
     host.appendChild(card);
-  }
-  var seg = document.querySelectorAll('[data-trial]');
-  for (var s = 0; s < seg.length; s++){
-    var on = seg[s].getAttribute('data-trial') === planDef().id;
-    seg[s].className = on ? 'on' : '';
   }
 }
 
@@ -6404,7 +6336,7 @@ function clearSession(){
   account = null;
   SERVER_ME = null;
   S.plan = 'free';
-  rawSet('aimm_plan', 'free');
+  try { localStorage.removeItem('aimm_plan'); } catch(e){}
   updateAccountUI();
   updatePlanUI();
   if (typeof loadSurvey === 'function') loadSurvey();
@@ -6477,6 +6409,9 @@ function authErrText(d){
 }
 function applyServerMe(d){
   SERVER_ME = d;
+  /* 플랜 판정은 서버 /api/me 응답(plan)만 따른다 (PREVIEW_ALL=false 유지) */
+  var srvPlan = (d && d.plan && PLANS[d.plan]) ? d.plan : 'free';
+  if (S.plan !== srvPlan){ S.plan = srvPlan; applyPlanGates(); }
   updatePlanUI();
   updateAccountUI();
 }
@@ -6643,16 +6578,8 @@ function recordLocalRun(){
   }).catch(function(){});
 }
 
-/* ---------- 요금제 선택 (무료 오픈 베타: 전 기능 무료, 결제는 베타 후) ---------- */
-function applyPlan(id, silent){
-  if (!PLANS[id]) return;
-  S.plan = id;
-  rawSet('aimm_plan', id);
-  updatePlanUI();
-  applyPlanGates();
-  invalidateRender();
-  if (!silent) toast(t('plan.switched', { plan: t('plan.' + id) }));
-}
+/* ---------- 요금제 선택 (무료 오픈 베타: 전 기능 무료, 결제는 베타 후) ----------
+   플랜은 서버 /api/me 응답의 plan 값만 따른다. 브라우저에서 플랜을 바꾸는 경로는 없다. */
 function choosePlan(id){
   if (!account){ closeModal('pricingModal'); openAuth('login', t('pay.needLogin')); return; }
   if (id === planDef().id) return;
@@ -6709,7 +6636,6 @@ function acctDo(act){
   if (act === 'login'){ closeModal('acctModal'); openAuth('login'); return; }
   if (!account) return;
   if (act === 'changePlan'){ closeModal('acctModal'); openPricing(); return; }
-  if (act === 'settle'){ closeModal('acctModal'); openSettle(); return; }
   if (act === 'survey'){ closeModal('acctModal'); openSurvey(); return; }
   if (act === 'export'){
     try {
@@ -6963,44 +6889,8 @@ function submitSurvey(){
 }
 
 
-/* =========================================================
-   정산 보고 (시제품 예시 데이터) — 매일 · 주말 · 월말 · 분기 · 반기 · 년말
-   ========================================================= */
-var settleKind = 'daily';
-var SETTLE_DATA = {
-  daily:   { range:'2026-12-15', subs:3,   sN:2,   pN:1,   sAmt:'₩13,800',   pAmt:'₩12,900',   rev:'₩26,700',   fee:'−₩908',    refund:'−₩0',     net:'₩25,792' },
-  week:    { range:'2026-12-08 ~ 2026-12-14', subs:21,  sN:14,  pN:7,   sAmt:'₩96,600',   pAmt:'₩90,300',   rev:'₩186,900',  fee:'−₩6,355',  refund:'−₩6,900',  net:'₩173,645' },
-  month:   { range:'2026-12-01 ~ 2026-12-15', subs:64,  sN:42,  pN:22,  sAmt:'₩289,800',  pAmt:'₩283,800',  rev:'₩573,600',  fee:'−₩19,502', refund:'−₩13,800', net:'₩540,298' },
-  quarter: { range:'2026 Q4',  subs:187, sN:120, pN:67,  sAmt:'₩828,000',  pAmt:'₩864,300',  rev:'₩1,692,300', fee:'−₩57,538', refund:'−₩41,400', net:'₩1,593,362' },
-  half:    { range:'2026 H2',  subs:402, sN:256, pN:146, sAmt:'₩1,766,400', pAmt:'₩1,883,400', rev:'₩3,649,800', fee:'−₩124,093', refund:'−₩75,900', net:'₩3,449,807' },
-  year:    { range:'2026',     subs:712, sN:448, pN:264, sAmt:'₩3,091,200', pAmt:'₩3,405,600', rev:'₩6,496,800', fee:'−₩220,891', refund:'−₩131,100', net:'₩6,144,809' }
-};
-function openSettle(){ renderSettle(); openModal('settleModal'); }
-function renderSettle(){
-  var host = el('settleBody');
-  if (!host) return;
-  var d = SETTLE_DATA[settleKind] || SETTLE_DATA.daily;
-  var tabs = document.querySelectorAll('[data-settle]');
-  for (var i = 0; i < tabs.length; i++){
-    tabs[i].className = tabs[i].getAttribute('data-settle') === settleKind ? 'on' : '';
-  }
-  var h = '<div class="settle-range">' + esc(d.range) + '</div>' +
-    '<div class="acct-grid">' +
-      '<div class="acct-row"><span>' + esc(t('settle.kpi.subs')) + '</span><b>' + esc(String(d.subs)) + '</b></div>' +
-      '<div class="acct-row"><span>' + esc(t('settle.kpi.rev')) + '</span><b>' + esc(d.rev) + '</b></div>' +
-      '<div class="acct-row"><span>Starter × ' + d.sN + '</span><b>' + esc(d.sAmt) + '</b></div>' +
-      '<div class="acct-row"><span>Pro × ' + d.pN + '</span><b>' + esc(d.pAmt) + '</b></div>' +
-      '<div class="acct-row"><span>' + esc(t('settle.kpi.fee')) + '</span><b>' + esc(d.fee) + '</b></div>' +
-      '<div class="acct-row"><span>' + esc(t('settle.kpi.refund')) + '</span><b>' + esc(d.refund) + '</b></div>' +
-    '</div>' +
-    '<div class="settle-net"><span>' + esc(t('settle.kpi.net')) + '</span><b>' + esc(d.net) + '</b></div>' +
-    '<p class="p-note" style="margin-top:8px;">' + esc(t('settle.sched', { when: t('settle.when.' + settleKind) })) + '</p>' +
-    '<p class="notice" style="margin-top:8px;">' + esc(t('settle.note')) + '</p>';
-  host.innerHTML = h;
-}
-
 /* ---------- 모달 ---------- */
-var MODAL_IDS = ['pricingModal','legalModal','historyModal','authModal','acctModal','payModal','settleModal','surveyModal','readjustModal'];
+var MODAL_IDS = ['pricingModal','legalModal','historyModal','authModal','acctModal','payModal','surveyModal','readjustModal'];
 function syncModalLock(){
   var any = false;
   for (var i = 0; i < MODAL_IDS.length; i++){
@@ -7123,25 +7013,25 @@ function renderLegal(kind){
 var GENRES = [
   { id:'kpop', name:'K-POP', sub:'아이돌 · 댄스 팝', target:-11, char:'open', intensity:70,
     eq:[-1,1.5,-1.5,2,-1,2], drive:24, comp:[35,45,25], width:118,
-    stems:[0.5,-8,1,0.5,-1,-0.5] },
+    stems:[0.5,1,0.5,-1] },
   { id:'ballad', name:'발라드', sub:'보컬 · 감성 중심', target:-14, char:'warm', intensity:50,
     eq:[0,0.5,-1,1.5,-1,1.5], drive:12, comp:[20,30,15], width:108,
-    stems:[1,-6,-0.5,0,-0.5,0.5] },
+    stems:[1,-0.5,0,-0.5] },
   { id:'trot', name:'트로트', sub:'중역 강조 · 리듬감', target:-12, char:'warm', intensity:70,
     eq:[1,2,-1,2,-0.5,1.5], drive:28, comp:[30,42,20], width:106,
-    stems:[1.5,-7,0.5,0.5,-0.5,0] },
+    stems:[1.5,0.5,0.5,-0.5] },
   { id:'hiphop', name:'힙합 / 트랩', sub:'서브 · 808 · 드럼', target:-10, char:'open', intensity:80,
     eq:[2.5,2.5,-2,1,-1,1], drive:30, comp:[48,35,20], width:112,
-    stems:[-1,-9,1.5,2,-1.5,-1] },
+    stems:[-1,1.5,2,-1.5] },
   { id:'edm', name:'EDM / 클럽', sub:'넓은 이미지 · 최대 음압', target:-9, char:'open', intensity:95,
     eq:[2,1.5,-2,1.5,-1.5,2.5], drive:34, comp:[50,40,30], width:135,
-    stems:[-1.5,-9,2,1.5,-1,-0.5] },
+    stems:[-1.5,2,1.5,-1] },
   { id:'acoustic', name:'어쿠스틱 / 재즈', sub:'자연스러운 다이내믹', target:-16, char:'warm', intensity:30,
     eq:[0,0,-1,1,-0.5,1], drive:8, comp:[10,15,8], width:112,
-    stems:[0.5,-6,0,0,0.5,0.5] },
+    stems:[0.5,0,0,0.5] },
   { id:'broadcast', name:'유튜브 / 방송', sub:'-14 LUFS · 명료한 대사', target:-14, char:'balanced', intensity:60,
     eq:[0,1,-1.5,1.5,-2,1.5], drive:16, comp:[30,36,20], width:110,
-    stems:[1,-8,0,0,-0.5,-0.5] }
+    stems:[1,0,0,-0.5] }
 ];
 
 /* 마스터 캐릭터 스타일 */
@@ -7168,11 +7058,17 @@ var EQ_BANDS = [
   { key:'air',   label:'실키 에어',     tag:'12kHz',  type:'highshelf', freq:12000, q:0.7, min:-8, max:8, def:0, hint:'공기감·반짝임' }
 ];
 
+/* 4밴드 LR4 크로스오버 경계(Hz): 베이스(저역) | 기타(중저역) | 보컬(중역) | 드럼(고역) */
+var STEM_BAND_HZ = [110, 700, 2600];
+
+/* 대역별 밸런서(베타): 4개 스템 게인을 LR4 4밴드 크로스오버에 적용한다.
+   band 0 < 110Hz(베이스) · band 1 110~700Hz(기타) · band 2 700Hz~2.6kHz(보컬) · band 3 > 2.6kHz(드럼)
+   4밴드 합산 응답은 전 대역 0.000dB 평탄(올패스)이고, 모두 0dB·뮤트/솔로 없음이면 필터를 완전히 건너뛴다. */
 var STEMS = [
-  { id:'vocal',  name:'보컬',  tag:'1.1kHz 중심', paths:[{ type:'bandpass', f:1050, q:0.55, g:1.0 }], def:0 },
-  { id:'drums',  name:'드럼',  tag:'킥 + 심벌', paths:[{ type:'lowpass', f:200, q:0.7, g:0.8 }, { type:'highpass', f:4200, q:0.7, g:0.65 }], def:0 },
-  { id:'bass',   name:'베이스', tag:'110Hz 이하', paths:[{ type:'lowpass', f:110, q:0.7, g:1.0 }], def:0 },
-  { id:'guitar', name:'기타',  tag:'620Hz 중심', paths:[{ type:'bandpass', f:620, q:0.6, g:0.9 }], def:0 }
+  { id:'vocal',  name:'보컬',  tag:'700Hz~2.6kHz', band:2, def:0 },
+  { id:'drums',  name:'드럼',  tag:'2.6kHz 이상',   band:3, def:0 },
+  { id:'bass',   name:'베이스', tag:'110Hz 이하',     band:0, def:0 },
+  { id:'guitar', name:'기타',  tag:'110~700Hz',      band:1, def:0 }
 ];
 
 var SESSIONS = [
@@ -7239,9 +7135,10 @@ if (rawGet('aimx_stem4mig', '') !== '1'){
   } catch(e){}
 }
 
-/* 요금제 · 언어 · 사용량은 aimm_ 접두어 없이 따로 저장한다 (brief 규격) */
-S.plan = rawGet('aimm_plan', 'free');
-if (!PLANS[S.plan]) S.plan = 'free';
+/* 요금제 · 언어 · 사용량은 aimm_ 접두어 없이 따로 저장한다 (brief 규격)
+   플랜 판정은 서버 /api/me 응답 기준이다 — 브라우저에 남은 예전 aimm_plan 값은 신뢰하지 않는다. */
+try { localStorage.removeItem('aimm_plan'); } catch(e){}
+S.plan = 'free';
 
 /* 음원 · 분석 결과 */
 var audio = {
@@ -7849,28 +7746,95 @@ function makeSession(kind, bpm, rootHz, sr){
 /* =========================================================
    7. 렌더 후처리 · WAV 인코딩
    ========================================================= */
+/* 룩어헤드(4ms) 트루피크 리미터 — 하드클리핑 없이 -1 dBTP 상한을 지킨다.
+   gain을 곱한 신호의 4x 오버샘플 트루피크(샘플 n + 0.25/0.5/0.75)를 모두 계산해 요구 게인을 구하고,
+   커널이 보는 ±6 샘플로 요구 게인을 넓힌 뒤, [n, n+4ms] 미래 최소값 + 룩어헤드 평균 + 릴리스(120ms)
+   평활로 부드럽게 감쇠한다. 하드클리핑이 없어 -9~-11 LUFS에서도 찌그러짐이 생기지 않는다. */
 function limiterSamples(buf, gain){
-  var nCh = buf.numberOfChannels, len = buf.length;
-  var ch = [];
-  var c, i;
+  var nCh = buf.numberOfChannels, sr = buf.sampleRate, len = buf.length;
+  var ch = [], c, i;
   for (c = 0; c < nCh; c++){ ch.push(buf.getChannelData(c)); }
-  var ceil = dbToGain(CEIL_DB);
-  for (c = 0; c < nCh; c++){
-    var d = ch[c];
-    for (i = 0; i < len; i++){ d[i] *= gain; }
+  if (!len) return buf;
+  var ceil = dbToGain(CEIL_DB - 0.02);        /* -1 dBTP 상한에 0.02dB 여유 */
+  var coefs = truePeakCoefs();
+  var KSUM = 0.05;                            /* 보간 커널 L1 상한: 보간 피크 ≤ KSUM × ±6 샘플 최대 */
+  for (var kp = 1; kp < 4; kp++){
+    var ks = 0;
+    for (var kk = 0; kk < coefs[kp].length; kk++) ks += Math.abs(coefs[kp][kk]);
+    if (ks + 0.05 > KSUM) KSUM = ks + 0.05;
   }
-  var env = 1;
-  var coefUp = 0.0025, coefDn = 0.45;
+  var LA = Math.max(1, Math.round(sr * 0.004));   /* 룩어헤드 4ms */
+  var W = LA + 1;
+  var peak = new Float32Array(len);
   for (i = 0; i < len; i++){
-    var p = 0;
-    for (c = 0; c < nCh; c++){ var v = Math.abs(ch[c][i]); if (v > p) p = v; }
-    var need = p > ceil ? ceil / p : 1;
-    env += (need - env) * (need < env ? coefDn : coefUp);
-    for (c = 0; c < nCh; c++){
-      var x = ch[c][i] * env;
-      if (x > ceil) x = ceil; else if (x < -ceil) x = -ceil;
-      ch[c][i] = x;
+    var v = 0;
+    for (c = 0; c < nCh; c++){ var a = ch[c][i]; if (a < 0) a = -a; if (a > v) v = a; }
+    peak[i] = v;
+  }
+  var thr = (ceil / gain) / KSUM;
+  var hot = new Uint8Array(len);
+  for (i = 0; i < len; i++){
+    if (peak[i] > thr){
+      var lo = i > 6 ? i - 6 : 0, hi = i + 6 < len ? i + 6 : len - 1;
+      for (var j = lo; j <= hi; j++) hot[j] = 1;
     }
+  }
+  /* 샘플별 요구 게인 r[n]: 4x 트루피크 기준 (충분히 낮은 곳은 샘플 피크만 검사) */
+  var req = new Float32Array(len);
+  for (i = 0; i < len; i++){
+    var pk = peak[i];
+    if (hot[i]){
+      var p, cc, k, s2;
+      for (p = 1; p < 4; p++){
+        var cf = coefs[p], cfL = cf.length;
+        for (cc = 0; cc < nCh; cc++){
+          var x = ch[cc]; s2 = 0;
+          for (k = 0; k < cfL; k++){
+            var idx = i + 6 - k;
+            if (idx >= 0 && idx < len) s2 += cf[k] * x[idx];
+          }
+          if (s2 < 0) s2 = -s2;
+          if (s2 > pk) pk = s2;
+        }
+      }
+    }
+    var need = pk * gain;
+    req[i] = need > ceil ? ceil / need : 1;
+  }
+  /* 보간 커널은 ±6 샘플을 함께 보므로 요구 게인을 ±6 샘플 최소값으로 넓혀
+     이웃 샘플의 게인 차이로 생기는 인터샘플(트루피크) 초과를 막는다 (peak 버퍼 재사용) */
+  var spread = peak;
+  for (i = 0; i < len; i++){
+    var m0 = req[i];
+    var s0 = i > 6 ? i - 6 : 0, s1 = i + 6 < len ? i + 6 : len - 1;
+    for (var sj = s0; sj <= s1; sj++){ if (req[sj] < m0) m0 = req[sj]; }
+    spread[i] = m0;
+  }
+  req = spread;
+  /* 미래 [n, n+LA] 최소값(단조 큐) → 최근 LA개 평균(어택 램프) → 릴리스 1극 평활 */
+  var qIdx = new Int32Array(W + 2), qVal = new Float64Array(W + 2), qh = 0, qt = 0;
+  var added = -1;
+  var ringM = new Float64Array(LA + 1), ringPos = 0, ringCnt = 0, sumM = 0;
+  var rel = Math.exp(-1 / (0.12 * sr));
+  var gRel = 1;
+  for (i = 0; i < len; i++){
+    var upto = i + LA; if (upto >= len) upto = len - 1;
+    while (added < upto){
+      added++;
+      var rv = req[added];
+      while (qt > qh && qVal[(qt - 1) % (W + 2)] >= rv) qt--;
+      qIdx[qt % (W + 2)] = added; qVal[qt % (W + 2)] = rv; qt++;
+    }
+    while (qh < qt && qIdx[qh % (W + 2)] < i) qh++;
+    var mVal = qVal[qh % (W + 2)];
+    sumM += mVal; ringCnt++;
+    if (ringCnt > LA) sumM -= ringM[ringPos];
+    ringM[ringPos] = mVal; ringPos = (ringPos + 1) % LA;
+    if (ringCnt > LA) ringCnt = LA;
+    var avg = sumM / ringCnt;
+    if (avg < gRel) gRel = avg; else gRel = avg + (gRel - avg) * rel;
+    var gAll = gain * gRel;
+    for (c = 0; c < nCh; c++) ch[c][i] *= gAll;
   }
   return buf;
 }
@@ -7950,9 +7914,16 @@ function activeStem(i){
 }
 function updateStemGains(){
   var n = player.nodes;
-  if (!n || !n.stemGains || !audio.ctx) return;
+  if (!n || !audio.ctx) return;
+  if (n.final) return;
+  /* 바이패스 상태가 바뀌었으면(0dB↔조정) 그래프를 다시 만들어 필터 유무를 맞춘다 */
+  if (player.playing && (!!n.stemBypass !== !stemFilterActive())){
+    reliveIfPlaying();
+    return;
+  }
+  if (!n.stemGains) return;
   var t = audio.ctx.currentTime;
-  for (var i = 0; i < n.stemGains.length && i < 6; i++){
+  for (var i = 0; i < n.stemGains.length && i < STEMS.length; i++){
     n.stemGains[i].gain.setTargetAtTime(activeStem(i) ? dbToGain(S.stems[i]) : 0, t, 0.02);
   }
 }
@@ -8006,6 +7977,49 @@ function syncDeessUI(){
   sw.setAttribute('aria-checked', S.deess ? 'true' : 'false');
 }
 
+/* =========================================================
+   LR4(Linkwitz-Riley 4차) 크로스오버 — 멀티밴드 컴프 · 대역 밸런서 공용
+   밴드 = 2차 Butterworth(Q=√½) LP/HP 2단 직렬 + 위상 정렬용 2차 올패스(Q=√½)
+   LR4의 LP4+HP4는 2차 올패스(크기 1)라, 각 밴드에 위상 보상 올패스를 붙이면
+   2~3단 분할에서도 모든 밴드 합산 크기가 전 대역에서 정확히 평탄(0.000dB)하다.
+   ========================================================= */
+var LR4_Q = Math.SQRT1_2;
+function lr4BandPlan(freqs){
+  var n = freqs.length + 1, bands = [], b, k;
+  function lp(f){ return [{ type:'lowpass', f:f, q:LR4_Q }, { type:'lowpass', f:f, q:LR4_Q }]; }
+  function hp(f){ return [{ type:'highpass', f:f, q:LR4_Q }, { type:'highpass', f:f, q:LR4_Q }]; }
+  function ap(f){ return [{ type:'allpass', f:f, q:LR4_Q }]; }
+  for (b = 0; b < n; b++){
+    var chain = [];
+    for (k = 0; k < freqs.length; k++){
+      if (k < b) chain = chain.concat(hp(freqs[k]));
+      else if (k === b) chain = chain.concat(lp(freqs[k]));
+      else chain = chain.concat(ap(freqs[k]));
+    }
+    bands.push(chain);
+  }
+  return bands;
+}
+function connectFilterChain(ac, src, chain, dest){
+  var prev = src, i;
+  for (i = 0; i < chain.length; i++){
+    var d = chain[i];
+    var f = ac.createBiquadFilter();
+    f.type = d.type; f.frequency.value = d.f; f.Q.value = d.q;
+    prev.connect(f); prev = f;
+  }
+  prev.connect(dest);
+}
+/* 4개 스템이 모두 0dB이고 뮤트·솔로가 없으면 필터를 완전히 바이패스(원음 그대로 통과) */
+function stemFilterActive(){
+  if (!S.stemMode) return false;
+  for (var i = 0; i < STEMS.length; i++){
+    if (S.mute[i] || S.solo[i]) return true;
+    if (Math.abs(S.stems[i]) > 1e-6) return true;
+  }
+  return false;
+}
+
 function buildGraph(ac, dest, offset, offline){
   if (!audio.work) return null;
   var obuf0 = audio.orig || audio.work;
@@ -8057,24 +8071,20 @@ function buildGraph(ac, dest, offset, offline){
 
   var stemSum = ac.createGain();
   var i, p;
-  if (S.stemMode){
+  /* 4개 스템이 모두 0dB이고 뮤트·솔로가 없으면 필터를 완전히 바이패스해 원음을 그대로 통과시킨다(손실 0%) */
+  var stemOn = stemFilterActive();
+  n.stemBypass = !stemOn;
+  if (stemOn){
+    var stemSrc = mkSrc(wbuf);
+    start(stemSrc); n.srcs.push(stemSrc);
+    var stemBands = lr4BandPlan(STEM_BAND_HZ);
+    n.stemGains = n.stemGains || [];
     for (i = 0; i < STEMS.length; i++){
-      var st = STEMS[i];
       var g = ac.createGain();
       g.gain.value = activeStem(i) ? dbToGain(S.stems[i]) : 0;
       g.connect(stemSum);
-      n.stemGains = n.stemGains || [];
       n.stemGains.push(g);
-      for (p = 0; p < st.paths.length; p++){
-        var path = st.paths[p];
-        var f = ac.createBiquadFilter();
-        f.type = path.type; f.frequency.value = path.f; f.Q.value = path.q; f.gain.value = 0;
-        var pg = ac.createGain(); pg.gain.value = path.g;
-        var s1 = mkSrc(wbuf);
-        s1.connect(f); f.connect(pg); pg.connect(g);
-        start(s1); n.srcs.push(s1);
-        n.stems.push({ f: f, g: g });
-      }
+      connectFilterChain(ac, stemSrc, stemBands[STEMS[i].band], g);
     }
   } else {
     var s0 = mkSrc(wbuf); s0.connect(stemSum); start(s0); n.srcs.push(s0);
@@ -8147,14 +8157,13 @@ function buildGraph(ac, dest, offset, offline){
   setCompParams(cLow, effComp(0));
   setCompParams(cMid, effComp(1));
   setCompParams(cHigh, effComp(2));
-  var lp1 = ac.createBiquadFilter(); lp1.type = 'lowpass'; lp1.frequency.value = 180; lp1.Q.value = 0.7;
-  var hp1 = ac.createBiquadFilter(); hp1.type = 'highpass'; hp1.frequency.value = 180; hp1.Q.value = 0.7;
-  var lp2 = ac.createBiquadFilter(); lp2.type = 'lowpass'; lp2.frequency.value = 2400; lp2.Q.value = 0.7;
-  var hp2 = ac.createBiquadFilter(); hp2.type = 'highpass'; hp2.frequency.value = 2400; hp2.Q.value = 0.7;
+  /* LR4 3밴드 크로스오버(180Hz · 2.4kHz): 저역 LP4+올패스 · 중역 HP4+LP4 · 고역 HP4+HP4.
+     예전 2차 LP+HP 1단 구조는 크로스오버 지점에서 위상 역전으로 약 -23dB 노치가 생겼다. */
   var mbSum = ac.createGain();
-  merger.connect(lp1); lp1.connect(cLow); cLow.connect(mbSum);
-  merger.connect(hp1); hp1.connect(lp2); lp2.connect(cMid); cMid.connect(mbSum);
-  merger.connect(hp2); hp2.connect(cHigh); cHigh.connect(mbSum);
+  var mbPlan = lr4BandPlan([180, 2400]);
+  connectFilterChain(ac, merger, mbPlan[0], cLow); cLow.connect(mbSum);
+  connectFilterChain(ac, merger, mbPlan[1], cMid); cMid.connect(mbSum);
+  connectFilterChain(ac, merger, mbPlan[2], cHigh); cHigh.connect(mbSum);
   n.comp = [cLow, cMid, cHigh];
 
   var makeup = ac.createGain(); makeup.gain.value = dbToGain(makeupDb());
@@ -8883,7 +8892,7 @@ function selectGenre(id, apply){
     for (i = 0; i < 3; i++){ lsSet('comp' + i, S.comp[i]); }
     S.width = g.width; lsSet('width', S.width);
     S.stems = g.stems.slice();
-    for (i = 0; i < 6; i++){ lsSet('st' + i, S.stems[i]); }
+    for (i = 0; i < STEMS.length; i++){ lsSet('st' + i, S.stems[i]); }
     invalidateRender();
     buildGenres(); buildTargets(); syncAll();
     updateLiveParams(); reliveIfPlaying();
@@ -10279,7 +10288,6 @@ function bindEvents(){
   el('planChip').addEventListener('click', openPricing);
   el('planBtn').addEventListener('click', openPricing);
   el('historyBtn').addEventListener('click', openHistory);
-  el('settleBtn').addEventListener('click', openSettle);
   el('histClear').addEventListener('click', clearHistory);
   for (i = 0; i < MODAL_IDS.length; i++){
     (function(id){
@@ -10295,8 +10303,6 @@ function bindEvents(){
     if (!tgt || !tgt.closest) return;
     var el1 = tgt.closest('[data-plan-pick]');
     if (el1){ choosePlan(el1.getAttribute('data-plan-pick')); return; }
-    var el2 = tgt.closest('[data-trial]');
-    if (el2){ setPlan(el2.getAttribute('data-trial')); return; }
     var el3 = tgt.closest('[data-legal]');
     if (el3){ openLegal(el3.getAttribute('data-legal')); return; }
     var el4 = tgt.closest('[data-open-pricing]');
@@ -10313,8 +10319,6 @@ function bindEvents(){
     if (el9){ csAsk(el9.getAttribute('data-cs-q')); return; }
     var el10 = tgt.closest('[data-pay-act]');
     if (el10){ if (el10.getAttribute('data-pay-act') === 'confirm') confirmPay(); else closeModal('payModal'); return; }
-    var el11 = tgt.closest('[data-settle]');
-    if (el11){ settleKind = el11.getAttribute('data-settle'); renderSettle(); return; }
     var svp = tgt.closest('[data-svpick]');
     if (svp){ svPick(svp.getAttribute('data-svpick') === 'yes'); return; }
     var svpl = tgt.closest('[data-svplan]');
@@ -10406,7 +10410,7 @@ function bindEvents(){
     if (!needPlan('stems')) return;
     invalidateRender();
     S.stems = genreObj().stems.slice();
-    for (var k = 0; k < 6; k++){
+    for (var k = 0; k < STEMS.length; k++){
       lsSet('st' + k, S.stems[k]);
       S.mute[k] = false; S.solo[k] = false;
       lsSet('mu' + k, 0); lsSet('so' + k, 0);
@@ -10418,8 +10422,8 @@ function bindEvents(){
   el('stemResetBtn').addEventListener('click', function(){
     if (!needPlan('stems')) return;
     invalidateRender();
-    for (var k = 0; k < 6; k++){
-      S.stems[k] = STEMS[k].def;
+    for (var k = 0; k < STEMS.length; k++){
+      S.stems[k] = STEMS[k].def || 0;
       lsSet('st' + k, S.stems[k]);
     }
     buildStems(); reliveIfPlaying();
@@ -10428,7 +10432,7 @@ function bindEvents(){
   el('stemClearBtn').addEventListener('click', function(){
     if (!needPlan('stems')) return;
     invalidateRender();
-    for (var k = 0; k < 6; k++){
+    for (var k = 0; k < STEMS.length; k++){
       S.mute[k] = false; S.solo[k] = false;
       lsSet('mu' + k, 0); lsSet('so' + k, 0);
     }
