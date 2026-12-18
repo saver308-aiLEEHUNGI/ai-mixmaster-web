@@ -7979,15 +7979,18 @@ function syncDeessUI(){
 
 /* =========================================================
    LR4(Linkwitz-Riley 4차) 크로스오버 — 멀티밴드 컴프 · 대역 밸런서 공용
-   밴드 = 2차 Butterworth(Q=√½) LP/HP 2단 직렬 + 위상 정렬용 2차 올패스(Q=√½)
-   LR4의 LP4+HP4는 2차 올패스(크기 1)라, 각 밴드에 위상 보상 올패스를 붙이면
-   2~3단 분할에서도 모든 밴드 합산 크기가 전 대역에서 정확히 평탄(0.000dB)하다.
+   밴드 = 2차 Butterworth(선형 Q=√½) LP/HP 2단 직렬 + 위상 정렬용 2차 올패스(Q=√½)
+   - Web Audio 규격상 lowpass/highpass의 Q는 dB 단위(컷오프 이득 = Q dB)라서
+     선형 Q=√½은 20·log10(√½) = -3.0103 dB로 넣어야 한다. allpass의 Q는 선형(√½)이다.
+   - LR4의 LP4+HP4는 2차 올패스(크기 1)라, 각 밴드에 위상 보상 올패스를 붙이면
+     2~3단 분할에서도 모든 밴드 합산 크기가 전 대역에서 정확히 평탄(0.000dB)하다.
    ========================================================= */
-var LR4_Q = Math.SQRT1_2;
+var LR4_Q = Math.SQRT1_2;                    /* allpass용 선형 Q */
+var LR4_Q_DB = 20 * Math.log10(LR4_Q);       /* lowpass/highpass용 Q(dB) = -3.0103 */
 function lr4BandPlan(freqs){
   var n = freqs.length + 1, bands = [], b, k;
-  function lp(f){ return [{ type:'lowpass', f:f, q:LR4_Q }, { type:'lowpass', f:f, q:LR4_Q }]; }
-  function hp(f){ return [{ type:'highpass', f:f, q:LR4_Q }, { type:'highpass', f:f, q:LR4_Q }]; }
+  function lp(f){ return [{ type:'lowpass', f:f, q:LR4_Q_DB }, { type:'lowpass', f:f, q:LR4_Q_DB }]; }
+  function hp(f){ return [{ type:'highpass', f:f, q:LR4_Q_DB }, { type:'highpass', f:f, q:LR4_Q_DB }]; }
   function ap(f){ return [{ type:'allpass', f:f, q:LR4_Q }]; }
   for (b = 0; b < n; b++){
     var chain = [];
