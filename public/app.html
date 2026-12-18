@@ -245,6 +245,18 @@
     color:#04231a; background:linear-gradient(180deg,#7bf3c6,#2ac48c);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
   }
+  /* ---------- 미리듣기 청취 환경(Preview Environment) ---------- */
+  .env-box{ margin-top:9px; border:1px solid var(--line); border-radius:12px; padding:9px; background:var(--panel-2); }
+  .env-head{ display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px; }
+  .env-title{ font-size:.7rem; font-weight:800; color:var(--muted); letter-spacing:.02em; }
+  .env-badge{ font-size:.6rem; font-weight:800; letter-spacing:.05em; padding:2px 7px; border-radius:999px; color:var(--cyan); border:1px solid rgba(95,216,232,.4); background:rgba(95,216,232,.08); white-space:nowrap; }
+  .env-bar{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+  .env-chip{ min-height:44px; display:flex; align-items:center; justify-content:center; text-align:center; padding:6px 4px; border-radius:9px; border:1px solid var(--line-2); background:var(--panel-3); color:var(--muted); font-size:.68rem; font-weight:700; line-height:1.25; cursor:pointer; word-break:keep-all; }
+  .env-chip.on{ color:#04231a; background:linear-gradient(180deg,#7bf3c6,#2ac48c); border-color:#1e8f68; box-shadow:inset 0 1px 0 rgba(255,255,255,.5); }
+  .env-chip:focus-visible{ outline:2px solid var(--gold-2); outline-offset:2px; }
+  .env-status{ margin:6px 0 0; font-size:.68rem; font-weight:700; color:var(--cyan); line-height:1.4; }
+  .env-note{ margin:3px 0 0; font-size:.62rem; color:var(--dim); line-height:1.35; }
+  @media (max-width:480px){ .env-bar{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .seek{
     display:flex; align-items:center; gap:8px; margin-top:10px;
     font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--muted);
@@ -1423,6 +1435,19 @@
         <button id="abA" type="button" data-i18n="tp.abA">A · 원음</button>
         <button id="abB" class="on-b" type="button" data-i18n="tp.abB">B · 마스터</button>
       </div>
+    <div class="env-box" id="envBoxMix">
+      <div class="env-head">
+        <span class="env-title" data-i18n="env.title">청취 환경 미리듣기</span>
+        <span class="env-badge" data-i18n="env.badge">미리듣기 전용</span>
+      </div>
+      <div class="env-bar" id="envBarMix" role="group" aria-label="청취 환경 선택" data-i18n-aria="env.aria">
+        <button type="button" class="env-chip on" data-env="studio" aria-pressed="true" data-i18n="env.studio">🎧 스튜디오</button>
+        <button type="button" class="env-chip" data-env="phone" aria-pressed="false" data-i18n="env.phone">📱 폰 스피커</button>
+        <button type="button" class="env-chip" data-env="car" aria-pressed="false" data-i18n="env.car">🚗 차량 오디오</button>
+        <button type="button" class="env-chip" data-env="stream" aria-pressed="false" data-i18n="env.stream">📺 유튜브·스포티파이 -14 LUFS</button>
+      </div>
+      <p class="env-status" data-env-status>스튜디오 · 필터 없이 현재 마스터를 그대로 재생합니다</p>
+    </div>
       <div class="switchrow">
         <div>
           <div class="lb" data-i18n="tp.lm">자동 음량 매칭</div>
@@ -1781,6 +1806,20 @@
     <div class="ab-switch" role="group" aria-label="A/B">
       <button id="svAbA" type="button" data-i18n="tp.abA">A · 원음</button>
       <button id="svAbB" class="on-b" type="button" data-i18n="tp.abB">B · 마스터</button>
+    </div>
+    <div class="env-box" id="envBoxSave">
+      <div class="env-head">
+        <span class="env-title" data-i18n="env.title">청취 환경 미리듣기</span>
+        <span class="env-badge" data-i18n="env.badge">미리듣기 전용</span>
+      </div>
+      <div class="env-bar" id="envBar" role="group" aria-label="청취 환경 선택" data-i18n-aria="env.aria">
+        <button type="button" class="env-chip on" data-env="studio" aria-pressed="true" data-i18n="env.studio">🎧 스튜디오</button>
+        <button type="button" class="env-chip" data-env="phone" aria-pressed="false" data-i18n="env.phone">📱 폰 스피커</button>
+        <button type="button" class="env-chip" data-env="car" aria-pressed="false" data-i18n="env.car">🚗 차량 오디오</button>
+        <button type="button" class="env-chip" data-env="stream" aria-pressed="false" data-i18n="env.stream">📺 유튜브·스포티파이 -14 LUFS</button>
+      </div>
+      <p class="env-status" data-env-status>스튜디오 · 필터 없이 현재 마스터를 그대로 재생합니다</p>
+      <p class="env-note" data-i18n="env.note">미리듣기 전용 · 저장되는 WAV 파일에는 적용되지 않습니다</p>
     </div>
     <div class="switchrow">
       <div>
@@ -2389,6 +2428,20 @@ var I18N = {
     "tp.lm.on": "원음도 같은 음량으로 들려줌",
     "tp.lm.off": "끄면 마스터가 더 크게만 들립니다",
     "tp.lm.calc": "A 재생 시 원음 {g}dB 보정",
+    "env.title": "청취 환경 미리듣기",
+    "env.badge": "미리듣기 전용",
+    "env.aria": "청취 환경 선택",
+    "env.studio": "🎧 스튜디오",
+    "env.phone": "📱 폰 스피커",
+    "env.car": "🚗 차량 오디오",
+    "env.stream": "📺 유튜브·스포티파이 -14 LUFS",
+    "env.note": "미리듣기 전용 · 저장되는 WAV 파일에는 적용되지 않습니다",
+    "env.status.studio": "스튜디오 · 필터 없이 현재 마스터를 그대로 재생합니다",
+    "env.status.phone": "폰 스피커 · 모노 합산 + 280Hz 고역통과 + 4.5kHz 저역통과 + 1.8kHz +2dB",
+    "env.status.car": "차량 오디오 · 65Hz +3dB · 250Hz -1.8dB · 8kHz +1.5dB",
+    "env.status.stream": "유튜브·스포티파이 · -14 LUFS 기준 재생 음량 {g} (필터 없음)",
+    "env.status.streamNone": "유튜브·스포티파이 · 이미 -14 LUFS 이하라 음량 보정 없이 재생합니다",
+    "toast.env": "청취 환경: {env}",
     "tp.hint": "A↔B는 <b>재생을 끊지 않고</b> 10ms 크로스페이드로 전환됩니다. 렌더를 마치면 B는 저장될 WAV와 같은 최종본을 재생하고, 음량 매칭은 실측 음량으로 큰 쪽을 줄여 맞춥니다.",
     "rn.title": "렌더 · 저장",
     "rn.lufs": "실측 음압",
@@ -3157,6 +3210,20 @@ var I18N = {
     "tp.lm.on": "The original is played at the same loudness",
     "tp.lm.off": "Off: the master just sounds louder",
     "tp.lm.calc": "Original is trimmed {g}dB in A",
+    "env.title": "Preview listening environment",
+    "env.badge": "PREVIEW ONLY",
+    "env.aria": "Choose listening environment",
+    "env.studio": "🎧 Studio",
+    "env.phone": "📱 Phone speaker",
+    "env.car": "🚗 Car audio",
+    "env.stream": "📺 YouTube·Spotify -14 LUFS",
+    "env.note": "Preview only · not applied to the saved WAV file",
+    "env.status.studio": "Studio · plays the current master as is, with no filter",
+    "env.status.phone": "Phone speaker · mono sum + 280Hz high-pass + 4.5kHz low-pass + 1.8kHz +2dB",
+    "env.status.car": "Car audio · 65Hz +3dB · 250Hz -1.8dB · 8kHz +1.5dB",
+    "env.status.stream": "YouTube·Spotify · playback level {g} against -14 LUFS (no filter)",
+    "env.status.streamNone": "YouTube·Spotify · already at or below -14 LUFS, playing with no level change",
+    "toast.env": "Listening environment: {env}",
     "tp.hint": "A↔B crossfades in 10 ms without stopping playback. After rendering, B plays the exact final buffer that gets saved, and loudness matching trims the louder side using the measured loudness.",
     "rn.title": "Render · Export",
     "rn.lufs": "Measured loudness",
@@ -3925,6 +3992,20 @@ var I18N = {
     "tp.lm.on": "原音も同じ音量で再生します",
     "tp.lm.off": "オフにするとマスターが大きく聞こえるだけになります",
     "tp.lm.calc": "A 再生時、原音を {g}dB 補正",
+    "env.title": "試聴環境プレビュー",
+    "env.badge": "試聴専用",
+    "env.aria": "試聴環境を選択",
+    "env.studio": "🎧 スタジオ",
+    "env.phone": "📱 スマホスピーカー",
+    "env.car": "🚗 車載オーディオ",
+    "env.stream": "📺 YouTube・Spotify -14 LUFS",
+    "env.note": "試聴専用 · 保存されるWAVファイルには適用されません",
+    "env.status.studio": "スタジオ · フィルターなしで現在のマスターをそのまま再生します",
+    "env.status.phone": "スマホスピーカー · モノラル合成 + 280Hzハイパス + 4.5kHzローパス + 1.8kHz +2dB",
+    "env.status.car": "車載オーディオ · 65Hz +3dB · 250Hz -1.8dB · 8kHz +1.5dB",
+    "env.status.stream": "YouTube・Spotify · -14 LUFS基準の再生音量 {g}（フィルターなし）",
+    "env.status.streamNone": "YouTube・Spotify · すでに-14 LUFS以下のため音量補正なしで再生します",
+    "toast.env": "試聴環境: {env}",
     "tp.hint": "A↔B は<b>再生を止めず</b>10ms のクロスフェードで切り替わります。レンダー後は B が保存される WAV と同じ最終バッファを再生し、音量マッチは実測音量で大きい側を下げて揃えます。",
     "rn.title": "レンダー · 保存",
     "rn.lufs": "実測ラウドネス",
@@ -4693,6 +4774,20 @@ var I18N = {
     "tp.lm.on": "原音也以相同响度播放",
     "tp.lm.off": "关闭后母带只会显得更响",
     "tp.lm.calc": "A 播放时原音补偿 {g}dB",
+    "env.title": "试听环境预览",
+    "env.badge": "仅供试听",
+    "env.aria": "选择试听环境",
+    "env.studio": "🎧 录音室",
+    "env.phone": "📱 手机扬声器",
+    "env.car": "🚗 车载音响",
+    "env.stream": "📺 YouTube·Spotify -14 LUFS",
+    "env.note": "仅供试听 · 不会应用到保存的 WAV 文件",
+    "env.status.studio": "录音室 · 不经过滤镜，直接播放当前母带",
+    "env.status.phone": "手机扬声器 · 单声道合并 + 280Hz 高通 + 4.5kHz 低通 + 1.8kHz +2dB",
+    "env.status.car": "车载音响 · 65Hz +3dB · 250Hz -1.8dB · 8kHz +1.5dB",
+    "env.status.stream": "YouTube·Spotify · 按 -14 LUFS 标准播放音量 {g}（无滤镜）",
+    "env.status.streamNone": "YouTube·Spotify · 已低于 -14 LUFS，不做音量调整直接播放",
+    "toast.env": "试听环境：{env}",
     "tp.hint": "A↔B 在不中断播放的情况下以 10ms 交叉淡入切换。渲染完成后，B 播放的就是将保存的最终 WAV，音量匹配会用实测响度压低较大的一方。",
     "rn.title": "渲染 · 导出",
     "rn.lufs": "实测响度",
@@ -5461,6 +5556,20 @@ var I18N = {
     "tp.lm.on": "El original suena a la misma sonoridad",
     "tp.lm.off": "Apagado: el máster solo suena más fuerte",
     "tp.lm.calc": "En A el original se ajusta {g}dB",
+    "env.title": "Vista previa del entorno de escucha",
+    "env.badge": "SOLO VISTA PREVIA",
+    "env.aria": "Elegir entorno de escucha",
+    "env.studio": "🎧 Estudio",
+    "env.phone": "📱 Altavoz del móvil",
+    "env.car": "🚗 Audio del coche",
+    "env.stream": "📺 YouTube·Spotify -14 LUFS",
+    "env.note": "Solo vista previa · no se aplica al archivo WAV guardado",
+    "env.status.studio": "Estudio · reproduce el máster actual tal cual, sin filtros",
+    "env.status.phone": "Altavoz del móvil · suma mono + paso alto 280Hz + paso bajo 4.5kHz + 1.8kHz +2dB",
+    "env.status.car": "Audio del coche · 65Hz +3dB · 250Hz -1.8dB · 8kHz +1.5dB",
+    "env.status.stream": "YouTube·Spotify · volumen de reproducción {g} respecto a -14 LUFS (sin filtros)",
+    "env.status.streamNone": "YouTube·Spotify · ya está en -14 LUFS o menos, se reproduce sin ajustar el volumen",
+    "toast.env": "Entorno de escucha: {env}",
     "tp.hint": "A↔B cambia con un fundido de 10 ms sin cortar la reproducción. Tras renderizar, B reproduce exactamente el búfer final que se guarda, y el emparejamiento de sonoridad atenúa el lado más fuerte usando la sonoridad medida.",
     "rn.title": "Render · Exportar",
     "rn.lufs": "Sonoridad medida",
@@ -6104,6 +6213,7 @@ function refreshLangUI(){
   updateStepper();
   if (typeof updateModeUI === 'function') updateModeUI();
   setAB(S.ab);
+  syncEnvUI();
   updatePlanUI();
   drawEqCurve();
   drawMatch();
@@ -7114,6 +7224,7 @@ var S = {
   loudMatch: lsBool('lm', true),
   deess: lsBool('deess', false),
   ab: 'mast',
+  listenEnv: (function(){ var e0 = lsGet('listenEnv', 'studio'); return (e0 === 'phone' || e0 === 'car' || e0 === 'stream') ? e0 : 'studio'; })(),
   matchAmt: lsNum('matchAmt', 55),
   bit: lsNum('bit', 16),
   bpm: lsNum('bpm', 0),
@@ -8023,6 +8134,94 @@ function stemFilterActive(){
   return false;
 }
 
+/* =========================================================
+   8.5 미리듣기 청취 환경(Preview Environment) — 실시간 재생 전용
+   studio : 필터·음량 보정 없이 현재 마스터 그대로
+   phone  : 모노 합산(L+R x0.5) + 280Hz High-pass(12dB/oct)
+            + 1.8kHz Peaking +2dB + 4.5kHz Low-pass(12dB/oct)
+   car    : 65Hz Low-shelf +3dB + 250Hz Peaking -1.8dB(Q=1.2) + 8kHz High-shelf +1.5dB
+   stream : 필터 없이 -14 LUFS 기준으로 재생 음량만 정규화(감쇠만, -14 이하면 0dB)
+   ※ offline === true(실제 WAV 렌더·저장)에서는 절대 부르지 않는다 — 저장 파일에 0%도 영향을 주지 않음
+   ========================================================= */
+var LISTEN_ENVS = ['studio', 'phone', 'car', 'stream'];
+function currentListenEnv(){
+  var e = (typeof S !== 'undefined' && S) ? S.listenEnv : 'studio';
+  return (e === 'phone' || e === 'car' || e === 'stream') ? e : 'studio';
+}
+/* stream 환경: 현재 마스터/타깃 음압(refLufs)이 -14 LUFS보다 크면 그만큼 감쇠, -14 이하면 0dB */
+function listenEnvStreamGainDb(refLufs){
+  if (!isFinite(refLufs) || refLufs <= -14) return 0;
+  return Math.max(-24, -14 - refLufs);
+}
+/* input → (청취 환경 노드들) → dest. 적용한 노드 배열을 돌려준다(studio는 빈 배열) */
+function buildListenEnv(ac, input, dest, env, refLufs){
+  if (env === 'phone'){
+    var split = ac.createChannelSplitter(2);
+    var gL = ac.createGain(); gL.gain.value = 0.5;
+    var gR = ac.createGain(); gR.gain.value = 0.5;
+    var mono = ac.createGain();
+    var hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 280; hp.Q.value = LR4_Q_DB; /* 2차 Butterworth = 12dB/oct */
+    var pk = ac.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 1800; pk.Q.value = 1.0; pk.gain.value = 2;
+    var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4500; lp.Q.value = LR4_Q_DB;
+    input.connect(split);
+    split.connect(gL, 0); split.connect(gR, 1);
+    gL.connect(mono); gR.connect(mono);
+    mono.connect(hp); hp.connect(pk); pk.connect(lp); lp.connect(dest);
+    return [split, gL, gR, mono, hp, pk, lp];
+  }
+  if (env === 'car'){
+    var ls = ac.createBiquadFilter(); ls.type = 'lowshelf'; ls.frequency.value = 65; ls.gain.value = 3;
+    var cpk = ac.createBiquadFilter(); cpk.type = 'peaking'; cpk.frequency.value = 250; cpk.Q.value = 1.2; cpk.gain.value = -1.8;
+    var hs = ac.createBiquadFilter(); hs.type = 'highshelf'; hs.frequency.value = 8000; hs.gain.value = 1.5;
+    input.connect(ls); ls.connect(cpk); cpk.connect(hs); hs.connect(dest);
+    return [ls, cpk, hs];
+  }
+  if (env === 'stream'){
+    var sg = ac.createGain();
+    sg.gain.value = dbToGain(listenEnvStreamGainDb(refLufs));
+    input.connect(sg); sg.connect(dest);
+    return [sg];
+  }
+  input.connect(dest);
+  return [];
+}
+/* stream 안내 문구에 쓸 기준 음압: 완성본이 있으면 실측 LUFS, 아니면 목표 음압 */
+function envRefLufs(){
+  if (renderState === 'done' && lastRender && lastRender.buf && isFinite(lastRender.lufs)) return lastRender.lufs;
+  return S.target;
+}
+function envStatusText(){
+  var env = currentListenEnv();
+  if (env === 'stream'){
+    var g = listenEnvStreamGainDb(envRefLufs());
+    if (g >= -0.05) return t('env.status.streamNone');
+    return t('env.status.stream', { g: fmtDb(g, 1) });
+  }
+  return t('env.status.' + env);
+}
+/* 미리듣기 패널(3단계)·트랜스포트(1단계)의 칩·안내를 현재 환경으로 동기화 */
+function syncEnvUI(){
+  var env = currentListenEnv();
+  var btns = document.querySelectorAll('[data-env]');
+  for (var i = 0; i < btns.length; i++){
+    var on = btns[i].getAttribute('data-env') === env;
+    if (btns[i].classList) btns[i].classList.toggle('on', on);
+    btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  var txt = envStatusText();
+  var st = document.querySelectorAll('[data-env-status]');
+  for (i = 0; i < st.length; i++) st[i].textContent = txt;
+}
+/* 청취 환경 선택 — 재생 중이면 같은 위치에서 그래프를 다시 이어 즉시 전환 */
+function setListenEnv(env, silent){
+  if (env !== 'phone' && env !== 'car' && env !== 'stream') env = 'studio';
+  S.listenEnv = env;
+  lsSet('listenEnv', env);
+  syncEnvUI();
+  reliveIfPlaying();
+  if (!silent) toast(t('toast.env', { env: t('env.' + env) }));
+}
+
 function buildGraph(ac, dest, offset, offline){
   if (!audio.work) return null;
   var obuf0 = audio.orig || audio.work;
@@ -8034,7 +8233,15 @@ function buildGraph(ac, dest, offset, offline){
     var fo = ac.createGain(); fo.gain.value = 0;
     var fm = ac.createGain(); fm.gain.value = 0;
     var fx = ac.createGain();
-    fo.connect(fx); fm.connect(fx); fx.connect(dest);
+    fo.connect(fx); fm.connect(fx);
+    /* 실시간 미리듣기(offline !== true)일 때만 완성본(fx) → 청취 환경 → 출력(dest) */
+    if (offline === true){
+      fx.connect(dest);
+      fn.envNodes = []; fn.envName = null;
+    } else {
+      fn.envName = currentListenEnv();
+      fn.envNodes = buildListenEnv(ac, fx, dest, fn.envName, fn.finalLufs);
+    }
     fn.origBus = fo; fn.mastBus = fm; fn.out = fx;
     var doo = obuf0.duration || 0, dmm = lastRender.buf.duration || 0;
     if (doo > 0){
@@ -8057,7 +8264,14 @@ function buildGraph(ac, dest, offset, offline){
   var mastBus = ac.createGain(); mastBus.gain.value = offline ? 1 : 0;
   var out = ac.createGain();
   origBus.connect(out); mastBus.connect(out);
-  out.connect(dest);
+  /* offline === true(실제 WAV 렌더·저장)에서는 청취 환경 노드를 절대 붙이지 않는다 */
+  if (offline === true){
+    out.connect(dest);
+    n.envNodes = []; n.envName = null;
+  } else {
+    n.envName = currentListenEnv();
+    n.envNodes = buildListenEnv(ac, out, dest, n.envName, S.target);
+  }
   n.origBus = origBus; n.mastBus = mastBus; n.out = out;
 
   function mkSrc(b){ var s = ac.createBufferSource(); s.buffer = b; return s; }
@@ -8263,6 +8477,11 @@ function stopGraph(){
     for (var i = 0; i < player.nodes.srcs.length; i++){
       try { player.nodes.srcs[i].stop(); } catch(e){}
       try { player.nodes.srcs[i].disconnect(); } catch(e){}
+    }
+  }
+  if (player.nodes && player.nodes.envNodes){
+    for (var ei = 0; ei < player.nodes.envNodes.length; ei++){
+      try { player.nodes.envNodes[ei].disconnect(); } catch(e){}
     }
   }
   if (player.nodes && player.nodes.out){
@@ -9760,6 +9979,7 @@ function updateRenderLabels(){
   var ca = el('cmpAfter');
   if (ca) ca.textContent = (renderState === 'done' && lastRender) ? lastRender.lufs.toFixed(1) + ' LUFS' : '-- LUFS';
   updateStepper();
+  if (typeof syncEnvUI === 'function') syncEnvUI();
 }
 function ensureSessionBufsIfNeeded(){
   for (var i = 0; i < SESSIONS.length; i++){
@@ -10304,6 +10524,8 @@ function bindEvents(){
   document.addEventListener('click', function(e){
     var tgt = e.target;
     if (!tgt || !tgt.closest) return;
+    var envBtn = tgt.closest('[data-env]');
+    if (envBtn){ setListenEnv(envBtn.getAttribute('data-env')); return; }
     var el1 = tgt.closest('[data-plan-pick]');
     if (el1){ choosePlan(el1.getAttribute('data-plan-pick')); return; }
     var el3 = tgt.closest('[data-legal]');
@@ -10527,6 +10749,7 @@ function init(){
   updateStepper();
   updateLmNote();
   setAB('mast');
+  syncEnvUI();
   drawScope();
   updatePlanUI();
   loadSurvey();
