@@ -2515,6 +2515,7 @@ var I18N = {
     "plan.starter": "Starter",
     "plan.pro": "Pro",
     "plan.unlimited": "무제한",
+    "plan.betaTag": "무료 베타",
     "plan.switched": "{plan} 플랜으로 전환했습니다 (체험 모드)",
     "plan.chipTitle": "{plan} · 이번 달 {use}",
     "plan.lockedToast": "{plan} 플랜에서 쓸 수 있는 기능입니다",
@@ -3267,6 +3268,7 @@ var I18N = {
     "plan.starter": "Starter",
     "plan.pro": "Pro",
     "plan.unlimited": "Unlimited",
+    "plan.betaTag": "free beta",
     "plan.switched": "Switched to {plan} (trial mode)",
     "plan.chipTitle": "{plan} · this month {use}",
     "plan.lockedToast": "This feature needs the {plan} plan",
@@ -4019,6 +4021,7 @@ var I18N = {
     "plan.starter": "Starter",
     "plan.pro": "Pro",
     "plan.unlimited": "無制限",
+    "plan.betaTag": "無料ベータ",
     "plan.switched": "{plan} プランに切り替えました（体験モード）",
     "plan.chipTitle": "{plan} · 今月 {use}",
     "plan.lockedToast": "{plan} プランで使える機能です",
@@ -4771,6 +4774,7 @@ var I18N = {
     "plan.starter": "Starter",
     "plan.pro": "Pro",
     "plan.unlimited": "无限",
+    "plan.betaTag": "免费测试",
     "plan.switched": "已切换到 {plan} 套餐（体验模式）",
     "plan.chipTitle": "{plan} · 本月 {use}",
     "plan.lockedToast": "此功能需要 {plan} 套餐",
@@ -5523,6 +5527,7 @@ var I18N = {
     "plan.starter": "Starter",
     "plan.pro": "Pro",
     "plan.unlimited": "Ilimitado",
+    "plan.betaTag": "beta gratis",
     "plan.switched": "Cambiado a {plan} (modo prueba)",
     "plan.chipTitle": "{plan} · este mes {use}",
     "plan.lockedToast": "Esta función requiere el plan {plan}",
@@ -6012,7 +6017,7 @@ function rendersLeft(){
 function usageText(){
   var p = planDef(), u = usageGet();
   if (p.monthly < 0) return u.count + ' / ' + t('plan.unlimited');
-  return u.count + ' / ' + p.monthly + (betaActive() ? ' (무료 베타)' : '');
+  return u.count + ' / ' + p.monthly + (betaActive() ? ' (' + t('plan.betaTag') + ')' : '');
 }
 function consumeRender(){
   var u = usageGet();
