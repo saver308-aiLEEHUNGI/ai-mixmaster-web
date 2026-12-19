@@ -2,7 +2,7 @@
   "name": "ai-mixmaster-web",
   "version": "0.1.0",
   "private": true,
-  "description": "AI MIXMASTER — 독립 믹싱·마스터링 웹앱 (Supabase Auth · Cloudflare R2 · Modal GPU)",
+  "description": "AI MIX MASTERING — 독립 믹싱·마스터링 웹앱 (Supabase Auth · Cloudflare R2 · Modal GPU)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -99,7 +99,7 @@ export default function ResetPasswordPage() {
   return (
     <main className="wrap" style={{ maxWidth: 480 }}>
       <div className="card">
-        <h1>AI MIXMASTER</h1>
+        <h1>AI MIX MASTERING</h1>
         <p className="sub">비밀번호 재설정 · Password reset</p>
 
         {phase === "loading" && <p>확인 중…</p>}
@@ -114,7 +114,7 @@ export default function ResetPasswordPage() {
                   : "재설정 링크가 만료되었거나 올바르지 않습니다. 비밀번호 찾기를 다시 요청해 주세요."}
             </p>
             <p style={{ marginTop: 14 }}>
-              <a href="/">← AI MIXMASTER 홈으로 돌아가기</a>
+              <a href="/">← AI MIX MASTERING 홈으로 돌아가기</a>
             </p>
           </div>
         )}
@@ -162,13 +162,13 @@ export default function ResetPasswordPage() {
               비밀번호를 변경했습니다. 이제 새 비밀번호로 로그인할 수 있습니다.
             </p>
             <p style={{ marginTop: 14 }}>
-              <a href="/">→ AI MIXMASTER 로그인하러 가기</a>
+              <a href="/">→ AI MIX MASTERING 로그인하러 가기</a>
             </p>
           </div>
         )}
       </div>
       <p className="sub" style={{ textAlign: "center" }}>
-        AI MIXMASTER · 이지코리아 주식회사
+        AI MIX MASTERING · 이지코리아 주식회사
       </p>
     </main>
   );

@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * 공용 CS · 정책의견 · 방향제시 접수/답변 API (AI MIXMASTER)
+ * 공용 CS · 정책의견 · 방향제시 접수/답변 API (AI MIX MASTERING)
  * 테이블: public.cs_tickets (K-AI MUSIC 과 공용, app_name = 'ai-mixmaster')
  *
  *  GET   /api/cs   — 회원: 본인 티켓 목록 / 관리자: 전체 목록 + 필터(status·category·app_name)
@@ -129,7 +129,7 @@ export async function POST(req: Request) {
   // 이 앱의 API 는 app_name 을 ai-mixmaster 로 고정한다 (다른 앱 이름을 보내도 무시).
   const requestedApp = body.app_name == null ? APP_NAME : String(body.app_name).trim();
   if (requestedApp !== APP_NAME) {
-    return err("cs_app_mismatch", "이 문의는 AI MIXMASTER 앱에서 접수할 수 없습니다.", 400);
+    return err("cs_app_mismatch", "이 문의는 AI MIX MASTERING 앱에서 접수할 수 없습니다.", 400);
   }
   if (!(CATEGORIES as readonly string[]).includes(category)) {
     return err("cs_category", "문의 유형을 골라 주세요.", 400);

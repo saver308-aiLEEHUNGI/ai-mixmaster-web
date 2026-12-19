@@ -1,6 +1,6 @@
-# AI MIXMASTER — 단독 공개 웹앱
+# AI MIX MASTERING — 단독 공개 웹앱
 
-K-AI MUSIC 에서 완전히 분리된 **AI MIXMASTER 단독 웹앱**입니다.
+K-AI MUSIC 에서 완전히 분리된 **AI MIX MASTERING 단독 웹앱**입니다.
 Next.js 15 (App Router) + Supabase Auth + Cloudflare R2 + Modal GPU(`kaim-audio-engine`) 로 동작합니다.
 
 - 화면·문구·요금제·설문 로직: 최신 피클 미니앱 `mini-apps/mastering-pro` 기준 (5개국어 ko/en/ja/zh/es, 스탠다드/전문가 2모드, 1~4단계)
@@ -11,7 +11,7 @@ Next.js 15 (App Router) + Supabase Auth + Cloudflare R2 + Modal GPU(`kaim-audio-
 
 | 경로 | 설명 |
 |---|---|
-| `/` | AI MIXMASTER 본체 (`public/app.html`, `next.config.ts` rewrite) |
+| `/` | AI MIX MASTERING 본체 (`public/app.html`, `next.config.ts` rewrite) |
 | `/reset-password` | Supabase 비밀번호 재설정 메일 링크 → 새 비밀번호 설정 |
 | `/admin`, `/survey-stats` | 관리자(`saver308@gmail.com`) 전용 유료 전환 설문 집계 (회원 화면에는 노출되지 않음) |
 

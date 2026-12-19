@@ -168,13 +168,13 @@ export default function AdminSurveyDashboard() {
     <main className="wrap">
       <div className="row" style={{ marginBottom: 12 }}>
         <div>
-          <h1>📊 AI MIXMASTER 설문 집계</h1>
+          <h1>📊 AI MIX MASTERING 설문 집계</h1>
           <p className="sub" style={{ margin: 0 }}>
             관리자 전용 · saver308@gmail.com · 회원 화면에는 노출되지 않습니다
           </p>
         </div>
         <span className="spacer" />
-        <a href="/">← AI MIXMASTER</a>
+        <a href="/">← AI MIX MASTERING</a>
       </div>
 
       {authed === null && <div className="card">확인 중…</div>}

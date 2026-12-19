@@ -139,6 +139,6 @@ async function handle(req: Request) {
     },
     notes,
     download_url: downloadUrl,
-    filename: `${name}_AI-MIXMASTER_${job.bit_depth}bit.wav`,
+    filename: `${name}_AI-MIX-MASTERING_${job.bit_depth}bit.wav`,
   });
 }

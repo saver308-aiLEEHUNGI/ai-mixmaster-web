@@ -5,7 +5,7 @@ export function json<T>(data: T, init?: ResponseInit): NextResponse {
 }
 
 /**
- * AI MIXMASTER API 오류 형식 — 프런트(tt('gpu.err.'+code))가 자기 언어 문구를 고른다.
+ * AI MIX MASTERING API 오류 형식 — 프런트(tt('gpu.err.'+code))가 자기 언어 문구를 고른다.
  * { ok:false, error, code, params?, ...extra }
  */
 export function err(

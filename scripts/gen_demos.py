@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AI MIXMASTER 랜딩 Before/After 샘플 데모 3곡 생성 스크립트 (합성 · 저작권 자유).
+"""AI MIX MASTERING 랜딩 Before/After 샘플 데모 3곡 생성 스크립트 (합성 · 저작권 자유).
 - before: 원음(작은 음량·먹먹한 톤·들쭉날쭉한 다이내믹)
 - after : -14.0 LUFS / -1.0 dBTP 스트리밍 마스터링 (30Hz 하이패스 · 300Hz 정리 · 3.2k/10.5k 보강 · 컴프 · 리미터)
 결과: public/demos/{kpop,ballad,pophiphop}_{before,after}.mp3 (+ raw WAV는 임시 폴더)

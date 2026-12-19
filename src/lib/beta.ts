@@ -1,4 +1,4 @@
-/** AI MIXMASTER 무료 오픈 베타 · 요금제 상수 (미니앱 app.py 와 동일 값) */
+/** AI MIX MASTERING 무료 오픈 베타 · 요금제 상수 (미니앱 app.py 와 동일 값) */
 
 export const BETA = {
   name: "무료 오픈 베타",

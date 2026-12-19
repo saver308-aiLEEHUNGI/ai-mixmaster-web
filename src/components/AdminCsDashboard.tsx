@@ -33,7 +33,7 @@ const CATEGORY_LABEL: Record<string, string> = {
 };
 const CATEGORY_ICON: Record<string, string> = { qa: "❓", policy: "💡", bug: "🛠️" };
 const STATUS_LABEL: Record<string, string> = { open: "미답변", answered: "답변완료", closed: "종료" };
-const APP_LABEL: Record<string, string> = { "ai-mixmaster": "AI MIXMASTER", "k-aimusic": "K-AI MUSIC" };
+const APP_LABEL: Record<string, string> = { "ai-mixmaster": "AI MIX MASTERING", "k-aimusic": "K-AI MUSIC" };
 
 function fmt(iso: string | null): string {
   if (!iso) return "-";
@@ -152,7 +152,7 @@ export default function AdminCsDashboard({ token }: { token: string }) {
           <div>
             <h2 style={{ margin: 0 }}>💬 CS · 정책의견 관리</h2>
             <p className="sub" style={{ margin: "4px 0 0" }}>
-              AI MIXMASTER · K-AI MUSIC 공용 접수함 · 답변을 저장하면 상태가 &lsquo;답변완료&rsquo;로 바뀝니다
+              AI MIX MASTERING · K-AI MUSIC 공용 접수함 · 답변을 저장하면 상태가 &lsquo;답변완료&rsquo;로 바뀝니다
             </p>
           </div>
           <span className="spacer" />
@@ -218,7 +218,7 @@ export default function AdminCsDashboard({ token }: { token: string }) {
           </span>
           {[
             ["all", "공용 전체"],
-            ["ai-mixmaster", "AI MIXMASTER"],
+            ["ai-mixmaster", "AI MIX MASTERING"],
             ["k-aimusic", "K-AI MUSIC"],
           ].map(([code, label]) => (
             <button key={code} type="button" style={chipStyle(app === code)} onClick={() => setApp(code)}>
