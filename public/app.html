@@ -1369,6 +1369,39 @@
   .mx-next{ width:100%; justify-content:center; min-height:46px; margin-top:8px; }
   .mx-next[hidden]{ display:none !important; }
   .mx-box .p-note{ margin-top:7px; line-height:1.55; }
+
+  /* ---------- SMART BYPASS ---------- */
+  .sb-badge{ font-size:.62rem; font-weight:800; letter-spacing:.02em; color:#04231a; background:var(--emerald); border-radius:999px; padding:2px 8px; white-space:nowrap; }
+  .sb-badge[hidden]{ display:none !important; }
+  .sb-sum{ display:flex; flex-wrap:wrap; gap:5px; margin-top:9px; }
+  .sb-sum span{ font-size:.66rem; border:1px solid var(--line); background:var(--panel-2); border-radius:8px; padding:4px 7px; color:var(--muted); }
+  .sb-sum span b{ color:var(--txt); font-family:'JetBrains Mono',ui-monospace,monospace; margin-left:4px; }
+  .sb-sum .sb-empty{ border:0; background:transparent; padding:0; line-height:1.55; }
+  .sb-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:10px; }
+  @media (max-width:430px){ .sb-grid{ grid-template-columns:1fr; } }
+  .sb-btn{ position:relative; display:flex; flex-direction:column; gap:3px; text-align:left; min-height:56px; cursor:pointer; border:1px solid var(--line); border-radius:12px; padding:9px 10px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(0,0,0,.16)), var(--panel-2); color:var(--txt); }
+  .sb-btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .sb-btn .sb-name{ font-size:.78rem; font-weight:800; line-height:1.25; padding-right:44px; }
+  .sb-btn .sb-sub{ font-size:.6rem; color:var(--muted); line-height:1.35; }
+  .sb-btn.rec{ border-color:rgba(62,224,164,.7); box-shadow:0 0 0 1px rgba(62,224,164,.25) inset; }
+  .sb-btn.on{ border-color:rgba(226,183,106,.85); background:linear-gradient(180deg, rgba(226,183,106,.2), rgba(226,183,106,.04)), var(--panel-2); box-shadow:0 0 0 1px rgba(226,183,106,.3) inset; }
+  .sb-btn .sb-rec-flag{ display:none; position:absolute; top:7px; right:7px; font-size:.54rem; font-weight:800; color:#04231a; background:var(--emerald); border-radius:999px; padding:1px 6px; }
+  .sb-btn.rec .sb-rec-flag{ display:inline-block; }
+  .sb-reason{ margin-top:9px; font-size:.75rem; line-height:1.62; color:var(--txt); border-left:3px solid var(--emerald); background:rgba(62,224,164,.06); border-radius:0 10px 10px 0; padding:8px 10px; }
+  .sb-reason[hidden]{ display:none !important; }
+  .sb-abnote{ margin-top:7px; font-size:.66rem; color:var(--muted); line-height:1.55; }
+  /* ---------- 구간별 AI MUSIC DOCTOR ---------- */
+  .doc-box{ margin-top:10px; border-top:1px solid var(--line); padding-top:10px; }
+  .doc-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:.78rem; font-weight:800; }
+  .doc-head span{ font-size:.6rem; font-weight:600; color:var(--muted); }
+  .doc-ok{ margin-top:7px; font-size:.75rem; color:var(--emerald); font-weight:700; }
+  .doc-row{ display:flex; align-items:center; gap:8px; justify-content:space-between; margin-top:7px; padding:8px 9px; border:1px solid var(--line); border-radius:10px; background:var(--panel-2); }
+  .doc-info{ min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .doc-line{ display:flex; gap:7px; flex-wrap:wrap; align-items:baseline; }
+  .doc-time{ font-family:'JetBrains Mono',ui-monospace,monospace; font-size:.76rem; font-weight:800; color:var(--gold-2); }
+  .doc-type{ font-size:.75rem; font-weight:800; }
+  .doc-desc{ font-size:.64rem; color:var(--muted); line-height:1.45; }
+  .doc-listen{ flex-shrink:0; white-space:nowrap; }
 </style>
 
 <!-- ==================== 1 · 믹싱 ==================== -->
@@ -1417,6 +1450,34 @@
       </div>
       <div class="bar"><i id="decodeBar"></i></div>
       <p class="hintbox" id="decodeHint" data-i18n-html="src.hint">음원을 올리면 <b>실제 파형을 디코딩</b>해 피크·다이내믹·저/중/고역 밸런스와 템포·키를 분석합니다. 웹 오디오 분석·렌더는 기기 안에서만 돌고, 2단계의 <b>GPU 서버 믹싱·마스터링</b>을 쓸 때만 R2·GPU 서버로 전송됩니다.</p>
+    </section>
+
+    <section class="panel" id="sbPanel">
+      <div class="p-head">
+        <div class="p-title" data-i18n="sb.title">SMART BYPASS · 보정 강도 선택</div>
+        <span class="sb-badge" id="sbRecBadge" hidden><span data-i18n="sb.rec">AI 추천</span> · <b id="sbRecName">—</b></span>
+      </div>
+      <p class="hintbox" id="sbSummary" data-i18n="sb.empty">곡을 올리면 AI가 실측 수치로 원본 유지·약한 보정·적극 보정 중 알맞은 강도를 추천합니다.</p>
+      <div class="sb-grid" id="sbBtns" role="group" aria-label="SMART BYPASS" data-i18n-aria="sb.title">
+        <button type="button" class="sb-btn" id="sbKeepBtn" data-sb="keep" aria-pressed="false" disabled>
+          <span class="sb-rec-flag" data-i18n="sb.rec">AI 추천</span>
+          <span class="sb-name" data-i18n="sb.keep">원본 유지</span>
+          <span class="sb-sub" data-i18n="sb.keep.sub">EQ·컴프·새츄 0 · 원음 그대로</span>
+        </button>
+        <button type="button" class="sb-btn" id="sbLightBtn" data-sb="light" aria-pressed="false" disabled>
+          <span class="sb-rec-flag" data-i18n="sb.rec">AI 추천</span>
+          <span class="sb-name" data-i18n="sb.light">필요한 부분만 가볍게 수정</span>
+          <span class="sb-sub" data-i18n="sb.light.sub">EQ 50% · 컴프·새츄 최소</span>
+        </button>
+        <button type="button" class="sb-btn" id="sbActiveBtn" data-sb="active" aria-pressed="false" disabled>
+          <span class="sb-rec-flag" data-i18n="sb.rec">AI 추천</span>
+          <span class="sb-name" data-i18n="sb.active">적극적인 믹싱·마스터링</span>
+          <span class="sb-sub" data-i18n="sb.active.sub">자동 분석 100% 적용</span>
+        </button>
+      </div>
+      <p class="sb-reason" id="sbReason" hidden></p>
+      <p class="sb-abnote" data-i18n="sb.abnote">원본은 항상 A/B 비교 후보에 들어 있어 같은 음량으로 바로 비교할 수 있습니다 (A·원음 버튼).</p>
+      <div class="applied" id="sbPills"></div>
     </section>
 
     <section class="panel mode-card" id="mixModePanel">
@@ -3033,7 +3094,52 @@ var I18N = {
     "cs.a.human": "문의는 saver308@gmail.com으로 접수해 주세요. 자동 응답이 도움이 되지 않으면 메일로 남겨 주세요.",
     "cs.a.fallback": "죄송해요, 자동 응답으로는 정확히 답하기 어려워요. 아래 버튼에서 골라 주시거나 saver308@gmail.com으로 문의해 주세요.",
     "cs.input": "질문을 입력해 보세요",
-    "cs.send": "보내기"
+    "cs.send": "보내기",
+    "sb.title": "SMART BYPASS · 보정 강도 선택",
+    "sb.rec": "AI 추천",
+    "sb.keep": "원본 유지",
+    "sb.light": "필요한 부분만 가볍게 수정",
+    "sb.active": "적극적인 믹싱·마스터링",
+    "sb.keep.sub": "EQ·컴프·새츄 0 · 원음 그대로",
+    "sb.light.sub": "EQ 50% · 컴프·새츄 최소",
+    "sb.active.sub": "자동 분석 100% 적용",
+    "sb.empty": "곡을 올리면 AI가 실측 수치로 원본 유지·약한 보정·적극 보정 중 알맞은 강도를 추천합니다.",
+    "sb.abnote": "원본은 항상 A/B 비교 후보에 들어 있어 같은 음량으로 바로 비교할 수 있습니다 (A·원음 버튼).",
+    "sb.m.low": "저역",
+    "sb.m.mid": "중저역",
+    "sb.m.high": "고역",
+    "sb.reason.keep.clean": "현재 음압({lufs} LUFS, 목표 {target} LUFS)·트루피크 {peak} dBTP·LRA {lra} dB·저역/중저역/고역 균형이 모두 안정적입니다. 추가 압축이나 EQ가 필요 없어 원곡 유지를 가장 권장합니다.",
+    "sb.reason.keep.issue": "현재 음압({lufs} LUFS)과 저역 균형은 충분합니다. 추가 압축은 권하지 않으며, {issue}만 가볍게 다듬은 버전을 비교해 보세요.",
+    "sb.reason.light": "기본 밸런스는 괜찮습니다. 다만 실측에서 {detail} 차이가 보여 EQ 50% 강도로 가볍게 다듬고 컴프·새츄레이션을 최소화한 약한 보정을 권장합니다.",
+    "sb.reason.active": "원곡에서 {detail}가 확인됐습니다. 목표 음압과 밸런스에 맞추도록 EQ·컴프·새츄레이션·리미터를 모두 활용한 적극적인 믹싱·마스터링을 권장합니다.",
+    "sb.d.loud": "음압 {lufs} LUFS(목표 {target} LUFS)",
+    "sb.d.low": "저역 편차 {v} dB",
+    "sb.d.mud": "중저역(먹먹함) 편차 {v} dB",
+    "sb.d.high": "고역 편차 {v} dB",
+    "sb.d.peak": "트루피크 {v} dBTP",
+    "sb.d.crest": "다이내믹(CREST) {v} dB",
+    "sb.d.lra": "LRA {v} dB",
+    "sb.d.seg": "구간 문제 {n}곳 — {list}",
+    "sb.applied.keep": "원본 유지 — 바이패스(보정 0)",
+    "sb.applied.light": "약한 보정 50% 적용",
+    "sb.applied.active": "적극 보정 100% 적용",
+    "toast.sb.keep": "원본 유지 — EQ·컴프·새츄레이션 0(바이패스)으로 설정했습니다. A/B로 원본과 비교해 보세요.",
+    "toast.sb.light": "약한 보정 적용 — EQ 50% 강도·컴프/새츄레이션 최소화",
+    "doc.title": "구간별 AI MUSIC DOCTOR",
+    "doc.sub": "{win}초 윈도우 분할 스캔 · 최대 4곳",
+    "doc.flat": "전 구간이 고르게 안정적입니다 (추가 구간 보정 불필요)",
+    "doc.listen": "▶ 이 구간 듣기",
+    "doc.andMore": "외 {n}건",
+    "doc.boom": "저역 과다·부밍 (20~140Hz)",
+    "doc.boom.d": "이 구간만 저역 에너지가 평소보다 {db}dB 높습니다.",
+    "doc.mud": "먹먹함 (250~500Hz 과밀)",
+    "doc.mud.d": "이 구간만 250~500Hz 중저역이 평소보다 {db}dB 강합니다.",
+    "doc.sibil": "치찰음(고역) 쏨 (5.5k~10kHz)",
+    "doc.sibil.d": "이 구간만 5.5~10kHz 고역이 평소보다 {db}dB 강합니다.",
+    "doc.clip": "피크 클리핑 위험 (트루피크 > -0.3 dBTP)",
+    "doc.clip.d": "이 구간 트루피크가 {peak} dBTP로 한계를 넘습니다.",
+    "doc.over": "과압축 위험 (구간 다이내믹 급감)",
+    "doc.over.d": "이 구간은 주변보다 {lu} LU 크면서 다이내믹(CREST)이 {crest} dB로 낮습니다."
   },
   "en": {
     "tab.mix": "Mix",
@@ -3821,7 +3927,52 @@ var I18N = {
     "cs.a.human": "Please write to saver308@gmail.com if the automated answers do not help.",
     "cs.a.fallback": "Sorry, I can't answer that precisely yet. Pick a button below or email saver308@gmail.com.",
     "cs.input": "Type your question",
-    "cs.send": "Send"
+    "cs.send": "Send",
+    "sb.title": "SMART BYPASS · choose correction strength",
+    "sb.rec": "AI pick",
+    "sb.keep": "Keep original",
+    "sb.light": "Light fix where needed",
+    "sb.active": "Active mix & master",
+    "sb.keep.sub": "EQ/comp/sat 0 · original as is",
+    "sb.light.sub": "EQ 50% · minimal comp/sat",
+    "sb.active.sub": "full auto analysis 100%",
+    "sb.empty": "Load a track and AI picks the right strength between keep original, light fix and active mastering from the measured values.",
+    "sb.abnote": "The original always stays in the A/B candidates, so you can compare it at matched loudness right away (A · original button).",
+    "sb.m.low": "Low",
+    "sb.m.mid": "Low-mid",
+    "sb.m.high": "High",
+    "sb.reason.keep.clean": "Loudness ({lufs} LUFS vs target {target} LUFS), true peak ({peak} dBTP), LRA ({lra} dB) and the low/low-mid/high balance are all stable. No extra compression or EQ is needed, so keeping the original is most recommended.",
+    "sb.reason.keep.issue": "Loudness ({lufs} LUFS) and low-end balance are already sufficient. Extra compression is not advised; compare a version that only gently fixes {issue}.",
+    "sb.reason.light": "The basic balance is fine, but the measurements show {detail}. A light fix — EQ at 50% strength with minimal compression and saturation — is recommended.",
+    "sb.reason.active": "The measurements show {detail}. Active mixing and mastering — using EQ, compression, saturation and the limiter — is recommended to reach the target loudness and balance.",
+    "sb.d.loud": "loudness {lufs} LUFS (target {target} LUFS)",
+    "sb.d.low": "low-end deviation {v} dB",
+    "sb.d.mud": "low-mid (muddiness) deviation {v} dB",
+    "sb.d.high": "high-end deviation {v} dB",
+    "sb.d.peak": "true peak {v} dBTP",
+    "sb.d.crest": "dynamics (crest) {v} dB",
+    "sb.d.lra": "LRA {v} dB",
+    "sb.d.seg": "{n} problem section(s) — {list}",
+    "sb.applied.keep": "Original kept — bypass (no correction)",
+    "sb.applied.light": "Light fix · 50% applied",
+    "sb.applied.active": "Active mastering · 100% applied",
+    "toast.sb.keep": "Original kept — EQ, compression and saturation set to 0 (bypass). Compare with A/B.",
+    "toast.sb.light": "Light fix applied — EQ 50% strength, minimal compression/saturation",
+    "doc.title": "Section AI MUSIC DOCTOR",
+    "doc.sub": "{win}s window scan · up to 4 spots",
+    "doc.flat": "Every section is evenly stable (no extra section correction needed)",
+    "doc.listen": "▶ Play this section",
+    "doc.andMore": "and {n} more",
+    "doc.boom": "Excess low end / boom (20–140 Hz)",
+    "doc.boom.d": "Low-end energy in this section is {db} dB above the rest of the track.",
+    "doc.mud": "Muddiness (250–500 Hz build-up)",
+    "doc.mud.d": "Low-mid energy (250–500 Hz) in this section is {db} dB above the rest.",
+    "doc.sibil": "Harsh sibilance (5.5–10 kHz)",
+    "doc.sibil.d": "High-frequency energy (5.5–10 kHz) in this section is {db} dB above the rest.",
+    "doc.clip": "Peak clipping risk (true peak > -0.3 dBTP)",
+    "doc.clip.d": "True peak in this section reaches {peak} dBTP, above the ceiling.",
+    "doc.over": "Over-compression risk (dynamics collapse)",
+    "doc.over.d": "This section is {lu} LU louder than average with crest at only {crest} dB."
   },
   "ja": {
     "tab.mix": "ミックス",
@@ -4609,7 +4760,52 @@ var I18N = {
     "cs.a.human": "お問い合わせは saver308@gmail.com までメールでご連絡ください。",
     "cs.a.fallback": "申し訳ありません、自動応答では正確にお答えできません。下のボタンを選ぶか saver308@gmail.com までご連絡ください。",
     "cs.input": "質問を入力してください",
-    "cs.send": "送信"
+    "cs.send": "送信",
+    "sb.title": "SMART BYPASS · 補正の強さを選ぶ",
+    "sb.rec": "AI のおすすめ",
+    "sb.keep": "原曲を維持",
+    "sb.light": "必要な部分だけ軽く補正",
+    "sb.active": "積極的なミックス・マスタリング",
+    "sb.keep.sub": "EQ・コンプ・サチュ 0 · 原音のまま",
+    "sb.light.sub": "EQ 50%・コンプ・サチュ最小",
+    "sb.active.sub": "自動分析 100% 適用",
+    "sb.empty": "曲を読み込むと、AI が実測値から原曲維持・軽い補正・積極的なマスタリングの中から最適な強さをおすすめします。",
+    "sb.abnote": "原曲は常に A/B 比較の候補に入っているので、同じ音量のまますぐ比較できます（A・原音ボタン）。",
+    "sb.m.low": "低域",
+    "sb.m.mid": "中低域",
+    "sb.m.high": "高域",
+    "sb.reason.keep.clean": "現在の音量（{lufs} LUFS、目標 {target} LUFS）・トゥルーピーク {peak} dBTP・LRA {lra} dB・低域/中低域/高域のバランスがすべて安定しています。追加のコンプや EQ は不要なので、原曲維持を最もおすすめします。",
+    "sb.reason.keep.issue": "現在の音量（{lufs} LUFS）と低域のバランスは十分です。追加の圧縮はおすすめせず、{issue} だけを軽く整えたバージョンと比べてみてください。",
+    "sb.reason.light": "基本的なバランスは良好ですが、実測で {detail} の差が見られます。EQ 50% の強さで軽く整え、コンプ・サチュレーションを最小限にした弱い補正をおすすめします。",
+    "sb.reason.active": "原曲で {detail} が確認されました。目標の音量とバランスに合わせるため、EQ・コンプ・サチュレーション・リミッターを使った積極的なミックス・マスタリングをおすすめします。",
+    "sb.d.loud": "音量 {lufs} LUFS（目標 {target} LUFS）",
+    "sb.d.low": "低域の偏差 {v} dB",
+    "sb.d.mud": "中低域（こもり）の偏差 {v} dB",
+    "sb.d.high": "高域の偏差 {v} dB",
+    "sb.d.peak": "トゥルーピーク {v} dBTP",
+    "sb.d.crest": "ダイナミクス（CREST）{v} dB",
+    "sb.d.lra": "LRA {v} dB",
+    "sb.d.seg": "区間の問題 {n} 箇所 — {list}",
+    "sb.applied.keep": "原曲維持 — バイパス（補正 0）",
+    "sb.applied.light": "弱い補正 50% 適用",
+    "sb.applied.active": "積極補正 100% 適用",
+    "toast.sb.keep": "原曲維持 — EQ・コンプ・サチュレーションを 0（バイパス）にしました。A/B で比較してください。",
+    "toast.sb.light": "弱い補正を適用 — EQ 50%・コンプ/サチュレーション最小",
+    "doc.title": "区間別 AI MUSIC DOCTOR",
+    "doc.sub": "{win} 秒ウィンドウ分割スキャン・最大 4 か所",
+    "doc.flat": "全区間が均等に安定しています（区間補正は不要）",
+    "doc.listen": "▶ この区間を聴く",
+    "doc.andMore": "ほか {n} 件",
+    "doc.boom": "低域過多・ブーミング（20~140Hz）",
+    "doc.boom.d": "この区間だけ低域エネルギーが平均より {db}dB 高いです。",
+    "doc.mud": "こもり（250~500Hz 過密）",
+    "doc.mud.d": "この区間だけ 250~500Hz の中低域が平均より {db}dB 強いです。",
+    "doc.sibil": "歯擦音（高域）の刺さり（5.5k~10kHz）",
+    "doc.sibil.d": "この区間だけ 5.5~10kHz の高域が平均より {db}dB 強いです。",
+    "doc.clip": "ピーククリッピングの危険（トゥルーピーク > -0.3 dBTP）",
+    "doc.clip.d": "この区間のトゥルーピークが {peak} dBTP で上限を超えています。",
+    "doc.over": "過圧縮の危険（区間ダイナミクス急減）",
+    "doc.over.d": "この区間は平均より {lu} LU 大きく、ダイナミクス（CREST）が {crest} dB と低いです。"
   },
   "zh": {
     "tab.mix": "混音",
@@ -5397,7 +5593,52 @@ var I18N = {
     "cs.a.human": "如有疑问请发送邮件至 saver308@gmail.com。",
     "cs.a.fallback": "抱歉，自动回复暂时无法准确回答。请选择下方按钮或发邮件至 saver308@gmail.com。",
     "cs.input": "输入你的问题",
-    "cs.send": "发送"
+    "cs.send": "发送",
+    "sb.title": "SMART BYPASS · 选择处理强度",
+    "sb.rec": "AI 推荐",
+    "sb.keep": "保留原曲",
+    "sb.light": "仅轻度修正问题部分",
+    "sb.active": "积极混音与母带处理",
+    "sb.keep.sub": "EQ·压缩·饱和 0 · 原音原样",
+    "sb.light.sub": "EQ 50% · 压缩·饱和最小",
+    "sb.active.sub": "应用自动分析 100%",
+    "sb.empty": "加载歌曲后，AI 根据实测数值在保留原曲、轻度修正、积极处理中推荐合适的强度。",
+    "sb.abnote": "原曲始终包含在 A/B 对比候选中，可以直接以相同音量对比（A·原音 按钮）。",
+    "sb.m.low": "低频",
+    "sb.m.mid": "中低频",
+    "sb.m.high": "高频",
+    "sb.reason.keep.clean": "当前响度（{lufs} LUFS，目标 {target} LUFS）、真峰值 {peak} dBTP、LRA {lra} dB 以及低/中低/高频平衡都很稳定。无需额外压缩或 EQ，最推荐保留原曲。",
+    "sb.reason.keep.issue": "当前响度（{lufs} LUFS）和低频平衡已经足够。不建议再加压缩，可以对比只轻微修正 {issue} 的版本。",
+    "sb.reason.light": "基本平衡还不错，但实测显示 {detail} 的差异。建议以 EQ 50% 强度轻度修整，并把压缩·饱和降到最低。",
+    "sb.reason.active": "原曲中检测到 {detail}。建议使用 EQ、压缩、饱和与限幅器进行积极的混音·母带处理，以达到目标响度和平衡。",
+    "sb.d.loud": "响度 {lufs} LUFS（目标 {target} LUFS）",
+    "sb.d.low": "低频偏差 {v} dB",
+    "sb.d.mud": "中低频（浑浊）偏差 {v} dB",
+    "sb.d.high": "高频偏差 {v} dB",
+    "sb.d.peak": "真峰值 {v} dBTP",
+    "sb.d.crest": "动态(CREST) {v} dB",
+    "sb.d.lra": "LRA {v} dB",
+    "sb.d.seg": "问题区段 {n} 处 — {list}",
+    "sb.applied.keep": "保留原曲 — 旁路（无处理）",
+    "sb.applied.light": "已应用 50% 轻度修正",
+    "sb.applied.active": "已应用 100% 积极处理",
+    "toast.sb.keep": "已保留原曲 — EQ·压缩·饱和均设为 0（旁路）。请用 A/B 对比。",
+    "toast.sb.light": "已应用轻度修正 — EQ 50% 强度·压缩/饱和最小",
+    "doc.title": "分段 AI MUSIC DOCTOR",
+    "doc.sub": "{win} 秒窗口分段扫描 · 最多 4 处",
+    "doc.flat": "全曲各段均匀稳定（无需额外分段修正）",
+    "doc.listen": "▶ 试听此段",
+    "doc.andMore": "等 {n} 处",
+    "doc.boom": "低频过强·轰鸣 (20~140Hz)",
+    "doc.boom.d": "仅此区段的低频能量比全曲平均高 {db}dB。",
+    "doc.mud": "浑浊 (250~500Hz 堆积)",
+    "doc.mud.d": "仅此区段的 250~500Hz 中低频比全曲平均强 {db}dB。",
+    "doc.sibil": "齿音(高频)刺耳 (5.5k~10kHz)",
+    "doc.sibil.d": "仅此区段的 5.5~10kHz 高频比全曲平均强 {db}dB。",
+    "doc.clip": "峰值削波风险 (真峰值 > -0.3 dBTP)",
+    "doc.clip.d": "此区段真峰值达到 {peak} dBTP，超过上限。",
+    "doc.over": "过度压缩风险 (区段动态骤降)",
+    "doc.over.d": "此区段比平均响 {lu} LU，动态(CREST) 仅 {crest} dB。"
   },
   "es": {
     "tab.mix": "Mezcla",
@@ -6185,7 +6426,52 @@ var I18N = {
     "cs.a.human": "Si las respuestas automáticas no ayudan, escribe a saver308@gmail.com.",
     "cs.a.fallback": "Lo siento, aún no puedo responder eso con precisión. Elige un botón abajo o escribe a saver308@gmail.com.",
     "cs.input": "Escribe tu pregunta",
-    "cs.send": "Enviar"
+    "cs.send": "Enviar",
+    "sb.title": "SMART BYPASS · elige la intensidad de corrección",
+    "sb.rec": "Recomendación IA",
+    "sb.keep": "Mantener original",
+    "sb.light": "Ajuste ligero donde hace falta",
+    "sb.active": "Mezcla y masterización activas",
+    "sb.keep.sub": "EQ/comp/sat 0 · original intacto",
+    "sb.light.sub": "EQ 50% · comp/sat mínimos",
+    "sb.active.sub": "análisis automático 100%",
+    "sb.empty": "Al cargar una pista, la IA elige la intensidad adecuada entre mantener el original, ajuste ligero y masterización activa según los valores medidos.",
+    "sb.abnote": "El original siempre queda como candidato A/B, así que puedes compararlo al mismo volumen al instante (botón A · original).",
+    "sb.m.low": "Graves",
+    "sb.m.mid": "Medios-graves",
+    "sb.m.high": "Agudos",
+    "sb.reason.keep.clean": "El volumen ({lufs} LUFS frente al objetivo {target} LUFS), el pico real ({peak} dBTP), el LRA ({lra} dB) y el equilibrio de graves/medios-graves/agudos son estables. No hace falta más compresión ni EQ: se recomienda sobre todo mantener el original.",
+    "sb.reason.keep.issue": "El volumen ({lufs} LUFS) y el equilibrio de graves ya son suficientes. No se recomienda comprimir más; compara una versión que solo corrija suavemente {issue}.",
+    "sb.reason.light": "El equilibrio básico está bien, pero la medición muestra {detail}. Se recomienda un ajuste ligero: EQ al 50% y compresión/saturación mínimas.",
+    "sb.reason.active": "En el original se observa {detail}. Se recomienda una mezcla y masterización activas con EQ, compresión, saturación y limitador para alcanzar la sonoridad y el equilibrio objetivo.",
+    "sb.d.loud": "sonoridad {lufs} LUFS (objetivo {target} LUFS)",
+    "sb.d.low": "desviación de graves {v} dB",
+    "sb.d.mud": "desviación de medios-graves (opaco) {v} dB",
+    "sb.d.high": "desviación de agudos {v} dB",
+    "sb.d.peak": "pico real {v} dBTP",
+    "sb.d.crest": "dinámica (crest) {v} dB",
+    "sb.d.lra": "LRA {v} dB",
+    "sb.d.seg": "{n} tramo(s) con problema — {list}",
+    "sb.applied.keep": "Original conservado — bypass (sin corrección)",
+    "sb.applied.light": "Ajuste ligero al 50%",
+    "sb.applied.active": "Procesado activo al 100%",
+    "toast.sb.keep": "Original conservado — EQ, compresión y saturación a 0 (bypass). Compáralo con A/B.",
+    "toast.sb.light": "Ajuste ligero aplicado — EQ al 50%, compresión/saturación mínimas",
+    "doc.title": "AI MUSIC DOCTOR por tramos",
+    "doc.sub": "Escaneo en ventanas de {win} s · hasta 4 tramos",
+    "doc.flat": "Todas las secciones son uniformemente estables (no hace falta corrección por tramos)",
+    "doc.listen": "▶ Escuchar este tramo",
+    "doc.andMore": "y {n} más",
+    "doc.boom": "Graves excesivos / retumbe (20–140 Hz)",
+    "doc.boom.d": "La energía de graves en este tramo está {db} dB por encima del resto.",
+    "doc.mud": "Opacidad (acumulación 250–500 Hz)",
+    "doc.mud.d": "La energía de medios-graves (250–500 Hz) en este tramo está {db} dB por encima del resto.",
+    "doc.sibil": "Sibilancia áspera (5,5–10 kHz)",
+    "doc.sibil.d": "La energía de agudos (5,5–10 kHz) en este tramo está {db} dB por encima del resto.",
+    "doc.clip": "Riesgo de clipping (pico real > -0,3 dBTP)",
+    "doc.clip.d": "El pico real de este tramo llega a {peak} dBTP, por encima del límite.",
+    "doc.over": "Riesgo de sobrecompresión (cae la dinámica)",
+    "doc.over.d": "Este tramo es {lu} LU más fuerte que la media y su crest es de solo {crest} dB."
   }
   }
 var LANG = 'ko';
@@ -6802,13 +7088,18 @@ function ensureCanRun(cb){
     cb();
   }).catch(function(){ toast(t('err.network')); });
 }
-function recordLocalRun(){
+/* 브라우저 렌더 1회 기록 — 렌더 시작 시 만든 고유 run_id 를 보내 재시도·중복 차감을 막는다 */
+function recordLocalRun(runId, retried){
   if (!authToken()) return;
-  api('/api/run/local', {}).then(function(d){
+  var id = runId || makeRunId();
+  api('/api/run/local', { run_id: id }).then(function(d){
     if (d && d.ok){ refreshServerMe().then(function(){ loadSurvey(); }); }
     else if (d && d.code === 'quota_exhausted'){ toast(t('plan.quotaToast', { plan: t('plan.' + planDef().id) })); }
     else if (d && d.code === 'survey_required'){ loadSurvey(); }
-  }).catch(function(){});
+  }).catch(function(){
+    /* 네트워크 오류(응답 없음)일 때만 같은 run_id 로 1회 재시도 — 서버가 멱등 처리해 중복 차감되지 않는다 */
+    if (!retried) setTimeout(function(){ recordLocalRun(id, true); }, 1200);
+  });
 }
 
 /* ---------- 요금제 선택 (무료 오픈 베타: 전 기능 무료, 결제는 베타 후) ----------
@@ -7365,6 +7656,8 @@ var S = {
   bit: lsNum('bit', 16),
   bpm: lsNum('bpm', 0),
   keyHz: lsNum('keyHz', 0),
+  bypass: lsBool('bypass', false),
+  sbMode: lsGet('sbMode', ''),
   plan: 'free'
 };
 
@@ -7522,14 +7815,14 @@ function kWeightBiquads(sr){
   return _kCoefCache;
 }
 
-/* 통합 음량(Integrated LUFS): K가중 2단 필터 · 400ms 블록(75% 겹침) · -70 LUFS 절대 게이트 · -10 LU 상대 게이트 */
-function measureLufs(buf){
+/* K가중 0.1초 세그먼트 평균제곱 프로파일 — 통합 음량(LUFS)·LRA·구간 스캔이 함께 쓴다 */
+function lufsProfile(buf){
   var sr = buf.sampleRate, len = buf.length;
   var nCh = Math.min(2, buf.numberOfChannels);
   var cfs = kWeightBiquads(sr);
   var hop = Math.max(1, Math.round(sr * 0.1));
   var segs = Math.floor(len / hop);
-  if (segs < 1) return -70;
+  if (segs < 1) return { z: new Float64Array(0), segs: 0, sr: sr };
   var z = new Float64Array(segs);
   for (var c = 0; c < nCh; c++){
     var x = buf.getChannelData(c);
@@ -7554,6 +7847,11 @@ function measureLufs(buf){
     }
     if (pos > 0 && seg < segs) z[seg] += sum / hop;
   }
+  return { z: z, segs: segs, sr: sr };
+}
+
+/* 통합 음량(Integrated LUFS): K가중 2단 필터 · 400ms 블록(75% 겹침) · -70 LUFS 절대 게이트 · -10 LU 상대 게이트 */
+function lufsIntegrated(z, segs){
   var nb = segs - 3;
   if (nb < 1){
     var tot = 0;
@@ -7577,6 +7875,40 @@ function measureLufs(buf){
   }
   if (!cntG) return -70;
   return -0.691 + 10 * Math.log10(sumG / cntG);
+}
+function measureLufs(buf){
+  var p = lufsProfile(buf);
+  return lufsIntegrated(p.z, p.segs);
+}
+
+/* EBU Tech 3342 라우드니스 레인지(LRA): 3초 숏텀 블록(0.1초×30, 1초 간격) → -70 LUFS 절대 게이트 → 평균 -20 LU 상대 게이트 → P95−P10 */
+function lraFromSegments(z, segs){
+  var st = 30, hop = 10;
+  if (segs < st) return 0;
+  var vals = [], i, j;
+  for (i = 0; i + st <= segs; i += hop){
+    var s = 0;
+    for (j = 0; j < st; j++) s += z[i + j];
+    var ms = s / st;
+    if (ms > 0){
+      var l = -0.691 + 10 * Math.log10(ms);
+      if (l > -70) vals.push(l);
+    }
+  }
+  if (vals.length < 2) return 0;
+  var sum = 0;
+  for (i = 0; i < vals.length; i++) sum += Math.pow(10, (vals[i] + 0.691) / 10);
+  var mean = -0.691 + 10 * Math.log10(sum / vals.length);
+  var gate = mean - 20, gated = [];
+  for (i = 0; i < vals.length; i++) if (vals[i] >= gate) gated.push(vals[i]);
+  if (gated.length < 2) gated = vals;
+  gated.sort(function(a, b){ return a - b; });
+  function pct(p){
+    var k = (gated.length - 1) * p, lo = Math.floor(k), hi = Math.ceil(k);
+    return gated[lo] + (gated[hi] - gated[lo]) * (k - lo);
+  }
+  var lra = pct(0.95) - pct(0.10);
+  return Math.max(0, Math.round(lra * 10) / 10);
 }
 
 /* 트루피크: 4배 오버샘플(Kaiser 창 sinc, 위상당 12탭) 보간 최대값 (dBTP) */
@@ -7737,7 +8069,9 @@ function analyze(buf){
   };
 
   /* 통합 음량: ITU-R BS.1770-4 (K가중 · 400ms 블록 · -70 LUFS/-10 LU 게이팅) */
-  var lufs = measureLufs(buf);
+  var lufProf = lufsProfile(buf);
+  var lufs = lufsIntegrated(lufProf.z, lufProf.segs);
+  var lra = lraFromSegments(lufProf.z, lufProf.segs);
 
   /* 기준선 대비 편차(dB) */
   var eLow = 10 * Math.log10((pSub + pLow) / pAll + 1e-12);
@@ -7767,7 +8101,7 @@ function analyze(buf){
     crest: peakDb - rmsDb, peakSampleDb: gainToDb(peak),
     corr: corr, spec: spec, edges: edges,
     bal: bal, devLow: devLow, devMid: devMid, devHigh: devHigh,
-    keyHz: keyHz, sr: sr, dur: buf.duration, ch: nCh,
+    keyHz: keyHz, sr: sr, dur: buf.duration, ch: nCh, lra: lra,
     samples: len
   };
 }
@@ -8432,6 +8766,13 @@ function buildGraph(ac, dest, offset, offline, snap){
 
   var oS = mkSrc(obuf); oS.connect(origBus); start(oS); n.srcs.push(oS);
 
+  /* SMART BYPASS '원본 유지': EQ·컴프·새츄레이션·폭·리미터를 모두 건너뛰고 원음을 그대로 통과 */
+  if (v.bypass){
+    var bSrc = mkSrc(wbuf); bSrc.connect(mastBus); start(bSrc); n.srcs.push(bSrc);
+    n.bypass = true; n.eq = []; n.comp = null; n.makeup = null; n.ms = null; n.satWet = null; n.satPre = null;
+    return n;
+  }
+
   var stemSum = ac.createGain();
   var i, p;
   /* 4개 스템이 모두 0dB이고 뮤트·솔로가 없으면 필터를 완전히 바이패스해 원음을 그대로 통과시킨다(손실 0%) */
@@ -8684,6 +9025,25 @@ function startPlay(){
   el('engineLed').className = 'dot';
   tick();
 }
+/* 구간 듣기: 시작 시간으로 즉시 탐색해 재생하고, 구간 끝에서 자동 정지 */
+function seekAndPlay(startSec, endSec){
+  if (!audio.work || !audio.work.length){ toast(t('toast.needTrack')); return; }
+  var ac = getAC();
+  if (!ac){ toast(t('toast.noAudio')); return; }
+  var dur = audio.work.duration || 0;
+  var s = clamp(Number(startSec) || 0, 0, Math.max(0, dur - 0.05));
+  var e = Number(endSec) || 0;
+  if (e <= s) e = Math.min(dur, s + 3);
+  player.segEnd = Math.min(dur, e);
+  player.offset = s;
+  if (player.playing) stopGraph();
+  var sb = el('seekBar'); if (sb) sb.value = String(s);
+  var sb2 = el('svSeekBar'); if (sb2) sb2.value = String(s);
+  var ct = fmtTime(s);
+  var c1 = el('curTime'); if (c1) c1.textContent = ct;
+  var c2 = el('svCurTime'); if (c2) c2.textContent = ct;
+  startPlay();
+}
 function toasterr(err){
   toast(t('toast.playError', { err: (err && err.message) ? err.message : t('err.unknown') }));
 }
@@ -8693,6 +9053,7 @@ function tick(){
   var cur = audio.ctx.currentTime - player.startAt;
   if (!(cur > 0)) cur = 0;
   var dur = audio.work ? audio.work.duration : 0;
+  if (player.segEnd && cur >= player.segEnd){ player.offset = player.segEnd; stopPlay(false); return; }
   if (cur >= dur){ stopPlay(true); return; }
   player.offset = cur;
   var curTxt = fmtTime(cur);
@@ -8708,7 +9069,7 @@ function tick(){
 
 function stopPlay(reset){
   stopGraph();
-  if (reset) player.offset = 0;
+  if (reset){ player.offset = 0; player.segEnd = 0; }
   var tOff = fmtTime(player.offset);
   el('curTime').textContent = tOff;
   var svCur = el('svCurTime'); if (svCur) svCur.textContent = tOff;
@@ -9535,6 +9896,617 @@ function diagnose(a){
   }
   return items;
 }
+/* =========================================================
+   12-a. 구간별 AI MUSIC DOCTOR — 6초 윈도우 분할 스캔 + 바로 듣기
+   업로드된 파일 자체의 실측치만으로 판정한다. (장르·출처 추정 없음)
+   · 저역 과다/부밍 : 20~140Hz 에너지 비중 급증
+   · 먹먹함        : 250~500Hz 과밀
+   · 치찰음(고역)   : 5.5k~10kHz 급증
+   · 피크 클리핑/과압축 위험 : 구간 트루피크 > -0.3 dBTP 또는 급격한 다이내믹 저하
+   ========================================================= */
+var DOC_WIN = 6;          /* 문제 구간 길이(초) */
+var DOC_FRAME = 0.25;     /* 프레임 간격(초) */
+var DOC_MAX = 4;          /* 한 곡에서 보여 줄 최대 진단 수 */
+var DOC_MEDIA = {         /* 밴드별 탐지 기준: 트랙 중앙값 대비 상승 dB / 구간 에너지 비중 */
+  boom:  { delta: 3.0, share: 0.16 },
+  mud:   { delta: 3.0, share: 0.12 },
+  sibil: { delta: 3.0, share: 0.06 }
+};
+
+function docSlice(buf, s0, s1){
+  var a0 = Math.max(0, Math.min(buf.length, s0));
+  var a1 = Math.max(a0, Math.min(buf.length, s1));
+  var n = a1 - a0;
+  return {
+    sampleRate: buf.sampleRate, length: n, numberOfChannels: Math.min(2, buf.numberOfChannels),
+    duration: n / buf.sampleRate,
+    getChannelData: function(c){
+      var src = buf.getChannelData(Math.min(c, buf.numberOfChannels - 1));
+      return src.subarray(a0, a1);
+    }
+  };
+}
+function docMedian(arr){
+  if (!arr || !arr.length) return 0;
+  var a = arr.slice().sort(function(x, y){ return x - y; });
+  var m = a.length >> 1;
+  return (a.length & 1) ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+function docShareDb(share){ return share > 0 ? 10 * Math.log10(share) : -80; }
+
+function scanDoctor(buf){
+  var sr = buf.sampleRate, len = buf.length, dur = len / sr;
+  var out = { issues: [], flat: true, win: DOC_WIN, dur: dur, scanned: 0 };
+  if (!len || dur < 1.5) return out;
+  var nCh = buf.numberOfChannels;
+  var ch0 = buf.getChannelData(0);
+  var ch1 = nCh > 1 ? buf.getChannelData(1) : ch0;
+  var hopS = Math.max(1, Math.round(sr * DOC_FRAME));
+  var nF = Math.max(1, Math.floor(len / hopS));
+  out.scanned = Math.round(dur);
+
+  /* 1) 0.25초 프레임별 밴드 에너지(FFT 2048) + 피크/RMS */
+  var fftN = 2048;
+  var F = makeFFT(fftN);
+  var re = new Float32Array(fftN), im = new Float32Array(fftN);
+  var wnd = new Float32Array(fftN);
+  for (var wi = 0; wi < fftN; wi++) wnd[wi] = 0.5 - 0.5 * Math.cos(2 * Math.PI * wi / (fftN - 1));
+  var binHz = sr / fftN;
+  var lowE = new Float64Array(nF), mudE = new Float64Array(nF), sibE = new Float64Array(nF), totE = new Float64Array(nF);
+  var fPk = new Float64Array(nF), fRms = new Float64Array(nF);
+  var f, k, q;
+  for (f = 0; f < nF; f++){
+    var off = f * hopS, end = Math.min(len, off + hopS);
+    var pk = 0, sq = 0, cnt = 0;
+    for (k = off; k < end; k++){
+      var a = ch0[k], b = ch1[k];
+      var aa = a < 0 ? -a : a, bb = b < 0 ? -b : b;
+      if (aa > pk) pk = aa;
+      if (bb > pk) pk = bb;
+      sq += a * a + b * b; cnt += 2;
+    }
+    fPk[f] = pk; fRms[f] = cnt ? Math.sqrt(sq / cnt) : 0;
+    if (end - off < 256 || len - off < 256){ totE[f] = 1e-20; continue; }
+    for (k = 0; k < fftN; k++){
+      var v = (off + k < len) ? ((ch0[off + k] + ch1[off + k]) * 0.5) : 0;
+      re[k] = v * wnd[k]; im[k] = 0;
+    }
+    runFFT(F, re, im);
+    var tot = 0, low = 0, mud = 0, sib = 0;
+    for (k = 1; k < fftN / 2; k++){
+      var hz = k * binHz;
+      if (hz < 20 || hz > 18000) continue;
+      var p = re[k] * re[k] + im[k] * im[k];
+      tot += p;
+      if (hz < 140) low += p;
+      else if (hz >= 250 && hz < 500) mud += p;
+      else if (hz >= 5500 && hz < 10000) sib += p;
+    }
+    lowE[f] = low; mudE[f] = mud; sibE[f] = sib; totE[f] = tot + 1e-20;
+  }
+
+  /* 2) 0.1초 K가중 프로파일로 프레임 음압(LUFS) 읽기 */
+  var prof = lufsProfile(buf);
+  var z = prof.z, segs = prof.segs;
+  function loudAt(tSec, winSec){
+    if (!segs) return -70;
+    var i0 = Math.round(tSec / 0.1), n = Math.max(1, Math.round(winSec / 0.1));
+    if (i0 < 0) i0 = 0;
+    if (i0 >= segs) return -70;
+    var i1 = Math.min(segs, i0 + n), s = 0;
+    for (var qq = i0; qq < i1; qq++) s += z[qq];
+    var ms = s / Math.max(1, i1 - i0);
+    return ms > 0 ? -0.691 + 10 * Math.log10(ms) : -70;
+  }
+  var fL = new Float64Array(nF), fCrest = new Float64Array(nF);
+  var maxL = -100;
+  for (f = 0; f < nF; f++){
+    fL[f] = loudAt(f * DOC_FRAME, 0.5);
+    fCrest[f] = 20 * Math.log10(Math.max(1e-7, fPk[f]) / Math.max(1e-7, fRms[f]));
+    if (fL[f] > maxL) maxL = fL[f];
+  }
+  var active = new Uint8Array(nF);
+  for (f = 0; f < nF; f++) if (fL[f] >= -55 && fL[f] >= maxL - 25) active[f] = 1;
+
+  /* 3) 밴드별 이동평균(±0.5초) 비중과 트랙 중앙값 */
+  var sLow = new Float64Array(nF), sMud = new Float64Array(nF), sSib = new Float64Array(nF);
+  var medLows = [], medMuds = [], medSibs = [], medLs = [], medCrests = [];
+  var SMOOTH = 1;
+  for (f = 0; f < nF; f++){
+    var lo = Math.max(0, f - SMOOTH), hi = Math.min(nF - 1, f + SMOOTH);
+    var eL = 0, eM = 0, eS = 0, eT = 0;
+    for (q = lo; q <= hi; q++){ eL += lowE[q]; eM += mudE[q]; eS += sibE[q]; eT += totE[q]; }
+    sLow[f] = eT > 0 ? eL / eT : 0; sMud[f] = eT > 0 ? eM / eT : 0; sSib[f] = eT > 0 ? eS / eT : 0;
+  }
+  for (f = 0; f < nF; f++){
+    if (!active[f]) continue;
+    medLows.push(sLow[f]); medMuds.push(sMud[f]); medSibs.push(sSib[f]); medLs.push(fL[f]); medCrests.push(fCrest[f]);
+  }
+  var medLowDb = docShareDb(docMedian(medLows));
+  var medMudDb = docShareDb(docMedian(medMuds));
+  var medSibDb = docShareDb(docMedian(medSibs));
+  var medL = docMedian(medLs);
+  var medCrest = docMedian(medCrests);
+
+  /* 4) 밴드별 프레임 판정: 중앙값 대비 dB 상승 + 절대 비중 조건 → 1초 이상 이어진 구간만 */
+  var issues = [];
+  function collectBand(type, arr, medDb, thr){
+    var share = [], delta = [];
+    var i, j;
+    for (i = 0; i < nF; i++){
+      var sh = arr[i];
+      share.push(sh);
+      delta.push(active[i] ? (docShareDb(sh) - medDb) : -99);
+    }
+    var runs = [], cur = null;
+    for (j = 0; j < nF; j++){
+      var hit = active[j] && delta[j] >= thr.delta && share[j] >= thr.share;
+      if (hit){
+        if (!cur){ cur = { a: j, b: j }; runs.push(cur); }
+        else cur.b = j;
+      }
+    }
+    var merged = [], m;
+    for (m = 0; m < runs.length; m++){
+      if (merged.length && runs[m].a - merged[merged.length - 1].b <= 3) merged[merged.length - 1].b = runs[m].b;
+      else merged.push({ a: runs[m].a, b: runs[m].b });
+    }
+    for (m = 0; m < merged.length; m++){
+      var run = merged[m];
+      if ((run.b - run.a + 1) * DOC_FRAME < 1.0) continue;
+      var sumD = 0, sumS = 0, cnt = 0, peakD = -99;
+      for (var qq = run.a; qq <= run.b; qq++){ sumD += delta[qq]; sumS += share[qq]; cnt++; if (delta[qq] > peakD) peakD = delta[qq]; }
+      var meanD = cnt ? sumD / cnt : 0, meanS = cnt ? sumS / cnt : 0;
+      issues.push({
+        type: type,
+        start: Math.round(run.a * DOC_FRAME * 10) / 10,
+        end: Math.round((run.b + 1) * DOC_FRAME * 10) / 10,
+        db: Math.round(meanD * 10) / 10,
+        peakDb: Math.round(peakD * 10) / 10,
+        share: Math.round(meanS * 1000) / 1000,
+        score: meanD * (0.5 + meanS)
+      });
+    }
+  }
+  collectBand('boom', sLow, medLowDb, DOC_MEDIA.boom);
+  collectBand('mud', sMud, medMudDb, DOC_MEDIA.mud);
+  collectBand('sibil', sSib, medSibDb, DOC_MEDIA.sibil);
+
+  /* 5) 구간 피크 클리핑: 샘플 피크 > -0.3 dBFS 프레임 → 4x 트루피크로 확인 */
+  var clipRuns = [], ccur = null;
+  var clipSpans = [];
+  for (f = 0; f < nF; f++){
+    var pkDb = 20 * Math.log10(Math.max(1e-7, fPk[f]));
+    if (pkDb > -0.3){
+      if (!ccur){ ccur = { a: f, b: f }; clipRuns.push(ccur); }
+      else ccur.b = f;
+    }
+  }
+  for (var cr = 0; cr < clipRuns.length; cr++){
+    var c0 = clipRuns[cr].a, c1 = clipRuns[cr].b;
+    if ((c1 - c0 + 1) * DOC_FRAME < 0.25) continue;
+    var s0 = Math.max(0, Math.floor(c0 * hopS - sr * 0.1));
+    var s1 = Math.min(len, Math.ceil((c1 + 1) * hopS + sr * 0.1));
+    var tpv = measureTruePeak(docSlice(buf, s0, s1));
+    if (tpv > -0.3){
+      clipSpans.push({ start: c0 * DOC_FRAME, end: (c1 + 1) * DOC_FRAME });
+      issues.push({
+        type: 'clip',
+        start: Math.round(c0 * DOC_FRAME * 10) / 10,
+        end: Math.round((c1 + 1) * DOC_FRAME * 10) / 10,
+        peak: Math.round(tpv * 10) / 10,
+        db: Math.round((tpv + 0.3) * 10) / 10,
+        score: 20 + tpv
+      });
+    }
+  }
+
+  /* 6) 과압축 위험: 6초 윈도우 음압이 트랙 중앙값보다 +4.5 LU 이상 높고 다이내믹(CREST) 7dB 이하 */
+  if (dur >= DOC_WIN && nF >= 8){
+    var ovHit = [];
+    var wSteps = Math.round(DOC_WIN / DOC_FRAME);
+    var stepFr = Math.round(1 / DOC_FRAME);
+    var lastStart = Math.max(0, nF - wSteps);
+    var fs;
+    for (fs = 0; fs <= lastStart; fs += stepFr){
+      var fe = Math.min(nF - 1, fs + wSteps - 1);
+      var lw = loudAt(fs * DOC_FRAME, DOC_WIN);
+      var wp = 0, wsq = 0, wc = 0;
+      for (q = fs; q <= fe; q++){ if (fPk[q] > wp) wp = fPk[q]; wsq += fRms[q] * fRms[q]; wc++; }
+      var wr = wc ? Math.sqrt(wsq / wc) : 0;
+      var wcr = 20 * Math.log10(Math.max(1e-7, wp) / Math.max(1e-7, wr));
+      if (lw >= medL + 4.5 && wcr <= 7.0 && wcr <= medCrest - 2.0){
+        /* 이미 클리핑으로 잡힌 구간은 과압축으로 중복 보고하지 않는다 */
+        var ws = fs * DOC_FRAME, we = (fe + 1) * DOC_FRAME, clipped = false;
+        for (q = 0; q < clipSpans.length; q++){
+          if (Math.min(we, clipSpans[q].end) - Math.max(ws, clipSpans[q].start) > 1.0) clipped = true;
+        }
+        if (!clipped) ovHit.push({ fs: fs, fe: fe, d: Math.round((lw - medL) * 10) / 10, lufs: lw, crest: wcr });
+      }
+    }
+    var og = [];
+    var gi0 = 0;
+    for (var oi = 1; oi <= ovHit.length; oi++){
+      var brk = (oi === ovHit.length) || (ovHit[oi].fs - ovHit[oi - 1].fs > stepFr);
+      if (!brk) continue;
+      var best = ovHit[gi0];
+      for (var gi = gi0 + 1; gi < oi; gi++) if (ovHit[gi].d > best.d) best = ovHit[gi];
+      og.push({ start: ovHit[gi0].fs * DOC_FRAME, end: (ovHit[oi - 1].fe + 1) * DOC_FRAME, d: best.d, lufs: best.lufs, crest: best.crest });
+      gi0 = oi;
+    }
+    for (var ogi = 0; ogi < og.length; ogi++){
+      var g2 = og[ogi];
+      issues.push({
+        type: 'over',
+        start: Math.round(g2.start * 10) / 10,
+        end: Math.round(Math.min(dur, g2.end) * 10) / 10,
+        lufs: Math.round(g2.lufs * 10) / 10,
+        crest: Math.round(g2.crest * 10) / 10,
+        db: g2.d,
+        score: 12 + g2.d
+      });
+    }
+  }
+
+  /* 7) 점수순 정렬 → 최대 4개 (같은 유형이 겹치면 강한 쪽만) */
+  issues.sort(function(x, y){ return (y.score || 0) - (x.score || 0); });
+  var picked = [];
+  for (var pi = 0; pi < issues.length && picked.length < DOC_MAX; pi++){
+    var it2 = issues[pi], dup = false;
+    for (var pj = 0; pj < picked.length; pj++){
+      var pv = picked[pj];
+      if (pv.type === it2.type && it2.start < pv.end && it2.end > pv.start){ dup = true; break; }
+    }
+    if (dup) continue;
+    it2.start = Math.max(0, Math.round(it2.start * 10) / 10);
+    it2.end = Math.min(dur, Math.round(it2.end * 10) / 10);
+    if (it2.end - it2.start < 0.5) continue;
+    picked.push(it2);
+  }
+  picked.sort(function(x, y){ return x.start - y.start; });
+  out.issues = picked;
+  out.flat = picked.length === 0;
+  return out;
+}
+
+function fmtClock(sec){
+  if (!isFinite(sec) || sec < 0) sec = 0;
+  var s = Math.round(sec);
+  return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2);
+}
+function docSpan(it){ return fmtClock(it.start) + '~' + fmtClock(it.end); }
+function docIssueName(it){ return t('doc.' + it.type); }
+function docIssueLine(it){ return docSpan(it) + ' · ' + docIssueName(it); }
+function sbIssueSummary(doc){
+  var list = (doc && doc.issues) ? doc.issues : [];
+  if (!list.length) return '';
+  var s = docIssueLine(list[0]);
+  if (list.length > 1) s += ' ' + t('doc.andMore', { n: list.length - 1 });
+  return s;
+}
+function docDesc(it){
+  if (it.type === 'clip') return t('doc.clip.d', { peak: (it.peak || 0).toFixed(1) });
+  if (it.type === 'over') return t('doc.over.d', { lu: (it.db || 0).toFixed(1), crest: (it.crest || 0).toFixed(1) });
+  return t('doc.' + it.type + '.d', { db: Math.abs(it.db || 0).toFixed(1) });
+}
+function doctorHtml(a){
+  var d = a ? a.doc : null;
+  if (!d) return '';
+  var h = '<div class="doc-box" id="docBox">' +
+    '<div class="doc-head"><b>' + esc(t('doc.title')) + '</b><span>' + esc(t('doc.sub', { win: d.win })) + '</span></div>';
+  if (!d.issues || !d.issues.length){
+    h += '<div class="doc-ok">✅ ' + esc(t('doc.flat')) + '</div>';
+  } else {
+    for (var i = 0; i < d.issues.length; i++){
+      var it = d.issues[i];
+      h += '<div class="doc-row" data-doc-type="' + esc(it.type) + '">' +
+        '<div class="doc-info">' +
+          '<span class="doc-line"><span class="doc-time">' + esc(docSpan(it)) + '</span> <span class="doc-type">' + esc(docIssueName(it)) + '</span></span>' +
+          '<span class="doc-desc">' + esc(docDesc(it)) + '</span>' +
+        '</div>' +
+        '<button type="button" class="btn btn-sm doc-listen" data-doc-start="' + it.start + '" data-doc-end="' + it.end + '">' + esc(t('doc.listen')) + '</button>' +
+      '</div>';
+    }
+  }
+  h += '</div>';
+  return h;
+}
+
+/* =========================================================
+   12-b. SMART BYPASS — 원본 유지 / 약한 보정 / 적극 보정
+   업로드 파일의 실측 값(LUFS·dBTP·LRA·저역/중저역/고역 편차·구간 스캔)만으로 판정한다.
+   ========================================================= */
+function sbSigned(v){ return (v > 0 ? '+' : '') + Number(v).toFixed(1); }
+
+function sbRecFor(a, doc){
+  var g = genreObj();
+  var target = g.target;
+  var gap = target - a.lufs;                  /* + = 목표보다 조용함 */
+  var dLow = Math.abs(a.devLow), dMid = Math.abs(a.devMid), dHigh = Math.abs(a.devHigh);
+  var lra = (typeof a.lra === 'number') ? a.lra : 0;
+  var issues = (doc && doc.issues) ? doc.issues : [];
+  var severeSeg = false, i;
+  for (i = 0; i < issues.length; i++){
+    var it = issues[i];
+    if (it.type === 'clip' || it.type === 'over') severeSeg = true;
+    else if (Math.abs(it.db || 0) >= 6) severeSeg = true;
+  }
+  if (issues.length >= 3) severeSeg = true;
+
+  var why = [];
+  if (gap > 3) why.push('loud');
+  if (dLow > 3) why.push('low');
+  if (dMid > 3) why.push('mud');
+  if (dHigh > 3) why.push('high');
+  if (a.peakDb > -0.5) why.push('peak');
+  if (a.crest < 5.5) why.push('crest');
+  if (lra > 0 && lra < 2.5) why.push('lra');
+  if (severeSeg) why.push('seg');
+
+  var near = [];
+  if (Math.abs(gap) > 2.5) near.push('loud');
+  if (dLow > 1.5) near.push('low');
+  if (dMid > 1.5) near.push('mud');
+  if (dHigh > 1.5) near.push('high');
+  if (a.peakDb > -1.0) near.push('peak');
+  if (a.crest < 7) near.push('crest');
+  if (issues.length) near.push('seg');
+
+  var mode;
+  if (why.length) mode = 'active';
+  else if (Math.abs(gap) <= 2.5 && dLow <= 1.5 && dMid <= 1.5 && dHigh <= 1.5 && a.peakDb <= -1.0 && a.crest >= 7) mode = 'keep';
+  else mode = 'light';
+  return { mode: mode, why: why, near: near, gap: gap, target: target, lra: lra };
+}
+
+function sbDetailList(a, doc, keys, rec){
+  var out = [];
+  for (var i = 0; i < keys.length; i++){
+    var k = keys[i];
+    if (k === 'loud') out.push(t('sb.d.loud', { lufs: a.lufs.toFixed(1), target: rec.target }));
+    else if (k === 'low') out.push(t('sb.d.low', { v: sbSigned(a.devLow) }));
+    else if (k === 'mud') out.push(t('sb.d.mud', { v: sbSigned(a.devMid) }));
+    else if (k === 'high') out.push(t('sb.d.high', { v: sbSigned(a.devHigh) }));
+    else if (k === 'peak') out.push(t('sb.d.peak', { v: a.peakDb.toFixed(1) }));
+    else if (k === 'crest') out.push(t('sb.d.crest', { v: a.crest.toFixed(1) }));
+    else if (k === 'lra') out.push(t('sb.d.lra', { v: (typeof a.lra === 'number' ? a.lra : 0).toFixed(1) }));
+    else if (k === 'seg' && doc && doc.issues && doc.issues.length) out.push(t('sb.d.seg', { n: doc.issues.length, list: sbIssueSummary(doc) }));
+  }
+  return out;
+}
+
+function sbReasonText(a, doc, rec){
+  var issues = (doc && doc.issues) ? doc.issues : [];
+  var vars = {
+    lufs: a.lufs.toFixed(1), peak: a.peakDb.toFixed(1),
+    lra: (typeof a.lra === 'number' ? a.lra : 0).toFixed(1),
+    target: rec.target, issue: sbIssueSummary(doc)
+  };
+  if (rec.mode === 'keep'){
+    if (!issues.length) return t('sb.reason.keep.clean', vars);
+    return t('sb.reason.keep.issue', vars);
+  }
+  if (rec.mode === 'light'){
+    var dk = rec.near.length ? rec.near : ['loud'];
+    vars.detail = sbDetailList(a, doc, dk, rec).join(' · ');
+    return t('sb.reason.light', vars);
+  }
+  vars.detail = sbDetailList(a, doc, rec.why, rec).join(' · ');
+  return t('sb.reason.active', vars);
+}
+
+function renderSbPills(a){
+  var host = el('sbPills');
+  if (!host) return;
+  var mode = S.sbMode || '';
+  if (!a || !mode){ host.innerHTML = ''; return; }
+  var h = '<span class="pill hot">' + esc(t('sb.applied.' + mode)) + '</span>';
+  if (mode === 'keep'){
+    h += '<span class="pill">' + esc(t('pill.target')) + ' ' + S.target + ' LUFS</span>' +
+      '<span class="pill">EQ 0 / ' + esc(t('pill.sat')) + ' 0% / ' + esc(t('pill.comp')) + ' 0/0/0</span>';
+  } else {
+    h += '<span class="pill">EQ ' + S.eq.map(function(v){ return (v > 0 ? '+' : '') + v.toFixed(1); }).join(' / ') + '</span>' +
+      '<span class="pill">' + esc(t('pill.sat')) + ' ' + Math.round(effDrive()) + '%</span>' +
+      '<span class="pill">' + esc(t('pill.comp')) + ' ' + S.comp.join('/') + '</span>' +
+      '<span class="pill">' + esc(t('pill.target')) + ' ' + S.target + ' LUFS</span>' +
+      '<span class="pill">' + esc(t('pill.width')) + ' ' + Math.round(effWidth()) + '%</span>';
+  }
+  host.innerHTML = h;
+}
+
+function updateSbUI(){
+  var a = audio.an, doc = a ? a.doc : null;
+  var recBadge = el('sbRecBadge'), recName = el('sbRecName');
+  var sum = el('sbSummary'), reason = el('sbReason');
+  var ids = ['sbKeepBtn', 'sbLightBtn', 'sbActiveBtn'], modes = ['keep', 'light', 'active'];
+  var i, b;
+  if (!a){
+    for (i = 0; i < 3; i++){ b = el(ids[i]); if (b){ b.disabled = true; b.className = 'sb-btn'; b.setAttribute('aria-pressed', 'false'); } }
+    if (recBadge) recBadge.hidden = true;
+    if (reason){ reason.textContent = ''; reason.hidden = true; }
+    if (sum){ sum.className = 'sb-sum sb-sum-empty'; sum.innerHTML = '<span class="sb-empty">' + esc(t('sb.empty')) + '</span>'; }
+    renderSbPills(null);
+    return;
+  }
+  var rec = sbRecFor(a, doc);
+  a.sbRec = rec.mode;
+  if (recBadge) recBadge.hidden = false;
+  if (recName) recName.textContent = t('sb.' + rec.mode);
+  for (i = 0; i < 3; i++){
+    b = el(ids[i]); if (!b) continue;
+    b.disabled = false;
+    b.className = 'sb-btn' + (modes[i] === rec.mode ? ' rec' : '') + (S.sbMode === modes[i] ? ' on' : '');
+    b.setAttribute('aria-pressed', S.sbMode === modes[i] ? 'true' : 'false');
+  }
+  if (reason){ reason.textContent = sbReasonText(a, doc, rec); reason.hidden = false; }
+  if (sum){
+    sum.className = 'sb-sum';
+    var lraTxt = (typeof a.lra === 'number') ? a.lra.toFixed(1) : '--';
+    sum.innerHTML =
+      '<span><i>LUFS</i><b>' + a.lufs.toFixed(1) + '</b></span>' +
+      '<span><i>dBTP</i><b>' + a.peakDb.toFixed(1) + '</b></span>' +
+      '<span><i>LRA</i><b>' + lraTxt + '</b></span>' +
+      '<span><i>' + esc(t('sb.m.low')) + '</i><b>' + sbSigned(a.devLow) + '</b></span>' +
+      '<span><i>' + esc(t('sb.m.mid')) + '</i><b>' + sbSigned(a.devMid) + '</b></span>' +
+      '<span><i>' + esc(t('sb.m.high')) + '</i><b>' + sbSigned(a.devHigh) + '</b></span>';
+  }
+  renderSbPills(a);
+}
+
+function computeAutoCorrection(a){
+  var g = genreObj();
+  var base = g.eq;
+  var eq = [
+    base[0] + clamp(-a.devLow * 0.45, -3, 3),
+    base[1] + clamp(-a.devLow * 0.2, -2, 2) + (a.crest < 7 ? -0.5 : 0.5),
+    base[2] + clamp(-a.devMid * 0.55, -3, 2.5),
+    base[3] + clamp(1.0 - a.devMid * 0.2, -2, 2.5),
+    base[4] + clamp(a.devHigh > 3 ? -1.5 : -0.8, -2.5, 0),
+    base[5] + clamp(-a.devHigh * 0.6, -2.5, 2.5)
+  ];
+  var i;
+  for (i = 0; i < 6; i++) eq[i] = Math.round(clamp(eq[i], -8, 8) * 2) / 2;
+  /* V8: 보정 가드 — 실제 적용값(eq + 캐릭터 오프셋) 기준으로 다듬는다 */
+  var co = [charOffset(0), charOffset(1), charOffset(2), charOffset(3), charOffset(4), charOffset(5)];
+  var eff = [];
+  for (i = 0; i < 6; i++) eff[i] = clamp(eq[i] + co[i], -12, 12);
+  if (a.devLow > 0.2){
+    eff[0] = Math.min(eff[0], 0);
+    eff[1] = Math.min(eff[1], 0);
+    if (a.devLow > 0.6) eff[0] -= clamp(a.devLow * 0.8, 0, 2);
+  }
+  if (eff[5] > 0) eff[5] = Math.min(eff[5], clamp(-a.devHigh * 0.45, 0, 2.0));
+  var out = { eq: [] };
+  for (i = 0; i < 6; i++){
+    var raw = clamp(eff[i] - co[i], -8, 8);
+    out.eq.push((i === 5 ? Math.floor(raw * 2) : Math.round(raw * 2)) / 2);
+  }
+  out.drive = clamp(Math.round((a.crest - 8) * 1.6), 6, 22);
+  out.comp = [
+    Math.round(clamp(20 + Math.max(0, a.devLow) * 8, 10, 60)),
+    Math.round(clamp(26 + Math.max(0, a.devMid) * 8, 10, 70)),
+    Math.round(clamp(12 + Math.max(0, a.devHigh) * 6, 5, 55))
+  ];
+  var tgt = g.target;
+  if (a.crest < 6.5) tgt = Math.max(-16, g.target - 1.5);
+  if (a.lufs < tgt - 2.5) tgt = Math.round((a.lufs + 2.5) * 2) / 2;
+  out.target = tgt;
+  out.width = a.corr < 0.2 ? 100 : (a.corr > 0.9 ? 118 : Math.round(clamp(100 + (a.corr - 0.6) * 25, 100, 112)));
+  return out;
+}
+function sbSaveAutoValues(vals){
+  var i;
+  for (i = 0; i < 6; i++){ S.eq[i] = vals.eq[i]; lsSet('eq' + i, S.eq[i]); }
+  S.drive = vals.drive; lsSet('drive', S.drive);
+  S.comp = vals.comp.slice();
+  for (i = 0; i < 3; i++){ lsSet('comp' + i, S.comp[i]); }
+  S.target = vals.target; lsSet('target', S.target);
+  S.width = vals.width; lsSet('width', S.width);
+}
+
+function autoCorrect(){
+  var a = audio.an;
+  if (!a) return;
+  invalidateRender();
+  var vals = computeAutoCorrection(a);
+  sbSaveAutoValues(vals);
+  S.bypass = false; lsSet('bypass', 0);
+  S.sbMode = 'active'; lsSet('sbMode', 'active');
+  syncAll();
+  updateReport();
+  reliveIfPlaying();
+  var host = el('appliedPills');
+  if (host){
+    host.innerHTML =
+      '<span class="pill hot">' + esc(t('pill.autoFix')) + '</span>' +
+      '<span class="pill">EQ ' + S.eq.map(function(v){ return (v > 0 ? '+' : '') + v.toFixed(1); }).join(' / ') + '</span>' +
+      '<span class="pill">' + esc(t('pill.sat')) + ' ' + S.drive + '%</span>' +
+      '<span class="pill">' + esc(t('pill.comp')) + ' ' + S.comp.join('/') + '</span>' +
+      '<span class="pill">' + esc(t('pill.target')) + ' ' + S.target + ' LUFS</span>' +
+      '<span class="pill">' + esc(t('pill.width')) + ' ' + S.width + '%</span>';
+  }
+  toast(a.corr < 0.2 ? t('toast.phaseWarn') : t('toast.autoFix'));
+}
+
+function applySmartBypass(mode){
+  var a = audio.an;
+  if (!a){ toast(t('toast.needTrack')); return; }
+  if (mode !== 'keep' && mode !== 'light' && mode !== 'active') return;
+  invalidateRender();
+  var g = genreObj(), i;
+  if (mode === 'active'){
+    /* 적극 보정: 기존 자동 추천 100% + 장르 스템 밸런스 */
+    S.character = g.char; lsSet('char', S.character);
+    S.intensity = g.intensity; lsSet('intensity', S.intensity);
+    S.stems = g.stems.slice();
+    for (i = 0; i < STEMS.length; i++){ lsSet('st' + i, S.stems[i]); S.mute[i] = false; S.solo[i] = false; lsSet('mu' + i, 0); lsSet('so' + i, 0); }
+    for (i = 0; i < SESSIONS.length; i++){ S.sess[i] = -60; lsSet('se' + i, -60); }
+    S.stemMode = true; lsSet('stemMode', 1);
+    S.deess = false; lsSet('deess', 0); refreshDeEssWork(); syncDeessUI();
+    S.bypass = false; lsSet('bypass', 0);
+    sbSaveAutoValues(computeAutoCorrection(a));
+    S.sbMode = 'active'; lsSet('sbMode', 'active');
+    syncAll(); updateReport(); reliveIfPlaying();
+    renderSbPills(a);
+    toast(t('toast.autoFix'));
+  } else if (mode === 'light'){
+    /* 약한 보정: 자동 EQ 50% + 컴프·새츄레이션 최소화(35%) + 스템 밸런스 50% */
+    S.character = 'balanced'; lsSet('char', S.character);
+    S.intensity = 60; lsSet('intensity', S.intensity);
+    var f2 = computeAutoCorrection(a);
+    var eq2 = [];
+    for (i = 0; i < 6; i++) eq2.push(Math.round((g.eq[i] + (f2.eq[i] - g.eq[i]) * 0.5) * 2) / 2);
+    var stems2 = [];
+    for (i = 0; i < STEMS.length; i++){ stems2.push(Math.round((g.stems[i] || 0) * 0.5 * 2) / 2); }
+    S.stems = stems2;
+    for (i = 0; i < STEMS.length; i++){ lsSet('st' + i, S.stems[i]); S.mute[i] = false; S.solo[i] = false; lsSet('mu' + i, 0); lsSet('so' + i, 0); }
+    for (i = 0; i < SESSIONS.length; i++){ S.sess[i] = -60; lsSet('se' + i, -60); }
+    var anyStem2 = false;
+    for (i = 0; i < STEMS.length; i++) if (Math.abs(S.stems[i]) > 1e-6) anyStem2 = true;
+    S.stemMode = anyStem2; lsSet('stemMode', anyStem2 ? 1 : 0);
+    S.deess = false; lsSet('deess', 0); refreshDeEssWork(); syncDeessUI();
+    S.bypass = false; lsSet('bypass', 0);
+    sbSaveAutoValues({
+      eq: eq2,
+      drive: Math.round(f2.drive * 0.35),
+      comp: [Math.round(f2.comp[0] * 0.35), Math.round(f2.comp[1] * 0.35), Math.round(f2.comp[2] * 0.35)],
+      target: f2.target,
+      width: Math.round(100 + (f2.width - 100) * 0.5)
+    });
+    S.sbMode = 'light'; lsSet('sbMode', 'light');
+    syncAll(); updateReport(); reliveIfPlaying();
+    renderSbPills(a);
+    toast(t('toast.sb.light'));
+  } else {
+    /* 원본 유지: EQ·컴프·새츄레이션·폭·스템 게인·세션·디에서 모두 0(바이패스), 타깃만 원곡 음압에 맞춤 */
+    S.eq = [0,0,0,0,0,0]; for (i = 0; i < 6; i++) lsSet('eq' + i, 0);
+    S.comp = [0,0,0]; for (i = 0; i < 3; i++) lsSet('comp' + i, 0);
+    S.drive = 0; lsSet('drive', 0);
+    S.width = 100; lsSet('width', 100);
+    S.character = 'balanced'; lsSet('char', 'balanced');
+    S.intensity = 60; lsSet('intensity', 60);
+    S.stems = [0,0,0,0];
+    for (i = 0; i < STEMS.length; i++){ lsSet('st' + i, 0); S.mute[i] = false; S.solo[i] = false; lsSet('mu' + i, 0); lsSet('so' + i, 0); }
+    for (i = 0; i < SESSIONS.length; i++){ S.sess[i] = -60; lsSet('se' + i, -60); }
+    S.stemMode = false; lsSet('stemMode', 0);
+    S.deess = false; lsSet('deess', 0); refreshDeEssWork(); syncDeessUI();
+    var kt = Math.round(clamp(a.lufs, -24, -5) * 2) / 2;
+    S.target = kt; lsSet('target', kt);
+    S.bypass = true; lsSet('bypass', 1);
+    S.sbMode = 'keep'; lsSet('sbMode', 'keep');
+    syncAll(); updateReport(); reliveIfPlaying();
+    renderSbPills(a);
+    toast(t('toast.sb.keep'));
+  }
+  updateSbUI();
+}
+
+/* 렌더 1회 고유 키 — 재시도·중복 호출에도 서버가 한 번만 차감하도록 /api/run/local 에 보낸다 */
+function makeRunId(){
+  try { if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID(); } catch(e){}
+  return 'r-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 1e9).toString(36);
+}
+
 function diagText(it, part){
   var key = 'diag.' + it.k + (part ? '.' + part : '');
   return t(key, it.v || {});
@@ -9544,6 +10516,7 @@ function updateReport(){
   var box = el('reportBody');
   var tag = el('reportTag');
   if (!box) return;
+  updateSbUI();
   if (!audio.an){
     box.innerHTML = '<div class="verdict"><span class="v-ico">🎧</span><div>' +
       '<div class="v-t">' + esc(t('rp.empty.t')) + '</div>' +
@@ -9577,74 +10550,10 @@ function updateReport(){
       ' <span class="fix">→ ' + esc(diagText(it, 'f')) + '</span></div></div>';
   }
   html += '</div>';
+  html += doctorHtml(a);
   box.innerHTML = html;
+  updateSbUI();
   if (tag) tag.textContent = 'BPM ' + (a.bpm || S.bpm || '--') + ' · ' + (a.keyHz ? hzToNote(a.keyHz) : 'KEY --');
-}
-
-function autoCorrect(){
-  var a = audio.an;
-  if (!a) return;
-  invalidateRender();
-  var g = genreObj();
-  var base = g.eq;
-  var eq = [
-    base[0] + clamp(-a.devLow * 0.45, -3, 3),
-    base[1] + clamp(-a.devLow * 0.2, -2, 2) + (a.crest < 7 ? -0.5 : 0.5),
-    base[2] + clamp(-a.devMid * 0.55, -3, 2.5),
-    base[3] + clamp(1.0 - a.devMid * 0.2, -2, 2.5),
-    base[4] + clamp(a.devHigh > 3 ? -1.5 : -0.8, -2.5, 0),
-    base[5] + clamp(-a.devHigh * 0.6, -2.5, 2.5)
-  ];
-  for (var i = 0; i < 6; i++){
-    eq[i] = Math.round(clamp(eq[i], -8, 8) * 2) / 2;
-  }
-  /* V8: 보정 가드 — 실제 적용값(eq + 캐릭터 오프셋) 기준으로 다듬는다 */
-  var co = [charOffset(0), charOffset(1), charOffset(2), charOffset(3), charOffset(4), charOffset(5)];
-  var eff = [];
-  for (i = 0; i < 6; i++) eff[i] = clamp(eq[i] + co[i], -12, 12);
-  /* ① 저역 과다 곡: 저역을 더 키우지 않고, 과하면 오히려 줄인다 */
-  if (a.devLow > 0.2){
-    eff[0] = Math.min(eff[0], 0);
-    eff[1] = Math.min(eff[1], 0);
-    if (a.devLow > 0.6) eff[0] -= clamp(a.devLow * 0.8, 0, 2);
-  }
-  /* ② 고역 과보정 방지: 원곡에 부족한 만큼(최대 2.0 dB)만 올린다 */
-  if (eff[5] > 0) eff[5] = Math.min(eff[5], clamp(-a.devHigh * 0.45, 0, 2.0));
-  for (i = 0; i < 6; i++){
-    var raw = clamp(eff[i] - co[i], -8, 8);
-    S.eq[i] = (i === 5 ? Math.floor(raw * 2) : Math.round(raw * 2)) / 2;
-    lsSet('eq' + i, S.eq[i]);
-  }
-  /* ③ 새츄레이션: 크레스트에 따라 곡별로 (26% 일률 적용 폐지) */
-  var drive = clamp(Math.round((a.crest - 8) * 1.6), 6, 22);
-  S.drive = drive; lsSet('drive', drive);
-  var cLow = clamp(20 + Math.max(0, a.devLow) * 8, 10, 60);
-  var cMid = clamp(26 + Math.max(0, a.devMid) * 8, 10, 70);
-  var cHigh = clamp(12 + Math.max(0, a.devHigh) * 6, 5, 55);
-  S.comp = [Math.round(cLow), Math.round(cMid), Math.round(cHigh)];
-  for (i = 0; i < 3; i++){ lsSet('comp' + i, S.comp[i]); }
-  /* ④ 목표 음량: −14 강제 지양 — 원곡보다 2.5 dB 넘게 올려야 하면 목표를 낮춘다 */
-  var tgt = g.target;
-  if (a.crest < 6.5) tgt = Math.max(-16, g.target - 1.5);
-  if (a.lufs < tgt - 2.5) tgt = Math.round((a.lufs + 2.5) * 2) / 2;
-  S.target = tgt; lsSet('target', tgt);
-  /* ⑤ 스테레오 폭: 상관도에 따라 가변 (110% 일률 적용 폐지) */
-  S.width = a.corr < 0.2 ? 100 : (a.corr > 0.9 ? 118 : Math.round(clamp(100 + (a.corr - 0.6) * 25, 100, 112)));
-  lsSet('width', S.width);
-  syncAll();
-  updateReport();
-  reliveIfPlaying();
-  var host = el('appliedPills');
-  if (host){
-    host.innerHTML =
-      '<span class="pill hot">' + esc(t('pill.autoFix')) + '</span>' +
-      '<span class="pill">EQ ' + S.eq.map(function(v){ return (v > 0 ? '+' : '') + v.toFixed(1); }).join(' / ') + '</span>' +
-      '<span class="pill">' + esc(t('pill.sat')) + ' ' + S.drive + '%</span>' +
-      '<span class="pill">' + esc(t('pill.comp')) + ' ' + S.comp.join('/') + '</span>' +
-      '<span class="pill">' + esc(t('pill.target')) + ' ' + S.target + ' LUFS</span>' +
-      '<span class="pill">' + esc(t('pill.width')) + ' ' + S.width + '%</span>';
-  }
-  toast(a.corr < 0.2 ? t('toast.phaseWarn') : t('toast.autoFix'));
 }
 
 /* =========================================================
@@ -9692,6 +10601,9 @@ function loadTrack(file){
       el('stateText').textContent = 'ANALYZING';
       setTimeout(function(){
         audio.an = analyze(audio.orig);
+        audio.an.doc = scanDoctor(audio.orig);
+        S.bypass = false; lsSet('bypass', 0);
+        S.sbMode = ''; lsSet('sbMode', '');
         audio.an.bpm = detectTempo(audio.orig) || 100;
         S.bpm = audio.an.bpm; lsSet('bpm', S.bpm);
         S.keyHz = audio.an.keyHz || 110; lsSet('keyHz', S.keyHz);
@@ -10007,6 +10919,12 @@ function renderFileName(v){
 }
 /* 설정이 바뀌면 이전 렌더 결과·다운로드 링크를 무효화하고 "다시 렌더 필요" 표시 */
 function invalidateRender(){
+  /* 설정을 직접 바꾸면 SMART BYPASS(원본 유지/약한 보정/적극 보정) 선택 표시와 바이패스는 해제된다 */
+  if (S.bypass || S.sbMode){
+    S.bypass = false; lsSet('bypass', 0);
+    S.sbMode = ''; lsSet('sbMode', '');
+    if (typeof updateSbUI === 'function' && audio && audio.an) updateSbUI();
+  }
   if (renderState !== 'done') return;
   renderState = 'stale';
   if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} lastUrl = null; }
@@ -10182,7 +11100,9 @@ function captureRenderSnapshot(){
     pitch: S.pitch,
     mode: S.mode,
     mixMode: S.mixMode,
-    masterMode: S.masterMode
+    masterMode: S.masterMode,
+    bypass: !!S.bypass,
+    runId: makeRunId()
   };
   if (snap.deess){
     if (audio.workDe) snap.deessBuf = audio.workDe;
@@ -10202,6 +11122,7 @@ function renderSnapshotChanged(snap){
   if ((snap.bit === 24 ? 24 : 16) !== (S.bit === 24 ? 24 : 16)) return true;
   if (snap.genre !== S.genre) return true;
   if (!!snap.deess !== !!S.deess) return true;
+  if (!!snap.bypass !== !!S.bypass) return true;
   if (!!snap.stemMode !== !!S.stemMode) return true;
   if (Math.abs((snap.bpm || 0) - (S.bpm || 0)) > 1e-9) return true;
   if (Math.abs((snap.keyHz || 0) - (S.keyHz || 0)) > 1e-9) return true;
@@ -10230,7 +11151,8 @@ function renderSnapshotChanged(snap){
 function snapshotSummaryChips(snap){
   var chips = [], i;
   if (!snap) return chips;
-  if (snap.character) chips.push(t('pill.char') + ' ' + t('char.' + snap.character + '.name'));
+  if (snap.bypass) chips.push(t('sb.keep'));
+  if (snap.character && !snap.bypass) chips.push(t('pill.char') + ' ' + t('char.' + snap.character + '.name'));
   chips.push(t('pill.sat') + ' ' + Math.round(snap.satEff) + '%');
   chips.push(t('pill.width') + ' ' + Math.round(snap.widthEff) + '%');
   chips.push(t('pill.comp') + ' ' + snap.compEff.map(function(x){ return Math.round(x); }).join('/'));
@@ -10364,7 +11286,7 @@ function doRenderCore(){
       updateRenderLabels();
       updateLmNote();
       if (player.playing) reliveIfPlaying();
-      recordLocalRun();
+      recordLocalRun(snap.runId);
       recordHistory({
         t: snap.trackName || t('hist.untitled'),
         b: beforeLufs,
@@ -10853,6 +11775,8 @@ function bindEvents(){
     if (el9){ csAsk(el9.getAttribute('data-cs-q')); return; }
     var el10 = tgt.closest('[data-pay-act]');
     if (el10){ if (el10.getAttribute('data-pay-act') === 'confirm') confirmPay(); else closeModal('payModal'); return; }
+    var docBtn = tgt.closest('[data-doc-start]');
+    if (docBtn){ seekAndPlay(parseFloat(docBtn.getAttribute('data-doc-start')), parseFloat(docBtn.getAttribute('data-doc-end'))); return; }
     var svp = tgt.closest('[data-svpick]');
     if (svp){ svPick(svp.getAttribute('data-svpick') === 'yes'); return; }
     var svpl = tgt.closest('[data-svplan]');
@@ -10876,6 +11800,7 @@ function bindEvents(){
           updateTransportLabels();
           return;
         }
+        player.segEnd = 0;
         startPlay();
       });
     })(playIds[i]);
@@ -10902,6 +11827,7 @@ function bindEvents(){
       sb.addEventListener('change', function(){
         delete sb.dataset.drag;
         var off = parseFloat(sb.value);
+        player.segEnd = 0;
         if (player.playing){
           stopGraph();
           player.offset = off;
@@ -10977,6 +11903,9 @@ function bindEvents(){
   el('bpmDown').addEventListener('click', function(){ nudgeBpm(-2); });
   el('bpmUp').addEventListener('click', function(){ nudgeBpm(2); });
   el('autoFixBtn').addEventListener('click', autoCorrect);
+  el('sbKeepBtn').addEventListener('click', function(){ applySmartBypass('keep'); });
+  el('sbLightBtn').addEventListener('click', function(){ applySmartBypass('light'); });
+  el('sbActiveBtn').addEventListener('click', function(){ applySmartBypass('active'); });
   el('matchApplyBtn').addEventListener('click', applyMatch);
   el('renderBtn').addEventListener('click', doRender);
   el('autoRunBtn').addEventListener('click', runAuto);
