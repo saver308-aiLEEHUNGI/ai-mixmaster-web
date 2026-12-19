@@ -1191,6 +1191,7 @@
 
   /* ---------- 2026-12-19 UX fixes ---------- */
   [hidden]{ display:none !important; }
+  #legalModal{ z-index:65; }   /* 로그인 모달 위에서 약관을 열 때 가려지지 않게 */
   .check-row a{ color:var(--cyan); text-decoration:underline; text-underline-offset:2px; }
   /* Before/After 샘플 데모 */
   .demo-panel .demo-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
@@ -11710,14 +11711,17 @@ function loadTrack(file, restored){
       audio.state = 'ready';
       audio.info = { dur: buf.duration, sr: buf.sampleRate, ch: buf.numberOfChannels };
       audio.trackHash = quickTrackHash(file.name, file.size, buf.duration);
-      /* 곡 지문(파일명+크기+길이+앞뒤 샘플) 계산 + IndexedDB 임시 보관(로그인/새로고침 후 복원) */
-      var rawBuf = fr.result;
+      /* 곡 지문(파일명+크기+길이+앞뒤 샘플) 계산 + IndexedDB 임시 보관(로그인/새로고침 후 복원)
+         · decodeAudioData 가 FileReader 결과 ArrayBuffer 를 detach 하므로 보관용은 파일에서 다시 읽는다 */
       computeTrackHash(file, buf).then(function(h){
         if (audio.orig !== buf) return;
         audio.trackHash = h;
         var origName = file.name, origType = file.type || 'audio/wav', fsize = file.size || 0;
         try {
-          idbPut('track', { name: origName, type: origType, size: fsize, data: rawBuf, hash: h, ts: Date.now() }).catch(function(){});
+          file.arrayBuffer().then(function(ab){
+            if (!ab || !ab.byteLength) return;
+            idbPut('track', { name: origName, type: origType, size: fsize, data: ab, hash: h, ts: Date.now() }).catch(function(){});
+          }).catch(function(){});
         } catch(e){}
         updatePlanUI();
       });
@@ -13269,6 +13273,7 @@ function init(){
   buildDemos();
   loadSurvey();
   handleAuthHash().then(function(handled){ if (!handled) validateSession(); });
+  window.addEventListener('hashchange', function(){ handleAuthHash(); });
   restoreTmpTrack();
   if (OAC === undefined || OAC === null){
     var w = el('noAudioWarn');
