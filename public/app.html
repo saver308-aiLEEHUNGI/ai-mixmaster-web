@@ -163,6 +163,8 @@
     box-shadow:0 0 8px rgba(226,183,106,.55);
   }
   .p-note{ font-size:.66rem; color:var(--dim); }
+  .up-sub{ margin-top:6px; font-size:.68rem; line-height:1.55; color:var(--muted); }
+  .gpu-file-sub{ margin:-2px 0 8px; font-size:.68rem; line-height:1.5; color:var(--muted); }
 
   /* ---------- file drop ---------- */
   .drop{
@@ -1545,7 +1547,7 @@
     <section class="panel">
       <div class="p-head">
         <div class="p-title" data-i18n="src.title">소스 트랙</div>
-        <span class="p-note">WAV · MP3 · M4A</span>
+        <span class="p-note">WAV · MP3 · FLAC · M4A</span>
       </div>
       <label class="drop" id="dropTrack">
         <span class="ico">♪</span>
@@ -1556,6 +1558,7 @@
         <span class="pick" data-i18n="src.pick">선택</span>
         <input type="file" id="trackFile" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac">
       </label>
+      <p class="p-note up-sub" id="upSub" data-i18n="up.sub">최고 음질을 위해 가급적 WAV 파일을 권장하며, MP3 등도 자동으로 무손실 WAV로 변환해 처리합니다.</p>
       <p class="hintbox" id="firstHint" data-i18n-html="mix.firstHint">처음이세요? <b>① 곡 올리기·믹싱 → ② 마스터링 → ③ WAV 저장</b> 순서로 아래 탭을 따라가면 돼요. 위에서 내 곡을 올리면 여기서 바로 보컬·반주 밸런스를 다듬고, <b>다음 단계 · 마스터링</b> 버튼으로 넘어갈 수 있습니다.</p>
       <div class="meta">
         <div><span data-i18n="src.dur">길이</span><b id="mDur">--:--</b></div>
@@ -1971,11 +1974,12 @@
     <span id="gpuFileName" data-i18n="gpu.file.choose" style="font-weight:700;">WAV 파일을 선택하세요 (최대 200MB)</span>
     <input type="file" id="gpuFile" accept=".wav,audio/wav" style="display:none;">
   </label>
+  <p class="p-note gpu-file-sub" data-i18n="gpu.file.sub">1단계에 올린 곡(MP3 포함)은 자동으로 연결되며, WAV가 아닌 파일은 품질 손실 없이 24bit WAV로 자동 변환해 처리합니다.</p>
   <div class="gpu-songs" id="gpuSongs"></div>
   <button class="btn btn-emerald" id="gpuRunBtn" type="button" style="width:100%;justify-content:center;" disabled data-i18n="gpu.run">▶ 이 곡을 GPU로 믹싱·마스터링</button>
   <div class="bar"><i id="gpuBar"></i></div>
   <p class="p-note" id="gpuMsg" style="margin-top:7px;" data-i18n="gpu.msg.idle">곡을 고르면 R2에 올린 뒤 GPU 서버가 지금 화면 설정 그대로 다시 뽑아 줍니다.</p>
-  <p class="gpu-note" data-i18n-html="gpu.note.studio">업로드한 WAV는 Cloudflare R2에 저장된 뒤 GPU 서버가 지금 화면 설정(장르·키·EQ·밸런스·음압)대로 처리합니다. 결과 링크는 6시간 동안 유효합니다.</p>
+  <p class="gpu-note" data-i18n-html="gpu.note.studio">1단계 곡(MP3 포함)은 자동 연결되고 비WAV 파일은 24bit WAV로 변환되어 Cloudflare R2에 저장된 뒤, GPU 서버가 지금 화면 설정(장르·키·EQ·밸런스·음압)대로 처리합니다. 결과 링크는 6시간 동안 유효합니다.</p>
   <p class="gpu-note" data-i18n-html="gpu.note.resultTab">결과와 저장 버튼은 <b>3단계 · 결과 · 저장</b> 탭에 나옵니다.</p>
 </section>
   <div class="next-row">
@@ -2633,7 +2637,7 @@ var I18N = {
     "gpu.run": "▶ 이 곡을 GPU로 믹싱·마스터링",
     "gpu.run.busy": "GPU가 처리 중…",
     "gpu.msg.idle": "곡을 고르면 R2에 올린 뒤 GPU 서버가 지금 화면 설정 그대로 다시 뽑아 줍니다.",
-    "gpu.note.studio": "업로드한 WAV는 Cloudflare R2에 저장된 뒤 GPU 서버가 지금 화면 설정(장르·키·EQ·밸런스·음압)대로 처리합니다. 결과 링크는 6시간 동안 유효합니다.",
+    "gpu.note.studio": "1단계 곡(MP3 포함)은 자동 연결되고 비WAV 파일은 24bit WAV로 변환되어 Cloudflare R2에 저장된 뒤, GPU 서버가 지금 화면 설정(장르·키·EQ·밸런스·음압)대로 처리합니다. 결과 링크는 6시간 동안 유효합니다.",
     "gpu.note.resultTab": "결과와 저장 버튼은 <b>3단계 · 결과 · 저장</b> 탭에 나옵니다.",
     "gpu.quota": "{left} / {limit}곡",
     "gpu.msg.upload": "R2에 올리는 중… {up} / {total}MB ({pct}%)",
@@ -2729,6 +2733,7 @@ var I18N = {
     "src.dur": "길이",
     "src.sr": "샘플레이트",
     "src.ch": "채널",
+    "up.sub": "최고 음질을 위해 가급적 WAV 파일을 권장하며, MP3 등도 자동으로 무손실 WAV로 변환해 처리합니다.",
     "src.hint": "음원을 올리면 <b>실제 파형을 디코딩</b>해 피크·다이내믹·저/중/고역 밸런스와 템포·키를 분석합니다. 웹 오디오 분석·렌더는 기기 안에서만 돌고, 2단계의 <b>GPU 서버 믹싱·마스터링</b>을 쓸 때만 R2·GPU 서버로 전송됩니다.",
     "src.hint.done": "✅ <b>{name}</b> · {dur}초 · {sr}Hz · {ch} 분석 완료",
     "src.hint.pitching": "🎚 키 {semi}반음 처리 중…",
@@ -3217,6 +3222,7 @@ var I18N = {
     "gpu.file.selected": "{name} 선택됨",
     "gpu.file.choose": "WAV 파일을 선택하세요 (최대 200MB)",
     "gpu.file.auto": "1단계 곡 자동 연결 · {name}",
+    "gpu.file.sub": "1단계에 올린 곡(MP3 포함)은 자동으로 연결되며, WAV가 아닌 파일은 품질 손실 없이 24bit WAV로 자동 변환해 처리합니다.",
     "gpu.msg.convert": "곡을 WAV로 변환하는 중…",
     "pay.betaNotice": "무료 오픈 베타 기간에는 전 기능을 무료로 사용합니다. 유료 전환은 베타가 끝난 뒤 열립니다.",
     "err.network": "네트워크 연결을 확인해 주세요.",
@@ -3553,7 +3559,7 @@ var I18N = {
     "gpu.run": "▶ Mix & master this track on the GPU",
     "gpu.run.busy": "GPU is working…",
     "gpu.msg.idle": "Pick a track: it is uploaded to R2, then the GPU server re-renders it with your current screen settings.",
-    "gpu.note.studio": "Your WAV is stored in Cloudflare R2 and processed by the GPU server with your current screen settings (genre, key, EQ, balance, loudness). The result link stays valid for 6 hours.",
+    "gpu.note.studio": "Your step 1 track (including MP3) is linked automatically; non-WAV files are converted to 24-bit WAV, stored in Cloudflare R2 and processed by the GPU server with your current screen settings (genre, key, EQ, balance, loudness). The result link stays valid for 6 hours.",
     "gpu.note.resultTab": "The result and its save button appear in the <b>Step 3 · Result · Save</b> tab.",
     "gpu.quota": "{left} / {limit} tracks",
     "gpu.msg.upload": "Uploading to R2… {up} / {total} MB ({pct}%)",
@@ -3649,6 +3655,7 @@ var I18N = {
     "src.dur": "Length",
     "src.sr": "Sample rate",
     "src.ch": "Channels",
+    "up.sub": "WAV is recommended for best quality; MP3 and other formats are automatically converted to lossless WAV.",
     "src.hint": "Drop a track and it <b>decodes the real waveform</b> to analyse peak, dynamics, low/mid/high balance, tempo and key. Web-audio analysis and rendering stay on this device; audio goes to R2 and the GPU only when you use the <b>GPU server mixing and mastering</b> in step 2.",
     "src.hint.done": "✅ <b>{name}</b> · {dur}s · {sr}Hz · {ch} analysed",
     "src.hint.pitching": "🎚 Shifting pitch by {semi} semitones…",
@@ -4137,6 +4144,7 @@ var I18N = {
     "gpu.file.selected": "{name} selected",
     "gpu.file.choose": "Choose a WAV file (up to 200MB)",
     "gpu.file.auto": "Step 1 track auto-linked · {name}",
+    "gpu.file.sub": "The track from step 1 (including MP3) is linked automatically; non-WAV files are automatically converted to 24-bit WAV with no quality loss before processing.",
     "gpu.msg.convert": "Converting the track to WAV…",
     "pay.betaNotice": "Every feature is free during the open beta. Paid plans open after the beta.",
     "err.network": "Check your network connection.",
@@ -4473,7 +4481,7 @@ var I18N = {
     "gpu.run": "▶ この曲を GPU でミックス・マスタリング",
     "gpu.run.busy": "GPU が処理中…",
     "gpu.msg.idle": "曲を選ぶと R2 にアップロードし、GPU サーバーが現在の画面設定のまま描き直します。",
-    "gpu.note.studio": "アップロードしたWAVはCloudflare R2に保存され、GPUサーバーが現在の画面設定（ジャンル・キー・EQ・バランス・音量）で処理します。結果リンクは6時間有効です。",
+    "gpu.note.studio": "ステップ1の曲（MP3を含む）は自動で接続され、WAV以外のファイルは24bit WAVに変換されてCloudflare R2に保存され、GPUサーバーが現在の画面設定（ジャンル・キー・EQ・バランス・音量）で処理します。結果リンクは6時間有効です。",
     "gpu.note.resultTab": "結果と保存ボタンは<b>ステップ3 · 結果 · 保存</b>タブに表示されます。",
     "gpu.quota": "{left} / {limit}曲",
     "gpu.msg.upload": "R2 へアップロード中… {up} / {total}MB（{pct}%）",
@@ -4569,6 +4577,7 @@ var I18N = {
     "src.dur": "長さ",
     "src.sr": "サンプルレート",
     "src.ch": "チャンネル",
+    "up.sub": "最高音質のためWAVファイルを推奨しますが、MP3等も自動でロスレスWAVに変換して処理します。",
     "src.hint": "音源を読み込むと<b>実際の波形をデコード</b>し、ピーク・ダイナミクス・低域/中域/高域のバランス・テンポ・キーを分析します。ウェブ音声の分析・レンダーは端末内で行い、ステップ2の<b>GPU サーバーのミックス・マスタリング</b>を使うときだけ R2・GPU サーバーへ送信されます。",
     "src.hint.done": "✅ <b>{name}</b> · {dur}秒 · {sr}Hz · {ch} 分析完了",
     "src.hint.pitching": "🎚 キーを {semi} 半音シフト中…",
@@ -5057,6 +5066,7 @@ var I18N = {
     "gpu.file.selected": "{name} を選択",
     "gpu.file.choose": "WAVファイルを選択（最大200MB）",
     "gpu.file.auto": "ステップ1の曲を自動接続 · {name}",
+    "gpu.file.sub": "ステップ1でアップロードした曲（MP3を含む）は自動で接続され、WAV以外のファイルは品質を損なわずに24bit WAVへ自動変換して処理します。",
     "gpu.msg.convert": "曲をWAVに変換中…",
     "pay.betaNotice": "無料オープンベータ期間中は全機能を無料で利用できます。有料への切り替えはベータ終了後に開始します。",
     "err.network": "ネットワーク接続をご確認ください。",
@@ -5393,7 +5403,7 @@ var I18N = {
     "gpu.run": "▶ 用 GPU 混音 · 母带处理这首",
     "gpu.run.busy": "GPU 处理中…",
     "gpu.msg.idle": "选择歌曲后会先上传到 R2，再由 GPU 服务器按当前画面设置重新渲染。",
-    "gpu.note.studio": "上传的 WAV 会保存到 Cloudflare R2，由 GPU 服务器按当前画面设置（曲风、调性、EQ、平衡、响度）处理。结果链接 6 小时内有效。",
+    "gpu.note.studio": "第1步的歌曲（含 MP3）会自动连接，非 WAV 文件会转换为 24bit WAV 后保存到 Cloudflare R2，由 GPU 服务器按当前画面设置（曲风、调性、EQ、平衡、响度）处理。结果链接 6 小时内有效。",
     "gpu.note.resultTab": "结果和保存按钮在<b>第3步 · 结果 · 保存</b>标签页中。",
     "gpu.quota": "{left} / {limit} 首",
     "gpu.msg.upload": "正在上传到 R2… {up} / {total}MB（{pct}%）",
@@ -5489,6 +5499,7 @@ var I18N = {
     "src.dur": "时长",
     "src.sr": "采样率",
     "src.ch": "声道",
+    "up.sub": "为获得最佳音质建议上传 WAV 文件，MP3 等格式也会自动转换为无损 WAV 进行处理。",
     "src.hint": "载入音频后会<b>解码真实波形</b>，分析峰值、动态、低/中/高频平衡以及速度和调性。网页音频的分析与渲染都在本机完成，只有使用第2步的<b>GPU 服务器混音 · 母带处理</b>时，才会传送到 R2 和 GPU 服务器。",
     "src.hint.done": "✅ <b>{name}</b> · {dur} 秒 · {sr}Hz · {ch} 分析完成",
     "src.hint.pitching": "🎚 正在移调 {semi} 个半音…",
@@ -5977,6 +5988,7 @@ var I18N = {
     "gpu.file.selected": "已选择 {name}",
     "gpu.file.choose": "选择 WAV 文件（最大 200MB）",
     "gpu.file.auto": "已自动连接第1步的歌曲 · {name}",
+    "gpu.file.sub": "第1步上传的歌曲（含 MP3）会自动连接，非 WAV 文件会在无质量损失的情况下自动转换为 24bit WAV 后处理。",
     "gpu.msg.convert": "正在将歌曲转换为 WAV…",
     "pay.betaNotice": "免费公开测试期间全部功能均可免费使用。付费转换将在测试结束后开放。",
     "err.network": "请检查网络连接。",
@@ -6313,7 +6325,7 @@ var I18N = {
     "gpu.run": "▶ Mezclar y masterizar esta pista en la GPU",
     "gpu.run.busy": "La GPU está procesando…",
     "gpu.msg.idle": "Al elegir una pista se sube a R2 y el servidor GPU la vuelve a renderizar con los ajustes actuales de tu pantalla.",
-    "gpu.note.studio": "Tu WAV se guarda en Cloudflare R2 y el servidor GPU lo procesa con los ajustes actuales de tu pantalla (género, tono, EQ, balance, volumen). El enlace del resultado es válido por 6 horas.",
+    "gpu.note.studio": "La pista del paso 1 (incluido MP3) se conecta automáticamente y los archivos que no sean WAV se convierten a WAV de 24 bits y se guardan en Cloudflare R2; el servidor GPU los procesa con los ajustes actuales de tu pantalla (género, tono, EQ, balance, volumen). El enlace del resultado es válido por 6 horas.",
     "gpu.note.resultTab": "El resultado y su botón de guardado aparecen en la pestaña <b>Paso 3 · Resultado · Guardar</b>.",
     "gpu.quota": "{left} / {limit} pistas",
     "gpu.msg.upload": "Subiendo a R2… {up} / {total} MB ({pct}%)",
@@ -6409,6 +6421,7 @@ var I18N = {
     "src.dur": "Duración",
     "src.sr": "Frecuencia",
     "src.ch": "Canales",
+    "up.sub": "Se recomienda subir archivos WAV para la mejor calidad; MP3 y otros formatos se convierten automáticamente a WAV sin pérdida.",
     "src.hint": "Al cargar una pista se <b>decodifica la forma de onda real</b> y se analizan pico, dinámica, balance de graves/medios/agudos, tempo y tonalidad. El análisis y el renderizado de audio web se hacen en el dispositivo; solo al usar la <b>mezcla y masterización en el servidor GPU</b> del paso 2 se envía a R2 y al servidor GPU.",
     "src.hint.done": "✅ <b>{name}</b> · {dur} s · {sr}Hz · {ch} analizado",
     "src.hint.pitching": "🎚 Transponiendo {semi} semitonos…",
@@ -6897,6 +6910,7 @@ var I18N = {
     "gpu.file.selected": "{name} seleccionado",
     "gpu.file.choose": "Elige un archivo WAV (hasta 200MB)",
     "gpu.file.auto": "Pista del paso 1 conectada automáticamente · {name}",
+    "gpu.file.sub": "La pista subida en el paso 1 (incluido MP3) se conecta automáticamente; los archivos que no sean WAV se convierten automáticamente a WAV de 24 bits sin pérdida de calidad antes de procesarse.",
     "gpu.msg.convert": "Convirtiendo la pista a WAV…",
     "pay.betaNotice": "Durante la beta abierta todas las funciones son gratis. Los planes de pago se abrirán al terminar la beta.",
     "err.network": "Revisa tu conexión de red.",
