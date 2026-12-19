@@ -1245,6 +1245,35 @@
     text-decoration:none; color:#03150f; background:linear-gradient(160deg,var(--emerald),#22c48c);
   }
   .gpu-note{ font-size:.7rem; color:var(--muted); margin-top:7px; line-height:1.5; }
+  /* GPU 서버 미지원 화면 설정 안내 */
+  .gpu-unsupported{
+    margin:9px 0 4px; padding:9px 11px; border-radius:10px; font-size:.72rem; line-height:1.5; font-weight:700;
+    color:var(--amber); border:1px solid rgba(255,186,64,.4); background:rgba(255,186,64,.08);
+  }
+  .gpu-unsupported.hot{
+    color:#ffd27a; border-color:rgba(255,186,64,.9); background:rgba(255,170,32,.2);
+    box-shadow:0 0 0 1px rgba(255,186,64,.28), 0 8px 18px -14px rgba(255,170,32,.9);
+  }
+  /* 3단계 완성본 적용 설정 요약 카드 */
+  .render-snap{
+    margin-top:10px; padding:9px 11px; border:1px solid var(--line-2); border-radius:11px;
+    background:var(--panel-2); text-align:left;
+  }
+  .render-snap[hidden]{ display:none !important; }
+  .render-snap .rs-head{ display:flex; flex-wrap:wrap; gap:4px 8px; align-items:baseline; }
+  .render-snap .rs-t{ font-size:.66rem; font-weight:900; letter-spacing:.04em; color:var(--gold); }
+  .render-snap .rs-sum{ font-size:.8rem; font-weight:800; font-family:'JetBrains Mono',monospace; color:var(--txt); overflow-wrap:anywhere; }
+  .render-snap .rs-chips{ display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+  .render-snap .rs-chips i{
+    font-style:normal; font-size:.66rem; font-weight:700; padding:2px 7px; border-radius:7px;
+    border:1px solid var(--line-2); background:var(--panel-3); color:var(--muted); white-space:nowrap;
+  }
+  .render-snap .rs-stale{
+    margin:8px 0 0; padding:8px 10px; border-radius:9px; font-size:.72rem; font-weight:800; line-height:1.45;
+    color:#ffd27a; border:1px solid rgba(255,186,64,.7); background:rgba(255,170,32,.15);
+  }
+  .render-snap .rs-stale[hidden]{ display:none !important; }
+  .render-snap.is-stale{ border-color:rgba(255,186,64,.7); }
   .gpu-audio-wrap{ margin-top:8px; padding:9px 10px; border:1px solid var(--line-2); border-radius:11px; background:var(--panel-2); }
   .gpu-audio-lb{ font-size:.7rem; font-weight:800; color:var(--gold-2); margin-bottom:6px; letter-spacing:.02em; }
   .gpu-audio{ display:block; width:100%; height:40px; border-radius:9px; }
@@ -1758,6 +1787,7 @@
     <div class="gp-t" id="gpTitle" data-i18n="gpu.preset.title">지금 화면 설정 (GPU 적용)</div>
     <div class="gp-chips" id="gpuPresetChips"></div>
   </div>
+  <p class="gpu-unsupported" id="gpuUnsupportedNote" data-i18n="gpu.unsupported">⚠️ GPU 서버 미지원 항목 안내: 동적 디에서 · 스테레오 폭 · 수동 BPM은 브라우저 렌더에만 적용되며 GPU 서버 처리에는 반영되지 않습니다.</p>
   <div class="subhead"><span data-i18n="gpu.pickSong">곡 파일 선택 (WAV)</span> <em id="gpuSongCount" style="font-style:normal;font-size:.7rem;color:var(--muted);"></em></div>
   <label class="gpu-file" for="gpuFile" style="display:flex;align-items:center;gap:8px;padding:12px;border:1px dashed var(--line-2);border-radius:12px;cursor:pointer;margin-bottom:8px;">
     <span style="font-size:1.2rem;" aria-hidden="true">📁</span>
@@ -1866,6 +1896,14 @@
       <div><span data-i18n="rn.dur">길이</span><b id="rDur">--:--</b></div>
     </div>
     <p class="p-note" id="renderMsg" style="margin-top:9px;">음원을 올리고 렌더링하면 다운로드가 열립니다.</p>
+    <div class="render-snap" id="renderSnapBox" hidden>
+      <div class="rs-head">
+        <span class="rs-t" data-i18n="rn.snap.title">완성본에 적용된 설정</span>
+        <span class="rs-sum" id="renderSnapSummary"></span>
+      </div>
+      <div class="rs-chips" id="renderSnapChips"></div>
+      <p class="rs-stale" id="renderStaleNote" hidden></p>
+    </div>
     <p class="next-note" style="text-align:left;margin-top:6px;" data-i18n="save.hint">저장을 누르면 폰의 저장·공유 화면이 열립니다. PC에서는 다운로드 폴더에 저장됩니다.</p>
     <details class="exp" id="plainTerms" style="margin-top:9px;text-align:left;">
       <summary data-i18n="save.termsSummary">📖 어려운 용어, 쉬운 말로 보기</summary>
@@ -2300,6 +2338,7 @@ var I18N = {
     "gpu.hw.fail": "연결 실패",
     "gpu.engine.cold": "콜드 스타트",
     "gpu.preset.title": "지금 화면 설정 (GPU 적용)",
+    "gpu.unsupported": "GPU 서버 미지원 항목 안내: 동적 디에서 · 스테레오 폭 · 수동 BPM은 브라우저 렌더에만 적용되며 GPU 서버 처리에는 반영되지 않습니다.",
     "gpu.stem.vocals": "보컬",
     "gpu.stem.drums": "드럼",
     "gpu.stem.bass": "베이스",
@@ -2460,6 +2499,10 @@ var I18N = {
     "rn.msg.error": "렌더 실패: {err}",
     "rn.save.pending": "WAV 파일 저장",
     "rn.save.done": "WAV 파일 저장 · {bits}bit",
+    "rn.snap.title": "완성본에 적용된 설정",
+    "rn.snap.deess": "디에서 ON",
+    "rn.snap.staleNote": "렌더 시작 시점 설정으로 완성됨 (변경된 설정은 다시 렌더 시 반영)",
+    "rn.msg.doneStale": "렌더 시작 시점 설정으로 완성 · {lufs} LUFS / {peak} dBTP · 바뀐 설정은 다시 렌더하면 반영됩니다.",
     "sc.title": "스펙트럼 · 피크 미터",
     "sc.note": "32밴드 FFT · L/R 피크",
     "sc.spec": "실시간 스펙트럼 분석기",
@@ -2904,6 +2947,7 @@ var I18N = {
     "auth.sending": "보내는 중…",
     "auth.working": "처리 중…",
     "auth.needLogin": "로그인 후 이용할 수 있습니다.",
+    "auth.sessionExpired": "로그인이 만료되어 다시 로그인해 주세요. 업로드한 음원과 작업 설정은 그대로 유지됩니다.",
     "auth.sub": "이메일 계정으로 로그인 · 회원가입합니다",
     "auth.tab.login": "로그인",
     "auth.tab.signup": "회원가입",
@@ -3082,6 +3126,7 @@ var I18N = {
     "gpu.hw.fail": "Not reachable",
     "gpu.engine.cold": "Cold start",
     "gpu.preset.title": "Current screen settings (applied to GPU)",
+    "gpu.unsupported": "GPU server unsupported items: Dynamic de-esser · Stereo width · Manual BPM apply only to browser rendering and are not reflected in GPU server processing.",
     "gpu.stem.vocals": "Vocals",
     "gpu.stem.drums": "Drums",
     "gpu.stem.bass": "Bass",
@@ -3242,6 +3287,10 @@ var I18N = {
     "rn.msg.error": "Render failed: {err}",
     "rn.save.pending": "Save WAV",
     "rn.save.done": "Save WAV · {bits}bit",
+    "rn.snap.title": "Settings baked into this render",
+    "rn.snap.deess": "De-esser ON",
+    "rn.snap.staleNote": "Completed with the settings from render start (changed settings apply on the next render)",
+    "rn.msg.doneStale": "Done with the settings from render start · {lufs} LUFS / {peak} dBTP · render again to apply your changes.",
     "sc.title": "Spectrum & peak meters",
     "sc.note": "32-band FFT · L/R peak",
     "sc.spec": "Real-time spectrum analyser",
@@ -3686,6 +3735,7 @@ var I18N = {
     "auth.sending": "Sending…",
     "auth.working": "Working…",
     "auth.needLogin": "Please sign in to continue.",
+    "auth.sessionExpired": "Your sign-in expired. Please sign in again — your uploaded track and settings are kept as they are.",
     "auth.sub": "Sign in or create an account with email",
     "auth.tab.login": "Sign in",
     "auth.tab.signup": "Sign up",
@@ -3864,6 +3914,7 @@ var I18N = {
     "gpu.hw.fail": "接続できません",
     "gpu.engine.cold": "コールドスタート",
     "gpu.preset.title": "現在の画面設定（GPU に適用）",
+    "gpu.unsupported": "GPU サーバー非対応項目のご案内：ダイナミックデエッサー・ステレオ幅・手動 BPM はブラウザレンダーにのみ適用され、GPU サーバー処理には反映されません。",
     "gpu.stem.vocals": "ボーカル",
     "gpu.stem.drums": "ドラム",
     "gpu.stem.bass": "ベース",
@@ -4024,6 +4075,10 @@ var I18N = {
     "rn.msg.error": "レンダー失敗: {err}",
     "rn.save.pending": "WAV を保存",
     "rn.save.done": "WAV を保存 · {bits}bit",
+    "rn.snap.title": "この結果に適用された設定",
+    "rn.snap.deess": "デエッサー ON",
+    "rn.snap.staleNote": "レンダー開始時の設定で完成しました（変更した設定は再レンダーで反映されます）",
+    "rn.msg.doneStale": "レンダー開始時の設定で完成 · {lufs} LUFS / {peak} dBTP · 変更した設定は再レンダーで反映されます。",
     "sc.title": "スペクトラム・ピークメーター",
     "sc.note": "32バンド FFT · L/R ピーク",
     "sc.spec": "リアルタイム・スペクトラム分析",
@@ -4468,6 +4523,7 @@ var I18N = {
     "auth.sending": "送信中…",
     "auth.working": "処理中…",
     "auth.needLogin": "ログインすると利用できます。",
+    "auth.sessionExpired": "ログインの有効期限が切れました。もう一度ログインしてください。アップロードした音源と作業設定はそのまま保持されます。",
     "auth.sub": "メールアドレスでログイン・新規登録",
     "auth.tab.login": "ログイン",
     "auth.tab.signup": "新規登録",
@@ -4646,6 +4702,7 @@ var I18N = {
     "gpu.hw.fail": "连接失败",
     "gpu.engine.cold": "冷启动",
     "gpu.preset.title": "当前画面设置（应用于 GPU）",
+    "gpu.unsupported": "GPU 服务器不支持的项目：动态去齿音 · 立体声宽度 · 手动 BPM 仅应用于浏览器渲染，不会反映在 GPU 服务器处理中。",
     "gpu.stem.vocals": "人声",
     "gpu.stem.drums": "鼓",
     "gpu.stem.bass": "贝斯",
@@ -4806,6 +4863,10 @@ var I18N = {
     "rn.msg.error": "渲染失败：{err}",
     "rn.save.pending": "保存 WAV",
     "rn.save.done": "保存 WAV · {bits}bit",
+    "rn.snap.title": "应用于此渲染的设置",
+    "rn.snap.deess": "去齿音 ON",
+    "rn.snap.staleNote": "已按渲染开始时的设置完成（更改的设置将在重新渲染时生效）",
+    "rn.msg.doneStale": "已按渲染开始时的设置完成 · {lufs} LUFS / {peak} dBTP · 更改的设置将在重新渲染时生效。",
     "sc.title": "频谱 · 峰值表",
     "sc.note": "32 段 FFT · L/R 峰值",
     "sc.spec": "实时频谱分析",
@@ -5250,6 +5311,7 @@ var I18N = {
     "auth.sending": "发送中…",
     "auth.working": "处理中…",
     "auth.needLogin": "登录后即可使用。",
+    "auth.sessionExpired": "登录已过期，请重新登录。已上传的音频和工作设置会原样保留。",
     "auth.sub": "使用邮箱登录 · 注册",
     "auth.tab.login": "登录",
     "auth.tab.signup": "注册",
@@ -5428,6 +5490,7 @@ var I18N = {
     "gpu.hw.fail": "Sin conexión",
     "gpu.engine.cold": "Arranque en frío",
     "gpu.preset.title": "Ajustes actuales de pantalla (aplicados a la GPU)",
+    "gpu.unsupported": "Aviso de elementos no compatibles con el servidor GPU: Des-ess dinámico · Ancho estéreo · BPM manual solo se aplican al render del navegador y no se reflejan en el procesamiento del servidor GPU.",
     "gpu.stem.vocals": "Voz",
     "gpu.stem.drums": "Batería",
     "gpu.stem.bass": "Bajo",
@@ -5588,6 +5651,10 @@ var I18N = {
     "rn.msg.error": "Error de render: {err}",
     "rn.save.pending": "Guardar WAV",
     "rn.save.done": "Guardar WAV · {bits}bit",
+    "rn.snap.title": "Ajustes aplicados a este render",
+    "rn.snap.deess": "Des-ess ON",
+    "rn.snap.staleNote": "Completado con los ajustes del inicio del render (los cambios se aplican al volver a renderizar)",
+    "rn.msg.doneStale": "Hecho con los ajustes del inicio del render · {lufs} LUFS / {peak} dBTP · vuelve a renderizar para aplicar los cambios.",
     "sc.title": "Espectro y medidores de pico",
     "sc.note": "FFT de 32 bandas · pico L/R",
     "sc.spec": "Analizador de espectro en tiempo real",
@@ -6032,6 +6099,7 @@ var I18N = {
     "auth.sending": "Enviando…",
     "auth.working": "Procesando…",
     "auth.needLogin": "Inicia sesión para continuar.",
+    "auth.sessionExpired": "Tu sesión expiró. Vuelve a iniciar sesión: la pista subida y los ajustes se conservan tal cual.",
     "auth.sub": "Inicia sesión o crea una cuenta con tu correo",
     "auth.tab.login": "Iniciar sesión",
     "auth.tab.signup": "Crear cuenta",
@@ -6517,6 +6585,62 @@ function authErrText(d){
   if (code === 'weak_password' || /password should be at least/i.test(msg)) return t('auth.err.pw');
   return msg || t('auth.err.generic');
 }
+/* =========================================================
+   세션 자동 갱신 — 서버 API가 401을 반환하면 refresh_token으로 1회 갱신 후 재시도
+   · 동시에 여러 요청이 401을 받아도 refresh는 단일 프라미스 락(refreshLock)으로 1번만 수행
+   · refresh까지 실패했을 때만 세션을 정리하고 로그인 안내를 띄운다
+   · 업로드한 음원(audio)과 작업 설정(S)은 절대 초기화하지 않는다
+   ========================================================= */
+var refreshLock = null;
+function refreshAuthSession(){
+  if (refreshLock) return refreshLock;
+  var s = getSession();
+  if (!s || !s.refresh_token) return Promise.resolve(null);
+  var rt = s.refresh_token;
+  refreshLock = authRequest('POST', '/auth/v1/token?grant_type=refresh_token', { refresh_token: rt }).then(function(rr){
+    var ns = (rr && rr.ok) ? sessionFromAuth(rr.data) : null;
+    if (ns){
+      if (!ns.refresh_token) ns.refresh_token = rt;
+      if (s.user && (!ns.user || !ns.user.id)) ns.user = s.user;
+      saveSession(ns);
+      account = accountFromSession(ns) || account;
+      try { acctSave(); } catch(e){}
+      return ns;
+    }
+    return null;
+  }).catch(function(){ return null; }).then(function(ns){
+    refreshLock = null;
+    return ns;
+  });
+  return refreshLock;
+}
+function onSessionExpired(){
+  saveSession(null);
+  account = null;
+  SERVER_ME = null;
+  S.plan = 'free';
+  updateAccountUI();
+  updatePlanUI();
+  if (typeof loadSurvey === 'function') loadSurvey();
+  if (typeof window.__aimmGpuRefresh === 'function') window.__aimmGpuRefresh();
+  if (typeof openAuth === 'function'){
+    var am = el('authModal');
+    if (!am || !am.classList.contains('show')) openAuth('login', t('auth.sessionExpired'));
+  }
+}
+/* 401을 받은 요청의 공통 경로: 갱신된(또는 다른 요청이 이미 갱신한) 토큰을 돌려준다. 실패 시 '' */
+function refreshAfter401(usedToken){
+  var s = getSession();
+  if (!s) return Promise.resolve('');
+  if (s.access_token && s.access_token !== usedToken) return Promise.resolve(s.access_token);
+  if (!s.refresh_token){ onSessionExpired(); return Promise.resolve(''); }
+  return refreshAuthSession().then(function(ns){
+    if (ns && ns.access_token) return ns.access_token;
+    onSessionExpired();
+    return '';
+  });
+}
+window.__aimxRefreshAfter401 = refreshAfter401;
 function applyServerMe(d){
   SERVER_ME = d;
   /* 플랜 판정은 서버 /api/me 응답(plan)만 따른다 (PREVIEW_ALL=false 유지) */
@@ -6530,9 +6654,7 @@ function refreshServerMe(){
   return api('/api/me').then(function(d){
     if (d && d.ok && d.authenticated){ applyServerMe(d); return d; }
     if (d && d.code === 'unauthorized'){
-      saveSession(null); account = null; SERVER_ME = null;
-      updatePlanUI(); updateAccountUI(); loadSurvey();
-      if (typeof window.__aimmGpuRefresh === 'function') window.__aimmGpuRefresh();
+      if (account || getSession()) onSessionExpired();
     }
     return d;
   }).catch(function(){ return null; });
@@ -6542,11 +6664,12 @@ function validateSession(){
   if (!s) return Promise.resolve();
   return authRequest('GET', '/auth/v1/user', null, s.access_token).then(function(r){
     if (r.ok) return refreshServerMe();
-    if (r.status === 401 && s.refresh_token){
-      return authRequest('POST', '/auth/v1/token?grant_type=refresh_token', { refresh_token: s.refresh_token }).then(function(rr){
-        var ns = sessionFromAuth(rr.data);
-        if (rr.ok && ns){ saveSession(ns); account = accountFromSession(ns); acctSave(); return refreshServerMe(); }
-        saveSession(null); account = null; SERVER_ME = null; updateAccountUI(); updatePlanUI(); return null;
+    if (r.status === 401){
+      if (!s.refresh_token){ onSessionExpired(); return null; }
+      return refreshAuthSession().then(function(ns){
+        if (ns && ns.access_token) return refreshServerMe();
+        onSessionExpired();
+        return null;
       });
     }
     saveSession(null); account = null; SERVER_ME = null; updateAccountUI(); updatePlanUI(); return null;
@@ -6665,7 +6788,7 @@ function ensureCanRun(cb){
   if (!account){ openAuth('login', t('auth.needLogin')); return; }
   api('/api/me').then(function(d){
     if (!d || !d.ok || !d.authenticated){
-      if (d && d.code === 'unauthorized'){ saveSession(null); account = null; SERVER_ME = null; updateAccountUI(); updatePlanUI(); }
+      if (d && d.code === 'unauthorized'){ onSessionExpired(); return; }
       openAuth('login', t('auth.needLogin'));
       return;
     }
@@ -6842,12 +6965,25 @@ function csTextAsk(txt){
 var SV = { usage:0, threshold:2, responded:false, required:false, willing:null, plan:null, reasons:[], pending:false, busy:false, resume:null };
 
 /* 백엔드 호출 헬퍼 — GPU 패널 스크립트와 같은 형식 (fetch → JSON, 실패 시 {ok:false}) */
-function api(path, body){
+function api(path, body, _retried){
   var opt = { method: body ? 'POST' : 'GET', headers: {} };
   var tk = authToken();
   if (tk) opt.headers['Authorization'] = 'Bearer ' + tk;
   if (body){ opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
   return fetch(path, opt).then(function(res){
+    if (res.status === 401 && tk && !_retried && typeof refreshAfter401 === 'function'){
+      return refreshAfter401(tk).then(function(ntk){
+        if (ntk) return api(path, body, true);
+        return res.text().then(function(txt){
+          var d = null;
+          try { d = JSON.parse(txt); } catch (e) { d = null; }
+          if (!d) d = { ok: false, error: 'HTTP 401' };
+          if (d.ok === undefined) d.ok = false;
+          if (d.code === undefined) d.code = 'unauthorized';
+          return d;
+        });
+      });
+    }
     return res.text().then(function(txt){
       var data = null;
       try { data = JSON.parse(txt); } catch (e) { data = null; }
@@ -7991,25 +8127,29 @@ function encodeWav(buf, bits){
 /* =========================================================
    8. 처리 체인 (실시간 · 오프라인 공용)
    ========================================================= */
-function charObj(){
-  for (var i = 0; i < CHARS.length; i++){ if (CHARS[i].id === S.character) return CHARS[i]; }
+function charObj(v){
+  var st = v || S;
+  for (var i = 0; i < CHARS.length; i++){ if (CHARS[i].id === st.character) return CHARS[i]; }
   return CHARS[1];
 }
-function charOffset(i){
-  var ch = charObj(), k = 0.6 + S.intensity / 100 * 0.8;
+function charOffset(i, v){
+  var st = v || S, ch = charObj(st), k = 0.6 + st.intensity / 100 * 0.8;
   var arr = [ch.low, ch.mid * 0.5, ch.mid, ch.pres, 0, ch.air];
   return arr[i] * k;
 }
-function effDrive(){
-  return clamp((S.drive + charObj().drive) * (0.55 + S.intensity / 100 * 0.85), 0, 100);
+function effDrive(v){
+  var st = v || S;
+  return clamp((st.drive + charObj(st).drive) * (0.55 + st.intensity / 100 * 0.85), 0, 100);
 }
-function effComp(i){
-  return clamp((S.comp[i] + charObj().comp) * (0.55 + S.intensity / 100 * 0.85), 0, 100);
+function effComp(i, v){
+  var st = v || S;
+  return clamp((st.comp[i] + charObj(st).comp) * (0.55 + st.intensity / 100 * 0.85), 0, 100);
 }
-function effWidth(){ return clamp(S.width + charObj().width, 80, 150); }
-function makeupDb(){
-  var base = audio.an ? audio.an.lufs : -18;
-  return clamp(S.target - base, -8, 15);
+function effWidth(v){ var st = v || S; return clamp(st.width + charObj(st).width, 80, 150); }
+function makeupDb(v){
+  var st = v || S;
+  var base = (v && typeof v.baseLufs === 'number') ? v.baseLufs : (audio.an ? audio.an.lufs : -18);
+  return clamp(st.target - base, -8, 15);
 }
 function setCompParams(cmp, amt){
   var a = clamp(amt, 0, 100) / 100;
@@ -8019,9 +8159,10 @@ function setCompParams(cmp, amt){
   cmp.attack.value = 0.006 + a * 0.018;
   cmp.release.value = 0.12 + a * 0.16;
 }
-function activeStem(i){
-  var anySolo = S.solo.indexOf(true) >= 0;
-  return anySolo ? S.solo[i] : !S.mute[i];
+function activeStem(i, v){
+  var st = v || S;
+  var anySolo = st.solo.indexOf(true) >= 0;
+  return anySolo ? st.solo[i] : !st.mute[i];
 }
 function updateStemGains(){
   var n = player.nodes;
@@ -8125,11 +8266,12 @@ function connectFilterChain(ac, src, chain, dest){
   prev.connect(dest);
 }
 /* 4개 스템이 모두 0dB이고 뮤트·솔로가 없으면 필터를 완전히 바이패스(원음 그대로 통과) */
-function stemFilterActive(){
-  if (!S.stemMode) return false;
+function stemFilterActive(v){
+  var st = v || S;
+  if (!st.stemMode) return false;
   for (var i = 0; i < STEMS.length; i++){
-    if (S.mute[i] || S.solo[i]) return true;
-    if (Math.abs(S.stems[i]) > 1e-6) return true;
+    if (st.mute[i] || st.solo[i]) return true;
+    if (Math.abs(st.stems[i]) > 1e-6) return true;
   }
   return false;
 }
@@ -8144,8 +8286,9 @@ function stemFilterActive(){
    ※ offline === true(실제 WAV 렌더·저장)에서는 절대 부르지 않는다 — 저장 파일에 0%도 영향을 주지 않음
    ========================================================= */
 var LISTEN_ENVS = ['studio', 'phone', 'car', 'stream'];
-function currentListenEnv(){
-  var e = (typeof S !== 'undefined' && S) ? S.listenEnv : 'studio';
+function currentListenEnv(v){
+  var st = v || ((typeof S !== 'undefined' && S) ? S : null);
+  var e = st ? st.listenEnv : 'studio';
   return (e === 'phone' || e === 'car' || e === 'stream') ? e : 'studio';
 }
 /* stream 환경: 현재 마스터/타깃 음압(refLufs)이 -14 LUFS보다 크면 그만큼 감쇠, -14 이하면 0dB */
@@ -8222,9 +8365,11 @@ function setListenEnv(env, silent){
   if (!silent) toast(t('toast.env', { env: t('env.' + env) }));
 }
 
-function buildGraph(ac, dest, offset, offline){
-  if (!audio.work) return null;
-  var obuf0 = audio.orig || audio.work;
+function buildGraph(ac, dest, offset, offline, snap){
+  var v = snap || S;
+  var workBuf = snap ? snap.work : audio.work;
+  if (!workBuf) return null;
+  var obuf0 = snap ? (snap.orig || snap.work) : (audio.orig || audio.work);
   /* 렌더 완료 후에는 B가 실제 저장될 최종 버퍼를 재생 (미리듣기 = 저장본) */
   if (!offline && renderState === 'done' && lastRender && lastRender.buf){
     offset = Math.max(0, Number(offset) || 0);
@@ -8259,7 +8404,8 @@ function buildGraph(ac, dest, offset, offline){
     return fn;
   }
   var n = { srcs: [], eq: [], stems: [], comp: [] };
-  var wbuf = (S.deess && audio.workDe) ? audio.workDe : audio.work, obuf = obuf0;
+  var deessSrc = snap ? snap.deessBuf : audio.workDe;
+  var wbuf = (v.deess && deessSrc) ? deessSrc : workBuf, obuf = obuf0;
   var origBus = ac.createGain(); origBus.gain.value = 0;
   var mastBus = ac.createGain(); mastBus.gain.value = offline ? 1 : 0;
   var out = ac.createGain();
@@ -8270,7 +8416,7 @@ function buildGraph(ac, dest, offset, offline){
     n.envNodes = []; n.envName = null;
   } else {
     n.envName = currentListenEnv();
-    n.envNodes = buildListenEnv(ac, out, dest, n.envName, S.target);
+    n.envNodes = buildListenEnv(ac, out, dest, n.envName, v.target);
   }
   n.origBus = origBus; n.mastBus = mastBus; n.out = out;
 
@@ -8289,7 +8435,7 @@ function buildGraph(ac, dest, offset, offline){
   var stemSum = ac.createGain();
   var i, p;
   /* 4개 스템이 모두 0dB이고 뮤트·솔로가 없으면 필터를 완전히 바이패스해 원음을 그대로 통과시킨다(손실 0%) */
-  var stemOn = stemFilterActive();
+  var stemOn = stemFilterActive(v);
   n.stemBypass = !stemOn;
   if (stemOn){
     var stemSrc = mkSrc(wbuf);
@@ -8298,7 +8444,7 @@ function buildGraph(ac, dest, offset, offline){
     n.stemGains = n.stemGains || [];
     for (i = 0; i < STEMS.length; i++){
       var g = ac.createGain();
-      g.gain.value = activeStem(i) ? dbToGain(S.stems[i]) : 0;
+      g.gain.value = activeStem(i, v) ? dbToGain(v.stems[i]) : 0;
       g.connect(stemSum);
       n.stemGains.push(g);
       connectFilterChain(ac, stemSrc, stemBands[STEMS[i].band], g);
@@ -8309,12 +8455,12 @@ function buildGraph(ac, dest, offset, offline){
 
   var sesSum = ac.createGain();
   for (i = 0; i < SESSIONS.length; i++){
-    if (S.sess[i] <= -59) continue;
-    var sb = sessionBuf(SESSIONS[i].id);
+    if (v.sess[i] <= -59) continue;
+    var sb = sessionBuf(SESSIONS[i].id, snap);
     if (!sb) continue;
     var ss = ac.createBufferSource(); ss.buffer = sb; ss.loop = true;
     if (sb.loopDur){ try { ss.loopEnd = sb.loopDur; } catch(e){} }
-    var sg = ac.createGain(); sg.gain.value = dbToGain(S.sess[i]);
+    var sg = ac.createGain(); sg.gain.value = dbToGain(v.sess[i]);
     ss.connect(sg); sg.connect(sesSum);
     if (offline){ ss.start(0); }
     else { ss.start(0, offset % (sb.loopDur || sb.duration)); }
@@ -8335,12 +8481,12 @@ function buildGraph(ac, dest, offset, offline){
     var band = EQ_BANDS[i];
     var feq = ac.createBiquadFilter();
     feq.type = band.type; feq.frequency.value = band.freq; feq.Q.value = band.q;
-    feq.gain.value = clamp(S.eq[i] + charOffset(i), -12, 12);
+    feq.gain.value = clamp(v.eq[i] + charOffset(i, v), -12, 12);
     prev.connect(feq); prev = feq; n.eq.push(feq);
   }
 
   /* 새츄레이션 (드라이/웨트 병렬) */
-  var d = clamp(effDrive(), 0, 100) / 100;
+  var d = clamp(effDrive(v), 0, 100) / 100;
   var satDry = ac.createGain(); satDry.gain.value = 1 - d * 0.15;
   var satPre = ac.createGain(); satPre.gain.value = 1 + d * 2.2;
   var shaper = ac.createWaveShaper();
@@ -8362,7 +8508,7 @@ function buildGraph(ac, dest, offset, offline){
   splitter.connect(sL, 0); splitter.connect(sR, 1); sL.connect(Sd); sR.connect(Sd);
   var gML = ac.createGain(), gMR = ac.createGain(), gSL = ac.createGain(), gSR = ac.createGain();
   gML.gain.value = 1; gMR.gain.value = 1;
-  var wv = effWidth() / 100;
+  var wv = effWidth(v) / 100;
   gSL.gain.value = wv; gSR.gain.value = -wv;
   M.connect(gML); Sd.connect(gSL); gML.connect(merger, 0, 0); gSL.connect(merger, 0, 0);
   M.connect(gMR); Sd.connect(gSR); gMR.connect(merger, 0, 1); gSR.connect(merger, 0, 1);
@@ -8371,9 +8517,9 @@ function buildGraph(ac, dest, offset, offline){
   var cLow = ac.createDynamicsCompressor();
   var cMid = ac.createDynamicsCompressor();
   var cHigh = ac.createDynamicsCompressor();
-  setCompParams(cLow, effComp(0));
-  setCompParams(cMid, effComp(1));
-  setCompParams(cHigh, effComp(2));
+  setCompParams(cLow, effComp(0, v));
+  setCompParams(cMid, effComp(1, v));
+  setCompParams(cHigh, effComp(2, v));
   /* LR4 3밴드 크로스오버(180Hz · 2.4kHz): 저역 LP4+올패스 · 중역 HP4+LP4 · 고역 HP4+HP4.
      예전 2차 LP+HP 1단 구조는 크로스오버 지점에서 위상 역전으로 약 -23dB 노치가 생겼다. */
   var mbSum = ac.createGain();
@@ -8383,7 +8529,7 @@ function buildGraph(ac, dest, offset, offline){
   connectFilterChain(ac, merger, mbPlan[2], cHigh); cHigh.connect(mbSum);
   n.comp = [cLow, cMid, cHigh];
 
-  var makeup = ac.createGain(); makeup.gain.value = dbToGain(makeupDb());
+  var makeup = ac.createGain(); makeup.gain.value = dbToGain(makeupDb(v));
   mbSum.connect(makeup);
   var lim = ac.createDynamicsCompressor();
   lim.threshold.value = -2.2; lim.knee.value = 0; lim.ratio.value = 20;
@@ -9297,12 +9443,19 @@ function nudgeBpm(d){
   invalidateRender();
   audio.sess = {}; audio.sessKey = '';
   updateTempoTag();
+  if (typeof window.__aimxGpuRefreshChips === 'function'){ try { window.__aimxGpuRefreshChips(); } catch(e){} }
   reliveIfPlaying();
 }
-function sessionBuf(id){
+function sessionBuf(id, snap){
   if (!audio.ctx) return null;
-  var bpm = S.bpm || 100, root = S.keyHz || 110;
+  var bpm = (snap ? snap.bpm : S.bpm) || 100, root = (snap ? snap.keyHz : S.keyHz) || 110;
   var key = Math.round(bpm) + ':' + Math.round(root);
+  if (snap){
+    /* 렌더 스냅샷 전용 세션 버퍼 캐시 — 실시간 재생 캐시(audio.sess)와 분리 */
+    if (!snap._sess || snap._sessKey !== key){ snap._sess = {}; snap._sessKey = key; }
+    if (!snap._sess[id]) snap._sess[id] = makeSession(id, bpm, root, audio.ctx.sampleRate);
+    return snap._sess[id];
+  }
   if (audio.sessKey !== key){ audio.sess = {}; audio.sessKey = key; }
   if (!audio.sess[id]){
     audio.sess[id] = makeSession(id, bpm, root, audio.ctx.sampleRate);
@@ -9630,6 +9783,7 @@ function reliveIfPlaying(){
 
 function updateLiveParams(){
   updateSafety();
+  if (typeof window.__aimxGpuRefreshChips === 'function'){ try { window.__aimxGpuRefreshChips(); } catch(e){} }
   var n = player.nodes;
   if (!n || !audio.ctx) return;
   /* 완성본(final) 그래프는 실시간 제어 노드가 없다 — 설정이 바뀌면 invalidateRender 가
@@ -9845,9 +9999,11 @@ function applyMatch(){
    15. 렌더링 · 저장
    ========================================================= */
 var renderBusy = false, lastUrl = null, renderState = 'idle', lastRender = { lufs: 0, peak: 0, err: '', buf: null, bits: 0 };
-function renderFileName(){
-  var base = (audio.name || 'master').replace(/\.[^.]+$/, '').replace(/[^0-9A-Za-z가-힣_\-]+/g, '_').slice(0, 44) || 'master';
-  return base + (S.bit === 24 ? '_AI_MIXMASTER_24bit.wav' : '_AI_MIXMASTER.wav');
+function renderFileName(v){
+  var st = v || S;
+  var nm = v ? (v.trackName || '') : (audio.name || '');
+  var base = (nm || 'master').replace(/\.[^.]+$/, '').replace(/[^0-9A-Za-z가-힣_\-]+/g, '_').slice(0, 44) || 'master';
+  return base + (st.bit === 24 ? '_AI_MIXMASTER_24bit.wav' : '_AI_MIXMASTER.wav');
 }
 /* 설정이 바뀌면 이전 렌더 결과·다운로드 링크를 무효화하고 "다시 렌더 필요" 표시 */
 function invalidateRender(){
@@ -9959,7 +10115,8 @@ function updateRenderLabels(){
   if (note) note.textContent = t('rn.state.' + renderState);
   if (btn) btn.textContent = (renderState === 'done' || renderState === 'stale') ? t('rn.again') : t('rn.btn');
   if (msg){
-    if (renderState === 'done') msg.textContent = t('rn.msg.done', { lufs: lastRender.lufs.toFixed(1), peak: lastRender.peak.toFixed(1) });
+    if (renderState === 'done' && lastRender && lastRender.settingsChanged) msg.textContent = t('rn.msg.doneStale', { lufs: lastRender.lufs.toFixed(1), peak: lastRender.peak.toFixed(1) });
+    else if (renderState === 'done') msg.textContent = t('rn.msg.done', { lufs: lastRender.lufs.toFixed(1), peak: lastRender.peak.toFixed(1) });
     else if (renderState === 'error') msg.textContent = t('rn.msg.error', { err: lastRender.err || t('err.unknown') });
     else msg.textContent = t('rn.msg.' + renderState);
   }
@@ -9967,7 +10124,7 @@ function updateRenderLabels(){
     var lbl = el('dlBtnLabel');
     var saveTxt;
     if (renderState === 'stale') saveTxt = t('rn.save.stale');
-    else if (renderState === 'done') saveTxt = t('rn.save.done', { bits: S.bit });
+    else if (renderState === 'done') saveTxt = t('rn.save.done', { bits: (lastRender && lastRender.bits) ? lastRender.bits : S.bit });
     else saveTxt = t('rn.save.pending');
     if (lbl) lbl.textContent = saveTxt; else dl.textContent = saveTxt;
     if (renderState === 'done') dl.classList.add('ready'); else dl.classList.remove('ready');
@@ -9978,12 +10135,151 @@ function updateRenderLabels(){
   if (cb) cb.textContent = (audio.an && audio.an.lufs) ? audio.an.lufs.toFixed(1) + ' LUFS' : '-- LUFS';
   var ca = el('cmpAfter');
   if (ca) ca.textContent = (renderState === 'done' && lastRender) ? lastRender.lufs.toFixed(1) + ' LUFS' : '-- LUFS';
+  paintRenderSnapshot();
   updateStepper();
   if (typeof syncEnvUI === 'function') syncEnvUI();
 }
 function ensureSessionBufsIfNeeded(){
   for (var i = 0; i < SESSIONS.length; i++){
     if (S.sess[i] > -59){ ensureSessionBufs(); return; }
+  }
+}
+/* =========================================================
+   렌더 설정 스냅샷 — 렌더 시작 시점의 음원·설정을 고정한다.
+   렌더 중 슬라이더/버튼을 바꿔도 완성본은 시작 시점 값으로만 만들어진다.
+   ========================================================= */
+function captureRenderSnapshot(){
+  var snap = {
+    work: audio.work,
+    orig: audio.orig || audio.work,
+    trackName: audio.name || '',
+    baseLufs: audio.an ? audio.an.lufs : -18,
+    eq: S.eq.slice(),
+    stems: S.stems.slice(),
+    mute: S.mute.slice(),
+    muted: S.mute.slice(),
+    solo: S.solo.slice(),
+    comp: S.comp.slice(),
+    sess: S.sess.slice(),
+    drive: S.drive,
+    sat: effDrive(),
+    width: S.width,
+    widthEff: effWidth(),
+    compEff: [effComp(0), effComp(1), effComp(2)],
+    satEff: effDrive(),
+    target: S.target,
+    genre: S.genre,
+    character: S.character,
+    intensity: S.intensity,
+    deess: !!S.deess,
+    deessBuf: null,
+    bpm: S.bpm,
+    keyHz: S.keyHz,
+    bit: S.bit,
+    stemMode: !!S.stemMode,
+    loudMatch: !!S.loudMatch,
+    listenEnv: S.listenEnv,
+    pitch: S.pitch,
+    mode: S.mode,
+    mixMode: S.mixMode,
+    masterMode: S.masterMode
+  };
+  if (snap.deess){
+    if (audio.workDe) snap.deessBuf = audio.workDe;
+    else if (audio.work && audio.ctx){
+      try { snap.deessBuf = deEssBuffer(audio.work, 0.9); } catch(e){ snap.deessBuf = null; }
+    }
+  }
+  snap.eqEff = [];
+  for (var i = 0; i < 6; i++) snap.eqEff.push(clamp(snap.eq[i] + charOffset(i, snap), -12, 12));
+  return snap;
+}
+/* 렌더 완료 시점의 현재 설정(S·음원)이 스냅샷과 달라졌는지 */
+function renderSnapshotChanged(snap){
+  if (!snap) return false;
+  if (snap.work !== audio.work || snap.orig !== (audio.orig || audio.work)) return true;
+  if (Math.abs(snap.target - S.target) > 1e-9) return true;
+  if ((snap.bit === 24 ? 24 : 16) !== (S.bit === 24 ? 24 : 16)) return true;
+  if (snap.genre !== S.genre) return true;
+  if (!!snap.deess !== !!S.deess) return true;
+  if (!!snap.stemMode !== !!S.stemMode) return true;
+  if (Math.abs((snap.bpm || 0) - (S.bpm || 0)) > 1e-9) return true;
+  if (Math.abs((snap.keyHz || 0) - (S.keyHz || 0)) > 1e-9) return true;
+  var curBase = audio.an ? audio.an.lufs : -18;
+  if (Math.abs((typeof snap.baseLufs === 'number' ? snap.baseLufs : -18) - curBase) > 1e-6) return true;
+  var i;
+  for (i = 0; i < 6; i++){
+    var curEq = clamp(S.eq[i] + charOffset(i), -12, 12);
+    if (Math.abs(snap.eqEff[i] - curEq) > 1e-6) return true;
+  }
+  for (i = 0; i < 4; i++){
+    if (Math.abs(snap.stems[i] - S.stems[i]) > 1e-9) return true;
+    if (!!snap.mute[i] !== !!S.mute[i]) return true;
+    if (!!snap.solo[i] !== !!S.solo[i]) return true;
+    var a = snap.sess[i] <= -59 ? -60 : snap.sess[i];
+    var b = S.sess[i] <= -59 ? -60 : S.sess[i];
+    if (Math.abs(a - b) > 1e-9) return true;
+  }
+  for (i = 0; i < 3; i++){
+    if (Math.abs(snap.compEff[i] - effComp(i)) > 1e-6) return true;
+  }
+  if (Math.abs(snap.satEff - effDrive()) > 1e-6) return true;
+  if (Math.abs(snap.widthEff - effWidth()) > 1e-6) return true;
+  return false;
+}
+function snapshotSummaryChips(snap){
+  var chips = [], i;
+  if (!snap) return chips;
+  if (snap.character) chips.push(t('pill.char') + ' ' + t('char.' + snap.character + '.name'));
+  chips.push(t('pill.sat') + ' ' + Math.round(snap.satEff) + '%');
+  chips.push(t('pill.width') + ' ' + Math.round(snap.widthEff) + '%');
+  chips.push(t('pill.comp') + ' ' + snap.compEff.map(function(x){ return Math.round(x); }).join('/'));
+  var tags = ['30Hz', '110Hz', '400Hz', '2.5kHz', '6.5kHz', '12kHz'];
+  for (i = 0; i < 6 && i < snap.eqEff.length; i++){
+    if (Math.abs(snap.eqEff[i]) >= 0.05) chips.push(tags[i] + ' ' + (snap.eqEff[i] > 0 ? '+' : '') + snap.eqEff[i].toFixed(1) + 'dB');
+  }
+  if (snap.stemMode){
+    var sk = ['stem.vocal', 'stem.drums', 'stem.bass', 'stem.guitar'];
+    var anySolo = snap.solo.indexOf(true) >= 0;
+    for (i = 0; i < 4; i++){
+      var off = anySolo ? !snap.solo[i] : snap.mute[i];
+      chips.push(t(sk[i]) + ' ' + (off ? 'MUTE' : ((snap.stems[i] > 0 ? '+' : '') + snap.stems[i].toFixed(1) + 'dB')));
+    }
+  }
+  if (snap.deess) chips.push(t('rn.snap.deess'));
+  var sessOn = false;
+  for (i = 0; i < 4; i++){
+    if (snap.sess[i] > -59){ sessOn = true; chips.push(t('sess.' + SESSIONS[i].id) + ' ' + Math.round(snap.sess[i]) + 'dB'); }
+  }
+  if (sessOn && snap.bpm) chips.push('BPM ' + Math.round(snap.bpm));
+  return chips;
+}
+/* 3단계 완성본 카드: 적용된 설정 스냅샷 요약 + 렌더 중 설정 변경(stale) 안내 */
+function paintRenderSnapshot(){
+  var box = el('renderSnapBox');
+  if (!box) return;
+  var snap = (lastRender && lastRender.snapshot) ? lastRender.snapshot : null;
+  if (renderState !== 'done' || !snap){ box.hidden = true; return; }
+  box.hidden = false;
+  var bits = (lastRender && lastRender.bits === 24) ? 24 : 16;
+  var changed = !!lastRender.settingsChanged;
+  box.className = 'render-snap' + (changed ? ' is-stale' : '');
+  var sum = el('renderSnapSummary');
+  if (sum) sum.textContent = t('genre.' + snap.genre) + ' · ' + snap.target + ' LUFS · ' + bits + 'bit';
+  var chips = el('renderSnapChips');
+  if (chips){
+    chips.innerHTML = '';
+    var list = snapshotSummaryChips(snap);
+    for (var i = 0; i < list.length; i++){
+      var c = document.createElement('i');
+      c.textContent = list[i];
+      chips.appendChild(c);
+    }
+  }
+  var st = el('renderStaleNote');
+  if (st){
+    st.hidden = !changed;
+    st.textContent = changed ? t('rn.snap.staleNote') : '';
   }
 }
 function doRender(){
@@ -9999,6 +10295,8 @@ function doRenderCore(){
     openPricing();
     return;
   }
+  /* 렌더 시작 시점의 음원·설정 스냅샷 — 렌더 중 변경돼도 완성본은 이 값으로만 만든다 */
+  var snap = captureRenderSnapshot();
   renderBusy = true;
   renderState = 'busy';
   clearTimeout(window.__aimxReliveT);
@@ -10018,10 +10316,10 @@ function doRenderCore(){
 
   new Promise(function(res){ setTimeout(res, 80); })
     .then(function(){
-      var sr = audio.work.sampleRate;
-      var dur = audio.work.duration + 0.2;
+      var sr = snap.work.sampleRate;
+      var dur = snap.work.duration + 0.2;
       var off = new OAC(2, Math.ceil(dur * sr), sr);
-      buildGraph(off, off.destination, 0, true);
+      buildGraph(off, off.destination, 0, true, snap);
       el('renderBar').style.width = '42%';
       el('renderMsg').textContent = t('rn.msg.busy');
       return off.startRendering();
@@ -10029,16 +10327,16 @@ function doRenderCore(){
     .then(function(rendered){
       el('renderBar').style.width = '70%';
       var preL = measureLufs(rendered);
-      var gainDb = clamp(S.target - preL, -24, 24);
+      var gainDb = clamp(snap.target - preL, -24, 24);
       limiterSamples(rendered, dbToGain(gainDb));
       var postL = measureLufs(rendered);
-      for (var it = 0; it < 2 && Math.abs(S.target - postL) > 0.4; it++){
+      for (var it = 0; it < 2 && Math.abs(snap.target - postL) > 0.4; it++){
         var prevL = postL;
-        var g2 = clamp(S.target - postL, -3, 3);
+        var g2 = clamp(snap.target - postL, -3, 3);
         limiterSamples(rendered, dbToGain(g2));
         postL = measureLufs(rendered);
         /* 리미터 상한에 걸려 음량이 더 오르지 않으면 반복 중단 (과도한 게인 리덕션 방지) */
-        if (prevL < S.target && postL - prevL < 0.05) break;
+        if (prevL < snap.target && postL - prevL < 0.05) break;
       }
       var post = analyze(rendered);
       /* 트루피크(4x 오버샘플) 상한 -1.0 dBTP 안전 트림: 넘으면 전체를 미세 감쇠 */
@@ -10048,10 +10346,10 @@ function doRenderCore(){
         post.lufs += trimDb; post.rmsDb += trimDb;
         post.peakDb = CEIL_DB; post.crest = post.peakDb - post.rmsDb;
       }
-      var blob = encodeWav(rendered, S.bit);
+      var blob = encodeWav(rendered, snap.bit);
       if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} }
       lastUrl = URL.createObjectURL(blob);
-      var fname = renderFileName();
+      var fname = renderFileName(snap);
       dl.href = lastUrl;
       dl.setAttribute('download', fname);
       dl.className = 'save-hero ready';
@@ -10062,22 +10360,23 @@ function doRenderCore(){
       el('renderBar').style.width = '100%';
       el('stateText').textContent = 'READY';
       renderState = 'done';
-      lastRender = { lufs: post.lufs, peak: post.peakDb, err: '', buf: rendered, bits: S.bit };
+      lastRender = { lufs: post.lufs, peak: post.peakDb, err: '', buf: rendered, bits: snap.bit, snapshot: snap, settingsChanged: renderSnapshotChanged(snap) };
       updateRenderLabels();
       updateLmNote();
       if (player.playing) reliveIfPlaying();
       recordLocalRun();
       recordHistory({
-        t: audio.name || t('hist.untitled'),
+        t: snap.trackName || t('hist.untitled'),
         b: beforeLufs,
         a: post.lufs,
-        m: S.mode,
-        g: S.genre,
+        m: snap.mode,
+        g: snap.genre,
         d: new Date().toISOString(),
-        bits: S.bit,
+        bits: snap.bit,
         peak: post.peakDb
       });
-      toast(t('toast.renderDone', { lufs: post.lufs.toFixed(1), peak: post.peakDb.toFixed(1) }));
+      if (lastRender.settingsChanged) toast(t('rn.snap.staleNote') + ' · ' + post.lufs.toFixed(1) + ' LUFS');
+      else toast(t('toast.renderDone', { lufs: post.lufs.toFixed(1), peak: post.peakDb.toFixed(1) }));
       /* 렌더가 끝나면 3단계(저장) 화면으로 넘어가 큰 저장 버튼을 바로 보여준다 */
       if (window.__aimxCurTab && window.__aimxCurTab() !== 'save' && window.__aimxGoTab){
         setTimeout(function(){ window.__aimxGoTab('save', { scrollTo: 'dlBtn' }); }, 420);
@@ -10089,7 +10388,7 @@ function doRenderCore(){
       renderState = 'error';
       /* 실패하면 이전 렌더의 버퍼·다운로드 링크가 남지 않게 정리한다 */
       if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} lastUrl = null; }
-      lastRender = { lufs: 0, peak: 0, err: (err && err.message) ? err.message : t('err.unknown'), buf: null, bits: S.bit };
+      lastRender = { lufs: 0, peak: 0, err: (err && err.message) ? err.message : t('err.unknown'), buf: null, bits: snap.bit, snapshot: null, settingsChanged: false };
       var dl2 = el('dlBtn');
       if (dl2){ dl2.className = 'save-hero pending'; dl2.removeAttribute('href'); }
       el('renderBar').style.width = '0%';
@@ -10248,6 +10547,16 @@ window.__aimxGpuSettings = function(){
     bit: S.bit === 24 ? 24 : 16,
     sample_rate: (audio.orig && audio.orig.sampleRate === 44100) ? 44100 : 48000
   };
+};
+/* GPU 서버가 지원하지 않는 화면 설정(동적 디에서·스테레오 폭·수동 BPM)의 현재 활성 상태 */
+window.__aimxGpuUnsupported = function(){
+  var bpmManual = false;
+  /* 자동 분석된 BPM과 다를 때만 '수동 BPM 조절'로 본다 (트랙 없이 저장된 BPM만으로는 강조하지 않음) */
+  if (S.bpm && audio.an && audio.an.bpm){
+    bpmManual = Math.abs(Number(S.bpm) - Number(audio.an.bpm)) >= 1;
+  }
+  var w = Math.round(effWidth());
+  return { deess: !!S.deess, width: w, widthCustom: w !== 100, bpmManual: bpmManual, bpm: S.bpm || 0 };
 };
 window.__aimmIsLoggedIn = function(){ return !!account; };
 window.__aimmOpenAuth = function(msg){ openAuth('login', msg); };
@@ -10627,6 +10936,7 @@ function bindEvents(){
     syncDeessUI();
     refreshDeEssWork();
     invalidateRender();
+    if (typeof window.__aimxGpuRefreshChips === 'function'){ try { window.__aimxGpuRefreshChips(); } catch(e){} }
     reliveIfPlaying();
     toast(t(S.deess ? 'toast.deessOn' : 'toast.deessOff'));
   });
@@ -10851,12 +11161,25 @@ if (document.readyState === 'loading'){
     setText('gpuBetaLine', tt('gpu.betaLine', { from: b.from, to: b.to, n: b.songs_per_month || 5 }));
   }
 
-  function api(path, body){
+  function api(path, body, _retried){
     var opt = { method: body ? 'POST' : 'GET', headers: {} };
     var tk = authToken();
     if (tk) opt.headers['Authorization'] = 'Bearer ' + tk;
     if (body){ opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
     return fetch(path, opt).then(function(res){
+      if (res.status === 401 && tk && !_retried && typeof window.__aimxRefreshAfter401 === 'function'){
+        return window.__aimxRefreshAfter401(tk).then(function(ntk){
+          if (ntk) return api(path, body, true);
+          return res.text().then(function(txt){
+            var d = null;
+            try { d = JSON.parse(txt); } catch(e){ d = null; }
+            if (!d) d = { ok: false, error: 'HTTP 401' };
+            if (d.ok === undefined) d.ok = false;
+            if (d.code === undefined) d.code = 'unauthorized';
+            return d;
+          });
+        });
+      }
       return res.text().then(function(txt){
         var data = null;
         try { data = JSON.parse(txt); } catch(e){ data = null; }
@@ -10893,7 +11216,27 @@ if (document.readyState === 'loading'){
     return hz >= 1000 ? (Math.round(hz / 100) / 10) + 'kHz' : hz + 'Hz';
   }
 
+  function paintUnsupportedNote(){
+    var note = el('gpuUnsupportedNote');
+    if (!note) return;
+    var un = null;
+    try { un = (typeof window.__aimxGpuUnsupported === 'function') ? window.__aimxGpuUnsupported() : null; } catch(e){ un = null; }
+    var hot = !!(un && (un.deess || un.widthCustom || un.bpmManual));
+    if (hot) note.classList.add('hot'); else note.classList.remove('hot');
+    note.setAttribute('data-active', hot ? '1' : '0');
+    var extra = '';
+    if (hot){
+      var parts = [];
+      if (un.deess) parts.push(tt('rn.snap.deess'));
+      if (un.widthCustom) parts.push(tt('pill.width') + ' ' + un.width + '%');
+      if (un.bpmManual) parts.push('BPM ' + Math.round(un.bpm));
+      extra = parts.length ? ' [' + parts.join(' · ') + ']' : '';
+    }
+    note.textContent = '⚠️ ' + tt('gpu.unsupported') + extra;
+  }
+
   function renderPreset(){
+    paintUnsupportedNote();
     var box = el('gpuPresetChips');
     if (!box) return;
     box.innerHTML = '';
