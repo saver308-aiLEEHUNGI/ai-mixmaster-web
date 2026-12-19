@@ -1627,7 +1627,7 @@
     <section class="panel">
       <div class="p-head">
         <div class="p-title" data-i18n="tp.title">트랜스포트 · A/B</div>
-        <span class="p-note" id="abModeNote">B 마스터</span>
+        <span class="p-note" id="abModeNote">B 믹싱 후</span>
       </div>
       <div class="transport">
         <button class="btn btn-gold play" id="playBtn" type="button" disabled>▶ 재생</button>
@@ -1640,7 +1640,7 @@
       </div>
       <div class="ab-switch" role="group" aria-label="A/B">
         <button id="abA" type="button" data-i18n="tp.abA">A · 원음</button>
-        <button id="abB" class="on-b" type="button" data-i18n="tp.abB">B · 마스터</button>
+        <button id="abB" class="on-b" type="button" data-i18n="tp.abB.mix">B · 믹싱 후</button>
       </div>
     <div class="env-box" id="envBoxMix">
       <div class="env-head">
@@ -2747,8 +2747,10 @@ var I18N = {
     "tp.seek": "재생 위치",
     "tp.abA": "A · 원음",
     "tp.abB": "B · 마스터",
+    "tp.abB.mix": "B · 믹싱 후",
     "tp.abMode.a": "A 원음 듣는 중",
     "tp.abMode.b": "B 마스터 듣는 중",
+    "tp.abMode.bmix": "B 믹싱 후 듣는 중",
     "tp.lm": "자동 음량 매칭",
     "tp.lm.on": "원음도 같은 음량으로 들려줌",
     "tp.lm.off": "끄면 마스터가 더 크게만 들립니다",
@@ -3436,12 +3438,12 @@ var I18N = {
     "terms.master.body": "🎚️ <b>LUFS</b> = 유튜브·스포티파이가 맞추는 표준 음량 · <b>트루피크(dBTP)</b> = 소리가 찢어지지 않는 최대 한계(-1.0 이하) · <b>리미터</b> = 큰 소리를 한계선 안으로 눌러주는 장치 · <b>새츄레이션</b> = 따뜻하고 두툼한 아날로그 느낌 · <b>Match EQ</b> = 좋아하는 곡의 톤을 따라 내 곡 톤을 맞춤",
     "foot.operator": "이지코리아 주식회사 · 대표 이홍기 · 사업자등록번호 163-88-03418 · 경기도 평택시 세교산단로 37, 10층 1044호(세교동, 지제센트럴타워) · saver308@gmail.com",
     "demo.title": "Before / After 샘플 듣기",
-    "demo.sub": "곡을 올리기 전에 원음과 마스터링 후를 음량을 맞춰 바로 비교해 보세요.",
+    "demo.sub": "곡을 올리기 전에 원음과 믹싱 후를 음량을 맞춰 바로 비교해 보세요.",
     "demo.note": "직접 합성한 샘플 음원 · 실제 마스터링과 같은 기준(−14 LUFS · −1 dBTP)으로 처리",
     "demo.kpop.t": "K-POP · 댄스 팝",
     "demo.ballad.t": "발라드 · 보컬 감성",
     "demo.pophiphop.t": "팝 · 힙합",
-    "demo.stat": "원음 {b} → 마스터 {a} LUFS",
+    "demo.stat": "원음 {b} → 믹싱 후 {a} LUFS",
     "demo.lm": "음량 매칭 (A/B)",
     "notify.title": "유료 출시 알림 신청",
     "notify.body": "무료 베타가 끝나는 2027-01-14에 유료 요금제가 열립니다. 이메일을 남겨 주시면 유료 출시 전에 먼저 알려드립니다.",
@@ -3669,8 +3671,10 @@ var I18N = {
     "tp.seek": "Playback position",
     "tp.abA": "A · Original",
     "tp.abB": "B · Master",
+    "tp.abB.mix": "B · Mixed",
     "tp.abMode.a": "A · hearing the original",
     "tp.abMode.b": "B · hearing the master",
+    "tp.abMode.bmix": "B · hearing the mixed version",
     "tp.lm": "Auto loudness match",
     "tp.lm.on": "The original is played at the same loudness",
     "tp.lm.off": "Off: the master just sounds louder",
@@ -4358,12 +4362,12 @@ var I18N = {
     "terms.master.body": "🎚️ <b>LUFS</b> = standard loudness that YouTube and Spotify target · <b>True peak (dBTP)</b> = the ceiling that keeps sound from clipping (below -1.0) · <b>Limiter</b> = pushes loud peaks back under the ceiling · <b>Saturation</b> = warm, thick analog feel · <b>Match EQ</b> = matches your song's tone to a song you like",
     "foot.operator": "EZ KOREA Co., Ltd. · CEO Lee Hong-gi · Business Reg. No. 163-88-03418 · 10F 1044, 37 Segyosan dan-ro, Pyeongtaek-si, Gyeonggi-do, Korea (Segyo-dong, Jije Central Tower) · saver308@gmail.com",
     "demo.title": "Hear Before / After samples",
-    "demo.sub": "Before uploading, compare the original and the mastered version at matched loudness.",
+    "demo.sub": "Before uploading, compare the original and the mixed version at matched loudness.",
     "demo.note": "Original synthesized samples · processed to the same standard as real mastering (−14 LUFS · −1 dBTP)",
     "demo.kpop.t": "K-POP · Dance Pop",
     "demo.ballad.t": "Ballad · Vocal",
     "demo.pophiphop.t": "Pop · Hip-Hop",
-    "demo.stat": "Before {b} → After {a} LUFS",
+    "demo.stat": "Before {b} → Mixed {a} LUFS",
     "demo.lm": "Loudness match (A/B)",
     "notify.title": "Get notified at paid launch",
     "notify.body": "Paid plans open when the free beta ends on Jan 14, 2027. Leave your email and we'll tell you first before paid launch.",
@@ -4591,8 +4595,10 @@ var I18N = {
     "tp.seek": "再生位置",
     "tp.abA": "A · 原音",
     "tp.abB": "B · マスター",
+    "tp.abB.mix": "B · ミックス後",
     "tp.abMode.a": "A 原音を再生中",
     "tp.abMode.b": "B マスターを再生中",
+    "tp.abMode.bmix": "B ミックス後を再生中",
     "tp.lm": "自動ラウドネス・マッチ",
     "tp.lm.on": "原音も同じ音量で再生します",
     "tp.lm.off": "オフにするとマスターが大きく聞こえるだけになります",
@@ -5280,12 +5286,12 @@ var I18N = {
     "terms.master.body": "🎚️ <b>LUFS</b> = YouTube・Spotify が合わせる標準音量 · <b>トゥルーピーク（dBTP）</b> = 音が割れない最大の限界線（-1.0 以下） · <b>リミッター</b> = 大きな音を限界線の内側に抑える装置 · <b>サチュレーション</b> = 暖かく厚みのあるアナログ感 · <b>Match EQ</b> = 好きな曲のトーンに自分の曲のトーンを合わせる",
     "foot.operator": "EZ KOREA Co., Ltd. · 代表 イ・ホンギ · 事業者登録番号 163-88-03418 · 京畿道平沢市セギョサン団路 37, 10階 1044号（セギョ洞、ジジェセントラルタワー） · saver308@gmail.com",
     "demo.title": "Before / After サンプルを聴く",
-    "demo.sub": "曲をアップロードする前に、原音とマスタリング後を音量を合わせてすぐ比較できます。",
+    "demo.sub": "曲をアップロードする前に、原音とミックス後を音量を合わせてすぐ比較できます。",
     "demo.note": "自前で合成したサンプル音源 · 実際のマスタリングと同じ基準（−14 LUFS · −1 dBTP）で処理",
     "demo.kpop.t": "K-POP · ダンスポップ",
     "demo.ballad.t": "バラード · ボーカル",
     "demo.pophiphop.t": "ポップ · ヒップホップ",
-    "demo.stat": "原音 {b} → マスター {a} LUFS",
+    "demo.stat": "原音 {b} → ミックス後 {a} LUFS",
     "demo.lm": "音量マッチ (A/B)",
     "notify.title": "有料リリース通知を受け取る",
     "notify.body": "無料ベータが終わる2027-01-14に有料プランが始まります。メールを残していただければ、有料リリース前に先にお知らせします。",
@@ -5513,8 +5519,10 @@ var I18N = {
     "tp.seek": "播放位置",
     "tp.abA": "A · 原音",
     "tp.abB": "B · 母带",
+    "tp.abB.mix": "B · 混音后",
     "tp.abMode.a": "A 正在听原音",
     "tp.abMode.b": "B 正在听母带",
+    "tp.abMode.bmix": "B 正在听混音后",
     "tp.lm": "自动响度匹配",
     "tp.lm.on": "原音也以相同响度播放",
     "tp.lm.off": "关闭后母带只会显得更响",
@@ -6202,12 +6210,12 @@ var I18N = {
     "terms.master.body": "🎚️ <b>LUFS</b> = YouTube · Spotify 对齐的标准响度 · <b>真峰值（dBTP）</b> = 防止破音的最大上限（-1.0 以下） · <b>限制器</b> = 把大音量压回上限以内的装置 · <b>饱和度</b> = 温暖厚实的模拟感 · <b>Match EQ</b> = 参照喜欢的歌曲音色来调整自己的歌",
     "foot.operator": "EZ KOREA Co., Ltd. · 代表 李洪基 · 营业执照号 163-88-03418 · 京畿道平泽市世桥产团路 37, 10层 1044号（世桥洞，纸制中央塔） · saver308@gmail.com",
     "demo.title": "试听 Before / After 示例",
-    "demo.sub": "上传歌曲前，先把原音与母带处理后按相同响度直接对比。",
+    "demo.sub": "上传歌曲前，先把原音与混音后的版本按相同响度直接对比。",
     "demo.note": "自行合成的示例音频 · 按与实际母带处理相同的标准（−14 LUFS · −1 dBTP）处理",
     "demo.kpop.t": "K-POP · 舞曲流行",
     "demo.ballad.t": "抒情 · 人声",
     "demo.pophiphop.t": "流行 · 嘻哈",
-    "demo.stat": "原音 {b} → 母带 {a} LUFS",
+    "demo.stat": "原音 {b} → 混音后 {a} LUFS",
     "demo.lm": "响度匹配 (A/B)",
     "notify.title": "订阅付费上线通知",
     "notify.body": "免费公测将于 2027-01-14 结束并开启付费套餐。留下邮箱，我们会在付费上线前提前通知您。",
@@ -6435,8 +6443,10 @@ var I18N = {
     "tp.seek": "Posición de reproducción",
     "tp.abA": "A · Original",
     "tp.abB": "B · Máster",
+    "tp.abB.mix": "B · Mezclado",
     "tp.abMode.a": "A · escuchando el original",
     "tp.abMode.b": "B · escuchando el máster",
+    "tp.abMode.bmix": "B · escuchando la mezcla",
     "tp.lm": "Igualación de sonoridad",
     "tp.lm.on": "El original suena a la misma sonoridad",
     "tp.lm.off": "Apagado: el máster solo suena más fuerte",
@@ -7124,12 +7134,12 @@ var I18N = {
     "terms.master.body": "🎚️ <b>LUFS</b> = sonoridad estándar a la que apuntan YouTube y Spotify · <b>Pico real (dBTP)</b> = el límite que evita que el sonido se rompa (por debajo de -1.0) · <b>Limitador</b> = empuja los picos fuertes por debajo del límite · <b>Saturación</b> = un toque analógico cálido y grueso · <b>Match EQ</b> = iguala el tono de tu canción al de una que te gusta",
     "foot.operator": "EZ KOREA Co., Ltd. · Director Lee Hong-gi · N.º de registro 163-88-03418 · 37 Segyosan dan-ro, 10F 1044, Pyeongtaek-si, Gyeonggi-do, Corea (Segyo-dong, Jije Central Tower) · saver308@gmail.com",
     "demo.title": "Escucha muestras Before / After",
-    "demo.sub": "Antes de subir una canción, compara el original y el máster con la misma sonoridad.",
+    "demo.sub": "Antes de subir una canción, compara el original y la versión mezclada con la misma sonoridad.",
     "demo.note": "Muestras sintetizadas propias · procesadas con el mismo estándar que el máster real (−14 LUFS · −1 dBTP)",
     "demo.kpop.t": "K-POP · Dance Pop",
     "demo.ballad.t": "Balada · Voz",
     "demo.pophiphop.t": "Pop · Hip-Hop",
-    "demo.stat": "Original {b} → Máster {a} LUFS",
+    "demo.stat": "Original {b} → Mezclado {a} LUFS",
     "demo.lm": "Igualar sonoridad (A/B)",
     "notify.title": "Aviso de lanzamiento de pago",
     "notify.body": "Los planes de pago se abren cuando termina la beta gratuita, el 14 de enero de 2027. Déjanos tu correo y te avisaremos antes del lanzamiento de pago.",
@@ -7384,7 +7394,7 @@ function buildDemos(){
         '<button class="btn btn-gold" type="button" id="demoPlay-' + d.id + '">' + esc(t('tp.play')) + '</button>' +
         '<span class="demo-ab">' +
           '<button type="button" id="demoA-' + d.id + '" class="' + (mode === 'before' ? 'on' : '') + '">' + esc(t('tp.abA')) + '</button>' +
-          '<button type="button" id="demoB-' + d.id + '" class="' + (mode === 'after' ? 'on' : '') + '">' + esc(t('tp.abB')) + '</button>' +
+          '<button type="button" id="demoB-' + d.id + '" class="' + (mode === 'after' ? 'on' : '') + '">' + esc(t('tp.abB.mix')) + '</button>' +
         '</span>' +
       '</div>' +
     '</div>';
@@ -12152,7 +12162,7 @@ function updateLiveParams(){
 function setAB(mode){
   S.ab = mode;
   /* 1단계 트랜스포트와 3단계 미리듣기 패널의 A/B 버튼을 함께 동기화 */
-  var aIds = ['abA', 'svAbA'], bIds = ['abB', 'svAbB'], nIds = ['abModeNote', 'svAbModeNote'];
+  var aIds = ['abA', 'svAbA'], bIds = ['abB', 'svAbB'];
   var i;
   for (i = 0; i < aIds.length; i++){
     var a = el(aIds[i]);
@@ -12162,10 +12172,9 @@ function setAB(mode){
     var b = el(bIds[i]);
     if (b) b.className = mode === 'mast' ? 'on-b' : '';
   }
-  for (i = 0; i < nIds.length; i++){
-    var note = el(nIds[i]);
-    if (note) note.textContent = mode === 'orig' ? t('tp.abMode.a') : t('tp.abMode.b');
-  }
+  var mixNote = el('abModeNote'), saveNote = el('svAbModeNote');
+  if (mixNote) mixNote.textContent = mode === 'orig' ? t('tp.abMode.a') : t('tp.abMode.bmix');
+  if (saveNote) saveNote.textContent = mode === 'orig' ? t('tp.abMode.a') : t('tp.abMode.b');
   if (player.nodes) applyAB(0, false);
 }
 function syncLm(){
