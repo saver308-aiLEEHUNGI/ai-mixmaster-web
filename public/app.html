@@ -931,7 +931,7 @@
   .tabpane > .hero .hero-title{ font-size:clamp(1.24rem, 4.6vw, 1.7rem); }
   .tabpane > .hero .hero-sub{ margin-top:6px; font-size:.79rem; }
   .tabpane > .hero .hero-tags{ margin-top:11px; }
-  @media (max-width:400px){ .tabpane > .hero .hero-sub{ display:none; } }
+  /* 400px 이하에서도 hero 부제 유지 (2026-12-19) */
 
   .pane-head{
     display:flex; align-items:center; gap:11px;
@@ -1188,6 +1188,61 @@
   .csb-reply-head{ font-size:.68rem; font-weight:900; color:var(--emerald); margin-bottom:3px; }
   .csb-reply-body{ font-size:.75rem; line-height:1.55; white-space:pre-wrap; word-break:break-word; }
   .csb-waiting{ margin-top:6px; font-size:.7rem; color:var(--dim); }
+
+  /* ---------- 2026-12-19 UX fixes ---------- */
+  [hidden]{ display:none !important; }
+  .check-row a{ color:var(--cyan); text-decoration:underline; text-underline-offset:2px; }
+  /* Before/After 샘플 데모 */
+  .demo-panel .demo-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  @media (max-width:640px){ .demo-panel .demo-grid{ grid-template-columns:1fr; } }
+  .demo-card{ border:1px solid var(--line); border-radius:14px; background:var(--panel-2); padding:11px 12px; display:flex; flex-direction:column; gap:8px; }
+  .demo-card.is-playing{ border-color:rgba(62,224,164,.65); box-shadow:0 0 0 1px rgba(62,224,164,.18) inset; }
+  .demo-name{ font-size:.84rem; font-weight:800; }
+  .demo-stat{ font-size:.68rem; color:var(--muted); font-family:'JetBrains Mono',ui-monospace,monospace; }
+  .demo-ctl{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .demo-ctl .btn{ min-height:40px; padding:8px 12px; font-size:.78rem; }
+  .demo-ab{ display:inline-flex; border:1px solid var(--line-2); border-radius:10px; overflow:hidden; }
+  .demo-ab button{ border:0; background:var(--panel-3); color:var(--muted); padding:8px 10px; font-size:.74rem; font-weight:800; cursor:pointer; min-height:40px; }
+  .demo-ab button.on{ background:linear-gradient(180deg,#ffe6a2,#dcae54); color:#1a1204; }
+  .demo-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .demo-lm{ display:inline-flex; align-items:center; gap:6px; font-size:.72rem; color:var(--muted); font-weight:700; cursor:pointer; min-height:40px; }
+  .demo-lm input{ width:18px; height:18px; accent-color:var(--gold); }
+  .demo-note{ margin-top:9px; font-size:.68rem; color:var(--dim); line-height:1.5; }
+  /* 전문용어 쉬운 한 줄 풀이 */
+  .glossary{ margin-top:10px; padding:9px 12px; border:1px dashed var(--line-2); border-radius:12px; background:rgba(255,255,255,.025); font-size:.73rem; line-height:1.72; color:var(--muted); }
+  .glossary b{ color:var(--txt); }
+  /* 저장 형식 · 유료 출시 알림 */
+  .fmt-row{ display:flex; align-items:center; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .fmt-row .fmt-lb{ font-size:.66rem; color:var(--muted); font-weight:800; margin-right:2px; }
+  .fmt-row button{ border:1px solid var(--line-2); background:var(--panel-2); border-radius:9px; font-size:.72rem; font-weight:800; padding:9px 12px; cursor:pointer; color:var(--muted); min-height:40px; }
+  .fmt-row button.on{ color:#1a1204; background:linear-gradient(180deg,#ffe6a2,#dcae54); border-color:#7c5a17; }
+  .charge-note{ margin-top:6px; text-align:center; font-size:.7rem; font-weight:700; color:var(--emerald); line-height:1.5; }
+  .notify-box{ margin-top:10px; padding:11px 12px; border:1px solid rgba(95,216,232,.35); border-radius:13px; background:rgba(95,216,232,.06); }
+  .notify-box p{ font-size:.72rem; line-height:1.55; color:var(--muted); }
+  .notify-row{ display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .notify-row input{ flex:1 1 180px; min-width:0; border:1px solid var(--line-2); border-radius:10px; background:var(--panel-2); color:var(--txt); padding:11px 12px; font:inherit; font-size:.84rem; }
+  .notify-row .btn{ flex:0 0 auto; justify-content:center; min-height:44px; }
+  .notify-msg{ margin-top:7px; font-size:.72rem; line-height:1.5; color:var(--emerald); }
+  .notify-msg.err{ color:var(--amber); }
+  /* 모바일 접근성 — 400px에서도 부제 유지 + 터치 타깃 확대 */
+  @media (max-width:400px){
+    .tabpane > .hero .hero-sub{ display:block; font-size:.76rem; line-height:1.5; }
+  }
+  @media (pointer:coarse), (max-width:640px){
+    .step{ width:40px; height:40px; border-radius:10px; font-size:1rem; }
+    input[type=range]{ height:36px; }
+    input[type=range]::-webkit-slider-thumb{ width:22px; height:30px; margin-top:-13px; }
+    input[type=range]::-moz-range-thumb{ width:20px; height:28px; }
+    .x-btn{ width:40px; height:40px; font-size:1.1rem; }
+    .chip{ min-height:38px; padding:8px 11px; }
+    .icon-chip{ min-width:42px; min-height:42px; justify-content:center; }
+    .legal-row{ gap:0 8px; }
+    .legal-row button{ min-height:44px; padding:10px 8px; font-size:.72rem; }
+    .bit-row button, .fmt-row button{ min-height:42px; }
+    .tabbtn{ min-height:64px; }
+    .genre, .sb-btn, .mx-mode{ min-height:56px; }
+    .mode-tab{ min-height:48px; }
+  }
 </style>
 </head>
 <body>
@@ -1475,6 +1530,17 @@
   </div>
 </section>
 
+<section class="panel demo-panel" id="demoPanel">
+  <div class="p-head">
+    <div class="p-title" data-i18n="demo.title">Before / After 샘플 듣기</div>
+    <label class="demo-lm"><input type="checkbox" id="demoLm" checked><span data-i18n="demo.lm">음량 매칭 (A/B)</span></label>
+  </div>
+  <p class="hintbox" style="margin-top:0;" data-i18n="demo.sub"></p>
+  <div class="demo-grid" id="demoGrid"></div>
+  <p class="demo-note" data-i18n="demo.note"></p>
+</section>
+<div class="glossary" data-i18n-html="terms.mix.body"></div>
+
     <section class="panel">
       <div class="p-head">
         <div class="p-title" data-i18n="src.title">소스 트랙</div>
@@ -1687,6 +1753,8 @@
     </div>
     <span class="pane-state" id="paneStateMaster" data-i18n="pane.state.wait">대기</span>
   </div>
+
+    <div class="glossary" data-i18n-html="terms.master.body"></div>
 
     <section class="panel mode-card" id="masterModePanel">
       <div class="p-head">
@@ -1989,7 +2057,13 @@
       <button data-bit="16" class="on" type="button">16-bit</button>
       <button data-bit="24" type="button">24-bit <span class="lock-tag" data-plan-tag="bit24" hidden>PRO</span></button>
     </div>
+    <div class="fmt-row" id="fmtRow" role="group" aria-label="Save format" data-i18n-aria="fmt.label">
+      <span class="fmt-lb" data-i18n="fmt.label">저장 형식</span>
+      <button type="button" data-fmt="wav" class="on" data-i18n="fmt.wav">WAV</button>
+      <button type="button" data-fmt="mp3" data-i18n="fmt.mp3">MP3 320kbps</button>
+    </div>
     <button class="btn btn-gold" id="renderBtn" type="button" style="width:100%;justify-content:center;margin-top:10px;" disabled>◉ 마스터 렌더링</button>
+    <p class="charge-note" id="renderChargeNote" data-i18n="rn.chargeNote"></p>
     <div class="bar"><i id="renderBar"></i></div>
     <div class="ab-compare" id="abCompare">
       <div class="abc"><span data-i18n="save.before">원음 (Before)</span><b id="cmpBefore">-- LUFS</b></div>
@@ -2038,10 +2112,10 @@
 <!-- ==================== 4 · 플랜 · 안내 ==================== -->
 <section class="tabpane" id="pane-plan" data-tab="plan" role="tabpanel" aria-labelledby="tabBtn-plan" hidden>
   <div class="pane-head">
-    <span class="pane-num" aria-hidden="true">4</span>
+    <span class="pane-num" aria-hidden="true">💎</span>
     <div class="pane-txt">
-      <b data-i18n="pane.plan.t">4단계 · 플랜 · 안내</b>
-      <span data-i18n="pane.plan.s">무료 베타 잔여량 · 요금제 · AI 상담 · 사용법</span>
+      <b data-i18n="pane.plan.t">요금제 · 문의 · 안내</b>
+      <span data-i18n="pane.plan.s">무료 베타 잔여량 · 요금제 · 문의 · 사용법</span>
     </div>
   </div>
 
@@ -2051,11 +2125,19 @@
       <span class="p-note" id="betaPeriod">2026-12-16 ~ 2027-01-14</span>
     </div>
     <div class="quota-grid">
-      <div class="quota-card"><span data-i18n="plan.beta.gpu">이번 달 남은 GPU 믹싱·마스터링</span><b id="betaGpuLeft">- / 5곡</b></div>
-      <div class="quota-card"><span data-i18n="plan.beta.web">이번 달 웹 렌더 사용</span><b id="betaWebUsed">0 / 2</b></div>
+      <div class="quota-card"><span data-i18n="plan.beta.combined">이번 달 남은 곡 (기기 렌더 + GPU 합산)</span><b id="betaQuotaLeft">- / 5곡</b></div>
     </div>
-    <div class="quota-bar"><i id="betaGpuBar"></i></div>
+    <div class="quota-bar"><i id="betaQuotaBar"></i></div>
     <p class="p-note" style="margin-top:9px;" data-i18n="plan.beta.note">베타 기간에는 믹싱(대역 밸런스) · 6밴드 콘솔 · Match EQ까지 모두 열려 있습니다.</p>
+    <p class="p-note" style="margin-top:5px;" data-i18n="rn.chargeNote"></p>
+    <div class="notify-box" id="notifyBox">
+      <p><b data-i18n="notify.title">유료 출시 알림 신청</b><br><span data-i18n="notify.body"></span></p>
+      <div class="notify-row">
+        <input id="notifyEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
+        <button class="btn btn-gold" id="notifyBtn" type="button">🔔 <span data-i18n="notify.btn">출시 알림 신청</span></button>
+      </div>
+      <p class="notify-msg" id="notifyMsg" role="status"></p>
+    </div>
   </section>
 
   <section class="panel">
@@ -2118,6 +2200,7 @@
 <footer class="footer">
   <p data-i18n-html="foot.line1"><b>AI MIXMASTER</b> · 웹 오디오 분석·렌더는 이 기기 안에서 실행됩니다. GPU 서버 믹싱·마스터링(무료 오픈 베타)을 쓸 때만 R2 저장소와 Modal GPU로 전송되고, 결과는 6시간짜리 링크로만 열립니다.</p>
   <p data-i18n="foot.line2">자동 마스터링은 엔지니어의 수작업을 대체하지 않습니다. 최종 발매 전 한 번은 귀로 확인하세요.</p>
+  <p class="foot-op" data-i18n="foot.operator" style="margin-top:6px;font-size:.62rem;color:var(--dim);text-align:center;line-height:1.55;"></p>
   <div class="legal-row" id="legalRow">
     <button type="button" data-legal="terms" data-i18n="legal.terms">이용약관</button>
     <button type="button" data-legal="privacy" data-i18n="legal.privacy">개인정보처리방침</button>
@@ -2142,6 +2225,14 @@
     <p class="notice" style="margin:0 0 10px;" data-i18n="beta.note"></p>
     <div class="plan-grid" id="planGrid"></div>
     <div class="usage-line"><span data-i18n="price.usage">이번 달 렌더 사용량</span><b id="planUsage">0 / 2</b></div>
+    <div class="notify-box" id="notifyBox2">
+      <p><b data-i18n="notify.title">유료 출시 알림 신청</b><br><span data-i18n="notify.body"></span></p>
+      <div class="notify-row">
+        <input id="notifyEmail2" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">
+        <button class="btn btn-gold" id="notifyBtn2" type="button">🔔 <span data-i18n="notify.btn">출시 알림 신청</span></button>
+      </div>
+      <p class="notify-msg" id="notifyMsg2" role="status"></p>
+    </div>
     <p class="notice" style="margin-top:10px;" data-i18n-html="price.notice"></p>
   </div>
 </div>
@@ -2204,7 +2295,7 @@
     <label class="field" id="authPw2Row" hidden><span data-i18n="auth.pw2">비밀번호 확인</span>
       <input id="authPw2" type="password" autocomplete="new-password">
     </label>
-    <label class="check-row" id="authAgreeRow" hidden><input id="authAgree" type="checkbox"><span data-i18n="auth.agree">이용약관·개인정보처리방침에 동의합니다 (필수)</span></label>
+    <label class="check-row" id="authAgreeRow" hidden><input id="authAgree" type="checkbox"><span data-i18n-html="auth.agree">이용약관·개인정보처리방침에 동의합니다 (필수)</span></label>
     <div class="auth-msg" id="authMsg" role="alert"></div>
     <button class="btn btn-gold" id="authSubmit" type="button" style="width:100%;justify-content:center;">로그인</button>
     <div class="auth-links">
@@ -2409,8 +2500,8 @@
     <i class="tb-dot" id="tabDotSave" hidden></i>
   </button>
   <button class="tabbtn" id="tabBtn-plan" type="button" role="tab" aria-selected="false" data-tab="plan">
-    <span class="tb-top"><span class="tb-num">4</span><span class="tb-ico" aria-hidden="true">💎</span></span>
-    <span class="tb-lbl" data-i18n="tab.plan">플랜·안내</span>
+    <span class="tb-top"><span class="tb-ico" aria-hidden="true">💎</span></span>
+    <span class="tb-lbl" data-i18n="tab.plan">요금제·안내</span>
   </button>
 </nav>
 
@@ -2440,7 +2531,7 @@ var I18N = {
     "tab.mix": "믹싱",
     "tab.master": "마스터링",
     "tab.save": "저장",
-    "tab.plan": "플랜·안내",
+    "tab.plan": "요금제·안내",
     "tabbar.aria": "단계 탭",
     "pane.mix.t": "1단계 · 믹싱",
     "pane.mix.s": "곡을 올리고 보컬·악기(대역) 밸런스를 잡습니다.",
@@ -2448,8 +2539,8 @@ var I18N = {
     "pane.master.s": "EQ·컴프·레퍼런스로 톤을 잡고 -14 LUFS로 음압을 올립니다.",
     "pane.save.t": "3단계 · 결과 · 저장",
     "pane.save.s": "전/후를 비교한 뒤 WAV 파일로 저장합니다.",
-    "pane.plan.t": "4단계 · 플랜 · 안내",
-    "pane.plan.s": "무료 베타 잔여량 · 요금제 · AI 상담 · 사용법",
+    "pane.plan.t": "요금제 · 문의 · 안내",
+    "pane.plan.s": "무료 베타 잔여량 · 요금제 · 문의 · 사용법",
     "pane.state.wait": "대기",
     "mix.firstHint": "처음이세요? <b>① 곡 올리기·믹싱 → ② 마스터링 → ③ WAV 저장</b> 순서로 아래 탭을 따라가면 돼요. 위에서 내 곡을 올리면 여기서 바로 보컬·반주 밸런스를 다듬고, <b>다음 단계 · 마스터링</b> 버튼으로 넘어갈 수 있습니다.",
     "save.termsSummary": "📖 어려운 용어, 쉬운 말로 보기",
@@ -2567,13 +2658,13 @@ var I18N = {
     "gpu.res.save": "💾 결과 WAV 저장 · 듣기 ({bit}bit · {khz}kHz)",
     "gpu.res.saveNote": "위 버튼을 누르면 브라우저에서 결과를 열어 듣고 저장할 수 있습니다 (링크 6시간 유효).",
     "tp.save.title": "미리듣기 · A/B 비교",
-    "tp.save.hint": "렌더를 마치면 <b>B · 마스터</b>로 저장될 WAV를 바로 들어보고, 마음에 안 들면 아래 <b>다시 조정하기</b>로 1단계에서 다시 만질 수 있어요(이미 처리한 1곡은 사용에 포함).",
+    "tp.save.hint": "렌더를 마치면 <b>B · 마스터</b>로 저장될 결과를 바로 들어보고, 마음에 안 들면 아래 <b>다시 조정하기</b>로 1단계에서 다시 만질 수 있어요. 같은 곡 재조정은 무료입니다.",
     "save.discard": "다시 조정하기",
     "save.discardToast": "1단계 믹싱으로 이동했습니다. 다시 조정한 뒤 실행해 보세요.",
-    "save.discardNote": "이미 생성한 결과는 1곡 사용에 포함되며, 다시 조정 후 실행하면 1곡이 새로 사용됩니다.",
+    "save.discardNote": "이미 생성한 결과는 1곡 사용에 포함되며, 같은 곡을 다시 조정해 실행하면 무료입니다(신규 곡 최초 1회만 차감).",
     "readjust.title": "다시 조정하시겠어요?",
-    "readjust.sub": "잠시만 확인해 주세요 · 이미 처리한 1곡은 이용 횟수에 포함됩니다",
-    "readjust.body": "이미 생성된 결과는 이번 달 이용 횟수 1곡에 포함됩니다. 1단계 믹싱으로 돌아가 새로 실행하시면 1곡이 추가로 차감됩니다.\n\n현재 결과를 비우고 1단계로 이동하시겠습니까?",
+    "readjust.sub": "잠시만 확인해 주세요 · 같은 곡 재조정은 무료입니다",
+    "readjust.body": "이미 생성된 결과는 이번 달 이용 횟수 1곡에 포함됩니다. 1단계 믹싱으로 돌아가 같은 곡을 다시 실행하면 추가 차감 없이 무료로 반영됩니다.\n\n현재 결과를 비우고 1단계로 이동하시겠습니까?",
     "readjust.cancel": "현재 결과 유지",
     "readjust.confirm": "네, 1단계로 이동",
     "gpu.res.preview": "결과 미리듣기 (저장 전 확인)",
@@ -2676,8 +2767,8 @@ var I18N = {
     "rn.peak": "트루피크",
     "rn.crest": "다이내믹",
     "rn.dur": "길이",
-    "rn.btn": "◉ 마스터 렌더링",
-    "rn.again": "◉ 다시 렌더링",
+    "rn.btn": "◉ 마스터 렌더링 · 신규 곡 1회 차감",
+    "rn.again": "◉ 다시 렌더링 · 같은 곡 무료",
     "rn.state.idle": "대기",
     "rn.state.busy": "렌더 중",
     "rn.state.done": "완료",
@@ -2690,7 +2781,7 @@ var I18N = {
     "rn.save.done": "WAV 파일 저장 · {bits}bit",
     "rn.snap.title": "완성본에 적용된 설정",
     "rn.snap.deess": "디에서 ON",
-    "rn.snap.staleNote": "렌더 시작 시점 설정으로 완성됨 (변경된 설정은 다시 렌더 시 반영)",
+    "rn.snap.staleNote": "설정이 변경됨 · 다시 렌더하면 반영됩니다 (완성본 파일은 그대로 유지)",
     "rn.msg.doneStale": "렌더 시작 시점 설정으로 완성 · {lufs} LUFS / {peak} dBTP · 바뀐 설정은 다시 렌더하면 반영됩니다.",
     "sc.title": "스펙트럼 · 피크 미터",
     "sc.note": "32밴드 FFT · L/R 피크",
@@ -2932,7 +3023,7 @@ var I18N = {
     "toast.refLimit": "이 플랜에서는 레퍼런스 {max}곡까지 등록됩니다",
     "toast.renderDone": "렌더 완료 · {lufs} LUFS / {peak} dBTP",
     "legal.title": "약관 · 정책",
-    "legal.sub": "고지 · 최종 개정 2026-12-18",
+    "legal.sub": "고지 · 최종 개정 2026-12-19",
     "legal.terms": "이용약관",
     "legal.privacy": "개인정보처리방침",
     "legal.refund": "환불·해지 정책",
@@ -2942,7 +3033,7 @@ var I18N = {
     "legal.privacy.body": "<h4>수집하는 정보</h4><ul><li>계정 이메일, 결제 대행사가 처리하는 결제 정보(카드 정보는 당사가 저장하지 않습니다), 렌더 사용량, 작업 기록(곡 제목·음압·날짜).</li><li>기기 안 렌더는 브라우저 안에서만 처리됩니다. 다만 <b>GPU 서버 믹싱·마스터링을 실행하면</b> 업로드한 WAV와 결과 파일이 처리를 위해 저장소(Cloudflare R2)와 GPU 서버(Modal)로 전송되어 보관되며, 결과 링크는 6시간 뒤 만료됩니다.</li></ul><h4>이용 목적</h4><ul><li>서비스 제공, 사용량 한도 관리, 결제·환불 처리, 문의 응대.</li></ul><h4>보관과 파기</h4><ul><li>회원 탈퇴 시 지체 없이 파기하며, 법령상 보존이 필요한 항목만 해당 기간 동안 보관합니다.</li><li>작업 기록은 기기 안 저장소에만 남고 이용자가 언제든 직접 지울 수 있습니다.</li></ul><h4>제3자 제공</h4><ul><li>이용자 정보를 판매하지 않습니다. 결제는 PG·Stripe 등 결제대행사를 통해 처리됩니다.</li></ul><h4>이용자의 권리</h4><ul><li>열람·정정·삭제·처리정지를 언제든 요청할 수 있습니다.</li><li>개인정보 보호 책임자: 이헌기 · 문의: saver308@gmail.com</li></ul>",
     "legal.refund.body": "<h4>자동결제 전 고지</h4><ul><li>정기 결제가 시작되기 <b>3일 전</b>에 금액·결제일·플랜을 앱 알림과 이메일로 알립니다.</li><li>고지된 금액이 바뀌면 다시 동의를 받습니다.</li></ul><h4>원클릭 해지</h4><ul><li>앱의 <b>[요금제] 화면에서 한 번의 탭</b>으로 해지됩니다. 전화 상담이나 추가 확인 단계를 요구하지 않습니다.</li><li>해지 후에도 이미 결제한 기간이 끝날 때까지 사용할 수 있고, 자동 갱신되지 않습니다.</li></ul><h4>청약철회 · 환불</h4><ul><li>디지털 음원이라도 <b>렌더링·다운로드를 시작하기 전</b>에는 결제 후 <b>7일 이내</b> 전액 환불합니다.</li><li>렌더링·다운로드 후에는 이미 사용한 크레딧과 경과 기간을 제외한 금액을 환불합니다.</li><li>결제 오류나 중복 결제는 확인 후 전액 환불합니다.</li></ul><h4>문의</h4><ul><li>환불·해지 문의: saver308@gmail.com (영업일 기준 3일 이내 회신)</li></ul>",
     "legal.ai.body": "<h4>학습에 쓰지 않습니다</h4><ul><li>업로드하거나 렌더링한 음원은 <b>AI 모델 학습에 절대 사용하지 않습니다</b>.</li><li>학습·품질개선 목적의 별도 수집, 판매, 제3자 제공을 하지 않습니다.</li><li>렌더 결과물은 이용자 소유입니다. 기기 안 렌더 결과는 기기에만 남고, GPU 서버 렌더의 업로드 파일과 결과는 처리·전달 목적으로만 Cloudflare R2에 6시간 보관된 뒤 만료·삭제됩니다.</li></ul><h4>앞으로도</h4><ul><li>학습 활용이 필요해지는 경우에도 <b>사전 동의 없이 도입하지 않습니다</b>.</li><li>정책이 바뀌면 시행 전에 앱에서 알리고, 동의하지 않으면 기존처럼 사용할 수 있습니다.</li></ul>",
-    "legal.operator.body": "<b>운영</b> · 이지코리아 주식회사 (EZ KOREA Co., Ltd.)<br><b>책임자</b> · 이헌기<br><b>소재지</b> · 경기도 평택<br><b>문의</b> · <b>saver308@gmail.com</b><br><b>사업자등록번호 · 통신판매업 신고번호</b> · 결제(PG) 연동 시 표기<br><span style=\"color:var(--dim);\">현재는 무료 오픈 베타 기간이며, 실제 결제는 PG/Stripe 연동 후 활성화됩니다.</span>",
+    "legal.operator.body": "<b>상호</b> · 이지코리아 주식회사 (EZ KOREA Co., Ltd.)<br><b>대표자</b> · 이홍기<br><b>사업자등록번호</b> · 163-88-03418<br><b>소재지</b> · 경기도 평택시 세교산단로 37, 10층 1044호(세교동, 지제센트럴타워)<br><b>문의</b> · <b>saver308@gmail.com</b><br><span style=\"color:var(--dim);\">현재는 무료 오픈 베타 기간이며, 실제 결제는 PG/Stripe 연동 후 활성화됩니다.</span>",
     "diag.noHeadroom": "헤드룸 없음",
     "diag.noHeadroom.d": "피크 {peak} dBFS — 이미 0dB에 붙어 있습니다. SNS·유튜브 변환 시 왜곡됩니다.",
     "diag.noHeadroom.f": "타깃 −14 LUFS로 낮추기",
@@ -3019,7 +3110,7 @@ var I18N = {
     "hero.title": "당신의 곡을, 스튜디오 사운드로",
     "hero.sub": "곡을 올려 보컬·악기 밸런스를 잡는 믹싱부터, 원클릭 AI 마스터링·레퍼런스 매칭까지 — 브라우저에서 바로.",
     "hero.tag1": "실제 파형 분석",
-    "hero.tag2": "BS.1770 음량 측정",
+    "hero.tag2": "유튜브·스포티파이 기준 음량에 맞춤",
     "hero.tag3": "웹 분석·렌더는 기기 안 · GPU 베타는 서버",
     "price.save": "유명 AI 마스터링 사이트(월 $15~$25)의 약 40% 수준 요금",
     "auth.fast": "이메일·비밀번호만 넣으면 10초면 끝 · 카드 등록 없이 무료로 시작",
@@ -3127,7 +3218,7 @@ var I18N = {
     "pay.betaNotice": "무료 오픈 베타 기간에는 전 기능을 무료로 사용합니다. 유료 전환은 베타가 끝난 뒤 열립니다.",
     "err.network": "네트워크 연결을 확인해 주세요.",
     "auth.socialOff": "소셜 로그인은 준비 중입니다. 이메일로 가입·로그인해 주세요.",
-    "auth.signupMsg": "확인 메일을 {email}로 보냈습니다. 메일함의 링크를 누르면 가입이 완료되고 로그인할 수 있습니다.",
+    "auth.signupMsg": "확인 메일을 {email}로 보냈습니다. 메일의 확인 버튼을 누르면 자동으로 로그인되며 가입이 완료됩니다. 메일이 보이지 않으면 스팸함도 확인해 주세요.",
     "auth.err.generic": "요청을 처리하지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
     "auth.err.rate": "요청이 너무 잦습니다. 잠시 뒤 다시 시도해 주세요.",
     "auth.err.exists": "이미 가입된 이메일입니다. 로그인해 주세요.",
@@ -3147,12 +3238,12 @@ var I18N = {
     "auth.email": "이메일",
     "auth.pw": "비밀번호",
     "auth.pw2": "비밀번호 확인",
-    "auth.agree": "이용약관·개인정보처리방침에 동의합니다 (필수)",
+    "auth.agree": "<a href=\"#\" data-legal=\"terms\">이용약관</a>·<a href=\"#\" data-legal=\"privacy\">개인정보처리방침</a>에 동의합니다 (필수)",
     "auth.loginBtn": "로그인",
     "auth.signupBtn": "회원가입",
     "auth.forgot": "비밀번호 찾기",
     "auth.guest": "로그인 없이 둘러보기",
-    "auth.demoNote": "입력한 이메일로 확인 메일이 발송됩니다. 메일함의 링크를 누르면 가입이 완료됩니다.",
+    "auth.demoNote": "입력한 이메일로 확인 메일이 발송됩니다. 메일의 확인 버튼을 누르면 바로 로그인되며 가입이 완료됩니다. 메일이 보이지 않으면 스팸함도 확인해 주세요.",
     "auth.err.email": "이메일 형식을 확인해 주세요.",
     "auth.err.pw": "비밀번호는 6자 이상으로 입력해 주세요.",
     "auth.err.pw2": "비밀번호가 서로 다릅니다.",
@@ -3234,7 +3325,7 @@ var I18N = {
     "csb.faq.q2": "브라우저 렌더와 GPU 서버는 어떻게 다른가요?",
     "csb.faq.a2": "브라우저 렌더는 올린 WAV를 이 기기 안에서만 처리하고 음원을 서버로 보내지 않습니다. GPU 서버 믹싱·마스터링은 R2에 올린 음원을 Modal GPU가 처리하며, 동적 디에서·스테레오 폭·수동 BPM은 GPU 서버에 반영되지 않아 브라우저 렌더에서만 적용됩니다.",
     "csb.faq.q3": "다시 조정하기는 사용 횟수에 차감되나요?",
-    "csb.faq.a3": "이미 만든 결과의 '다시 조정하기'로 1단계에 돌아가 새로 실행하면 1곡이 추가로 차감됩니다. 완성된 결과를 다시 듣는 것은 차감되지 않습니다.",
+    "csb.faq.a3": "같은 곡은 최초 1회만 곡 수가 차감됩니다. '다시 조정하기'로 1단계에 돌아가 같은 곡을 다시 렌더하면 무료이고, 다른 새 곡을 실행할 때만 1곡이 차감됩니다. 완성된 결과를 다시 듣는 것도 차감되지 않습니다.",
     "csb.faq.q4": "환불·결제·구독 해지는 어떻게 되나요?",
     "csb.faq.a4": "렌더·다운로드 전 7일 이내에는 전액 환불됩니다. 자동 결제 3일 전 안내하며, 구독 해지는 한 번의 클릭으로 다음 결제를 멈출 수 있습니다. 결제 오류는 '오류 · 결제 문의'로 접수해 주세요.",
     "csb.faq.q5": "정책 의견 · 방향 제시는 무엇을 적나요?",
@@ -3315,13 +3406,50 @@ var I18N = {
     "doc.clip": "피크 클리핑 위험 (트루피크 > -0.3 dBTP)",
     "doc.clip.d": "이 구간 트루피크가 {peak} dBTP로 한계를 넘습니다.",
     "doc.over": "과압축 위험 (구간 다이내믹 급감)",
-    "doc.over.d": "이 구간은 주변보다 {lu} LU 크면서 다이내믹(CREST)이 {crest} dB로 낮습니다."
+    "doc.over.d": "이 구간은 주변보다 {lu} LU 크면서 다이내믹(CREST)이 {crest} dB로 낮습니다.",
+    "rn.save.mp3": "MP3 저장 · 320kbps",
+    "rn.chargeNote": "신규 곡 최초 1회만 차감 · 같은 곡 재조정은 무료입니다.",
+    "plan.beta.combined": "이번 달 남은 곡 (기기 렌더 + GPU 합산)",
+    "plan.quotaLeft": "{left} / {limit}곡",
+    "plan.guestTrial": "무료 체험 1곡 가능",
+    "plan.guestUsed": "체험 사용됨 · 로그인",
+    "auth.needLoginSave": "다운로드(저장)하려면 로그인이 필요합니다. 지금 만든 결과는 그대로 유지됩니다.",
+    "auth.guestTrialDone": "무료 체험 1곡을 모두 사용했습니다. 로그인하면 계속 이용할 수 있습니다.",
+    "fmt.label": "저장 형식",
+    "fmt.wav": "WAV",
+    "fmt.mp3": "MP3 320kbps",
+    "mp3.encoding": "MP3로 인코딩 중…",
+    "mp3.fail": "MP3 인코더를 불러오지 못해 WAV로 저장합니다.",
+    "toast.trackRestored": "저장해 둔 곡을 불러왔습니다. 이어서 작업하세요.",
+    "toast.guestRenderDone": "무료 체험 1곡을 완성했습니다! 로그인하면 MP3·WAV로 저장할 수 있어요.",
+    "toast.repeatFree": "같은 곡 재조정은 무료입니다. (추가 차감 없음)",
+    "terms.mix.body": "🎚️ <b>EQ</b> = 밴드마다 소리를 키우거나 줄여 균형을 잡는 것 · <b>컴프(컴프레서)</b> = 큰 소리와 작은 소리의 차이를 줄여 소리를 고르게 · <b>스테레오 폭</b> = 소리가 좌우로 얼마나 넓게 퍼지는지 · <b>스템(대역)</b> = 보컬·드럼·베이스·기타처럼 나눈 소리 구역",
+    "terms.master.body": "🎚️ <b>LUFS</b> = 유튜브·스포티파이가 맞추는 표준 음량 · <b>트루피크(dBTP)</b> = 소리가 찢어지지 않는 최대 한계(-1.0 이하) · <b>리미터</b> = 큰 소리를 한계선 안으로 눌러주는 장치 · <b>새츄레이션</b> = 따뜻하고 두툼한 아날로그 느낌 · <b>Match EQ</b> = 좋아하는 곡의 톤을 따라 내 곡 톤을 맞춤",
+    "foot.operator": "이지코리아 주식회사 · 대표 이홍기 · 사업자등록번호 163-88-03418 · 경기도 평택시 세교산단로 37, 10층 1044호(세교동, 지제센트럴타워) · saver308@gmail.com",
+    "demo.title": "Before / After 샘플 듣기",
+    "demo.sub": "곡을 올리기 전에 원음과 마스터링 후를 음량을 맞춰 바로 비교해 보세요.",
+    "demo.note": "직접 합성한 샘플 음원 · 실제 마스터링과 같은 기준(−14 LUFS · −1 dBTP)으로 처리",
+    "demo.kpop.t": "K-POP · 댄스 팝",
+    "demo.ballad.t": "발라드 · 보컬 감성",
+    "demo.pophiphop.t": "팝 · 힙합",
+    "demo.stat": "원음 {b} → 마스터 {a} LUFS",
+    "demo.lm": "음량 매칭 (A/B)",
+    "notify.title": "유료 출시 알림 신청",
+    "notify.body": "무료 베타가 끝나는 2027-01-14에 유료 요금제가 열립니다. 이메일을 남겨 주시면 유료 출시 전에 먼저 알려드립니다.",
+    "notify.ph": "name@example.com",
+    "notify.btn": "출시 알림 신청",
+    "notify.working": "신청 중…",
+    "notify.done": "신청이 접수되었습니다. 유료 출시 전에 이메일로 알려드립니다.",
+    "notify.already": "이미 신청된 이메일입니다. 유료 출시 전에 알려드립니다.",
+    "notify.invalid": "이메일 주소를 확인해 주세요.",
+    "notify.err": "신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "gpu.quotaGuest": "로그인 후 확인"
   },
   "en": {
     "tab.mix": "Mix",
     "tab.master": "Master",
     "tab.save": "Save",
-    "tab.plan": "Plans",
+    "tab.plan": "Plans · Help",
     "tabbar.aria": "Step tabs",
     "pane.mix.t": "Step 1 · Mixing",
     "pane.mix.s": "Load a track and balance vocals and instruments.",
@@ -3329,8 +3457,8 @@ var I18N = {
     "pane.master.s": "Shape the tone with EQ, compression and a reference, then lift it to -14 LUFS.",
     "pane.save.t": "Step 3 · Result & Save",
     "pane.save.s": "Compare before and after, then save the WAV file.",
-    "pane.plan.t": "Step 4 · Plans & Help",
-    "pane.plan.s": "Beta quota · plans · AI support · how to use",
+    "pane.plan.t": "Plans · Support · Help",
+    "pane.plan.s": "Beta quota · plans · support · how to use",
     "pane.state.wait": "Waiting",
     "mix.firstHint": "First time? Follow the tabs below: <b>① Upload & Mix → ② Mastering → ③ Save WAV</b>. Once you upload your song, shape the vocal and instrument balance right here, then move on with the <b>Next · Mastering</b> button.",
     "save.termsSummary": "📖 Plain-language glossary",
@@ -3448,13 +3576,13 @@ var I18N = {
     "gpu.res.save": "💾 Save & listen to the result WAV ({bit}bit · {khz}kHz)",
     "gpu.res.saveNote": "That button opens the result in your browser so you can listen and save it (link valid for 6 hours).",
     "tp.save.title": "Preview · A/B compare",
-    "tp.save.hint": "After rendering, preview the WAV as <b>B · Master</b>; if you don't like it, tap <b>Readjust</b> below to tweak it again in Step 1 (the track already processed still counts as used).",
+    "tp.save.hint": "After rendering, preview the result as <b>B · Master</b>; if you don't like it, tap <b>Readjust</b> below to tweak it again in Step 1. Re-adjusting the same song is free.",
     "save.discard": "Readjust",
     "save.discardToast": "Moved to Step 1 Mixing. Adjust again and run it once more.",
-    "save.discardNote": "A result you already generated counts as 1 track used, and running again after readjusting uses 1 new track.",
+    "save.discardNote": "A result you already generated counts as 1 track used; re-adjusting the same song and rendering again is free (charged only once per new song).",
     "readjust.title": "Would you like to readjust?",
-    "readjust.sub": "Just a quick check · The track already processed counts as used",
-    "readjust.body": "The result already generated counts toward your 1 track used this month. If you go back to Step 1 Mixing and run it again, 1 more track will be used.\n\nWould you like to clear the current result and go to Step 1?",
+    "readjust.sub": "Just a quick check · Re-adjusting the same song is free",
+    "readjust.body": "The result already generated counts toward your 1 track used this month. Going back to Step 1 Mixing and rendering the same song again is free — no extra charge.\n\nWould you like to clear the current result and go to Step 1?",
     "readjust.cancel": "Keep current result",
     "readjust.confirm": "Yes, go to Step 1",
     "gpu.res.preview": "Preview the result (listen before saving)",
@@ -3557,8 +3685,8 @@ var I18N = {
     "rn.peak": "True peak",
     "rn.crest": "Dynamics",
     "rn.dur": "Length",
-    "rn.btn": "◉ Render master",
-    "rn.again": "◉ Render again",
+    "rn.btn": "◉ Render master · 1 track for a new song",
+    "rn.again": "◉ Render again · same song free",
     "rn.state.idle": "Idle",
     "rn.state.busy": "Rendering",
     "rn.state.done": "Done",
@@ -3571,7 +3699,7 @@ var I18N = {
     "rn.save.done": "Save WAV · {bits}bit",
     "rn.snap.title": "Settings baked into this render",
     "rn.snap.deess": "De-esser ON",
-    "rn.snap.staleNote": "Completed with the settings from render start (changed settings apply on the next render)",
+    "rn.snap.staleNote": "Settings changed · render again to apply (your finished file stays available)",
     "rn.msg.doneStale": "Done with the settings from render start · {lufs} LUFS / {peak} dBTP · render again to apply your changes.",
     "sc.title": "Spectrum & peak meters",
     "sc.note": "32-band FFT · L/R peak",
@@ -3813,7 +3941,7 @@ var I18N = {
     "toast.refLimit": "This plan allows up to {max} references",
     "toast.renderDone": "Render complete · {lufs} LUFS / {peak} dBTP",
     "legal.title": "Terms · Policies",
-    "legal.sub": "Notice · Last updated Dec 18, 2026",
+    "legal.sub": "Notice · Last updated Dec 19, 2026",
     "legal.terms": "Terms",
     "legal.privacy": "Privacy",
     "legal.refund": "Refunds & cancellation",
@@ -3823,7 +3951,7 @@ var I18N = {
     "legal.privacy.body": "<h4>What we collect</h4><ul><li>Account email, payment details handled by the payment provider (we never store card numbers), render usage, and history entries (title, loudness, date).</li><li>Device renders are processed in your browser only. However, when you run <b>GPU server mixing/mastering</b>, the uploaded WAV and the result are sent to Cloudflare R2 storage and the Modal GPU server for processing; result links expire after 6 hours.</li></ul><h4>Why we use it</h4><ul><li>To provide the service, enforce plan limits, process payments and refunds, and answer support requests.</li></ul><h4>Retention</h4><ul><li>Deleted on account closure without delay, except where law requires retention.</li><li>History stays in your device storage and you can delete it yourself at any time.</li></ul><h4>Third parties</h4><ul><li>We do not sell your data. Payments run through providers such as PG or Stripe.</li></ul><h4>Your rights</h4><ul><li>You may request access, correction, deletion or restriction at any time.</li><li>Data protection contact: Lee Heon-gi · saver308@gmail.com</li></ul>",
     "legal.refund.body": "<h4>Before recurring billing</h4><ul><li><b>Three days before</b> a recurring charge we tell you the amount, the date and the plan in the app and by email.</li><li>If the amount changes we ask for consent again.</li></ul><h4>One-tap cancellation</h4><ul><li>Cancellation takes <b>one tap on the Plans screen</b>. No phone call or extra confirmation step.</li><li>You keep access until the paid period ends and the plan does not renew.</li></ul><h4>Withdrawal and refunds</h4><ul><li>Even for digital audio, you get a <b>full refund within 7 days</b> of payment as long as <b>rendering or downloading has not started</b>.</li><li>After rendering or downloading, we refund the amount minus credits used and elapsed time.</li><li>Payment errors and duplicate charges are refunded in full.</li></ul><h4>Contact</h4><ul><li>Refunds and cancellation: saver308@gmail.com (reply within 3 business days)</li></ul>",
     "legal.ai.body": "<h4>Never used for training</h4><ul><li>Audio you upload or render is <b>never used to train AI models</b>.</li><li>We do not collect, sell or share it for training or model improvement.</li><li>Rendered files belong to you. Device renders stay on your device; for GPU server renders, the uploaded file and the result are kept in Cloudflare R2 for 6 hours only for processing and delivery, then expire and are deleted.</li></ul><h4>Going forward</h4><ul><li>Even if training use were ever needed, we would <b>not introduce it without prior consent</b>.</li><li>Any policy change is announced in the app before it applies, and you can keep using the service as before if you disagree.</li></ul>",
-    "legal.operator.body": "<b>Operated by</b> · EZ KOREA Co., Ltd.<br><b>Responsible</b> · Lee Heon-gi<br><b>Location</b> · Pyeongtaek, Gyeonggi-do, Korea<br><b>Contact</b> · <b>saver308@gmail.com</b><br><b>Business registration / e-commerce licence</b> · shown once PG integration is live<br><span style=\"color:var(--dim);\">The service is in free open beta; real payments activate after PG/Stripe integration.</span>",
+    "legal.operator.body": "<b>Company</b> · EZ KOREA Co., Ltd. (이지코리아 주식회사)<br><b>Representative</b> · Lee Hong-gi<br><b>Business registration no.</b> · 163-88-03418<br><b>Address</b> · 10F 1044, 37 Segyosan dan-ro, Pyeongtaek-si, Gyeonggi-do, Korea (Segyo-dong, Jije Central Tower)<br><b>Contact</b> · <b>saver308@gmail.com</b><br><span style=\"color:var(--dim);\">The service is in free open beta; real payments activate after PG/Stripe integration.</span>",
     "diag.noHeadroom": "No headroom",
     "diag.noHeadroom.d": "Peak {peak} dBFS — already touching 0 dB. It will distort after SNS/YouTube conversion.",
     "diag.noHeadroom.f": "Lower the target to −14 LUFS",
@@ -3900,7 +4028,7 @@ var I18N = {
     "hero.title": "Studio sound for your track",
     "hero.sub": "Start by balancing vocals and instruments, then one-click AI mastering and reference matching — right in your browser.",
     "hero.tag1": "Real waveform analysis",
-    "hero.tag2": "BS.1770 loudness",
+    "hero.tag2": "Matched to YouTube & Spotify loudness",
     "hero.tag3": "Web audio on this device · GPU beta on the server",
     "price.save": "About 40% of major AI mastering services ($15–$25/month)",
     "auth.fast": "Email and password only, 10 seconds · start free with no card",
@@ -4008,7 +4136,7 @@ var I18N = {
     "pay.betaNotice": "Every feature is free during the open beta. Paid plans open after the beta.",
     "err.network": "Check your network connection.",
     "auth.socialOff": "Social sign-in is coming soon. Please use email.",
-    "auth.signupMsg": "We sent a confirmation email to {email}. Click the link in the email to finish signing up and sign in.",
+    "auth.signupMsg": "We sent a confirmation email to {email}. Tap the confirm button in the email to sign in automatically and finish signing up. If you don't see it, check your spam folder.",
     "auth.err.generic": "Something went wrong. Please try again.",
     "auth.err.rate": "Too many requests. Please try again shortly.",
     "auth.err.exists": "This email is already registered. Please sign in.",
@@ -4028,12 +4156,12 @@ var I18N = {
     "auth.email": "Email",
     "auth.pw": "Password",
     "auth.pw2": "Confirm password",
-    "auth.agree": "I agree to the Terms and Privacy Policy (required)",
+    "auth.agree": "I agree to the <a href=\"#\" data-legal=\"terms\">Terms</a> and <a href=\"#\" data-legal=\"privacy\">Privacy Policy</a> (required)",
     "auth.loginBtn": "Sign in",
     "auth.signupBtn": "Create account",
     "auth.forgot": "Forgot password?",
     "auth.guest": "Browse without signing in",
-    "auth.demoNote": "A confirmation email will be sent. Click the link in the email to finish signing up.",
+    "auth.demoNote": "We'll send a confirmation email. Tapping the confirm button signs you in automatically and finishes sign-up. If you don't see it, check your spam folder.",
     "auth.err.email": "Check the email format.",
     "auth.err.pw": "Password must be at least 6 characters.",
     "auth.err.pw2": "Passwords do not match.",
@@ -4115,7 +4243,7 @@ var I18N = {
     "csb.faq.q2": "How are browser rendering and the GPU server different?",
     "csb.faq.a2": "Browser rendering processes your WAV only on this device and sends no audio to a server. GPU mixing & mastering uploads the song to R2 and processes it on a Modal GPU. Dynamic de-esser, stereo width and manual BPM are not applied on the GPU server — they only work in browser rendering.",
     "csb.faq.q3": "Does 'Readjust' count toward my usage?",
-    "csb.faq.a3": "Going back to step 1 with 'Readjust' and rendering again counts one extra track. Replaying a finished result does not count.",
+    "csb.faq.a3": "Each song is counted only once, the first time you process it. Going back to step 1 with 'Readjust' and rendering the same song again is free; only a different new song uses 1 track. Replaying a finished result does not count.",
     "csb.faq.q4": "How do refunds, billing and cancellation work?",
     "csb.faq.a4": "Full refund within 7 days before rendering or downloading. We notify you 3 days before each renewal, and cancelling is one click. For billing errors, please send a 'Bug · billing' ticket.",
     "csb.faq.q5": "What should I write in Policy idea · direction?",
@@ -4196,13 +4324,50 @@ var I18N = {
     "doc.clip": "Peak clipping risk (true peak > -0.3 dBTP)",
     "doc.clip.d": "True peak in this section reaches {peak} dBTP, above the ceiling.",
     "doc.over": "Over-compression risk (dynamics collapse)",
-    "doc.over.d": "This section is {lu} LU louder than average with crest at only {crest} dB."
+    "doc.over.d": "This section is {lu} LU louder than average with crest at only {crest} dB.",
+    "rn.save.mp3": "Save MP3 · 320kbps",
+    "rn.chargeNote": "Charged once per new song · re-adjusting the same song is free.",
+    "plan.beta.combined": "Tracks left this month (device render + GPU)",
+    "plan.quotaLeft": "{left} / {limit} tracks",
+    "plan.guestTrial": "1 free trial track",
+    "plan.guestUsed": "Trial used · Sign in",
+    "auth.needLoginSave": "Sign in to download (save) your file. Your finished result stays right here.",
+    "auth.guestTrialDone": "You've used your 1 free trial track. Sign in to keep going.",
+    "fmt.label": "Save format",
+    "fmt.wav": "WAV",
+    "fmt.mp3": "MP3 320kbps",
+    "mp3.encoding": "Encoding MP3…",
+    "mp3.fail": "Couldn't load the MP3 encoder — saving as WAV instead.",
+    "toast.trackRestored": "Restored your saved track. Continue where you left off.",
+    "toast.guestRenderDone": "Your 1 free trial track is ready! Sign in to save it as MP3 or WAV.",
+    "toast.repeatFree": "Re-adjusting the same song is free (no extra charge).",
+    "terms.mix.body": "🎚️ <b>EQ</b> = boosting or cutting each band to balance the sound · <b>Comp (compressor)</b> = even out loud and quiet parts · <b>Stereo width</b> = how wide the sound spreads left and right · <b>Stem (band)</b> = a sound zone split into vocals, drums, bass, guitar",
+    "terms.master.body": "🎚️ <b>LUFS</b> = standard loudness that YouTube and Spotify target · <b>True peak (dBTP)</b> = the ceiling that keeps sound from clipping (below -1.0) · <b>Limiter</b> = pushes loud peaks back under the ceiling · <b>Saturation</b> = warm, thick analog feel · <b>Match EQ</b> = matches your song's tone to a song you like",
+    "foot.operator": "EZ KOREA Co., Ltd. · CEO Lee Hong-gi · Business Reg. No. 163-88-03418 · 10F 1044, 37 Segyosan dan-ro, Pyeongtaek-si, Gyeonggi-do, Korea (Segyo-dong, Jije Central Tower) · saver308@gmail.com",
+    "demo.title": "Hear Before / After samples",
+    "demo.sub": "Before uploading, compare the original and the mastered version at matched loudness.",
+    "demo.note": "Original synthesized samples · processed to the same standard as real mastering (−14 LUFS · −1 dBTP)",
+    "demo.kpop.t": "K-POP · Dance Pop",
+    "demo.ballad.t": "Ballad · Vocal",
+    "demo.pophiphop.t": "Pop · Hip-Hop",
+    "demo.stat": "Before {b} → After {a} LUFS",
+    "demo.lm": "Loudness match (A/B)",
+    "notify.title": "Get notified at paid launch",
+    "notify.body": "Paid plans open when the free beta ends on Jan 14, 2027. Leave your email and we'll tell you first before paid launch.",
+    "notify.ph": "name@example.com",
+    "notify.btn": "Notify me",
+    "notify.working": "Sending…",
+    "notify.done": "You're on the list. We'll email you before paid launch.",
+    "notify.already": "This email is already on the list. We'll let you know before paid launch.",
+    "notify.invalid": "Please check your email address.",
+    "notify.err": "Couldn't save your request. Please try again shortly.",
+    "gpu.quotaGuest": "Sign in to see"
   },
   "ja": {
     "tab.mix": "ミックス",
     "tab.master": "マスタリング",
     "tab.save": "保存",
-    "tab.plan": "プラン",
+    "tab.plan": "料金・案内",
     "tabbar.aria": "ステップタブ",
     "pane.mix.t": "ステップ1 · ミックス",
     "pane.mix.s": "曲を読み込み、ボーカルと楽器のバランスを整えます。",
@@ -4210,8 +4375,8 @@ var I18N = {
     "pane.master.s": "EQ・コンプ・リファレンスで音色を整え、-14 LUFS まで音量を上げます。",
     "pane.save.t": "ステップ3 · 結果・保存",
     "pane.save.s": "前後を聴き比べてから WAV として保存します。",
-    "pane.plan.t": "ステップ4 · プラン・案内",
-    "pane.plan.s": "無料ベータの残数 · 料金プラン · AI相談 · 使い方",
+    "pane.plan.t": "料金・お問い合わせ・案内",
+    "pane.plan.s": "無料ベータの残数 · 料金プラン · お問い合わせ · 使い方",
     "pane.state.wait": "待機",
     "mix.firstHint": "はじめてですか？下のタブを <b>① 曲をアップロード・ミックス → ② マスタリング → ③ WAV 保存</b> の順に進めてください。曲を上げたら、ここでボーカルと楽器のバランスを整え、<b>次のステップ · マスタリング</b> ボタンで先へ進めます。",
     "save.termsSummary": "📖 むずかしい用語をやさしく",
@@ -4329,13 +4494,13 @@ var I18N = {
     "gpu.res.save": "💾 結果 WAV を保存・試聴（{bit}bit · {khz}kHz）",
     "gpu.res.saveNote": "上のボタンで結果をブラウザで開いて試聴・保存できます（リンクは6時間有効）。",
     "tp.save.title": "試聴・A/B 比較",
-    "tp.save.hint": "レンダー後は保存されるWAVを<b>B・マスター</b>で試聴し、気に入らなければ下の<b>再調整する</b>からステップ1でもう一度調整できます（すでに処理した1曲は使用に含まれます）。",
+    "tp.save.hint": "レンダー後は保存される結果を<b>B・マスター</b>で試聴し、気に入らなければ下の<b>再調整する</b>からステップ1でもう一度調整できます。同じ曲の再調整は無料です。",
     "save.discard": "再調整する",
     "save.discardToast": "ステップ1・ミックスに移動しました。もう一度調整してから実行してください。",
-    "save.discardNote": "すでに生成した結果は1曲の使用に含まれ、再調整してから実行すると新たに1曲分使用されます。",
+    "save.discardNote": "すでに生成した結果は1曲の使用に含まれ、同じ曲を再調整して再実行しても無料です（新規曲は初回1回のみ消費）。",
     "readjust.title": "再調整しますか？",
-    "readjust.sub": "確認のお願い · すでに処理した1曲は使用回数に含まれます",
-    "readjust.body": "すでに生成した結果は今月の利用回数1曲に含まれています。ステップ1・ミックスに戻って新たに実行すると、1曲分が追加で消費されます。\n\n現在の結果を消去してステップ1へ移動しますか？",
+    "readjust.sub": "確認のお願い · 同じ曲の再調整は無料です",
+    "readjust.body": "すでに生成した結果は今月の利用回数1曲に含まれています。ステップ1・ミックスに戻って同じ曲をもう一度実行しても追加消費はなく無料です。\n\n現在の結果を消去してステップ1へ移動しますか？",
     "readjust.cancel": "今の結果を残す",
     "readjust.confirm": "はい、ステップ1へ",
     "gpu.res.preview": "結果を試聴（保存前に確認）",
@@ -4438,8 +4603,8 @@ var I18N = {
     "rn.peak": "トゥルーピーク",
     "rn.crest": "ダイナミクス",
     "rn.dur": "長さ",
-    "rn.btn": "◉ マスターレンダリング",
-    "rn.again": "◉ 再レンダリング",
+    "rn.btn": "◉ マスターレンダリング · 新規曲は1回分",
+    "rn.again": "◉ 再レンダリング · 同じ曲は無料",
     "rn.state.idle": "待機",
     "rn.state.busy": "レンダリング中",
     "rn.state.done": "完了",
@@ -4452,7 +4617,7 @@ var I18N = {
     "rn.save.done": "WAV を保存 · {bits}bit",
     "rn.snap.title": "この結果に適用された設定",
     "rn.snap.deess": "デエッサー ON",
-    "rn.snap.staleNote": "レンダー開始時の設定で完成しました（変更した設定は再レンダーで反映されます）",
+    "rn.snap.staleNote": "設定が変更されました · 再レンダリングで反映されます（完成ファイルはそのまま保持）",
     "rn.msg.doneStale": "レンダー開始時の設定で完成 · {lufs} LUFS / {peak} dBTP · 変更した設定は再レンダーで反映されます。",
     "sc.title": "スペクトラム・ピークメーター",
     "sc.note": "32バンド FFT · L/R ピーク",
@@ -4694,7 +4859,7 @@ var I18N = {
     "toast.refLimit": "このプランではリファレンスは {max}曲までです",
     "toast.renderDone": "レンダー完了 · {lufs} LUFS / {peak} dBTP",
     "legal.title": "規約 · ポリシー",
-    "legal.sub": "ご案内 · 最終改定 2026-12-18",
+    "legal.sub": "ご案内 · 最終改定 2026-12-19",
     "legal.terms": "利用規約",
     "legal.privacy": "プライバシーポリシー",
     "legal.refund": "返金・解約ポリシー",
@@ -4704,7 +4869,7 @@ var I18N = {
     "legal.privacy.body": "<h4>取得する情報</h4><ul><li>アカウントのメール、決済代行会社が処理する決済情報（カード情報は当社では保存しません）、レンダー使用量、作業履歴（曲名・ラウドネス・日付）。</li><li>端末内レンダーはブラウザ内でのみ処理されます。ただし<b>GPUサーバーでのミックス・マスタリングを実行すると</b>、アップロードしたWAVと結果ファイルは処理のためCloudflare R2とGPUサーバー(Modal)に送信・保存され、結果リンクは6時間で失効します。</li></ul><h4>利用目的</h4><ul><li>サービス提供、利用上限の管理、決済・返金処理、お問い合わせ対応。</li></ul><h4>保存と削除</h4><ul><li>退会時は遅滞なく削除し、法令上保存が必要な項目のみ期間中保管します。</li><li>作業履歴は端末内の保存領域にのみ残り、利用者がいつでも削除できます。</li></ul><h4>第三者提供</h4><ul><li>利用者情報を販売しません。決済は PG・Stripe などの決済代行会社を通じて処理されます。</li></ul><h4>利用者の権利</h4><ul><li>開示・訂正・削除・利用停止をいつでも請求できます。</li><li>個人情報保護責任者: イ・ホンギ · 連絡先: saver308@gmail.com</li></ul>",
     "legal.refund.body": "<h4>定期課金の事前通知</h4><ul><li>定期課金の<b>3日前</b>に金額・請求日・プランをアプリ通知とメールでお知らせします。</li><li>金額が変わる場合は改めて同意をいただきます。</li></ul><h4>ワンタップ解約</h4><ul><li>アプリの<b>[料金プラン] 画面で1タップ</b>で解約できます。電話や追加確認は求めません。</li><li>解約後も支払い済み期間の終了までは利用でき、自動更新はされません。</li></ul><h4>撤回・返金</h4><ul><li>デジタル音源でも<b>レンダー・ダウンロードを開始する前</b>であれば、決済後<b>7日以内</b>に全額返金します。</li><li>レンダー・ダウンロード後は、使用済みクレジットと経過期間を除いた金額を返金します。</li><li>決済エラーや二重請求は確認のうえ全額返金します。</li></ul><h4>お問い合わせ</h4><ul><li>返金・解約: saver308@gmail.com（営業日3日以内に返信）</li></ul>",
     "legal.ai.body": "<h4>学習には使いません</h4><ul><li>アップロード・レンダーした音源を<b>AI モデルの学習に使用することは絶対にありません</b>。</li><li>学習・品質改善目的の収集、販売、第三者提供は行いません。</li><li>レンダー結果は利用者の所有物です。端末内レンダーは端末にのみ残り、GPUサーバーレンダーのアップロード音源と結果は処理・受け渡しのためだけにCloudflare R2へ6時間保管され、期限後に失効・削除されます。</li></ul><h4>今後も</h4><ul><li>学習利用が必要になった場合も<b>事前同意なく導入しません</b>。</li><li>方針を変える場合は施行前にアプリで告知し、同意しない場合は従来どおり利用できます。</li></ul>",
-    "legal.operator.body": "<b>運営</b> · EZ KOREA Co., Ltd.<br><b>責任者</b> · イ・ホンギ<br><b>所在地</b> · 韓国 京畿道 平沢<br><b>お問い合わせ</b> · <b>saver308@gmail.com</b><br><b>事業者登録番号・通信販売業届出番号</b> · 決済（PG）連携時に表示<br><span style=\"color:var(--dim);\">現在は無料オープンベータ期間で、実際の決済は PG/Stripe 連携後に有効になります。</span>",
+    "legal.operator.body": "<b>商号</b> · イジコリア株式会社（EZ KOREA Co., Ltd.）<br><b>代表者</b> · イ・ホンギ<br><b>事業者登録番号</b> · 163-88-03418<br><b>所在地</b> · 京畿道平沢市セギョサン団路 37, 10階 1044号（セギョ洞、ジジェセントラルタワー）<br><b>お問い合わせ</b> · <b>saver308@gmail.com</b><br><span style=\"color:var(--dim);\">現在は無料オープンベータ期間で、実際の決済は PG/Stripe 連携後に有効になります。</span>",
     "diag.noHeadroom": "ヘッドルームなし",
     "diag.noHeadroom.d": "ピーク {peak} dBFS — すでに 0dB に張り付いています。SNS・YouTube 変換で歪みます。",
     "diag.noHeadroom.f": "目標を −14 LUFS に下げる",
@@ -4781,7 +4946,7 @@ var I18N = {
     "hero.title": "あなたの曲を、スタジオの音へ",
     "hero.sub": "曲を上げてボーカル・楽器のバランスを整えるミックスから、ワンクリック AI マスタリング・Match EQ まで — ブラウザですぐに。",
     "hero.tag1": "実波形分析",
-    "hero.tag2": "BS.1770 ラウドネス測定",
+    "hero.tag2": "YouTube・Spotify 基準の音量に合わせる",
     "hero.tag3": "ウェブ処理は端末内 · GPU ベータはサーバー",
     "price.save": "有名 AI マスタリングサービス（月 $15〜$25）の約 40% の料金",
     "auth.fast": "メールとパスワードだけで10秒 · カード不要で無料開始",
@@ -4889,7 +5054,7 @@ var I18N = {
     "pay.betaNotice": "無料オープンベータ期間中は全機能を無料で利用できます。有料への切り替えはベータ終了後に開始します。",
     "err.network": "ネットワーク接続をご確認ください。",
     "auth.socialOff": "ソーシャルログインは準備中です。メールでご利用ください。",
-    "auth.signupMsg": "確認メールを {email} に送りました。メール内のリンクを押すと登録が完了し、ログインできます。",
+    "auth.signupMsg": "確認メールを {email} に送りました。メールの確認ボタンを押すと自動的にログインして登録が完了します。届かない場合は迷惑メールフォルダもご確認ください。",
     "auth.err.generic": "処理できませんでした。しばらくしてから再度お試しください。",
     "auth.err.rate": "リクエストが多すぎます。しばらくしてから再度お試しください。",
     "auth.err.exists": "このメールアドレスはすでに登録されています。ログインしてください。",
@@ -4909,12 +5074,12 @@ var I18N = {
     "auth.email": "メールアドレス",
     "auth.pw": "パスワード",
     "auth.pw2": "パスワード（確認）",
-    "auth.agree": "利用規約・プライバシーポリシーに同意します（必須）",
+    "auth.agree": "<a href=\"#\" data-legal=\"terms\">利用規約</a>・<a href=\"#\" data-legal=\"privacy\">プライバシーポリシー</a>に同意します（必須）",
     "auth.loginBtn": "ログイン",
     "auth.signupBtn": "会員登録",
     "auth.forgot": "パスワードを忘れた方",
     "auth.guest": "ログインせずに見る",
-    "auth.demoNote": "入力したメールに確認メールが届きます。メール内のリンクを押すと登録が完了します。",
+    "auth.demoNote": "入力したメールに確認メールが届きます。メールの確認ボタンを押すと自動的にログインして登録が完了します。届かない場合は迷惑メールフォルダもご確認ください。",
     "auth.err.email": "メールアドレスの形式を確認してください。",
     "auth.err.pw": "パスワードは6文字以上にしてください。",
     "auth.err.pw2": "パスワードが一致しません。",
@@ -4996,7 +5161,7 @@ var I18N = {
     "csb.faq.q2": "ブラウザ処理とGPUサーバーの違いは？",
     "csb.faq.a2": "ブラウザレンダーはアップロードしたWAVをこの端末内だけで処理し、音源をサーバーに送りません。GPUミキシング・マスタリングはR2に上げた音源をModal GPUが処理します。ダイナミックディエッサー・ステレオ幅・手動BPMはGPUサーバーには反映されず、ブラウザレンダーでのみ適用されます。",
     "csb.faq.q3": "「再調整」は利用回数に含まれますか？",
-    "csb.faq.a3": "完成した結果から「再調整」でステップ1に戻り新しく実行すると、1曲が追加で消費されます。完成した結果の再生だけでは消費されません。",
+    "csb.faq.a3": "同じ曲は初回1回のみ曲数が消費されます。「再調整」でステップ1に戻り同じ曲を再レンダリングしても無料で、別の新規曲を実行したときだけ1曲消費されます。完成した結果の再生だけでも消費されません。",
     "csb.faq.q4": "返金・決済・解約は？",
     "csb.faq.a4": "レンダー・ダウンロード前の7日以内なら全額返金、更新3日前に通知、解約はワンクリックです。決済エラーは「エラー・決済」でお送りください。",
     "csb.faq.q5": "「政策意見・方向性」には何を書きますか？",
@@ -5077,13 +5242,50 @@ var I18N = {
     "doc.clip": "ピーククリッピングの危険（トゥルーピーク > -0.3 dBTP）",
     "doc.clip.d": "この区間のトゥルーピークが {peak} dBTP で上限を超えています。",
     "doc.over": "過圧縮の危険（区間ダイナミクス急減）",
-    "doc.over.d": "この区間は平均より {lu} LU 大きく、ダイナミクス（CREST）が {crest} dB と低いです。"
+    "doc.over.d": "この区間は平均より {lu} LU 大きく、ダイナミクス（CREST）が {crest} dB と低いです。",
+    "rn.save.mp3": "MP3 を保存 · 320kbps",
+    "rn.chargeNote": "新規曲は初回1回のみ消費 · 同じ曲の再調整は無料です。",
+    "plan.beta.combined": "今月の残り曲数（端末レンダー＋GPU 合算）",
+    "plan.quotaLeft": "{left} / {limit}曲",
+    "plan.guestTrial": "無料体験 1曲可能",
+    "plan.guestUsed": "体験使用済み · ログイン",
+    "auth.needLoginSave": "ダウンロード（保存）にはログインが必要です。今作った結果はそのまま保持されます。",
+    "auth.guestTrialDone": "無料体験の1曲分をすべて使いました。ログインすると続けて利用できます。",
+    "fmt.label": "保存形式",
+    "fmt.wav": "WAV",
+    "fmt.mp3": "MP3 320kbps",
+    "mp3.encoding": "MP3 にエンコード中…",
+    "mp3.fail": "MP3 エンコーダーを読み込めなかったため WAV で保存します。",
+    "toast.trackRestored": "保存していた曲を読み込みました。続きから作業できます。",
+    "toast.guestRenderDone": "無料体験の1曲が完成しました！ログインすると MP3・WAV で保存できます。",
+    "toast.repeatFree": "同じ曲の再調整は無料です（追加消費なし）。",
+    "terms.mix.body": "🎚️ <b>EQ</b> = 帯域ごとに音を上げ下げしてバランスを取ること · <b>コンプ（コンプレッサー）</b> = 大きい音と小さい音の差を縮めて音を均一に · <b>ステレオ幅</b> = 音が左右にどれだけ広がるか · <b>ステム（帯域）</b> = ボーカル・ドラム・ベース・ギターのように分けた音の区域",
+    "terms.master.body": "🎚️ <b>LUFS</b> = YouTube・Spotify が合わせる標準音量 · <b>トゥルーピーク（dBTP）</b> = 音が割れない最大の限界線（-1.0 以下） · <b>リミッター</b> = 大きな音を限界線の内側に抑える装置 · <b>サチュレーション</b> = 暖かく厚みのあるアナログ感 · <b>Match EQ</b> = 好きな曲のトーンに自分の曲のトーンを合わせる",
+    "foot.operator": "EZ KOREA Co., Ltd. · 代表 イ・ホンギ · 事業者登録番号 163-88-03418 · 京畿道平沢市セギョサン団路 37, 10階 1044号（セギョ洞、ジジェセントラルタワー） · saver308@gmail.com",
+    "demo.title": "Before / After サンプルを聴く",
+    "demo.sub": "曲をアップロードする前に、原音とマスタリング後を音量を合わせてすぐ比較できます。",
+    "demo.note": "自前で合成したサンプル音源 · 実際のマスタリングと同じ基準（−14 LUFS · −1 dBTP）で処理",
+    "demo.kpop.t": "K-POP · ダンスポップ",
+    "demo.ballad.t": "バラード · ボーカル",
+    "demo.pophiphop.t": "ポップ · ヒップホップ",
+    "demo.stat": "原音 {b} → マスター {a} LUFS",
+    "demo.lm": "音量マッチ (A/B)",
+    "notify.title": "有料リリース通知を受け取る",
+    "notify.body": "無料ベータが終わる2027-01-14に有料プランが始まります。メールを残していただければ、有料リリース前に先にお知らせします。",
+    "notify.ph": "name@example.com",
+    "notify.btn": "通知を申し込む",
+    "notify.working": "送信中…",
+    "notify.done": "受け付けました。有料リリース前にメールでお知らせします。",
+    "notify.already": "すでに登録済みのメールです。有料リリース前にお知らせします。",
+    "notify.invalid": "メールアドレスをご確認ください。",
+    "notify.err": "申し込みを受け付けられませんでした。少ししてから再度お試しください。",
+    "gpu.quotaGuest": "ログイン後に確認"
   },
   "zh": {
     "tab.mix": "混音",
     "tab.master": "母带",
     "tab.save": "保存",
-    "tab.plan": "方案",
+    "tab.plan": "套餐·帮助",
     "tabbar.aria": "步骤标签",
     "pane.mix.t": "第1步 · 混音",
     "pane.mix.s": "上传歌曲并调整人声与乐器的平衡。",
@@ -5091,8 +5293,8 @@ var I18N = {
     "pane.master.s": "用 EQ、压缩和参考曲调整音色，并提升到 -14 LUFS。",
     "pane.save.t": "第3步 · 结果与保存",
     "pane.save.s": "对比前后效果，然后保存为 WAV 文件。",
-    "pane.plan.t": "第4步 · 方案 · 说明",
-    "pane.plan.s": "免费公测余额 · 价格方案 · AI 咨询 · 使用说明",
+    "pane.plan.t": "套餐 · 咨询 · 帮助",
+    "pane.plan.s": "免费公测余额 · 套餐 · 咨询 · 使用说明",
     "pane.state.wait": "待处理",
     "mix.firstHint": "第一次使用？按下面的标签依次操作：<b>① 上传歌曲 · 混音 → ② 母带处理 → ③ 保存 WAV</b>。上传歌曲后，可以在这里调整人声与乐器的平衡，再用<b>下一步 · 母带处理</b>按钮继续。",
     "save.termsSummary": "📖 术语用大白话看",
@@ -5210,13 +5412,13 @@ var I18N = {
     "gpu.res.save": "💾 保存并试听结果 WAV（{bit}bit · {khz}kHz）",
     "gpu.res.saveNote": "点击上面的按钮可在浏览器中打开结果试听并保存（链接 6 小时有效）。",
     "tp.save.title": "试听 · A/B 比较",
-    "tp.save.hint": "渲染后可用 <b>B · 母带</b> 试听将保存的 WAV；不满意可点下方<b>重新调整</b>，回到第 1 步再次调整（已处理的 1 首仍计入使用次数）。",
+    "tp.save.hint": "渲染后可用 <b>B · 母带</b> 试听将保存的结果；不满意可点下方<b>重新调整</b>，回到第 1 步再次调整。同一首歌重新调整免费。",
     "save.discard": "重新调整",
     "save.discardToast": "已前往第 1 步·混音。请重新调整后再运行。",
-    "save.discardNote": "已生成的结果计入 1 首使用次数，重新调整后再次运行将再使用 1 首。",
+    "save.discardNote": "已生成的结果计入 1 首使用次数；同一首歌重新调整后再渲染免费（新曲仅首次扣 1 首）。",
     "readjust.title": "要重新调整吗？",
-    "readjust.sub": "请确认 · 已处理的 1 首仍计入使用次数",
-    "readjust.body": "已生成的结果已计入本月 1 首的使用次数。回到第 1 步·混音后重新运行，将再扣除 1 首。\n\n要清除当前结果并前往第 1 步吗？",
+    "readjust.sub": "请确认 · 同一首歌重新调整免费",
+    "readjust.body": "已生成的结果已计入本月 1 首的使用次数。回到第 1 步·混音后重新渲染同一首歌不额外扣次，免费。\n\n要清除当前结果并前往第 1 步吗？",
     "readjust.cancel": "保留当前结果",
     "readjust.confirm": "是的，前往第 1 步",
     "gpu.res.preview": "试听结果（保存前确认）",
@@ -5319,8 +5521,8 @@ var I18N = {
     "rn.peak": "真实峰值",
     "rn.crest": "动态",
     "rn.dur": "时长",
-    "rn.btn": "◉ 渲染母带",
-    "rn.again": "◉ 重新渲染",
+    "rn.btn": "◉ 渲染母带 · 新曲首次扣 1 首",
+    "rn.again": "◉ 重新渲染 · 同一首歌免费",
     "rn.state.idle": "待机",
     "rn.state.busy": "渲染中",
     "rn.state.done": "完成",
@@ -5333,7 +5535,7 @@ var I18N = {
     "rn.save.done": "保存 WAV · {bits}bit",
     "rn.snap.title": "应用于此渲染的设置",
     "rn.snap.deess": "去齿音 ON",
-    "rn.snap.staleNote": "已按渲染开始时的设置完成（更改的设置将在重新渲染时生效）",
+    "rn.snap.staleNote": "设置已更改 · 重新渲染即可应用（已完成文件保持不变）",
     "rn.msg.doneStale": "已按渲染开始时的设置完成 · {lufs} LUFS / {peak} dBTP · 更改的设置将在重新渲染时生效。",
     "sc.title": "频谱 · 峰值表",
     "sc.note": "32 段 FFT · L/R 峰值",
@@ -5575,7 +5777,7 @@ var I18N = {
     "toast.refLimit": "此套餐最多添加 {max} 首参考曲",
     "toast.renderDone": "渲染完成 · {lufs} LUFS / {peak} dBTP",
     "legal.title": "条款 · 政策",
-    "legal.sub": "公告 · 最后修订 2026-12-18",
+    "legal.sub": "公告 · 最后修订 2026-12-19",
     "legal.terms": "使用条款",
     "legal.privacy": "隐私政策",
     "legal.refund": "退款与取消政策",
@@ -5585,7 +5787,7 @@ var I18N = {
     "legal.privacy.body": "<h4>收集的信息</h4><ul><li>账户邮箱、支付机构处理的支付信息（我们不保存卡号）、渲染使用量、工作记录（曲名、响度、日期）。</li><li>本机渲染仅在浏览器内处理。但执行<b>GPU 服务器混音/母带处理时</b>，上传的 WAV 与结果文件会发送并保存到 Cloudflare R2 存储与 Modal GPU 服务器用于处理，结果链接 6 小时后失效。</li></ul><h4>使用目的</h4><ul><li>提供服务、管理使用上限、处理支付与退款、答复咨询。</li></ul><h4>保存与删除</h4><ul><li>注销账户后立即删除，仅法律要求保留的项目在规定期限内保管。</li><li>工作记录只保存在本机存储中，用户可随时自行删除。</li></ul><h4>第三方提供</h4><ul><li>我们不出售用户信息。支付通过 PG、Stripe 等支付机构处理。</li></ul><h4>用户权利</h4><ul><li>可随时请求查阅、更正、删除或停止处理。</li><li>个人信息保护负责人：李宪基 · 联系：saver308@gmail.com</li></ul>",
     "legal.refund.body": "<h4>自动扣费前告知</h4><ul><li>定期扣费<b>前 3 天</b>，通过应用通知和邮件告知金额、扣费日期与套餐。</li><li>金额变更时会再次征得同意。</li></ul><h4>一键取消</h4><ul><li>在应用的<b>[套餐方案] 页面一键</b>即可取消，不需要电话或额外确认步骤。</li><li>取消后仍可使用到已付费期结束，且不会自动续费。</li></ul><h4>撤销与退款</h4><ul><li>即使是数字音频，只要<b>尚未开始渲染或下载</b>，付款后 <b>7 天内</b>全额退款。</li><li>渲染或下载后，扣除已使用额度和已过期间后部分退款。</li><li>支付错误或重复扣款经核实后全额退款。</li></ul><h4>咨询</h4><ul><li>退款与取消：saver308@gmail.com（3 个工作日内回复）</li></ul>",
     "legal.ai.body": "<h4>绝不用于训练</h4><ul><li>上传或渲染的音频<b>绝不会用于 AI 模型训练</b>。</li><li>不会为训练或质量改进而另行收集、出售或提供给第三方。</li><li>渲染结果归用户所有。本机渲染只留在用户设备上；GPU 服务器渲染的上传文件与结果仅为处理和交付目的保存在 Cloudflare R2 6 小时，到期后失效并删除。</li></ul><h4>今后</h4><ul><li>即使将来需要用于训练，也<b>不会在未事先同意的情况下引入</b>。</li><li>政策变更会在生效前于应用内告知；不同意也可按原方式继续使用。</li></ul>",
-    "legal.operator.body": "<b>运营</b> · EZ KOREA Co., Ltd.<br><b>负责人</b> · 李宪基<br><b>所在地</b> · 韩国 京畿道 平泽<br><b>联系</b> · <b>saver308@gmail.com</b><br><b>营业执照号 · 通信销售业申报号</b> · 接入支付（PG）后标注<br><span style=\"color:var(--dim);\">当前为免费开放测试期间，实际支付将在接入 PG/Stripe 后启用。</span>",
+    "legal.operator.body": "<b>商号</b> · 易智韩国株式会社（이지코리아 주식회사 / EZ KOREA Co., Ltd.）<br><b>代表</b> · 李洪基<br><b>营业执照号</b> · 163-88-03418<br><b>地址</b> · 京畿道平泽市世桥产团路 37, 10层 1044号（世桥洞，纸制中央塔）<br><b>联系</b> · <b>saver308@gmail.com</b><br><span style=\"color:var(--dim);\">当前为免费开放测试期间，实际支付将在接入 PG/Stripe 后启用。</span>",
     "diag.noHeadroom": "无余量",
     "diag.noHeadroom.d": "峰值 {peak} dBFS — 已贴到 0dB，社交平台与 YouTube 转码后会失真。",
     "diag.noHeadroom.f": "把目标降到 −14 LUFS",
@@ -5662,7 +5864,7 @@ var I18N = {
     "hero.title": "让您的歌曲拥有录音室级音质",
     "hero.sub": "从调整人声与乐器平衡的混音，到一键 AI 母带与参考匹配 — 在浏览器中直接使用。",
     "hero.tag1": "真实波形分析",
-    "hero.tag2": "BS.1770 响度测量",
+    "hero.tag2": "匹配 YouTube · Spotify 标准响度",
     "hero.tag3": "网页处理在本机 · GPU 公测在服务器",
     "price.save": "约为主流 AI 母带服务（月 $15~$25）的 40% 价格",
     "auth.fast": "只需邮箱和密码，10 秒完成 · 无需绑卡即可免费开始",
@@ -5770,7 +5972,7 @@ var I18N = {
     "pay.betaNotice": "免费公开测试期间全部功能均可免费使用。付费转换将在测试结束后开放。",
     "err.network": "请检查网络连接。",
     "auth.socialOff": "社交账号登录正在准备中，请使用邮箱注册/登录。",
-    "auth.signupMsg": "已向 {email} 发送确认邮件。点击邮件中的链接即可完成注册并登录。",
+    "auth.signupMsg": "已向 {email} 发送确认邮件。点击邮件中的确认按钮即可自动登录并完成注册。如果找不到邮件，请检查垃圾邮件箱。",
     "auth.err.generic": "操作失败，请稍后再试。",
     "auth.err.rate": "请求过于频繁，请稍后再试。",
     "auth.err.exists": "该邮箱已注册，请直接登录。",
@@ -5790,12 +5992,12 @@ var I18N = {
     "auth.email": "邮箱",
     "auth.pw": "密码",
     "auth.pw2": "确认密码",
-    "auth.agree": "同意服务条款和隐私政策（必选）",
+    "auth.agree": "同意<a href=\"#\" data-legal=\"terms\">服务条款</a>和<a href=\"#\" data-legal=\"privacy\">隐私政策</a>（必选）",
     "auth.loginBtn": "登录",
     "auth.signupBtn": "注册",
     "auth.forgot": "忘记密码？",
     "auth.guest": "不登录先看看",
-    "auth.demoNote": "我们会向该邮箱发送确认邮件，点击邮件中的链接即可完成注册。",
+    "auth.demoNote": "我们会向该邮箱发送确认邮件。点击邮件中的确认按钮将自动登录并完成注册。如果找不到邮件，请检查垃圾邮件箱。",
     "auth.err.email": "请检查邮箱格式。",
     "auth.err.pw": "密码至少 6 位。",
     "auth.err.pw2": "两次密码不一致。",
@@ -5877,7 +6079,7 @@ var I18N = {
     "csb.faq.q2": "浏览器渲染和 GPU 服务器有什么区别？",
     "csb.faq.a2": "浏览器渲染只在本设备内处理上传的 WAV，不会把音频发送到服务器。GPU 混音·母带会把上传到 R2 的音频交给 Modal GPU 处理；动态去齿音、立体声宽度、手动 BPM 不会反映在 GPU 服务器上，只在浏览器渲染中生效。",
     "csb.faq.q3": "「重新调整」会扣次数吗？",
-    "csb.faq.a3": "用「重新调整」回到第 1 步重新运行，会额外扣除 1 首。只重新试听已完成的结果不扣次数。",
+    "csb.faq.a3": "同一首歌仅首次处理扣 1 首。用「重新调整」回到第 1 步重新渲染同一首歌免费，只有处理另一首新歌时才扣 1 首。只重新试听已完成的结果也不扣次数。",
     "csb.faq.q4": "退款·付款·取消订阅怎么处理？",
     "csb.faq.a4": "渲染·下载前 7 天内全额退款；每次续费前 3 天通知；一键即可取消订阅。付款错误请选择「错误 · 付款」提交。",
     "csb.faq.q5": "「政策意见 · 方向建议」写什么？",
@@ -5958,13 +6160,50 @@ var I18N = {
     "doc.clip": "峰值削波风险 (真峰值 > -0.3 dBTP)",
     "doc.clip.d": "此区段真峰值达到 {peak} dBTP，超过上限。",
     "doc.over": "过度压缩风险 (区段动态骤降)",
-    "doc.over.d": "此区段比平均响 {lu} LU，动态(CREST) 仅 {crest} dB。"
+    "doc.over.d": "此区段比平均响 {lu} LU，动态(CREST) 仅 {crest} dB。",
+    "rn.save.mp3": "保存 MP3 · 320kbps",
+    "rn.chargeNote": "新曲仅首次扣 1 首 · 同一首歌重新调整免费。",
+    "plan.beta.combined": "本月剩余曲数（本机渲染 + GPU 合计）",
+    "plan.quotaLeft": "{left} / {limit} 首",
+    "plan.guestTrial": "可免费体验 1 首",
+    "plan.guestUsed": "体验已用 · 登录",
+    "auth.needLoginSave": "下载（保存）需要登录。刚完成的结果会原样保留。",
+    "auth.guestTrialDone": "免费体验的 1 首已用完。登录后可以继续使用。",
+    "fmt.label": "保存格式",
+    "fmt.wav": "WAV",
+    "fmt.mp3": "MP3 320kbps",
+    "mp3.encoding": "正在编码 MP3…",
+    "mp3.fail": "无法加载 MP3 编码器，改为保存为 WAV。",
+    "toast.trackRestored": "已恢复保存的歌曲，可以继续操作。",
+    "toast.guestRenderDone": "免费体验 1 首已完成！登录后即可保存为 MP3 · WAV。",
+    "toast.repeatFree": "同一首歌重新调整免费（不额外扣次）。",
+    "terms.mix.body": "🎚️ <b>EQ</b> = 提升或削减各频段来平衡声音 · <b>压缩（压缩器）</b> = 缩小大小声差距让声音更均匀 · <b>立体声宽度</b> = 声音向左右展开的宽度 · <b>分轨（频段）</b> = 按人声、鼓、贝斯、吉他划分的声音区域",
+    "terms.master.body": "🎚️ <b>LUFS</b> = YouTube · Spotify 对齐的标准响度 · <b>真峰值（dBTP）</b> = 防止破音的最大上限（-1.0 以下） · <b>限制器</b> = 把大音量压回上限以内的装置 · <b>饱和度</b> = 温暖厚实的模拟感 · <b>Match EQ</b> = 参照喜欢的歌曲音色来调整自己的歌",
+    "foot.operator": "EZ KOREA Co., Ltd. · 代表 李洪基 · 营业执照号 163-88-03418 · 京畿道平泽市世桥产团路 37, 10层 1044号（世桥洞，纸制中央塔） · saver308@gmail.com",
+    "demo.title": "试听 Before / After 示例",
+    "demo.sub": "上传歌曲前，先把原音与母带处理后按相同响度直接对比。",
+    "demo.note": "自行合成的示例音频 · 按与实际母带处理相同的标准（−14 LUFS · −1 dBTP）处理",
+    "demo.kpop.t": "K-POP · 舞曲流行",
+    "demo.ballad.t": "抒情 · 人声",
+    "demo.pophiphop.t": "流行 · 嘻哈",
+    "demo.stat": "原音 {b} → 母带 {a} LUFS",
+    "demo.lm": "响度匹配 (A/B)",
+    "notify.title": "订阅付费上线通知",
+    "notify.body": "免费公测将于 2027-01-14 结束并开启付费套餐。留下邮箱，我们会在付费上线前提前通知您。",
+    "notify.ph": "name@example.com",
+    "notify.btn": "订阅通知",
+    "notify.working": "提交中…",
+    "notify.done": "已收到申请。付费上线前会通过邮件通知您。",
+    "notify.already": "该邮箱已订阅过。付费上线前会通知您。",
+    "notify.invalid": "请检查邮箱地址。",
+    "notify.err": "未能提交申请，请稍后再试。",
+    "gpu.quotaGuest": "登录后查看"
   },
   "es": {
     "tab.mix": "Mezcla",
     "tab.master": "Master",
     "tab.save": "Guardar",
-    "tab.plan": "Planes",
+    "tab.plan": "Planes · Ayuda",
     "tabbar.aria": "Pestañas de pasos",
     "pane.mix.t": "Paso 1 · Mezcla",
     "pane.mix.s": "Sube una canción y equilibra voces e instrumentos.",
@@ -5972,8 +6211,8 @@ var I18N = {
     "pane.master.s": "Ajusta el tono con EQ, compresión y referencia, y sube a -14 LUFS.",
     "pane.save.t": "Paso 3 · Resultado y guardado",
     "pane.save.s": "Compara antes y después y guarda el archivo WAV.",
-    "pane.plan.t": "Paso 4 · Planes y ayuda",
-    "pane.plan.s": "Beta gratuita · planes · soporte IA · cómo usarlo",
+    "pane.plan.t": "Planes · Soporte · Ayuda",
+    "pane.plan.s": "Beta gratuita · planes · soporte · cómo usarlo",
     "pane.state.wait": "En espera",
     "mix.firstHint": "¿Primera vez? Sigue las pestañas: <b>① Subir canción y mezclar → ② Masterizar → ③ Guardar WAV</b>. Al subir tu canción, equilibra aquí las voces y los instrumentos y pasa con el botón <b>Siguiente · Masterización</b>.",
     "save.termsSummary": "📖 Glosario en palabras sencillas",
@@ -6091,13 +6330,13 @@ var I18N = {
     "gpu.res.save": "💾 Guardar y escuchar el WAV ({bit}bit · {khz}kHz)",
     "gpu.res.saveNote": "Ese botón abre el resultado en el navegador para escucharlo y guardarlo (enlace válido 6 h).",
     "tp.save.title": "Vista previa · Comparar A/B",
-    "tp.save.hint": "Escucha como <b>B · Máster</b> el WAV que se guardará; si no te gusta, pulsa <b>Reajustar</b> abajo para volver a ajustarlo en el paso 1 (la pista ya procesada sigue contando como usada).",
+    "tp.save.hint": "Escucha como <b>B · Máster</b> el resultado que se guardará; si no te gusta, pulsa <b>Reajustar</b> abajo para volver a ajustarlo en el paso 1. Reajustar la misma canción es gratis.",
     "save.discard": "Reajustar",
     "save.discardToast": "Te llevamos al paso 1 · Mezcla. Vuelve a ajustar y ejecútalo de nuevo.",
-    "save.discardNote": "El resultado ya generado cuenta como 1 pista usada, y volver a ejecutar tras reajustar usa 1 pista nueva.",
+    "save.discardNote": "El resultado ya generado cuenta como 1 pista usada; reajustar la misma canción y volver a renderizar es gratis (solo se cobra una vez por canción nueva).",
     "readjust.title": "¿Quieres reajustar?",
-    "readjust.sub": "Solo una confirmación · La pista ya procesada cuenta como usada",
-    "readjust.body": "El resultado ya generado cuenta como 1 de las pistas usadas este mes. Si vuelves al paso 1 · Mezcla y lo ejecutas de nuevo, se usará 1 pista más.\n\n¿Quieres borrar el resultado actual e ir al paso 1?",
+    "readjust.sub": "Solo una confirmación · Reajustar la misma canción es gratis",
+    "readjust.body": "El resultado ya generado cuenta como 1 de las pistas usadas este mes. Volver al paso 1 · Mezcla y renderizar la misma canción otra vez es gratis, sin cargo adicional.\n\n¿Quieres borrar el resultado actual e ir al paso 1?",
     "readjust.cancel": "Mantener resultado actual",
     "readjust.confirm": "Sí, ir al paso 1",
     "gpu.res.preview": "Escuchar el resultado (antes de guardar)",
@@ -6200,8 +6439,8 @@ var I18N = {
     "rn.peak": "Pico verdadero",
     "rn.crest": "Dinámica",
     "rn.dur": "Duración",
-    "rn.btn": "◉ Renderizar máster",
-    "rn.again": "◉ Renderizar de nuevo",
+    "rn.btn": "◉ Renderizar máster · 1 pista por canción nueva",
+    "rn.again": "◉ Renderizar de nuevo · misma canción gratis",
     "rn.state.idle": "En espera",
     "rn.state.busy": "Renderizando",
     "rn.state.done": "Listo",
@@ -6214,7 +6453,7 @@ var I18N = {
     "rn.save.done": "Guardar WAV · {bits}bit",
     "rn.snap.title": "Ajustes aplicados a este render",
     "rn.snap.deess": "Des-ess ON",
-    "rn.snap.staleNote": "Completado con los ajustes del inicio del render (los cambios se aplican al volver a renderizar)",
+    "rn.snap.staleNote": "Configuración cambiada · vuelve a renderizar para aplicarla (el archivo terminado se mantiene)",
     "rn.msg.doneStale": "Hecho con los ajustes del inicio del render · {lufs} LUFS / {peak} dBTP · vuelve a renderizar para aplicar los cambios.",
     "sc.title": "Espectro y medidores de pico",
     "sc.note": "FFT de 32 bandas · pico L/R",
@@ -6456,7 +6695,7 @@ var I18N = {
     "toast.refLimit": "Este plan permite hasta {max} referencias",
     "toast.renderDone": "Render listo · {lufs} LUFS / {peak} dBTP",
     "legal.title": "Términos · Políticas",
-    "legal.sub": "Aviso · Última actualización 18 dic 2026",
+    "legal.sub": "Aviso · Última actualización 19 dic 2026",
     "legal.terms": "Términos",
     "legal.privacy": "Privacidad",
     "legal.refund": "Reembolsos y cancelación",
@@ -6466,7 +6705,7 @@ var I18N = {
     "legal.privacy.body": "<h4>Qué recogemos</h4><ul><li>Correo de la cuenta, datos de pago gestionados por la pasarela (nunca guardamos el número de tarjeta), uso de renders e historial (título, sonoridad, fecha).</li><li>Los renders en el dispositivo se procesan solo en tu navegador. Sin embargo, al ejecutar <b>mezcla/masterización en el servidor GPU</b>, el WAV subido y el resultado se envían a Cloudflare R2 y al servidor GPU Modal para su procesamiento; los enlaces del resultado caducan en 6 horas.</li></ul><h4>Para qué</h4><ul><li>Prestar el servicio, aplicar los límites del plan, gestionar pagos y reembolsos, y atender consultas.</li></ul><h4>Conservación</h4><ul><li>Se eliminan al cerrar la cuenta sin demora, salvo lo que exija la ley.</li><li>El historial queda en el almacenamiento del dispositivo y puedes borrarlo tú mismo.</li></ul><h4>Terceros</h4><ul><li>No vendemos tus datos. Los pagos se gestionan con pasarelas como PG o Stripe.</li></ul><h4>Tus derechos</h4><ul><li>Puedes solicitar acceso, rectificación, supresión o limitación cuando quieras.</li><li>Contacto de protección de datos: Lee Heon-gi · saver308@gmail.com</li></ul>",
     "legal.refund.body": "<h4>Antes del cobro recurrente</h4><ul><li><b>Tres días antes</b> de un cobro recurrente te decimos el importe, la fecha y el plan en la app y por correo.</li><li>Si el importe cambia, pedimos consentimiento de nuevo.</li></ul><h4>Cancelación en un toque</h4><ul><li>Se cancela <b>con un toque en la pantalla de Planes</b>, sin llamadas ni pasos extra.</li><li>Mantienes el acceso hasta el final del periodo pagado y el plan no se renueva.</li></ul><h4>Desistimiento y reembolsos</h4><ul><li>Aunque sea audio digital, hay <b>reembolso completo dentro de 7 días</b> desde el pago siempre que <b>no haya empezado el render o la descarga</b>.</li><li>Tras renderizar o descargar, se reembolsa el importe menos los créditos usados y el tiempo transcurrido.</li><li>Errores de pago y cobros duplicados se devuelven íntegros.</li></ul><h4>Contacto</h4><ul><li>Reembolsos y cancelación: saver308@gmail.com (respuesta en 3 días laborables)</li></ul>",
     "legal.ai.body": "<h4>Nunca para entrenar</h4><ul><li>El audio que subes o renderizas <b>nunca se usa para entrenar modelos de IA</b>.</li><li>No lo recogemos, vendemos ni compartimos para entrenamiento o mejora del modelo.</li><li>Los renders son tuyos. Los renders en el dispositivo se quedan en él; en los renders del servidor GPU, el archivo subido y el resultado se guardan en Cloudflare R2 durante 6 horas solo para procesarlos y entregarlos, y luego caducan y se borran.</li></ul><h4>En adelante</h4><ul><li>Aunque algún día hiciera falta usarlo para entrenar, <b>no lo introduciríamos sin consentimiento previo</b>.</li><li>Cualquier cambio de política se anuncia en la app antes de aplicarse y, si no lo aceptas, puedes seguir usándolo como antes.</li></ul>",
-    "legal.operator.body": "<b>Operado por</b> · EZ KOREA Co., Ltd.<br><b>Responsable</b> · Lee Heon-gi<br><b>Ubicación</b> · Pyeongtaek, Gyeonggi, Corea<br><b>Contacto</b> · <b>saver308@gmail.com</b><br><b>Registro mercantil / licencia de venta online</b> · se muestra al integrar la pasarela<br><span style=\"color:var(--dim);\">El servicio está en beta abierta gratuita; el pago real se activa tras integrar PG/Stripe.</span>",
+    "legal.operator.body": "<b>Titular</b> · EZ KOREA Co., Ltd. (이지코리아 주식회사)<br><b>Representante</b> · Lee Hong-gi<br><b>N.º de registro</b> · 163-88-03418<br><b>Dirección</b> · 10F 1044, 37 Segyosan dan-ro, Pyeongtaek-si, Gyeonggi-do, Corea (Segyo-dong, Jije Central Tower)<br><b>Contacto</b> · <b>saver308@gmail.com</b><br><span style=\"color:var(--dim);\">El servicio está en beta abierta gratuita; el pago real se activa tras integrar PG/Stripe.</span>",
     "diag.noHeadroom": "Sin margen",
     "diag.noHeadroom.d": "Pico {peak} dBFS: ya toca 0 dB y distorsionará al convertir en redes o YouTube.",
     "diag.noHeadroom.f": "Baja el objetivo a −14 LUFS",
@@ -6543,7 +6782,7 @@ var I18N = {
     "hero.title": "Sonido de estudio para tu canción",
     "hero.sub": "Empieza equilibrando voces e instrumentos y sigue con el mastering IA en un clic y el Match EQ, directo en tu navegador.",
     "hero.tag1": "Análisis real de onda",
-    "hero.tag2": "Sonoridad BS.1770",
+    "hero.tag2": "Ajustado a la sonoridad de YouTube y Spotify",
     "hero.tag3": "Proceso web en tu dispositivo · GPU beta en el servidor",
     "price.save": "Cerca del 40 % de los servicios de mastering IA habituales ($15–$25/mes)",
     "auth.fast": "Solo correo y contraseña, 10 segundos · empieza gratis sin tarjeta",
@@ -6651,7 +6890,7 @@ var I18N = {
     "pay.betaNotice": "Durante la beta abierta todas las funciones son gratis. Los planes de pago se abrirán al terminar la beta.",
     "err.network": "Revisa tu conexión de red.",
     "auth.socialOff": "El inicio con redes sociales estará disponible pronto. Usa tu correo.",
-    "auth.signupMsg": "Enviamos un correo de confirmación a {email}. Haz clic en el enlace para completar el registro e iniciar sesión.",
+    "auth.signupMsg": "Enviamos un correo de confirmación a {email}. Pulsa el botón de confirmación del correo para iniciar sesión automáticamente y completar el registro. Si no lo ves, revisa la carpeta de spam.",
     "auth.err.generic": "No se pudo completar. Inténtalo de nuevo.",
     "auth.err.rate": "Demasiadas solicitudes. Inténtalo de nuevo en un momento.",
     "auth.err.exists": "Este correo ya está registrado. Inicia sesión.",
@@ -6671,12 +6910,12 @@ var I18N = {
     "auth.email": "Correo",
     "auth.pw": "Contraseña",
     "auth.pw2": "Confirmar contraseña",
-    "auth.agree": "Acepto los términos y la política de privacidad (obligatorio)",
+    "auth.agree": "Acepto los <a href=\"#\" data-legal=\"terms\">términos</a> y la <a href=\"#\" data-legal=\"privacy\">política de privacidad</a> (obligatorio)",
     "auth.loginBtn": "Iniciar sesión",
     "auth.signupBtn": "Crear cuenta",
     "auth.forgot": "¿Olvidaste la contraseña?",
     "auth.guest": "Explorar sin iniciar sesión",
-    "auth.demoNote": "Enviaremos un correo de confirmación. Haz clic en el enlace del correo para completar el registro.",
+    "auth.demoNote": "Enviaremos un correo de confirmación. Al pulsar el botón del correo iniciarás sesión automáticamente y se completará el registro. Si no lo ves, revisa la carpeta de spam.",
     "auth.err.email": "Revisa el formato del correo.",
     "auth.err.pw": "La contraseña debe tener al menos 6 caracteres.",
     "auth.err.pw2": "Las contraseñas no coinciden.",
@@ -6758,7 +6997,7 @@ var I18N = {
     "csb.faq.q2": "¿En qué se diferencian el render del navegador y el servidor GPU?",
     "csb.faq.a2": "El render del navegador procesa tu WAV solo en este dispositivo y no envía audio al servidor. La mezcla/masterización GPU sube la canción a R2 y un Modal GPU la procesa. El de-esser dinámico, el ancho estéreo y el BPM manual no se aplican en el servidor GPU; solo funcionan en el render del navegador.",
     "csb.faq.q3": "¿«Reajustar» cuenta para mi uso?",
-    "csb.faq.a3": "Volver al paso 1 con «Reajustar» y renderizar de nuevo cuenta una canción adicional. Solo escuchar el resultado terminado no cuenta.",
+    "csb.faq.a3": "Cada canción se cuenta una sola vez, la primera vez que se procesa. Volver al paso 1 con «Reajustar» y renderizar la misma canción otra vez es gratis; solo una canción nueva distinta usa 1 pista. Solo escuchar el resultado terminado no cuenta.",
     "csb.faq.q4": "¿Cómo funcionan reembolsos, cobros y cancelación?",
     "csb.faq.a4": "Reembolso completo dentro de 7 días antes de renderizar o descargar. Avisamos 3 días antes de cada renovación y la cancelación es con un clic. Para errores de cobro, envía una consulta de «Error · Pago».",
     "csb.faq.q5": "¿Qué escribo en «Idea de política · Dirección»?",
@@ -6839,13 +7078,326 @@ var I18N = {
     "doc.clip": "Riesgo de clipping (pico real > -0,3 dBTP)",
     "doc.clip.d": "El pico real de este tramo llega a {peak} dBTP, por encima del límite.",
     "doc.over": "Riesgo de sobrecompresión (cae la dinámica)",
-    "doc.over.d": "Este tramo es {lu} LU más fuerte que la media y su crest es de solo {crest} dB."
+    "doc.over.d": "Este tramo es {lu} LU más fuerte que la media y su crest es de solo {crest} dB.",
+    "rn.save.mp3": "Guardar MP3 · 320kbps",
+    "rn.chargeNote": "Se cobra solo la primera vez por canción nueva · reajustar la misma canción es gratis.",
+    "plan.beta.combined": "Pistas restantes este mes (render en dispositivo + GPU)",
+    "plan.quotaLeft": "{left} / {limit} pistas",
+    "plan.guestTrial": "1 pista de prueba gratis",
+    "plan.guestUsed": "Prueba usada · Iniciar sesión",
+    "auth.needLoginSave": "Inicia sesión para descargar (guardar). El resultado que acabas de crear se mantiene tal cual.",
+    "auth.guestTrialDone": "Ya usaste tu pista de prueba gratis. Inicia sesión para seguir.",
+    "fmt.label": "Formato de guardado",
+    "fmt.wav": "WAV",
+    "fmt.mp3": "MP3 320kbps",
+    "mp3.encoding": "Codificando MP3…",
+    "mp3.fail": "No se pudo cargar el codificador MP3; se guardará como WAV.",
+    "toast.trackRestored": "Restauramos la canción guardada. Continúa donde lo dejaste.",
+    "toast.guestRenderDone": "¡Tu pista de prueba gratis está lista! Inicia sesión para guardarla en MP3 o WAV.",
+    "toast.repeatFree": "Reajustar la misma canción es gratis (sin cargo adicional).",
+    "terms.mix.body": "🎚️ <b>EQ</b> = subir o bajar cada banda para equilibrar el sonido · <b>Comp (compresor)</b> = igualar las partes fuertes y suaves · <b>Ancho estéreo</b> = cuánto se abre el sonido a izquierda y derecha · <b>Stem (banda)</b> = zona de sonido separada en voz, batería, bajo y guitarra",
+    "terms.master.body": "🎚️ <b>LUFS</b> = sonoridad estándar a la que apuntan YouTube y Spotify · <b>Pico real (dBTP)</b> = el límite que evita que el sonido se rompa (por debajo de -1.0) · <b>Limitador</b> = empuja los picos fuertes por debajo del límite · <b>Saturación</b> = un toque analógico cálido y grueso · <b>Match EQ</b> = iguala el tono de tu canción al de una que te gusta",
+    "foot.operator": "EZ KOREA Co., Ltd. · Director Lee Hong-gi · N.º de registro 163-88-03418 · 37 Segyosan dan-ro, 10F 1044, Pyeongtaek-si, Gyeonggi-do, Corea (Segyo-dong, Jije Central Tower) · saver308@gmail.com",
+    "demo.title": "Escucha muestras Before / After",
+    "demo.sub": "Antes de subir una canción, compara el original y el máster con la misma sonoridad.",
+    "demo.note": "Muestras sintetizadas propias · procesadas con el mismo estándar que el máster real (−14 LUFS · −1 dBTP)",
+    "demo.kpop.t": "K-POP · Dance Pop",
+    "demo.ballad.t": "Balada · Voz",
+    "demo.pophiphop.t": "Pop · Hip-Hop",
+    "demo.stat": "Original {b} → Máster {a} LUFS",
+    "demo.lm": "Igualar sonoridad (A/B)",
+    "notify.title": "Aviso de lanzamiento de pago",
+    "notify.body": "Los planes de pago se abren cuando termina la beta gratuita, el 14 de enero de 2027. Déjanos tu correo y te avisaremos antes del lanzamiento de pago.",
+    "notify.ph": "name@example.com",
+    "notify.btn": "Avisarme",
+    "notify.working": "Enviando…",
+    "notify.done": "Apuntado. Te avisaremos por correo antes del lanzamiento de pago.",
+    "notify.already": "Este correo ya está en la lista. Te avisaremos antes del lanzamiento de pago.",
+    "notify.invalid": "Revisa tu dirección de correo.",
+    "notify.err": "No se pudo guardar tu solicitud. Inténtalo de nuevo en un momento.",
+    "gpu.quotaGuest": "Ver tras iniciar sesión"
   }
-  }
+};
 var LANG = 'ko';
 
 function rawGet(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
 function rawSet(k, v){ try { localStorage.setItem(k, String(v)); } catch(e){} }
+
+/* =========================================================
+   0. 2026-12-19 UX 보완 도우미 — 게스트 체험 · 곡 지문 · IndexedDB · MP3 · 데모 · 알림
+   ========================================================= */
+/* 처리 중 표시(PROCESSING/RENDERING)를 READY로 되돌린다 (로그인벽 취소 시 상태 멈춤 버그 수정) */
+function resetProcState(){
+  var st = el('stateText');
+  if (st && (st.textContent === 'PROCESSING' || st.textContent === 'RENDERING' || st.textContent === 'ANALYZING')) st.textContent = 'READY';
+}
+/* 비로그인 게스트 1곡 무료 체험: 첫 곡 1회는 렌더·A/B 미리듣기 허용, 저장·GPU는 로그인 필요 */
+function guestTrialUsed(){ return rawGet('aimx_guest_trial', ''); }
+function guestCanRender(){
+  if (account) return true;
+  var used = guestTrialUsed();
+  if (!used) return true;
+  if (audio && audio.trackHash && used === audio.trackHash) return true;   /* 같은 곡 재조정은 무료 */
+  return false;
+}
+/* 곡 지문(track_hash): 파일명 + 크기 + 길이 + 앞뒤 샘플 → SHA-256(앞 12바이트) */
+function quickTrackHash(name, size, dur){
+  var s = String(name || '') + '|' + (size || 0) + '|' + (dur || 0);
+  var h = 5381;
+  for (var i = 0; i < s.length; i++){ h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; }
+  return 'th_' + h.toString(16) + '_' + (size || 0).toString(36);
+}
+function computeTrackHash(file, buf){
+  return new Promise(function(resolve){
+    var base = String(file.name || '') + '|' + (file.size || 0) + '|' + (buf && buf.duration ? buf.duration.toFixed(3) : '0');
+    function finish(extra){
+      var s = base + '|' + extra;
+      if (window.crypto && window.crypto.subtle && window.TextEncoder){
+        try {
+          window.crypto.subtle.digest('SHA-256', new window.TextEncoder().encode(s)).then(function(d){
+            var b = new Uint8Array(d), hex = '';
+            for (var i = 0; i < 12; i++) hex += ('0' + b[i].toString(16)).slice(-2);
+            resolve('th_' + hex);
+          }).catch(function(){ resolve(quickTrackHash(file.name, file.size, buf && buf.duration)); });
+          return;
+        } catch(e){}
+      }
+      resolve(quickTrackHash(file.name, file.size, buf && buf.duration));
+    }
+    try {
+      var ch = buf.getChannelData(0), n = buf.length, k = Math.min(2048, n), parts = [];
+      for (var i = 0; i < k; i++) parts.push(Math.round(ch[i] * 100000));
+      for (var j = Math.max(0, n - k); j < n; j++) parts.push(Math.round(ch[j] * 100000));
+      finish(parts.join(','));
+    } catch(e){ finish(''); }
+  });
+}
+/* IndexedDB 임시 보관 — 로그인/새로고침 후에도 올린 곡이 사라지지 않게 */
+var IDB_NAME = 'aimx_tmp', IDB_STORE = 'kv';
+function idbOpen(){
+  return new Promise(function(res, rej){
+    if (!window.indexedDB) return rej(new Error('no indexedDB'));
+    var r = indexedDB.open(IDB_NAME, 1);
+    r.onupgradeneeded = function(){ if (!r.result.objectStoreNames.contains(IDB_STORE)) r.result.createObjectStore(IDB_STORE); };
+    r.onsuccess = function(){ res(r.result); };
+    r.onerror = function(){ rej(r.error || new Error('idb error')); };
+  });
+}
+function idbPut(key, val){
+  return idbOpen().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(val, key);
+      tx.oncomplete = function(){ res(true); };
+      tx.onerror = function(){ rej(tx.error); };
+      tx.onabort = function(){ rej(tx.error); };
+    });
+  });
+}
+function idbGet(key){
+  return idbOpen().then(function(db){
+    return new Promise(function(res){
+      var tx = db.transaction(IDB_STORE, 'readonly');
+      var rq = tx.objectStore(IDB_STORE).get(key);
+      rq.onsuccess = function(){ res(rq.result || null); };
+      rq.onerror = function(){ res(null); };
+    });
+  });
+}
+function restoreTmpTrack(){
+  if (audio && audio.orig) return;
+  idbGet('track').then(function(rec){
+    if (!rec || !rec.data || (audio && audio.orig)) return;
+    try {
+      var f = new File([rec.data], rec.name || 'track.wav', { type: rec.type || 'audio/wav' });
+      if (!f.size) return;
+      loadTrack(f, true);
+    } catch(e){}
+  }).catch(function(){});
+}
+/* 경량 MP3 인코더(lamejs) — 필요할 때만 /vendor/lame.min.js 로드, 실패 시 WAV 폴백 */
+var lameLoading = null;
+function loadLame(){
+  if (window.lamejs) return Promise.resolve(window.lamejs);
+  if (lameLoading) return lameLoading;
+  lameLoading = new Promise(function(resolve, reject){
+    var s = document.createElement('script');
+    s.src = '/vendor/lame.min.js?v=1';
+    s.onload = function(){ if (window.lamejs) resolve(window.lamejs); else reject(new Error('lamejs missing')); };
+    s.onerror = function(){ lameLoading = null; reject(new Error('lamejs load failed')); };
+    document.head.appendChild(s);
+  });
+  return lameLoading;
+}
+function encodeMp3(buf, kbps){
+  return loadLame().then(function(lame){
+    var ch = Math.min(2, buf.numberOfChannels || 1);
+    var sr = buf.sampleRate || 44100;
+    var enc = new lame.Mp3Encoder(ch, sr, kbps || 320);
+    var left = buf.getChannelData(0), right = ch > 1 ? buf.getChannelData(1) : null;
+    var n = buf.length, block = 1152, parts = [];
+    function toI16(arr, start, len){
+      var out = new Int16Array(len);
+      for (var i = 0; i < len; i++){
+        var v = arr[start + i];
+        if (v > 1) v = 1; else if (v < -1) v = -1;
+        out[i] = v < 0 ? Math.round(v * 32768) : Math.round(v * 32767);
+      }
+      return out;
+    }
+    for (var i = 0; i < n; i += block){
+      var len = Math.min(block, n - i);
+      var l = toI16(left, i, len);
+      if (right){
+        var r = toI16(right, i, len);
+        var d = enc.encodeBuffer(l, r);
+        if (d.length > 0) parts.push(new Uint8Array(d));
+      } else {
+        var d1 = enc.encodeBuffer(l);
+        if (d1.length > 0) parts.push(new Uint8Array(d1));
+      }
+    }
+    var flush = enc.flush();
+    if (flush.length > 0) parts.push(new Uint8Array(flush));
+    return new Blob(parts, { type: 'audio/mpeg' });
+  });
+}
+/* Before/After 샘플 데모 3곡 (public/demos/*.mp3, ffmpeg ebur128 실측값) */
+var DEMOS = [
+  { id: 'kpop', before: '/demos/kpop_before.mp3', after: '/demos/kpop_after.mp3', lb: -18.4, la: -14.0 },
+  { id: 'ballad', before: '/demos/ballad_before.mp3', after: '/demos/ballad_after.mp3', lb: -19.1, la: -14.0 },
+  { id: 'pophiphop', before: '/demos/pophiphop_before.mp3', after: '/demos/pophiphop_after.mp3', lb: -18.2, la: -14.0 }
+];
+var DEMO_ST = { cur: '', mode: {}, playing: false, audio: null, lm: true };
+function demoAudio(){
+  if (!DEMO_ST.audio){
+    DEMO_ST.audio = new Audio();
+    DEMO_ST.audio.preload = 'none';
+    DEMO_ST.audio.onended = function(){ DEMO_ST.playing = false; DEMO_ST.cur = ''; demoSyncUI(); };
+  }
+  return DEMO_ST.audio;
+}
+function demoById(id){ for (var i = 0; i < DEMOS.length; i++){ if (DEMOS[i].id === id) return DEMOS[i]; } return null; }
+function demoStatText(d){ return t('demo.stat', { b: d.lb.toFixed(1), a: d.la.toFixed(1) }); }
+function demoApplyVol(d, mode){
+  var au = DEMO_ST.audio; if (!au) return;
+  var v = 1;
+  if (DEMO_ST.lm && mode === 'after' && d.la > d.lb) v = Math.pow(10, (d.lb - d.la) / 20);
+  else if (DEMO_ST.lm && mode === 'before' && d.lb > d.la) v = Math.pow(10, (d.la - d.lb) / 20);
+  au.volume = Math.max(0, Math.min(1, v));
+}
+function demoSyncUI(){
+  for (var i = 0; i < DEMOS.length; i++){
+    var d = DEMOS[i], mode = DEMO_ST.mode[d.id] || 'after';
+    var card = el('demoCard-' + d.id);
+    if (card) card.classList.toggle('is-playing', DEMO_ST.cur === d.id && DEMO_ST.playing);
+    var pb = el('demoPlay-' + d.id);
+    if (pb) pb.textContent = (DEMO_ST.cur === d.id && DEMO_ST.playing) ? t('tp.pause') : t('tp.play');
+    var ab = el('demoA-' + d.id), bb = el('demoB-' + d.id);
+    if (ab) ab.className = mode === 'before' ? 'on' : '';
+    if (bb) bb.className = mode === 'after' ? 'on' : '';
+  }
+}
+function demoPlay(id){
+  var d = demoById(id); if (!d) return;
+  var au = demoAudio();
+  var mode = DEMO_ST.mode[id] || 'after';
+  if (DEMO_ST.cur === id && DEMO_ST.playing){ au.pause(); DEMO_ST.playing = false; demoSyncUI(); return; }
+  if (DEMO_ST.cur === id){ au.play().then(function(){ DEMO_ST.playing = true; demoSyncUI(); }).catch(function(){}); return; }
+  DEMO_ST.cur = id; DEMO_ST.playing = true;
+  au.pause();
+  au.src = mode === 'before' ? d.before : d.after;
+  try { au.currentTime = 0; } catch(e){}
+  demoApplyVol(d, mode);
+  demoSyncUI();
+  au.play().then(function(){}).catch(function(){ DEMO_ST.playing = false; demoSyncUI(); });
+}
+function demoSwitch(id, mode){
+  var d = demoById(id); if (!d) return;
+  DEMO_ST.mode[id] = mode;
+  if (DEMO_ST.cur === id){
+    var au = demoAudio();
+    var tpos = 0; try { tpos = au.currentTime || 0; } catch(e){}
+    au.src = mode === 'before' ? d.before : d.after;
+    try { au.currentTime = tpos; } catch(e){}
+    demoApplyVol(d, mode);
+    if (DEMO_ST.playing){ au.play().catch(function(){}); }
+  }
+  demoSyncUI();
+}
+function buildDemos(){
+  var host = el('demoGrid'); if (!host) return;
+  var html = '';
+  for (var i = 0; i < DEMOS.length; i++){
+    var d = DEMOS[i], mode = DEMO_ST.mode[d.id] || 'after';
+    html += '<div class="demo-card" id="demoCard-' + d.id + '">' +
+      '<div class="demo-name">' + esc(t('demo.' + d.id + '.t')) + '</div>' +
+      '<div class="demo-stat">' + esc(demoStatText(d)) + '</div>' +
+      '<div class="demo-ctl">' +
+        '<button class="btn btn-gold" type="button" id="demoPlay-' + d.id + '">' + esc(t('tp.play')) + '</button>' +
+        '<span class="demo-ab">' +
+          '<button type="button" id="demoA-' + d.id + '" class="' + (mode === 'before' ? 'on' : '') + '">' + esc(t('tp.abA')) + '</button>' +
+          '<button type="button" id="demoB-' + d.id + '" class="' + (mode === 'after' ? 'on' : '') + '">' + esc(t('tp.abB')) + '</button>' +
+        '</span>' +
+      '</div>' +
+    '</div>';
+  }
+  host.innerHTML = html;
+  for (var j = 0; j < DEMOS.length; j++){
+    (function(d){
+      var pb = el('demoPlay-' + d.id), a = el('demoA-' + d.id), b = el('demoB-' + d.id);
+      if (pb) pb.addEventListener('click', function(){ demoPlay(d.id); });
+      if (a) a.addEventListener('click', function(){ demoSwitch(d.id, 'before'); });
+      if (b) b.addEventListener('click', function(){ demoSwitch(d.id, 'after'); });
+    })(DEMOS[j]);
+  }
+  var lm = el('demoLm');
+  if (lm){
+    lm.checked = !!DEMO_ST.lm;
+    lm.onchange = function(){
+      DEMO_ST.lm = !!lm.checked;
+      if (DEMO_ST.cur){
+        var cd = demoById(DEMO_ST.cur);
+        if (cd) demoApplyVol(cd, DEMO_ST.mode[cd.id] || 'after');
+      }
+    };
+  }
+  demoSyncUI();
+}
+/* 유료 출시 알림 신청 */
+function fillNotifyEmails(){
+  if (!account || !account.email) return;
+  var ids = ['notifyEmail', 'notifyEmail2'];
+  for (var i = 0; i < ids.length; i++){
+    var inp = el(ids[i]);
+    if (inp && !inp.value) inp.value = account.email;
+  }
+}
+function submitNotify(which){
+  var n = (which === 2) ? '2' : '';
+  var inp = el('notifyEmail' + n), btn = el('notifyBtn' + n), msg = el('notifyMsg' + n);
+  if (!inp || !btn || btn.disabled) return;
+  var email = String(inp.value || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    if (msg){ msg.className = 'notify-msg err'; msg.textContent = t('notify.invalid'); }
+    try { inp.focus(); } catch(e){}
+    return;
+  }
+  btn.disabled = true;
+  if (msg){ msg.className = 'notify-msg'; msg.textContent = t('notify.working'); }
+  api('/api/notify', { email: email, source: (which === 2) ? 'pricing_modal' : 'plan_tab' }).then(function(d){
+    btn.disabled = false;
+    if (d && d.ok){
+      if (msg){ msg.className = 'notify-msg'; msg.textContent = t(d.already ? 'notify.already' : 'notify.done'); }
+      if (which !== 2) toast(t(d.already ? 'notify.already' : 'notify.done'));
+    } else {
+      if (msg){ msg.className = 'notify-msg err'; msg.textContent = (d && d.code === 'invalid_email') ? t('notify.invalid') : t('notify.err'); }
+    }
+  }).catch(function(){
+    btn.disabled = false;
+    if (msg){ msg.className = 'notify-msg err'; msg.textContent = t('notify.err'); }
+  });
+}
 
 /* t(): 현재 언어 문자열. 없는 키는 한국어 → 키 이름 순으로 대체 */
 function t(key, vars){
@@ -6934,6 +7486,7 @@ function refreshLangUI(){
   updateRenderLabels();
   updateStepper();
   if (typeof updateModeUI === 'function') updateModeUI();
+  if (typeof buildDemos === 'function') buildDemos();
   setAB(S.ab);
   syncEnvUI();
   updatePlanUI();
@@ -6994,6 +7547,8 @@ function usageGet(){
 }
 function usageSave(o){ rawSet('aimm_usage', JSON.stringify(o)); }
 function rendersLeft(){
+  /* 비로그인 게스트: 무료 체험 1곡 (같은 곡 재조정은 계속 무료) */
+  if (!account) return guestCanRender() ? 1 : 0;
   var p = planDef();
   if (p.monthly < 0) return Infinity;
   return Math.max(0, p.monthly - usageGet().count);
@@ -7051,12 +7606,16 @@ function updatePlanUI(){
   if (badge) badge.textContent = t('plan.' + p.id);
   var q = el('planQuota');
   if (q){
-    var left = rendersLeft();
-    q.textContent = t('plan.left', { n: left });
+    if (!account){
+      q.textContent = t(guestTrialUsed() ? 'plan.guestUsed' : 'plan.guestTrial');
+    } else {
+      var left = rendersLeft();
+      q.textContent = t('plan.left', { n: left });
+    }
   }
   var chip = el('planChip');
   if (chip) chip.className = 'chip plan-chip' + (p.id === 'pro' ? ' is-pro' : '');
-  if (chip) chip.setAttribute('title', t('plan.chipTitle', { plan: t('plan.' + p.id), use: usageText() }));
+  if (chip) chip.setAttribute('title', account ? t('plan.chipTitle', { plan: t('plan.' + p.id), use: usageText() }) : t('plan.' + (guestTrialUsed() ? 'guestUsed' : 'guestTrial')));
 
   toggleEl('matchLock', !planAllows('match'));
   toggleEl('consoleLock', !planAllows('console'));
@@ -7072,8 +7631,21 @@ function updatePlanUI(){
   }
   var u = el('planUsage');
   if (u) u.textContent = usageText();
-  var bwUse = el('betaWebUsed');
-  if (bwUse) bwUse.textContent = usageText();
+  /* 통합 잔여 곡수 표기 — "남은 GPU 5/5" + "웹 렌더 0/5" 이중 표기 제거 */
+  var bq = el('betaQuotaLeft');
+  if (bq){
+    if (!account){
+      bq.textContent = t(guestTrialUsed() ? 'plan.guestUsed' : 'plan.guestTrial');
+    } else {
+      bq.textContent = t('plan.quotaLeft', { left: rendersLeft(), limit: p.monthly });
+    }
+  }
+  var bbar = el('betaQuotaBar');
+  if (bbar){
+    if (!account) bbar.style.width = guestTrialUsed() ? '100%' : '0%';
+    else bbar.style.width = Math.round(100 * usageGet().count / Math.max(1, p.monthly)) + '%';
+  }
+  fillNotifyEmails();
 
   var pc = document.querySelectorAll('[data-plan-pick]');
   for (i = 0; i < pc.length; i++){
@@ -7195,6 +7767,7 @@ function updateAccountUI(){
   if (lab) lab.textContent = account ? (account.name || account.email) : t('acct.login');
   var btn = el('acctBtn');
   if (btn) btn.className = 'chip acct-chip' + (account ? ' is-in' : '');
+  fillNotifyEmails();
   if (el('acctModal') && el('acctModal').classList.contains('show')) renderAccount();
   if (typeof renderCsBoard === 'function' && el('csBoardModal') && el('csBoardModal').classList.contains('show')){
     renderCsBoard();
@@ -7442,36 +8015,49 @@ function doForgot(){
   });
 }
 
-/* ---------- 실행 전 서버 확인 (로그인 · 월 한도 · 설문 게이트) ---------- */
+/* ---------- 실행 전 서버 확인 (로그인 · 월 한도 · 설문 게이트) ----------
+   게스트는 로그인 없이 1곡 무료 체험(렌더·A/B 미리듣기)을 통과하고, 저장·GPU에서 로그인을 받는다. */
 function ensureCanRun(cb){
-  if (!account){ openAuth('login', t('auth.needLogin')); return; }
+  if (!account){
+    if (guestCanRender()){ cb(); return; }
+    resetProcState();
+    openAuth('login', t('auth.guestTrialDone'));
+    return;
+  }
   api('/api/me').then(function(d){
     if (!d || !d.ok || !d.authenticated){
+      resetProcState();
       if (d && d.code === 'unauthorized'){ onSessionExpired(); return; }
       openAuth('login', t('auth.needLogin'));
       return;
     }
     SERVER_ME = d; updatePlanUI(); updateAccountUI();
-    if (d.survey && d.survey.required && !d.survey.responded){ openSurvey(true, cb); return; }
+    if (d.survey && d.survey.required && !d.survey.responded){ resetProcState(); openSurvey(true, cb); return; }
     if (d.usage && d.usage.limit >= 0 && d.usage.used >= d.usage.limit){
+      resetProcState();
       toast(t('plan.quotaToast', { plan: t('plan.' + planDef().id) }));
       openPricing();
       return;
     }
     cb();
-  }).catch(function(){ toast(t('err.network')); });
+  }).catch(function(){ resetProcState(); toast(t('err.network')); });
 }
-/* 브라우저 렌더 1회 기록 — 렌더 시작 시 만든 고유 run_id 를 보내 재시도·중복 차감을 막는다 */
-function recordLocalRun(runId, retried){
+/* 브라우저 렌더 1회 기록 — 렌더 시작 시 만든 고유 run_id + 곡 지문(track_hash)을 보낸다.
+   같은 달에 같은 곡(track_hash)을 다시 렌더하면 서버가 추가 차감 없이 repeat 로 돌려준다. */
+function recordLocalRun(runId, retried, trackHash){
   if (!authToken()) return;
   var id = runId || makeRunId();
-  api('/api/run/local', { run_id: id }).then(function(d){
-    if (d && d.ok){ refreshServerMe().then(function(){ loadSurvey(); }); }
+  var th = trackHash || (audio && audio.trackHash) || '';
+  api('/api/run/local', { run_id: id, track_hash: th }).then(function(d){
+    if (d && d.ok){
+      if (d.repeat) toast(t('toast.repeatFree'));
+      refreshServerMe().then(function(){ loadSurvey(); });
+    }
     else if (d && d.code === 'quota_exhausted'){ toast(t('plan.quotaToast', { plan: t('plan.' + planDef().id) })); }
     else if (d && d.code === 'survey_required'){ loadSurvey(); }
   }).catch(function(){
     /* 네트워크 오류(응답 없음)일 때만 같은 run_id 로 1회 재시도 — 서버가 멱등 처리해 중복 차감되지 않는다 */
-    if (!retried) setTimeout(function(){ recordLocalRun(id, true); }, 1200);
+    if (!retried) setTimeout(function(){ recordLocalRun(id, true, th); }, 1200);
   });
 }
 
@@ -7970,7 +8556,7 @@ function syncModalLock(){
 function openModal(id){ var m = el(id); if (m){ m.classList.add('show'); syncModalLock(); } }
 function closeModal(id){ var m = el(id); if (m){ m.classList.remove('show'); syncModalLock(); } if (id === 'readjustModal') readjustPending = ''; }
 function closeAllModals(){ for (var i = 0; i < MODAL_IDS.length; i++) closeModal(MODAL_IDS[i]); }
-function openPricing(){ buildPlans(); updatePlanUI(); openModal('pricingModal'); }
+function openPricing(){ buildPlans(); updatePlanUI(); fillNotifyEmails(); openModal('pricingModal'); }
 function openHistory(){ renderHistory(); openModal('historyModal'); }
 function openLegal(kind){ legalKind = kind || 'terms'; renderLegal(legalKind); openModal('legalModal'); }
 /* 다시 조정 확인 모달: 버튼을 누르면 먼저 동의를 받은 뒤에만 결과를 비운다 */
@@ -8070,9 +8656,15 @@ function renderLegal(kind){
     tabs.innerHTML = th;
   }
   var body = el('legalBody');
-  if (body) body.innerHTML = t('legal.' + kind + '.body');
   var op = el('legalOperator');
-  if (op) op.innerHTML = t('legal.operator.body');
+  /* 사업자정보(operator)는 legalOperator 한 곳에만 렌더 — 같은 내용 두 번 출력 제거 (2026-12-19) */
+  if (kind === 'operator'){
+    if (body) body.innerHTML = '';
+    if (op){ op.innerHTML = t('legal.operator.body'); op.hidden = false; }
+  } else {
+    if (body) body.innerHTML = t('legal.' + kind + '.body');
+    if (op){ op.innerHTML = ''; op.hidden = true; }
+  }
 }
 
 
@@ -11099,13 +11691,14 @@ function enableControls(on){
   }
 }
 
-function loadTrack(file){
+function loadTrack(file, restored){
   if (!file) return;
   clearRender();
   if (player.playing) stopPlay(true);
   var ac = getAC();
   if (!ac){ toast(t('toast.noAudio')); return; }
   audio.state = 'reading';
+  audio.trackHash = quickTrackHash(file.name, file.size, 0);
   updateTrackLabels();
   el('decodeBar').style.width = '15%';
   var fr = new FileReader();
@@ -11116,6 +11709,18 @@ function loadTrack(file){
       audio.sessKey = '';
       audio.state = 'ready';
       audio.info = { dur: buf.duration, sr: buf.sampleRate, ch: buf.numberOfChannels };
+      audio.trackHash = quickTrackHash(file.name, file.size, buf.duration);
+      /* 곡 지문(파일명+크기+길이+앞뒤 샘플) 계산 + IndexedDB 임시 보관(로그인/새로고침 후 복원) */
+      var rawBuf = fr.result;
+      computeTrackHash(file, buf).then(function(h){
+        if (audio.orig !== buf) return;
+        audio.trackHash = h;
+        var origName = file.name, origType = file.type || 'audio/wav', fsize = file.size || 0;
+        try {
+          idbPut('track', { name: origName, type: origType, size: fsize, data: rawBuf, hash: h, ts: Date.now() }).catch(function(){});
+        } catch(e){}
+        updatePlanUI();
+      });
       el('dropTrack').classList.add('loaded');
       updateTrackLabels();
       el('mDur').textContent = fmtTime(buf.duration);
@@ -11146,6 +11751,7 @@ function loadTrack(file){
         buildGenres();
         el('stateText').textContent = 'READY';
         el('engineLed').className = 'dot off';
+        if (restored) toast(t('toast.trackRestored'));
       }, 30);
     }).catch(function(){
       audio.state = 'fail';
@@ -11442,13 +12048,23 @@ function applyMatch(){
    15. 렌더링 · 저장
    ========================================================= */
 var renderBusy = false, lastUrl = null, renderState = 'idle', lastRender = { lufs: 0, peak: 0, err: '', buf: null, bits: 0 };
-function renderFileName(v){
+var SAVE_FMT = (lsGet('fmt', 'wav') === 'mp3') ? 'mp3' : 'wav';
+var mp3Busy = false;
+function renderFileName(v, fmt){
   var st = v || S;
   var nm = v ? (v.trackName || '') : (audio.name || '');
   var base = (nm || 'master').replace(/\.[^.]+$/, '').replace(/[^0-9A-Za-z가-힣_\-]+/g, '_').slice(0, 44) || 'master';
+  if (fmt === 'mp3') return base + (st.bit === 24 ? '_AI_MIXMASTER_24bit_320kbps.mp3' : '_AI_MIXMASTER_320kbps.mp3');
   return base + (st.bit === 24 ? '_AI_MIXMASTER_24bit.wav' : '_AI_MIXMASTER.wav');
 }
-/* 설정이 바뀌면 이전 렌더 결과·다운로드 링크를 무효화하고 "다시 렌더 필요" 표시 */
+function syncFmtUI(){
+  var btns = document.querySelectorAll('[data-fmt]');
+  for (var i = 0; i < btns.length; i++){
+    btns[i].className = (btns[i].getAttribute('data-fmt') === SAVE_FMT) ? 'on' : '';
+  }
+}
+/* 설정이 바뀌어도 완성본 Blob·다운로드 버튼은 그대로 유지하고 "설정 변경됨" 배지만 표시한다.
+   (이전에는 revokeObjectURL 로 완성본을 즉시 지워 저장할 수 없었다 — 2026-12-19 수정) */
 function invalidateRender(){
   /* 설정을 직접 바꾸면 SMART BYPASS(원본 유지/약한 보정/적극 보정) 선택 표시와 바이패스는 해제된다 */
   if (S.bypass || S.sbMode){
@@ -11457,11 +12073,9 @@ function invalidateRender(){
     if (typeof updateSbUI === 'function' && audio && audio.an) updateSbUI();
   }
   if (renderState !== 'done') return;
-  renderState = 'stale';
-  if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} lastUrl = null; }
-  if (lastRender) lastRender.buf = null;
-  var dl = el('dlBtn');
-  if (dl){ dl.className = 'save-hero pending'; dl.removeAttribute('href'); }
+  if (lastRender){
+    lastRender.settingsChanged = lastRender.snapshot ? renderSnapshotChanged(lastRender.snapshot) : true;
+  }
   updateRenderLabels();
   updateLmNote();
   /* 완성본(final) 그래프를 듣는 중에 설정이 바뀌면, 이전 완성본 소리가 남지 않도록
@@ -11506,14 +12120,47 @@ function discardRenderNow(){
 }
 function reencodeDownload(){
   if (renderState !== 'done' || !lastRender || !lastRender.buf) return;
-  var blob = encodeWav(lastRender.buf, S.bit);
+  var snap = lastRender.snapshot || null;
+  var bits = (snap && (snap.bit === 24 || snap.bit === 16)) ? snap.bit : S.bit;
+  var blob = encodeWav(lastRender.buf, bits);
   if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} }
   lastUrl = URL.createObjectURL(blob);
   var dl = el('dlBtn');
-  if (dl){ dl.href = lastUrl; dl.setAttribute('download', renderFileName()); dl.className = 'save-hero ready'; }
-  lastRender.bits = S.bit;
+  if (dl){ dl.href = lastUrl; dl.setAttribute('download', renderFileName(snap || S, 'wav')); dl.className = 'save-hero ready'; }
+  lastRender.bits = bits;
   updateRenderLabels();
   updateLmNote();
+}
+/* 저장 형식(WAV / MP3 320kbps)에 맞게 다운로드 파일을 다시 만든다. MP3 실패 시 WAV 폴백 */
+function reencodeFormat(){
+  if (renderState !== 'done' || !lastRender || !lastRender.buf) return;
+  if (SAVE_FMT === 'mp3'){
+    if (mp3Busy) return;
+    mp3Busy = true;
+    var snap = lastRender.snapshot || null;
+    var bits = (snap && snap.bit === 24) ? 24 : 16;
+    var dl = el('dlBtn');
+    if (dl){ dl.className = 'save-hero pending'; }
+    var lbl = el('dlBtnLabel'); if (lbl) lbl.textContent = t('mp3.encoding');
+    encodeMp3(lastRender.buf, 320).then(function(blob){
+      mp3Busy = false;
+      if (renderState !== 'done') return;
+      if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} }
+      lastUrl = URL.createObjectURL(blob);
+      var d2 = el('dlBtn');
+      if (d2){ d2.href = lastUrl; d2.setAttribute('download', renderFileName(snap || S, 'mp3')); d2.className = 'save-hero ready'; }
+      lastRender.bits = bits;
+      updateRenderLabels();
+      updateLmNote();
+    }).catch(function(){
+      mp3Busy = false;
+      SAVE_FMT = 'wav'; lsSet('fmt', 'wav'); syncFmtUI();
+      toast(t('mp3.fail'));
+      if (renderState === 'done' && lastRender && lastRender.buf) reencodeDownload();
+    });
+    return;
+  }
+  reencodeDownload();
 }
 
 /* 동적 라벨(언어 전환 시 다시 그려야 하는 부분) */
@@ -11572,11 +12219,13 @@ function updateRenderLabels(){
   if (dl){
     var lbl = el('dlBtnLabel');
     var saveTxt;
-    if (renderState === 'stale') saveTxt = t('rn.save.stale');
+    if (mp3Busy) saveTxt = t('mp3.encoding');
+    else if (renderState === 'stale') saveTxt = t('rn.save.stale');
+    else if (renderState === 'done' && SAVE_FMT === 'mp3') saveTxt = t('rn.save.mp3');
     else if (renderState === 'done') saveTxt = t('rn.save.done', { bits: (lastRender && lastRender.bits) ? lastRender.bits : S.bit });
     else saveTxt = t('rn.save.pending');
     if (lbl) lbl.textContent = saveTxt; else dl.textContent = saveTxt;
-    if (renderState === 'done') dl.classList.add('ready'); else dl.classList.remove('ready');
+    if (renderState === 'done' && !mp3Busy) dl.classList.add('ready'); else dl.classList.remove('ready');
   }
   var dbtn = el('discardRenderBtn');
   if (dbtn) dbtn.disabled = !(renderState === 'done' && !!lastUrl);
@@ -11737,13 +12386,14 @@ function paintRenderSnapshot(){
 }
 function doRender(){
   if (!audio.work || renderBusy) return;
-  if (!OAC || !getAC()){ toast(t('toast.noRender')); return; }
+  if (!OAC || !getAC()){ toast(t('toast.noRender')); resetProcState(); return; }
   ensureCanRun(doRenderCore);
 }
 function doRenderCore(){
   if (!audio.work || renderBusy) return;
-  if (!OAC || !getAC()){ toast(t('toast.noRender')); return; }
+  if (!OAC || !getAC()){ toast(t('toast.noRender')); resetProcState(); return; }
   if (rendersLeft() <= 0){
+    resetProcState();
     toast(t('plan.quotaToast', { plan: t('plan.' + planDef().id) }));
     openPricing();
     return;
@@ -11813,11 +12463,17 @@ function doRenderCore(){
       el('renderBar').style.width = '100%';
       el('stateText').textContent = 'READY';
       renderState = 'done';
+      mp3Busy = false;
       lastRender = { lufs: post.lufs, peak: post.peakDb, err: '', buf: rendered, bits: snap.bit, snapshot: snap, settingsChanged: renderSnapshotChanged(snap) };
       updateRenderLabels();
       updateLmNote();
       if (player.playing) reliveIfPlaying();
-      recordLocalRun(snap.runId);
+      recordLocalRun(snap.runId, false, audio.trackHash);
+      /* 비로그인 게스트: 성공한 첫 곡을 체험 1곡으로 기록하고 저장 시 로그인을 안내한다 */
+      if (!account){
+        rawSet('aimx_guest_trial', audio.trackHash || '1');
+        updatePlanUI();
+      }
       recordHistory({
         t: snap.trackName || t('hist.untitled'),
         b: beforeLufs,
@@ -11829,7 +12485,10 @@ function doRenderCore(){
         peak: post.peakDb
       });
       if (lastRender.settingsChanged) toast(t('rn.snap.staleNote') + ' · ' + post.lufs.toFixed(1) + ' LUFS');
+      else if (!account) toast(t('toast.guestRenderDone'));
       else toast(t('toast.renderDone', { lufs: post.lufs.toFixed(1), peak: post.peakDb.toFixed(1) }));
+      /* 저장 형식이 MP3면 완성 직후 백그라운드로 MP3 320kbps 인코딩을 시작한다 (실패 시 WAV 폴백) */
+      if (SAVE_FMT === 'mp3') reencodeFormat();
       /* 렌더가 끝나면 3단계(저장) 화면으로 넘어가 큰 저장 버튼을 바로 보여준다 */
       if (window.__aimxCurTab && window.__aimxCurTab() !== 'save' && window.__aimxGoTab){
         setTimeout(function(){ window.__aimxGoTab('save', { scrollTo: 'dlBtn' }); }, 420);
@@ -11839,6 +12498,7 @@ function doRenderCore(){
     })
     .catch(function(err){
       renderState = 'error';
+      mp3Busy = false;
       /* 실패하면 이전 렌더의 버퍼·다운로드 링크가 남지 않게 정리한다 */
       if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} lastUrl = null; }
       lastRender = { lufs: 0, peak: 0, err: (err && err.message) ? err.message : t('err.unknown'), buf: null, bits: snap.bit, snapshot: null, settingsChanged: false };
@@ -12015,6 +12675,54 @@ window.__aimmIsLoggedIn = function(){ return !!account; };
 window.__aimmOpenAuth = function(msg){ openAuth('login', msg); };
 window.__aimmToast = toast;
 window.__aimmRefreshServerMe = refreshServerMe;
+window.__aimxTrackHash = function(){ return (audio && audio.trackHash) ? audio.trackHash : ''; };
+
+/* 확인 메일 링크(#access_token=...&refresh_token=...)로 돌아오면 바로 로그인 처리하고 주소를 정리한다.
+   가입 직후 재로그인 단계를 없애고, IndexedDB 에 보관한 곡으로 이어서 작업할 수 있게 한다. */
+function handleAuthHash(){
+  var raw = (typeof location !== 'undefined' && location.hash) ? location.hash : '';
+  if (!raw || raw.length < 2) return Promise.resolve(false);
+  var hp;
+  try { hp = new URLSearchParams(raw.replace(/^#/, '')); } catch(e){ return Promise.resolve(false); }
+  if (hp.get('error_description') || hp.get('error')){
+    var emsg = hp.get('error_description') || hp.get('error') || '';
+    try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+    toast(emsg || t('auth.err.generic'));
+    return Promise.resolve(false);
+  }
+  var type = hp.get('type') || '';
+  var access = hp.get('access_token');
+  if (!access) return Promise.resolve(false);
+  if (type === 'recovery'){
+    try { location.replace('/reset-password' + raw); } catch(e){}
+    return Promise.resolve(true);
+  }
+  var refresh = hp.get('refresh_token') || '';
+  var expIn = parseInt(hp.get('expires_in') || '3600', 10) || 3600;
+  var sess = { access_token: access, refresh_token: refresh, expires_at: Date.now() + expIn * 1000, user: {} };
+  saveSession(sess);
+  try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+  return authRequest('GET', '/auth/v1/user', null, access).then(function(r){
+    if (r && r.ok && r.data && r.data.id){
+      sess.user = { id: r.data.id, email: r.data.email || '', created_at: r.data.created_at || null };
+      saveSession(sess);
+    }
+    account = accountFromSession(sess);
+    if (account){
+      acctSave();
+      if (account.name || account.email) toast(t('auth.welcome', { name: account.name || account.email }));
+    }
+    return refreshServerMe().then(function(){
+      if (typeof loadSurvey === 'function') loadSurvey();
+      if (typeof window.__aimmGpuRefresh === 'function') window.__aimmGpuRefresh();
+      return true;
+    });
+  }).catch(function(){
+    account = accountFromSession(sess);
+    if (account) acctSave();
+    return true;
+  });
+}
 
 function syncAll(){
   var i;
@@ -12267,12 +12975,35 @@ function bindEvents(){
   }
   var dlSave = el('dlBtn');
   if (dlSave){
-    dlSave.addEventListener('click', function(){
+    dlSave.addEventListener('click', function(ev){
+      if (mp3Busy){ if (ev) ev.preventDefault(); return; }
+      if (renderState !== 'done' || !lastUrl){ if (ev) ev.preventDefault(); return; }
+      /* 게스트도 완성본 미리듣기까지는 무료 — 파일 다운로드(저장) 시점에만 로그인 모달 */
+      if (!account){
+        if (ev) ev.preventDefault();
+        openAuth('login', t('auth.needLoginSave'));
+        return;
+      }
       window.__aimxSaved = true;
       updateStepper();
       toast(t('toast.saved'));
     });
   }
+  var fmtBtns = document.querySelectorAll('[data-fmt]');
+  for (i = 0; i < fmtBtns.length; i++){
+    (function(b){
+      b.addEventListener('click', function(){
+        var f = b.getAttribute('data-fmt') === 'mp3' ? 'mp3' : 'wav';
+        if (f === SAVE_FMT){ syncFmtUI(); return; }
+        SAVE_FMT = f; lsSet('fmt', SAVE_FMT); syncFmtUI();
+        if (renderState === 'done') reencodeFormat(); else updateRenderLabels();
+      });
+    })(fmtBtns[i]);
+  }
+  var notifyBtn = el('notifyBtn');
+  if (notifyBtn) notifyBtn.addEventListener('click', function(){ submitNotify(1); });
+  var notifyBtn2 = el('notifyBtn2');
+  if (notifyBtn2) notifyBtn2.addEventListener('click', function(){ submitNotify(2); });
   el('csClose').addEventListener('click', function(){ openCS(false); });
   el('csForm').addEventListener('submit', function(ev){
     if (ev && ev.preventDefault) ev.preventDefault();
@@ -12303,7 +13034,7 @@ function bindEvents(){
     var el1 = tgt.closest('[data-plan-pick]');
     if (el1){ choosePlan(el1.getAttribute('data-plan-pick')); return; }
     var el3 = tgt.closest('[data-legal]');
-    if (el3){ openLegal(el3.getAttribute('data-legal')); return; }
+    if (el3){ if (e && e.preventDefault) e.preventDefault(); openLegal(el3.getAttribute('data-legal')); return; }
     var el4 = tgt.closest('[data-open-pricing]');
     if (el4){ openPricing(); return; }
     var el5 = tgt.closest('[data-close]');
@@ -12484,7 +13215,7 @@ function bindEvents(){
         S.bit = bit;
         lsSet('bit', S.bit);
         syncAll();
-        if (bitWas !== bit && renderState === 'done' && lastRender && lastRender.buf) reencodeDownload();
+        if (bitWas !== bit && renderState === 'done' && lastRender && lastRender.buf) reencodeFormat();
         else updateRenderLabels();
         toast(t('toast.bit', { bits: S.bit }));
       });
@@ -12534,8 +13265,11 @@ function init(){
   syncEnvUI();
   drawScope();
   updatePlanUI();
+  syncFmtUI();
+  buildDemos();
   loadSurvey();
-  validateSession();
+  handleAuthHash().then(function(handled){ if (!handled) validateSession(); });
+  restoreTmpTrack();
   if (OAC === undefined || OAC === null){
     var w = el('noAudioWarn');
     if (w) w.style.display = 'block';
@@ -12800,12 +13534,8 @@ if (document.readyState === 'loading'){
   function renderQuota(){
     if (!S.quota) return;
     var left = Math.max(0, S.quota.limit - S.quota.used);
-    var txt = tt('gpu.quota', { left: left, limit: S.quota.limit });
+    var txt = isLoggedIn() ? tt('gpu.quota', { left: left, limit: S.quota.limit }) : tt('gpu.quotaGuest');
     setText('gpuQuota', txt);
-    var bLeft = el('betaGpuLeft');
-    if (bLeft) bLeft.textContent = txt;
-    var bBar = el('betaGpuBar');
-    if (bBar) bBar.style.width = Math.round(100 * S.quota.used / Math.max(1, S.quota.limit)) + '%';
     updateRunBtn();
   }
 
@@ -13037,7 +13767,7 @@ if (document.readyState === 'loading'){
     renderPreset();
     var bit = (gs && gs.bit === 16) ? 16 : 24;
     var sr = (gs && gs.sample_rate === 44100) ? 44100 : 48000;
-    api('/api/job', { filename: S.file.name, size: S.file.size, bit_depth: bit, sample_rate: sr }).then(function(d){
+    api('/api/job', { filename: S.file.name, size: S.file.size, bit_depth: bit, sample_rate: sr, track_hash: (typeof window.__aimxTrackHash === 'function' ? window.__aimxTrackHash() : '') }).then(function(d){
       if (d && d.survey_required){
         S.busy = false; updateRunBtn(); setBar(0); setStage('gpu.stage.wait');
         loadSurvey(); openSurvey(true);

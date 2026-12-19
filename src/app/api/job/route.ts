@@ -2,12 +2,19 @@ import { resolveAuth } from "@/lib/auth";
 import { json, err, readBody } from "@/lib/http";
 import { getUsageSummary } from "@/lib/usage";
 import { getServiceClient } from "@/lib/supabase";
-import { buildInputKey, buildResultKey, presignPut } from "@/lib/r2";
+import { buildInputKey, buildResultKey, presignPut, monthKst } from "@/lib/r2";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MAX_BYTES = 200 * 1024 * 1024;
+
+function normalizeTrackHash(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const v = raw.trim();
+  if (!/^[A-Za-z0-9_-]{8,80}$/.test(v)) return null;
+  return v;
+}
 
 /** POST /api/job — GPU 작업 생성 + R2 입력 presigned PUT 발급 */
 export async function POST(req: Request) {
@@ -29,26 +36,46 @@ export async function POST(req: Request) {
   }
   const bit = Number(body.bit_depth) === 16 ? 16 : 24;
   const sr = Number(body.sample_rate) === 44100 ? 44100 : 48000;
+  const trackHash = normalizeTrackHash(body.track_hash ?? body.trackHash);
 
   try {
-    const summary = await getUsageSummary(user.id);
-    if (summary.survey.required) {
-      return err(
-        "survey_required",
-        "짧은 의견을 먼저 들려주세요. 응답을 제출하면 바로 이어서 진행됩니다.",
-        409,
-        undefined,
-        { survey_required: true, usage: summary.total, threshold: summary.survey.threshold },
-      );
+    const db = getServiceClient();
+    const month = monthKst();
+
+    /* 같은 달에 같은 곡(track_hash)을 이미 처리했으면 설문 게이트·한도 검사 없이 통과 (재조정 무료) */
+    let repeatTrack = false;
+    if (trackHash) {
+      const { data: tr } = await db
+        .from("aimm_runs")
+        .select("id")
+        .eq("user_id", user.id)
+        .eq("month", month)
+        .eq("track_hash", trackHash)
+        .limit(1)
+        .maybeSingle();
+      repeatTrack = Boolean(tr);
     }
-    if (summary.used >= summary.limit) {
-      return err(
-        "quota_exhausted",
-        `이번 달 무료 베타 ${summary.limit}곡을 모두 사용했습니다.`,
-        429,
-        { n: summary.limit },
-        { quota: { used: summary.used, limit: summary.limit } },
-      );
+
+    if (!repeatTrack) {
+      const summary = await getUsageSummary(user.id);
+      if (summary.survey.required) {
+        return err(
+          "survey_required",
+          "짧은 의견을 먼저 들려주세요. 응답을 제출하면 바로 이어서 진행됩니다.",
+          409,
+          undefined,
+          { survey_required: true, usage: summary.total, threshold: summary.survey.threshold },
+        );
+      }
+      if (summary.used >= summary.limit) {
+        return err(
+          "quota_exhausted",
+          `이번 달 무료 베타 ${summary.limit}곡을 모두 사용했습니다.`,
+          429,
+          { n: summary.limit },
+          { quota: { used: summary.used, limit: summary.limit } },
+        );
+      }
     }
 
     const jobId = crypto.randomUUID();
@@ -56,7 +83,6 @@ export async function POST(req: Request) {
     const resultKey = buildResultKey(user.id, jobId, bit, sr);
     const name = filename.replace(/\.[^.]+$/, "");
 
-    const db = getServiceClient();
     const { error } = await db.from("aimm_jobs").insert({
       id: jobId,
       user_id: user.id,
@@ -68,6 +94,7 @@ export async function POST(req: Request) {
       bit_depth: bit,
       sample_rate: sr,
       status: "created",
+      track_hash: trackHash,
     });
     if (error) return err("job_insert_failed", error.message, 500);
 

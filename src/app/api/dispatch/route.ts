@@ -25,6 +25,7 @@ interface JobRow {
   dispatched_at: string | null;
   dispatch_attempts: number | null;
   error: string | null;
+  track_hash: string | null;
 }
 
 function ascii(bytes: Uint8Array, offset: number, len: number): string {
@@ -75,31 +76,50 @@ export async function POST(req: Request) {
   }
 
   try {
-    const summary = await getUsageSummary(user.id);
-    if (summary.survey.required) {
-      return err(
-        "survey_required",
-        "짧은 의견을 먼저 들려주세요. 응답을 제출하면 바로 이어서 진행됩니다.",
-        409,
-        undefined,
-        { survey_required: true, usage: summary.total, threshold: summary.survey.threshold },
-      );
-    }
+    const month = monthKst();
 
-    // 이 작업이 아직 사용량에 잡히지 않았으면 한도를 확인한다.
+    // 이 작업이 이미 사용량에 잡혔는지(job_id) 확인한다.
     const { data: existingRun } = await db
       .from("aimm_runs")
       .select("id")
       .eq("job_id", jobId)
       .maybeSingle();
-    if (!existingRun && summary.used >= summary.limit) {
-      return err(
-        "quota_exhausted",
-        `이번 달 무료 베타 ${summary.limit}곡을 모두 사용했습니다.`,
-        429,
-        { n: summary.limit },
-        { quota: { used: summary.used, limit: summary.limit } },
-      );
+
+    // 같은 달에 같은 곡(track_hash)을 이미 처리했으면 추가 차감 없이 통과한다 (곡 단위 차감 · 재조정 무료).
+    let repeatTrack = false;
+    if (!existingRun && job.track_hash) {
+      const { data: tr } = await db
+        .from("aimm_runs")
+        .select("id")
+        .eq("user_id", user.id)
+        .eq("month", month)
+        .eq("track_hash", job.track_hash)
+        .limit(1)
+        .maybeSingle();
+      repeatTrack = Boolean(tr);
+    }
+    const needsCharge = !existingRun && !repeatTrack;
+
+    if (needsCharge) {
+      const summary = await getUsageSummary(user.id);
+      if (summary.survey.required) {
+        return err(
+          "survey_required",
+          "짧은 의견을 먼저 들려주세요. 응답을 제출하면 바로 이어서 진행됩니다.",
+          409,
+          undefined,
+          { survey_required: true, usage: summary.total, threshold: summary.survey.threshold },
+        );
+      }
+      if (summary.used >= summary.limit) {
+        return err(
+          "quota_exhausted",
+          `이번 달 무료 베타 ${summary.limit}곡을 모두 사용했습니다.`,
+          429,
+          { n: summary.limit },
+          { quota: { used: summary.used, limit: summary.limit } },
+        );
+      }
     }
 
     const inputSize = await headObject(job.input_key);
@@ -142,9 +162,9 @@ export async function POST(req: Request) {
       })
       .eq("id", jobId);
 
-    if (!existingRun) {
+    if (needsCharge) {
       await db.from("aimm_runs").upsert(
-        { user_id: user.id, job_id: jobId, kind: "gpu", month: monthKst() },
+        { user_id: user.id, job_id: jobId, kind: "gpu", month, track_hash: job.track_hash ?? null },
         { onConflict: "job_id", ignoreDuplicates: true },
       );
     }
