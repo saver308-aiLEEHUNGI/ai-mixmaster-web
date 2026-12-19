@@ -2048,7 +2048,7 @@
       <span id="ssSave" data-i18n="rn.step2">② WAV 저장</span>
     </div>
     <div class="save-actions">
-      <a class="save-hero pending" id="dlBtn" role="button" aria-disabled="true">
+      <a class="save-hero pending" id="dlBtn" role="button">
         <span class="sh-ico" aria-hidden="true">💾</span><span id="dlBtnLabel">WAV 파일 저장</span>
       </a>
       <button class="btn save-discard" id="discardRenderBtn" type="button" disabled>🔄 <span data-i18n="save.discard">다시 조정하기</span></button>
@@ -12106,7 +12106,6 @@ function detachDlLink(){
   dl.removeAttribute('href');
   dl.removeAttribute('download');
   dl.setAttribute('role', 'button');
-  dl.setAttribute('aria-disabled', 'true');
 }
 function attachDlLink(blob, fname){
   var dl = el('dlBtn');
@@ -12218,7 +12217,7 @@ function reencodeFormat(){
     var snap = lastRender.snapshot || null;
     var bits = (snap && snap.bit === 24) ? 24 : 16;
     var dl = el('dlBtn');
-    if (dl){ dl.className = 'save-hero pending'; }
+    if (dl){ dl.className = 'save-hero ready'; }
     var lbl = el('dlBtnLabel'); if (lbl) lbl.textContent = t('mp3.encoding');
     encodeMp3(lastRender.buf, 320).then(function(blob){
       mp3Busy = false;
@@ -12530,7 +12529,9 @@ function doRenderCore(){
       var blob = encodeWav(rendered, snap.bit);
       lastFileBlob = blob; lastFileFmt = 'wav';
       var fname = renderFileName(snap);
-      /* 비로그인 게스트에게는 blob: URL을 연결하지 않는다 — 로그인 후에만 저장 링크 연결 */
+      /* 비로그인 게스트에게는 blob: URL을 연결하지 않는다 — 로그인 후에만 저장 링크 연결.
+         버튼은 클릭 가능한 ready 상태로 두어야 게스트가 눌렀을 때 로그인 모달이 뜬다. */
+      dl.className = 'save-hero ready';
       attachDlLink(blob, fname);
       el('rLufs').textContent = post.lufs.toFixed(1) + ' LUFS';
       el('rPeak').textContent = post.peakDb.toFixed(1) + ' dBTP';
