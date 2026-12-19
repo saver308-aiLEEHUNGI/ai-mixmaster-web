@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import AdminCsDashboard from "./AdminCsDashboard";
 
 interface Summary {
   ok: boolean;
@@ -55,6 +56,8 @@ export default function AdminSurveyDashboard() {
   const [busy, setBusy] = useState(false);
   const [data, setData] = useState<Summary | null>(null);
   const [loadMsg, setLoadMsg] = useState("");
+  const [token, setToken] = useState("");
+  const [tab, setTab] = useState<"survey" | "cs">("survey");
 
   const loadSummary = useCallback(async (token: string) => {
     setLoadMsg("");
@@ -90,6 +93,7 @@ export default function AdminSurveyDashboard() {
         const s = JSON.parse(raw) as { access_token?: string };
         if (s.access_token) {
           setAuthed(true);
+          setToken(s.access_token);
           void loadSummary(s.access_token);
           return;
         }
@@ -128,6 +132,7 @@ export default function AdminSurveyDashboard() {
         user: { id: j.user?.id, email: j.user?.email, created_at: j.user?.created_at },
       };
       localStorage.setItem("aimm_session", JSON.stringify(session));
+      setToken(j.access_token);
       setPw("");
       setAuthed(true);
       await loadSummary(j.access_token);
@@ -141,6 +146,7 @@ export default function AdminSurveyDashboard() {
   function logout() {
     localStorage.removeItem("aimm_session");
     setAuthed(false);
+    setToken("");
     setData(null);
     setEmail("");
     setPw("");
@@ -221,6 +227,34 @@ export default function AdminSurveyDashboard() {
               로그아웃
             </button>
           </div>
+          <div className="row" style={{ marginBottom: 12 }}>
+            <button
+              type="button"
+              onClick={() => setTab("survey")}
+              style={
+                tab === "survey"
+                  ? { borderColor: "var(--gold)", color: "var(--gold-2)", background: "rgba(226,183,106,.14)" }
+                  : undefined
+              }
+            >
+              📊 설문 집계
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("cs")}
+              style={
+                tab === "cs"
+                  ? { borderColor: "var(--gold)", color: "var(--gold-2)", background: "rgba(226,183,106,.14)" }
+                  : undefined
+              }
+            >
+              💬 CS · 정책의견 관리
+            </button>
+          </div>
+          {tab === "cs" ? (
+            <AdminCsDashboard token={token} />
+          ) : (
+            <>
           {loadMsg && (
             <div className="card">
               <p className="msg err" style={{ margin: 0 }}>
@@ -377,6 +411,8 @@ export default function AdminSurveyDashboard() {
                   </table>
                 )}
               </div>
+            </>
+          )}
             </>
           )}
         </>

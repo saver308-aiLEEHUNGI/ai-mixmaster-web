@@ -1142,6 +1142,51 @@
   .cs-fab{ display:none; }
   .cs-panel{ bottom:calc(142px + env(safe-area-inset-bottom)); }
   .toast{ bottom:calc(96px + env(safe-area-inset-bottom)); }
+  /* ---------- 문의 · 의견 (CS) 모달 ---------- */
+  .csb-chip{ cursor:pointer; gap:4px; }
+  .csb-chip:hover{ border-color:var(--gold); }
+  @media (max-width:560px){ .csb-chip span{ display:none; } }
+  .csb-sheet .sheet-title{ font-size:1.15rem; }
+  .csb-sec{ border:1px solid var(--line); border-radius:14px; background:var(--panel-2); padding:11px 12px; margin-bottom:10px; }
+  .csb-sec-title{ font-size:.82rem; font-weight:900; letter-spacing:.02em; color:var(--gold-2); margin-bottom:8px; }
+  .csb-sec-title-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+  .csb-sec-title-row .csb-sec-title{ margin-bottom:0; }
+  .csb-faq{ border:1px solid var(--line); border-radius:10px; background:var(--panel-3); margin-bottom:6px; padding:0 10px; }
+  .csb-faq:last-child{ margin-bottom:0; }
+  .csb-faq summary{ list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:7px; padding:9px 0; font-size:.78rem; font-weight:800; line-height:1.45; }
+  .csb-faq summary::-webkit-details-marker{ display:none; }
+  .csb-faq summary::before{ content:'▸'; color:var(--gold); flex-shrink:0; transition:transform .15s ease; }
+  .csb-faq[open] summary::before{ transform:rotate(90deg); }
+  .csb-faq p{ margin:0 0 10px; padding-left:14px; font-size:.74rem; line-height:1.6; color:var(--muted); white-space:pre-wrap; }
+  .csb-login-note{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; font-size:.78rem; color:var(--muted); }
+  .csb-login-note p{ margin:0; }
+  .csb-sheet .field{ display:block; margin-bottom:8px; font-size:.72rem; font-weight:800; color:var(--muted); }
+  .csb-sheet .field > span{ display:block; margin-bottom:4px; }
+  .csb-sheet .field input, .csb-sheet .field select, .csb-sheet .field textarea{
+    width:100%; box-sizing:border-box; border:1px solid var(--line-2); border-radius:10px;
+    background:var(--panel-3); color:var(--txt); padding:9px 10px; font:inherit; font-size:.78rem;
+  }
+  .csb-sheet .field textarea{ resize:vertical; min-height:96px; line-height:1.5; }
+  .csb-sheet .field input:focus, .csb-sheet .field select:focus, .csb-sheet .field textarea:focus{ outline:none; border-color:var(--gold); }
+  .csb-msg{ min-height:1.1em; font-size:.74rem; line-height:1.45; margin:4px 0 8px; }
+  .csb-msg.err{ color:var(--red); }
+  .csb-msg.ok{ color:var(--emerald); }
+  .csb-note{ margin-top:8px; font-size:.68rem; color:var(--muted); line-height:1.5; }
+  .csb-list{ display:grid; gap:8px; }
+  .csb-empty{ font-size:.76rem; color:var(--muted); padding:4px 0; }
+  .csb-item{ border:1px solid var(--line); border-radius:11px; background:var(--panel-3); padding:10px 11px; }
+  .csb-item-top{ display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:5px; }
+  .csb-tag{ display:inline-block; padding:2px 7px; border-radius:99px; font-size:.66rem; font-weight:800; border:1px solid var(--line-2); background:var(--panel-2); color:var(--muted); }
+  .csb-tag.is-open{ color:var(--gold-2); border-color:#6b5426; }
+  .csb-tag.is-answered{ color:var(--emerald); border-color:#1e6e55; }
+  .csb-tag.is-closed{ color:var(--dim); }
+  .csb-item-date{ margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:.64rem; color:var(--dim); }
+  .csb-item-title{ font-size:.8rem; font-weight:800; line-height:1.4; }
+  .csb-item-content{ margin-top:4px; font-size:.74rem; line-height:1.55; color:var(--muted); white-space:pre-wrap; word-break:break-word; }
+  .csb-reply{ margin-top:8px; border:1px solid #2b4a3d; border-radius:10px; background:rgba(62,224,164,.08); padding:8px 10px; }
+  .csb-reply-head{ font-size:.68rem; font-weight:900; color:var(--emerald); margin-bottom:3px; }
+  .csb-reply-body{ font-size:.75rem; line-height:1.55; white-space:pre-wrap; word-break:break-word; }
+  .csb-waiting{ margin-top:6px; font-size:.7rem; color:var(--dim); }
 </style>
 </head>
 <body>
@@ -1168,6 +1213,7 @@
     <button class="chip plan-chip" id="planChip" type="button" aria-haspopup="dialog" aria-controls="pricingModal">
       <b id="planBadge">Free</b><span class="plan-quota" id="planQuota">2/2</span>
     </button>
+    <button class="chip csb-chip" id="csBoardBtn" type="button" aria-haspopup="dialog" aria-controls="csBoardModal" data-i18n-title="csb.open" title="문의 · 의견">💬 <span data-i18n="csb.open">문의 · 의견</span></button>
     <label class="lang-chip" for="langSelect" title="Language">
       <span aria-hidden="true">🌐</span>
       <select id="langSelect" aria-label="Language" data-i18n-aria="lang.label">
@@ -2035,6 +2081,15 @@
 
   <section class="panel">
     <div class="p-head">
+      <div class="p-title" data-i18n="csb.title">문의 · 의견</div>
+      <span class="p-note" data-i18n="csb.tabNote">문의 접수 · 답변 확인</span>
+    </div>
+    <p class="hintbox" style="margin-top:0;" data-i18n="csb.tabBody">이용 문의(Q&amp;A), 정책 의견·방향 제시, 오류·결제 문의를 접수하고 관리자 답변을 확인합니다. 자주 묻는 질문도 여기에서 바로 볼 수 있습니다.</p>
+    <button class="btn btn-gold" type="button" id="csBoardBtn2" style="width:100%;justify-content:center;margin-top:10px;">💬 <span data-i18n="csb.open">문의 · 의견</span></button>
+  </section>
+
+  <section class="panel">
+    <div class="p-head">
       <div class="p-title" data-i18n="dist.title">유통 체크</div>
       <span class="p-note" data-i18n="dist.note">플랫폼별 권장 음압</span>
     </div>
@@ -2068,6 +2123,7 @@
     <button type="button" data-legal="refund" data-i18n="legal.refund">환불·해지 정책</button>
     <button type="button" data-legal="ai" data-i18n="legal.ai">AI 비학습 보증</button>
     <button type="button" data-legal="operator" data-i18n="legal.operator">사업자 정보</button>
+    <button type="button" id="csBoardBtn3" data-i18n="csb.open">문의 · 의견</button>
   </div>
 </footer>
 
@@ -2236,6 +2292,77 @@
     <div class="readjust-actions">
       <button class="btn" id="readjustCancelBtn" type="button" data-close="readjustModal" data-i18n="readjust.cancel">현재 결과 유지</button>
       <button class="btn btn-gold" id="readjustConfirmBtn" type="button" data-i18n="readjust.confirm">네, 1단계로 이동</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CS · 문의 · 의견 ================= -->
+<div class="modal" id="csBoardModal" role="dialog" aria-modal="true" aria-labelledby="csbTitle">
+  <div class="sheet csb-sheet" style="max-width:620px;">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title" id="csbTitle">💬 <span data-i18n="csb.title">문의 · 의견</span></div>
+        <div class="sheet-sub" data-i18n="csb.sub">이용 문의 · 정책 의견 · 오류·결제 문의 — 관리자가 답변을 남깁니다</div>
+      </div>
+      <button class="x-btn" type="button" data-close="csBoardModal" aria-label="Close">×</button>
+    </div>
+
+    <div class="csb-sec">
+      <div class="csb-sec-title" data-i18n="csb.faq.title">자주 묻는 질문</div>
+      <details class="csb-faq">
+        <summary><span data-i18n="csb.faq.q1">베타 기간과 곡 수 한도는 얼마나 되나요?</span></summary>
+        <p data-i18n="csb.faq.a1">무료 오픈 베타는 2026-12-16 ~ 2027-01-14이며, 월 5곡까지 24bit·6밴드 콘솔·Match EQ까지 전 기능이 열립니다. 베타가 끝나면 Free는 월 2곡(16bit), Starter는 월 ₩6,900/$4.90(월 30곡 · 24bit · Match EQ 1곡), Pro는 월 ₩12,900/$9.90(월 80곡 · 4스템 밸런서 · Match EQ 3곡 · 세션 악기)가 적용됩니다.</p>
+      </details>
+      <details class="csb-faq">
+        <summary><span data-i18n="csb.faq.q2">브라우저 렌더와 GPU 서버는 어떻게 다른가요?</span></summary>
+        <p data-i18n="csb.faq.a2">브라우저 렌더는 올린 WAV를 이 기기 안에서만 처리하고 음원을 서버로 보내지 않습니다. GPU 서버 믹싱·마스터링은 R2에 올린 음원을 Modal GPU가 처리하며, 동적 디에서·스테레오 폭·수동 BPM은 GPU 서버에 반영되지 않아 브라우저 렌더에서만 적용됩니다.</p>
+      </details>
+      <details class="csb-faq">
+        <summary><span data-i18n="csb.faq.q3">다시 조정하기는 사용 횟수에 차감되나요?</span></summary>
+        <p data-i18n="csb.faq.a3">이미 만든 결과의 '다시 조정하기'로 1단계에 돌아가 새로 실행하면 1곡이 추가로 차감됩니다. 완성된 결과를 다시 듣는 것은 차감되지 않습니다.</p>
+      </details>
+      <details class="csb-faq">
+        <summary><span data-i18n="csb.faq.q4">환불·결제·구독 해지는 어떻게 되나요?</span></summary>
+        <p data-i18n="csb.faq.a4">렌더·다운로드 전 7일 이내에는 전액 환불됩니다. 자동 결제 3일 전 안내하며, 구독 해지는 한 번의 클릭으로 다음 결제를 멈출 수 있습니다. 결제 오류는 '오류 · 결제 문의'로 접수해 주세요.</p>
+      </details>
+      <details class="csb-faq">
+        <summary><span data-i18n="csb.faq.q5">정책 의견 · 방향 제시는 무엇을 적나요?</span></summary>
+        <p data-i18n="csb.faq.a5">요금제·심사·정산·새 기능처럼 서비스가 나아가길 바라는 정책 제안이나 방향을 자유롭게 적어 주세요. 접수된 의견은 관리자가 검토해 답변을 남기고, 필요하면 대표에게 보고됩니다.</p>
+      </details>
+    </div>
+
+    <div class="csb-sec">
+      <div class="csb-sec-title" data-i18n="csb.form.title">문의 · 의견 보내기</div>
+      <div class="csb-login-note" id="csbLoginNote" hidden>
+        <p data-i18n="csb.login.note">로그인한 회원만 문의·의견을 접수하고 답변을 확인할 수 있습니다.</p>
+        <button class="btn btn-gold btn-sm" type="button" id="csbLoginBtn" data-i18n="csb.login.btn">로그인</button>
+      </div>
+      <div id="csbFormWrap">
+        <label class="field"><span data-i18n="csb.form.cat">문의 유형</span>
+          <select id="csbCategory">
+            <option value="qa" data-i18n="csb.cat.qa">이용 문의(Q&amp;A)</option>
+            <option value="policy" data-i18n="csb.cat.policy">정책 의견 · 방향 제시</option>
+            <option value="bug" data-i18n="csb.cat.bug">오류 · 결제 문의</option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="csb.form.titleLabel">제목</span>
+          <input id="csbTitleInput" type="text" maxlength="200" autocomplete="off">
+        </label>
+        <label class="field"><span data-i18n="csb.form.contentLabel">내용</span>
+          <textarea id="csbContent" rows="4" maxlength="5000"></textarea>
+        </label>
+        <div class="csb-msg" id="csbFormMsg" role="alert"></div>
+        <button class="btn btn-gold" type="button" id="csbSubmit" style="width:100%;justify-content:center;">📨 <span data-i18n="csb.form.submit">문의 접수</span></button>
+        <p class="p-note csb-note" data-i18n="csb.form.note">접수한 내용은 아래 '내 문의 내역'에 표시되고, 관리자가 답변을 남기면 여기에서 바로 확인할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="csb-sec">
+      <div class="csb-sec-title-row">
+        <div class="csb-sec-title" data-i18n="csb.my.title">내 문의 내역</div>
+        <button class="btn btn-sm" type="button" id="csbRefresh" data-i18n="csb.my.refresh">새로고침</button>
+      </div>
+      <div id="csbMyList" class="csb-list"></div>
     </div>
   </div>
 </div>
@@ -3095,6 +3222,54 @@ var I18N = {
     "cs.a.fallback": "죄송해요, 자동 응답으로는 정확히 답하기 어려워요. 아래 버튼에서 골라 주시거나 saver308@gmail.com으로 문의해 주세요.",
     "cs.input": "질문을 입력해 보세요",
     "cs.send": "보내기",
+    "csb.open": "문의 · 의견",
+    "csb.title": "문의 · 의견",
+    "csb.sub": "이용 문의 · 정책 의견 · 오류·결제 문의 — 관리자가 답변을 남깁니다",
+    "csb.tabNote": "문의 접수 · 답변 확인",
+    "csb.tabBody": "이용 문의(Q&A), 정책 의견·방향 제시, 오류·결제 문의를 접수하고 관리자 답변을 확인합니다. 자주 묻는 질문도 여기에서 바로 볼 수 있습니다.",
+    "csb.faq.title": "자주 묻는 질문",
+    "csb.faq.q1": "베타 기간과 곡 수 한도는 얼마나 되나요?",
+    "csb.faq.a1": "무료 오픈 베타는 2026-12-16 ~ 2027-01-14이며, 월 5곡까지 24bit·6밴드 콘솔·Match EQ까지 전 기능이 열립니다. 베타가 끝나면 Free는 월 2곡(16bit), Starter는 월 ₩6,900/$4.90(월 30곡 · 24bit · Match EQ 1곡), Pro는 월 ₩12,900/$9.90(월 80곡 · 4스템 밸런서 · Match EQ 3곡 · 세션 악기)가 적용됩니다.",
+    "csb.faq.q2": "브라우저 렌더와 GPU 서버는 어떻게 다른가요?",
+    "csb.faq.a2": "브라우저 렌더는 올린 WAV를 이 기기 안에서만 처리하고 음원을 서버로 보내지 않습니다. GPU 서버 믹싱·마스터링은 R2에 올린 음원을 Modal GPU가 처리하며, 동적 디에서·스테레오 폭·수동 BPM은 GPU 서버에 반영되지 않아 브라우저 렌더에서만 적용됩니다.",
+    "csb.faq.q3": "다시 조정하기는 사용 횟수에 차감되나요?",
+    "csb.faq.a3": "이미 만든 결과의 '다시 조정하기'로 1단계에 돌아가 새로 실행하면 1곡이 추가로 차감됩니다. 완성된 결과를 다시 듣는 것은 차감되지 않습니다.",
+    "csb.faq.q4": "환불·결제·구독 해지는 어떻게 되나요?",
+    "csb.faq.a4": "렌더·다운로드 전 7일 이내에는 전액 환불됩니다. 자동 결제 3일 전 안내하며, 구독 해지는 한 번의 클릭으로 다음 결제를 멈출 수 있습니다. 결제 오류는 '오류 · 결제 문의'로 접수해 주세요.",
+    "csb.faq.q5": "정책 의견 · 방향 제시는 무엇을 적나요?",
+    "csb.faq.a5": "요금제·심사·정산·새 기능처럼 서비스가 나아가길 바라는 정책 제안이나 방향을 자유롭게 적어 주세요. 접수된 의견은 관리자가 검토해 답변을 남기고, 필요하면 대표에게 보고됩니다.",
+    "csb.form.title": "문의 · 의견 보내기",
+    "csb.form.cat": "문의 유형",
+    "csb.cat.qa": "이용 문의(Q&A)",
+    "csb.cat.policy": "정책 의견 · 방향 제시",
+    "csb.cat.bug": "오류 · 결제 문의",
+    "csb.form.titleLabel": "제목",
+    "csb.form.titlePh": "한 줄로 요약해 주세요",
+    "csb.form.contentLabel": "내용",
+    "csb.form.contentPh": "궁금한 점, 오류 상황, 서비스 방향에 대한 의견을 자세히 적어 주세요.",
+    "csb.form.submit": "문의 접수",
+    "csb.form.sending": "접수 중…",
+    "csb.form.note": "접수한 내용은 아래 '내 문의 내역'에 표시되고, 관리자가 답변을 남기면 여기에서 바로 확인할 수 있습니다.",
+    "csb.login.note": "로그인한 회원만 문의·의견을 접수하고 답변을 확인할 수 있습니다.",
+    "csb.login.btn": "로그인",
+    "csb.my.title": "내 문의 내역",
+    "csb.my.loading": "문의 내역을 불러오는 중…",
+    "csb.my.empty": "아직 접수한 문의가 없습니다.",
+    "csb.my.refresh": "새로고침",
+    "csb.my.needLogin": "로그인하면 접수한 문의와 관리자 답변을 확인할 수 있습니다.",
+    "csb.my.reply": "관리자 답변",
+    "csb.my.waiting": "아직 답변이 등록되지 않았습니다.",
+    "csb.my.count": "{n}건",
+    "csb.status.open": "미답변",
+    "csb.status.answered": "답변완료",
+    "csb.status.closed": "종료",
+    "csb.err.login": "로그인 후 문의를 접수할 수 있습니다.",
+    "csb.err.title": "제목을 입력해 주세요.",
+    "csb.err.content": "내용을 입력해 주세요.",
+    "csb.err.load": "문의 내역을 불러오지 못했습니다.",
+    "csb.err.send": "접수하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "csb.ok.submit": "접수되었습니다. 답변은 '내 문의 내역'에서 확인할 수 있습니다.",
+    "csb.err.unauthorized": "로그인이 필요합니다. 다시 로그인해 주세요.",
     "sb.title": "SMART BYPASS · 보정 강도 선택",
     "sb.rec": "AI 추천",
     "sb.keep": "원본 유지",
@@ -3928,6 +4103,54 @@ var I18N = {
     "cs.a.fallback": "Sorry, I can't answer that precisely yet. Pick a button below or email saver308@gmail.com.",
     "cs.input": "Type your question",
     "cs.send": "Send",
+    "csb.open": "Contact · Feedback",
+    "csb.title": "Contact · Feedback",
+    "csb.sub": "Questions · Policy ideas · Bug & billing — answered by the admin",
+    "csb.tabNote": "Send a message · See replies",
+    "csb.tabBody": "Send a question (Q&A), a policy idea or direction for the service, or a bug/billing report, and check the admin's reply here. FAQs are also available right here.",
+    "csb.faq.title": "Frequently asked questions",
+    "csb.faq.q1": "How long is the beta and how many tracks can I use?",
+    "csb.faq.a1": "The free open beta runs Dec 16 2026 – Jan 14 2027: 5 tracks a month with every feature open, including 24-bit, the 6-band console and Match EQ. After the beta: Free is 2 tracks/month (16-bit); Starter is ₩6,900/$4.90 per month (30 tracks · 24-bit · 1 Match EQ); Pro is ₩12,900/$9.90 per month (80 tracks · 4-stem balancer · 3 Match EQ · session instruments).",
+    "csb.faq.q2": "How are browser rendering and the GPU server different?",
+    "csb.faq.a2": "Browser rendering processes your WAV only on this device and sends no audio to a server. GPU mixing & mastering uploads the song to R2 and processes it on a Modal GPU. Dynamic de-esser, stereo width and manual BPM are not applied on the GPU server — they only work in browser rendering.",
+    "csb.faq.q3": "Does 'Readjust' count toward my usage?",
+    "csb.faq.a3": "Going back to step 1 with 'Readjust' and rendering again counts one extra track. Replaying a finished result does not count.",
+    "csb.faq.q4": "How do refunds, billing and cancellation work?",
+    "csb.faq.a4": "Full refund within 7 days before rendering or downloading. We notify you 3 days before each renewal, and cancelling is one click. For billing errors, please send a 'Bug · billing' ticket.",
+    "csb.faq.q5": "What should I write in Policy idea · direction?",
+    "csb.faq.a5": "Share any policy idea or direction you want for the service — pricing, review, settlement, new features. The admin reviews every submission, replies here, and reports it to the owner when needed.",
+    "csb.form.title": "Send a message",
+    "csb.form.cat": "Type",
+    "csb.cat.qa": "Question (Q&A)",
+    "csb.cat.policy": "Policy idea · direction",
+    "csb.cat.bug": "Bug · billing",
+    "csb.form.titleLabel": "Subject",
+    "csb.form.titlePh": "Summarize in one line",
+    "csb.form.contentLabel": "Message",
+    "csb.form.contentPh": "Describe your question, the bug you saw, or your idea for the service.",
+    "csb.form.submit": "Submit",
+    "csb.form.sending": "Sending…",
+    "csb.form.note": "Your message appears in 'My messages' below, and the admin's reply shows up here as soon as it is written.",
+    "csb.login.note": "Sign in to send a message and see the admin's reply.",
+    "csb.login.btn": "Sign in",
+    "csb.my.title": "My messages",
+    "csb.my.loading": "Loading your messages…",
+    "csb.my.empty": "No messages yet.",
+    "csb.my.refresh": "Refresh",
+    "csb.my.needLogin": "Sign in to see your messages and the admin's replies.",
+    "csb.my.reply": "Admin reply",
+    "csb.my.waiting": "No reply yet.",
+    "csb.my.count": "{n}",
+    "csb.status.open": "Open",
+    "csb.status.answered": "Answered",
+    "csb.status.closed": "Closed",
+    "csb.err.login": "Sign in to send a message.",
+    "csb.err.title": "Please enter a subject.",
+    "csb.err.content": "Please enter a message.",
+    "csb.err.load": "Could not load your messages.",
+    "csb.err.send": "Could not submit. Please try again.",
+    "csb.ok.submit": "Submitted. You can check the reply in 'My messages'.",
+    "csb.err.unauthorized": "Your session needs a sign-in. Please sign in again.",
     "sb.title": "SMART BYPASS · choose correction strength",
     "sb.rec": "AI pick",
     "sb.keep": "Keep original",
@@ -4761,6 +4984,54 @@ var I18N = {
     "cs.a.fallback": "申し訳ありません、自動応答では正確にお答えできません。下のボタンを選ぶか saver308@gmail.com までご連絡ください。",
     "cs.input": "質問を入力してください",
     "cs.send": "送信",
+    "csb.open": "お問い合わせ・ご意見",
+    "csb.title": "お問い合わせ・ご意見",
+    "csb.sub": "利用質問・政策意見・エラー/決済 — 管理者が回答します",
+    "csb.tabNote": "送信・回答確認",
+    "csb.tabBody": "利用に関する質問(Q&A)、政策へのご意見・方向性、エラー・決済の問い合わせを送り、管理者の回答を確認できます。よくある質問もこちらで見られます。",
+    "csb.faq.title": "よくある質問",
+    "csb.faq.q1": "ベータ期間と曲数の上限は？",
+    "csb.faq.a1": "無料オープンベータは 2026-12-16 ~ 2027-01-14、月5曲まで24bit・6バンドコンソール・Match EQを含む全機能が使えます。ベータ後はFreeが月2曲(16bit)、Starterが月₩6,900/$4.90(月30曲・24bit・Match EQ 1曲)、Proが月₩12,900/$9.90(月80曲・4ステムバランサー・Match EQ 3曲・セッション楽器)になります。",
+    "csb.faq.q2": "ブラウザ処理とGPUサーバーの違いは？",
+    "csb.faq.a2": "ブラウザレンダーはアップロードしたWAVをこの端末内だけで処理し、音源をサーバーに送りません。GPUミキシング・マスタリングはR2に上げた音源をModal GPUが処理します。ダイナミックディエッサー・ステレオ幅・手動BPMはGPUサーバーには反映されず、ブラウザレンダーでのみ適用されます。",
+    "csb.faq.q3": "「再調整」は利用回数に含まれますか？",
+    "csb.faq.a3": "完成した結果から「再調整」でステップ1に戻り新しく実行すると、1曲が追加で消費されます。完成した結果の再生だけでは消費されません。",
+    "csb.faq.q4": "返金・決済・解約は？",
+    "csb.faq.a4": "レンダー・ダウンロード前の7日以内なら全額返金、更新3日前に通知、解約はワンクリックです。決済エラーは「エラー・決済」でお送りください。",
+    "csb.faq.q5": "「政策意見・方向性」には何を書きますか？",
+    "csb.faq.a5": "料金プラン・審査・精算・新機能など、サービスへのご意見や方向性を自由に書いてください。管理者が確認して返信し、必要に応じて代表に報告します。",
+    "csb.form.title": "お問い合わせ・ご意見を送る",
+    "csb.form.cat": "種類",
+    "csb.cat.qa": "利用質問(Q&A)",
+    "csb.cat.policy": "政策意見・方向性",
+    "csb.cat.bug": "エラー・決済",
+    "csb.form.titleLabel": "件名",
+    "csb.form.titlePh": "一言でまとめてください",
+    "csb.form.contentLabel": "内容",
+    "csb.form.contentPh": "質問・不具合の状況・サービスへのご意見を詳しく書いてください。",
+    "csb.form.submit": "送信する",
+    "csb.form.sending": "送信中…",
+    "csb.form.note": "送信した内容は下の「私の問い合わせ」に表示され、管理者の返信がここですぐ確認できます。",
+    "csb.login.note": "ログインした会員のみ、お問い合わせの送信と回答の確認ができます。",
+    "csb.login.btn": "ログイン",
+    "csb.my.title": "私の問い合わせ",
+    "csb.my.loading": "問い合わせを読み込み中…",
+    "csb.my.empty": "まだ問い合わせはありません。",
+    "csb.my.refresh": "更新",
+    "csb.my.needLogin": "ログインすると送信した問い合わせと管理者の回答を確認できます。",
+    "csb.my.reply": "管理者の回答",
+    "csb.my.waiting": "まだ回答はありません。",
+    "csb.my.count": "{n}件",
+    "csb.status.open": "未回答",
+    "csb.status.answered": "回答済み",
+    "csb.status.closed": "終了",
+    "csb.err.login": "ログイン後にお問い合わせを送信できます。",
+    "csb.err.title": "件名を入力してください。",
+    "csb.err.content": "内容を入力してください。",
+    "csb.err.load": "問い合わせを読み込めませんでした。",
+    "csb.err.send": "送信できませんでした。後でもう一度お試しください。",
+    "csb.ok.submit": "受け付けました。回答は「私の問い合わせ」で確認できます。",
+    "csb.err.unauthorized": "ログインが必要です。もう一度ログインしてください。",
     "sb.title": "SMART BYPASS · 補正の強さを選ぶ",
     "sb.rec": "AI のおすすめ",
     "sb.keep": "原曲を維持",
@@ -5594,6 +5865,54 @@ var I18N = {
     "cs.a.fallback": "抱歉，自动回复暂时无法准确回答。请选择下方按钮或发邮件至 saver308@gmail.com。",
     "cs.input": "输入你的问题",
     "cs.send": "发送",
+    "csb.open": "咨询 · 意见",
+    "csb.title": "咨询 · 意见",
+    "csb.sub": "使用咨询 · 政策意见 · 错误/付款 — 由管理员回复",
+    "csb.tabNote": "提交 · 查看回复",
+    "csb.tabBody": "提交使用咨询(Q&A)、政策意见·方向建议、错误·付款问题，并查看管理员回复。在这里也能直接查看常见问题。",
+    "csb.faq.title": "常见问题",
+    "csb.faq.q1": "测试期多久？每月能用几首？",
+    "csb.faq.a1": "免费开放测试期为 2026-12-16 ~ 2027-01-14，每月 5 首，24bit、6 段控制台、Match EQ 等全功能开放。测试结束后：Free 每月 2 首(16bit)；Starter 每月 ₩6,900/$4.90(每月 30 首 · 24bit · Match EQ 1 首)；Pro 每月 ₩12,900/$9.90(每月 80 首 · 4 轨平衡器 · Match EQ 3 首 · 会话乐器)。",
+    "csb.faq.q2": "浏览器渲染和 GPU 服务器有什么区别？",
+    "csb.faq.a2": "浏览器渲染只在本设备内处理上传的 WAV，不会把音频发送到服务器。GPU 混音·母带会把上传到 R2 的音频交给 Modal GPU 处理；动态去齿音、立体声宽度、手动 BPM 不会反映在 GPU 服务器上，只在浏览器渲染中生效。",
+    "csb.faq.q3": "「重新调整」会扣次数吗？",
+    "csb.faq.a3": "用「重新调整」回到第 1 步重新运行，会额外扣除 1 首。只重新试听已完成的结果不扣次数。",
+    "csb.faq.q4": "退款·付款·取消订阅怎么处理？",
+    "csb.faq.a4": "渲染·下载前 7 天内全额退款；每次续费前 3 天通知；一键即可取消订阅。付款错误请选择「错误 · 付款」提交。",
+    "csb.faq.q5": "「政策意见 · 方向建议」写什么？",
+    "csb.faq.a5": "可自由写下对套餐、审核、结算、新功能等服务的政策建议或方向。管理员会审核并回复，必要时向负责人报告。",
+    "csb.form.title": "提交咨询 · 意见",
+    "csb.form.cat": "类型",
+    "csb.cat.qa": "使用咨询(Q&A)",
+    "csb.cat.policy": "政策意见 · 方向建议",
+    "csb.cat.bug": "错误 · 付款",
+    "csb.form.titleLabel": "标题",
+    "csb.form.titlePh": "请用一句话概括",
+    "csb.form.contentLabel": "内容",
+    "csb.form.contentPh": "请详细描述问题、错误情况或对服务方向的建议。",
+    "csb.form.submit": "提交",
+    "csb.form.sending": "提交中…",
+    "csb.form.note": "提交的内容会显示在下方「我的咨询记录」，管理员回复后会在这里显示。",
+    "csb.login.note": "仅登录会员可以提交咨询并查看管理员回复。",
+    "csb.login.btn": "登录",
+    "csb.my.title": "我的咨询记录",
+    "csb.my.loading": "正在加载咨询记录…",
+    "csb.my.empty": "还没有提交的咨询。",
+    "csb.my.refresh": "刷新",
+    "csb.my.needLogin": "登录后可以查看提交的咨询和管理员回复。",
+    "csb.my.reply": "管理员回复",
+    "csb.my.waiting": "还没有回复。",
+    "csb.my.count": "{n}条",
+    "csb.status.open": "未回复",
+    "csb.status.answered": "已回复",
+    "csb.status.closed": "已结束",
+    "csb.err.login": "登录后才能提交咨询。",
+    "csb.err.title": "请输入标题。",
+    "csb.err.content": "请输入内容。",
+    "csb.err.load": "无法加载咨询记录。",
+    "csb.err.send": "提交失败，请稍后再试。",
+    "csb.ok.submit": "已提交。可在「我的咨询记录」中查看回复。",
+    "csb.err.unauthorized": "需要登录，请重新登录。",
     "sb.title": "SMART BYPASS · 选择处理强度",
     "sb.rec": "AI 推荐",
     "sb.keep": "保留原曲",
@@ -6427,6 +6746,54 @@ var I18N = {
     "cs.a.fallback": "Lo siento, aún no puedo responder eso con precisión. Elige un botón abajo o escribe a saver308@gmail.com.",
     "cs.input": "Escribe tu pregunta",
     "cs.send": "Enviar",
+    "csb.open": "Consulta · Opinión",
+    "csb.title": "Consulta · Opinión",
+    "csb.sub": "Preguntas · Ideas de política · Errores y pagos — responde el administrador",
+    "csb.tabNote": "Enviar · Ver respuestas",
+    "csb.tabBody": "Envía preguntas (Q&A), ideas o dirección sobre políticas del servicio, o problemas de error y pago, y consulta la respuesta del administrador. Las preguntas frecuentes también están aquí.",
+    "csb.faq.title": "Preguntas frecuentes",
+    "csb.faq.q1": "¿Cuánto dura la beta y cuántas canciones puedo usar?",
+    "csb.faq.a1": "La beta abierta gratuita va del 16 dic 2026 al 14 ene 2027: 5 canciones al mes con todas las funciones abiertas, 24-bit, consola de 6 bandas y Match EQ. Después de la beta: Free 2 canciones/mes (16-bit); Starter ₩6,900/$4.90 al mes (30 canciones · 24-bit · 1 Match EQ); Pro ₩12,900/$9.90 al mes (80 canciones · balanceador de 4 stems · 3 Match EQ · instrumentos de sesión).",
+    "csb.faq.q2": "¿En qué se diferencian el render del navegador y el servidor GPU?",
+    "csb.faq.a2": "El render del navegador procesa tu WAV solo en este dispositivo y no envía audio al servidor. La mezcla/masterización GPU sube la canción a R2 y un Modal GPU la procesa. El de-esser dinámico, el ancho estéreo y el BPM manual no se aplican en el servidor GPU; solo funcionan en el render del navegador.",
+    "csb.faq.q3": "¿«Reajustar» cuenta para mi uso?",
+    "csb.faq.a3": "Volver al paso 1 con «Reajustar» y renderizar de nuevo cuenta una canción adicional. Solo escuchar el resultado terminado no cuenta.",
+    "csb.faq.q4": "¿Cómo funcionan reembolsos, cobros y cancelación?",
+    "csb.faq.a4": "Reembolso completo dentro de 7 días antes de renderizar o descargar. Avisamos 3 días antes de cada renovación y la cancelación es con un clic. Para errores de cobro, envía una consulta de «Error · Pago».",
+    "csb.faq.q5": "¿Qué escribo en «Idea de política · Dirección»?",
+    "csb.faq.a5": "Comparte cualquier idea o dirección que quieras para el servicio: precios, revisión, liquidación o nuevas funciones. El administrador revisa cada envío, responde aquí y lo reporta al responsable si es necesario.",
+    "csb.form.title": "Enviar consulta · opinión",
+    "csb.form.cat": "Tipo",
+    "csb.cat.qa": "Pregunta (Q&A)",
+    "csb.cat.policy": "Idea de política · dirección",
+    "csb.cat.bug": "Error · pago",
+    "csb.form.titleLabel": "Asunto",
+    "csb.form.titlePh": "Resume en una línea",
+    "csb.form.contentLabel": "Contenido",
+    "csb.form.contentPh": "Describe tu pregunta, el error o tu idea para el servicio.",
+    "csb.form.submit": "Enviar",
+    "csb.form.sending": "Enviando…",
+    "csb.form.note": "Tu envío aparece en «Mis consultas» abajo y la respuesta del administrador se verá aquí.",
+    "csb.login.note": "Inicia sesión para enviar una consulta y ver la respuesta del administrador.",
+    "csb.login.btn": "Iniciar sesión",
+    "csb.my.title": "Mis consultas",
+    "csb.my.loading": "Cargando consultas…",
+    "csb.my.empty": "Aún no hay consultas.",
+    "csb.my.refresh": "Actualizar",
+    "csb.my.needLogin": "Inicia sesión para ver tus consultas y las respuestas del administrador.",
+    "csb.my.reply": "Respuesta del administrador",
+    "csb.my.waiting": "Aún no hay respuesta.",
+    "csb.my.count": "{n}",
+    "csb.status.open": "Abierta",
+    "csb.status.answered": "Respondida",
+    "csb.status.closed": "Cerrada",
+    "csb.err.login": "Inicia sesión para enviar una consulta.",
+    "csb.err.title": "Escribe un asunto.",
+    "csb.err.content": "Escribe el contenido.",
+    "csb.err.load": "No se pudieron cargar tus consultas.",
+    "csb.err.send": "No se pudo enviar. Inténtalo de nuevo.",
+    "csb.ok.submit": "Enviado. Revisa la respuesta en «Mis consultas».",
+    "csb.err.unauthorized": "Necesitas iniciar sesión. Vuelve a iniciar sesión.",
     "sb.title": "SMART BYPASS · elige la intensidad de corrección",
     "sb.rec": "Recomendación IA",
     "sb.keep": "Mantener original",
@@ -6575,6 +6942,7 @@ function refreshLangUI(){
   if (typeof renderAuthTab === 'function') renderAuthTab();
   renderAccount();
   if (typeof renderSurvey === 'function' && el('surveyModal')) renderSurvey();
+  if (typeof renderCsBoard === 'function' && el('csBoardModal')) renderCsBoard();
   if (typeof window.__aimxGpuRelang === 'function') window.__aimxGpuRelang();
   if (!player.playing) drawScope();
 }
@@ -6827,6 +7195,10 @@ function updateAccountUI(){
   var btn = el('acctBtn');
   if (btn) btn.className = 'chip acct-chip' + (account ? ' is-in' : '');
   if (el('acctModal') && el('acctModal').classList.contains('show')) renderAccount();
+  if (typeof renderCsBoard === 'function' && el('csBoardModal') && el('csBoardModal').classList.contains('show')){
+    renderCsBoard();
+    if (account && typeof loadCsbTickets === 'function') loadCsbTickets();
+  }
 }
 
 /* ---------- Supabase Auth (GoTrue REST) — 실제 계정 ---------- */
@@ -7426,8 +7798,166 @@ function submitSurvey(){
 }
 
 
+/* =========================================================
+   문의 · 의견 (CS) — FAQ · 접수 폼 · 내 문의 내역/관리자 답변
+   공용 테이블 public.cs_tickets (app_name = 'ai-mixmaster')
+   ========================================================= */
+var CSB = { loading:false, loaded:false, tickets:[], busy:false, msg:'', err:'' };
+
+function csbIsLoggedIn(){ return !!authToken(); }
+function csbFmtDate(iso){
+  if (!iso) return '-';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  var k = new Date(d.getTime() + 9 * 3600 * 1000);
+  function p(n){ return ('0' + n).slice(-2); }
+  return k.getUTCFullYear() + '-' + p(k.getUTCMonth() + 1) + '-' + p(k.getUTCDate()) + ' ' + p(k.getUTCHours()) + ':' + p(k.getUTCMinutes());
+}
+function csbCatKey(c){ return (c === 'policy' || c === 'bug') ? c : 'qa'; }
+function csbStatusKey(s){ return (s === 'answered' || s === 'closed') ? s : 'open'; }
+
+function renderCsBoard(){
+  var logged = csbIsLoggedIn();
+  var note = el('csbLoginNote');
+  var wrap = el('csbFormWrap');
+  if (note) note.hidden = logged;
+  if (wrap) wrap.hidden = !logged;
+  var ti = el('csbTitleInput');
+  if (ti) ti.placeholder = t('csb.form.titlePh');
+  var ct = el('csbContent');
+  if (ct) ct.placeholder = t('csb.form.contentPh');
+  var msg = el('csbFormMsg');
+  if (msg){
+    msg.className = 'csb-msg' + (CSB.err ? ' err' : (CSB.msg ? ' ok' : ''));
+    msg.textContent = CSB.err ? CSB.err : (CSB.msg || '');
+  }
+  var sb = el('csbSubmit');
+  if (sb){
+    sb.disabled = !!CSB.busy;
+    sb.innerHTML = '📨 <span>' + esc(CSB.busy ? t('csb.form.sending') : t('csb.form.submit')) + '</span>';
+  }
+  var rf = el('csbRefresh');
+  if (rf) rf.hidden = !logged;
+  renderCsbTickets();
+}
+
+function renderCsbTickets(){
+  var host = el('csbMyList');
+  if (!host) return;
+  if (!csbIsLoggedIn()){
+    host.innerHTML = '<div class="csb-empty">' + esc(t('csb.my.needLogin')) + '</div>';
+    return;
+  }
+  if (CSB.loading && !CSB.tickets.length){
+    host.innerHTML = '<div class="csb-empty">' + esc(t('csb.my.loading')) + '</div>';
+    return;
+  }
+  var list = CSB.tickets || [];
+  if (!list.length){
+    host.innerHTML = '<div class="csb-empty">' + esc(t('csb.my.empty')) + '</div>';
+    return;
+  }
+  var h = '';
+  for (var i = 0; i < list.length; i++){
+    var tk = list[i] || {};
+    var cat = csbCatKey(tk.category);
+    var st = csbStatusKey(tk.status);
+    h += '<article class="csb-item">' +
+      '<div class="csb-item-top">' +
+        '<span class="csb-tag">' + esc(t('csb.cat.' + cat)) + '</span>' +
+        '<span class="csb-tag is-' + st + '">' + esc(t('csb.status.' + st)) + '</span>' +
+        '<span class="csb-item-date">' + esc(csbFmtDate(tk.created_at)) + '</span>' +
+      '</div>' +
+      '<div class="csb-item-title">' + esc(tk.title || '') + '</div>' +
+      '<div class="csb-item-content">' + esc(tk.content || '') + '</div>';
+    if (tk.admin_reply){
+      h += '<div class="csb-reply">' +
+        '<div class="csb-reply-head">💬 ' + esc(t('csb.my.reply')) + ' · ' + esc(csbFmtDate(tk.replied_at)) + '</div>' +
+        '<div class="csb-reply-body">' + esc(tk.admin_reply) + '</div>' +
+      '</div>';
+    } else {
+      h += '<div class="csb-waiting">' + esc(t('csb.my.waiting')) + '</div>';
+    }
+    h += '</article>';
+  }
+  host.innerHTML = h;
+}
+
+function loadCsbTickets(){
+  if (!csbIsLoggedIn()){ CSB.tickets = []; CSB.loaded = false; renderCsBoard(); return Promise.resolve(null); }
+  CSB.loading = true;
+  renderCsbTickets();
+  return api('/api/cs').then(function(d){
+    CSB.loading = false;
+    if (d && d.ok && d.tickets){
+      CSB.tickets = d.tickets;
+      CSB.loaded = true;
+      if (!CSB.msg) CSB.err = '';
+    } else if (d && d.code === 'unauthorized'){
+      CSB.tickets = [];
+      CSB.err = t('csb.err.unauthorized');
+    } else {
+      CSB.err = t('csb.err.load');
+    }
+    renderCsBoard();
+    return d;
+  }).catch(function(){
+    CSB.loading = false;
+    CSB.err = t('csb.err.load');
+    renderCsBoard();
+    return null;
+  });
+}
+
+function openCsBoard(){
+  CSB.msg = ''; CSB.err = '';
+  renderCsBoard();
+  openModal('csBoardModal');
+  if (csbIsLoggedIn()) loadCsbTickets();
+}
+
+function submitCsBoard(){
+  if (CSB.busy) return;
+  if (!csbIsLoggedIn()){
+    CSB.err = t('csb.err.login'); CSB.msg = ''; renderCsBoard(); return;
+  }
+  var catSel = el('csbCategory');
+  var category = catSel ? catSel.value : 'qa';
+  var titleEl = el('csbTitleInput');
+  var contentEl = el('csbContent');
+  var title = titleEl ? String(titleEl.value || '').trim() : '';
+  var content = contentEl ? String(contentEl.value || '').trim() : '';
+  CSB.msg = ''; CSB.err = '';
+  if (!title){ CSB.err = t('csb.err.title'); renderCsBoard(); return; }
+  if (!content){ CSB.err = t('csb.err.content'); renderCsBoard(); return; }
+  CSB.busy = true;
+  renderCsBoard();
+  api('/api/cs', { app_name: 'ai-mixmaster', category: category, title: title, content: content }).then(function(d){
+    CSB.busy = false;
+    if (d && d.ok){
+      if (titleEl) titleEl.value = '';
+      if (contentEl) contentEl.value = '';
+      if (catSel) catSel.value = 'qa';
+      CSB.msg = t('csb.ok.submit');
+      CSB.err = '';
+      renderCsBoard();
+      loadCsbTickets();
+      if (typeof toast === 'function') toast(t('csb.ok.submit'));
+    } else {
+      var code = d && d.code;
+      if (code === 'cs_title') CSB.err = t('csb.err.title');
+      else if (code === 'cs_content') CSB.err = t('csb.err.content');
+      else if (code === 'unauthorized') CSB.err = t('csb.err.login');
+      else CSB.err = t('csb.err.send');
+      renderCsBoard();
+    }
+  }).catch(function(){
+    CSB.busy = false; CSB.err = t('csb.err.send'); renderCsBoard();
+  });
+}
+
 /* ---------- 모달 ---------- */
-var MODAL_IDS = ['pricingModal','legalModal','historyModal','authModal','acctModal','payModal','surveyModal','readjustModal'];
+var MODAL_IDS = ['pricingModal','legalModal','historyModal','authModal','acctModal','payModal','surveyModal','readjustModal','csBoardModal'];
 function syncModalLock(){
   var any = false;
   for (var i = 0; i < MODAL_IDS.length; i++){
@@ -11706,6 +12236,18 @@ function bindEvents(){
   el('csFab').addEventListener('click', function(){ openCS(); });
   var csOpenBtn = el('openCsBtn');
   if (csOpenBtn) csOpenBtn.addEventListener('click', function(){ openCS(true); });
+  var csbBtn = el('csBoardBtn');
+  if (csbBtn) csbBtn.addEventListener('click', openCsBoard);
+  var csbBtn2 = el('csBoardBtn2');
+  if (csbBtn2) csbBtn2.addEventListener('click', openCsBoard);
+  var csbBtn3 = el('csBoardBtn3');
+  if (csbBtn3) csbBtn3.addEventListener('click', openCsBoard);
+  var csbSubmitBtn = el('csbSubmit');
+  if (csbSubmitBtn) csbSubmitBtn.addEventListener('click', submitCsBoard);
+  var csbRefreshBtn = el('csbRefresh');
+  if (csbRefreshBtn) csbRefreshBtn.addEventListener('click', function(){ CSB.msg = ''; CSB.err = ''; loadCsbTickets(); });
+  var csbLoginBtn = el('csbLoginBtn');
+  if (csbLoginBtn) csbLoginBtn.addEventListener('click', function(){ closeModal('csBoardModal'); if (typeof openAuth === 'function') openAuth('login'); });
   var tabBtns = document.querySelectorAll('.tabbtn');
   for (i = 0; i < tabBtns.length; i++){
     (function(b){
