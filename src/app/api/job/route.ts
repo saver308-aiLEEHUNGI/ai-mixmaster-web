@@ -1,6 +1,6 @@
 import { resolveAuth } from "@/lib/auth";
 import { json, err, readBody } from "@/lib/http";
-import { getUsageSummary } from "@/lib/usage";
+import { getUsageSummary, getTrackRevisionState } from "@/lib/usage";
 import { getServiceClient } from "@/lib/supabase";
 import { buildInputKey, buildResultKey, presignPut, monthKst } from "@/lib/r2";
 
@@ -42,19 +42,10 @@ export async function POST(req: Request) {
     const db = getServiceClient();
     const month = monthKst();
 
-    /* 같은 달에 같은 곡(track_hash)을 이미 처리했으면 설문 게이트·한도 검사 없이 통과 (재조정 무료) */
-    let repeatTrack = false;
-    if (trackHash) {
-      const { data: tr } = await db
-        .from("aimm_runs")
-        .select("id")
-        .eq("user_id", user.id)
-        .eq("month", month)
-        .eq("track_hash", trackHash)
-        .limit(1)
-        .maybeSingle();
-      repeatTrack = Boolean(tr);
-    }
+    /* 같은 달에 같은 곡(track_hash)이 이미 있고 무료 재렌더 상한(10회) 이내면 설문 게이트·한도 검사 없이 통과
+       (최초 1회 차감 + 무료 재렌더 10회 = 총 11회까지 무차감 · 12회째부터 새 곡처럼 1곡 차감) */
+    const rev = trackHash ? await getTrackRevisionState(user.id, month, trackHash) : null;
+    const repeatTrack = Boolean(rev && rev.repeatAllowed);
 
     if (!repeatTrack) {
       const summary = await getUsageSummary(user.id);

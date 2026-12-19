@@ -1965,7 +1965,7 @@
     <div class="gp-chips" id="gpuPresetChips"></div>
   </div>
   <p class="gpu-unsupported" id="gpuUnsupportedNote" data-i18n="gpu.unsupported">⚠️ GPU 서버 미지원 항목 안내: 동적 디에서 · 스테레오 폭 · 수동 BPM은 브라우저 렌더에만 적용되며 GPU 서버 처리에는 반영되지 않습니다.</p>
-  <div class="subhead"><span data-i18n="gpu.pickSong">곡 파일 선택 (WAV)</span> <em id="gpuSongCount" style="font-style:normal;font-size:.7rem;color:var(--muted);"></em></div>
+  <div class="subhead"><span data-i18n="gpu.pickSong">곡 파일 (1단계 곡 자동 연결 · 다른 파일로 바꾸기)</span> <em id="gpuSongCount" style="font-style:normal;font-size:.7rem;color:var(--muted);"></em></div>
   <label class="gpu-file" for="gpuFile" style="display:flex;align-items:center;gap:8px;padding:12px;border:1px dashed var(--line-2);border-radius:12px;cursor:pointer;margin-bottom:8px;">
     <span style="font-size:1.2rem;" aria-hidden="true">📁</span>
     <span id="gpuFileName" data-i18n="gpu.file.choose" style="font-weight:700;">WAV 파일을 선택하세요 (최대 200MB)</span>
@@ -2048,7 +2048,7 @@
       <span id="ssSave" data-i18n="rn.step2">② WAV 저장</span>
     </div>
     <div class="save-actions">
-      <a class="save-hero pending" id="dlBtn" download="AI_MIXMASTER.wav">
+      <a class="save-hero pending" id="dlBtn" role="button" aria-disabled="true">
         <span class="sh-ico" aria-hidden="true">💾</span><span id="dlBtnLabel">WAV 파일 저장</span>
       </a>
       <button class="btn save-discard" id="discardRenderBtn" type="button" disabled>🔄 <span data-i18n="save.discard">다시 조정하기</span></button>
@@ -2625,7 +2625,7 @@ var I18N = {
     "gpu.stem.bass": "베이스",
     "gpu.stem.other": "반주",
     "gpu.eq.hp": "{freq}Hz 럼블 정리",
-    "gpu.pickSong": "곡 파일 선택 (WAV)",
+    "gpu.pickSong": "곡 파일 (1단계 곡 자동 연결 · 다른 파일로 바꾸기)",
     "gpu.songCount": "· {n}곡",
     "gpu.songs.empty": "아직 선택한 파일이 없습니다. 위에서 WAV 파일을 고르세요.",
     "gpu.song.original": "원곡",
@@ -3216,6 +3216,8 @@ var I18N = {
     "gpu.file.bad": "WAV 파일만 올릴 수 있습니다.",
     "gpu.file.selected": "{name} 선택됨",
     "gpu.file.choose": "WAV 파일을 선택하세요 (최대 200MB)",
+    "gpu.file.auto": "1단계 곡 자동 연결 · {name}",
+    "gpu.msg.convert": "곡을 WAV로 변환하는 중…",
     "pay.betaNotice": "무료 오픈 베타 기간에는 전 기능을 무료로 사용합니다. 유료 전환은 베타가 끝난 뒤 열립니다.",
     "err.network": "네트워크 연결을 확인해 주세요.",
     "auth.socialOff": "소셜 로그인은 준비 중입니다. 이메일로 가입·로그인해 주세요.",
@@ -3395,7 +3397,7 @@ var I18N = {
     "toast.sb.light": "약한 보정 적용 — EQ 50% 강도·컴프/새츄레이션 최소화",
     "doc.title": "구간별 AI MUSIC DOCTOR",
     "doc.sub": "{win}초 윈도우 분할 스캔 · 최대 4곳",
-    "doc.flat": "전 구간이 고르게 안정적입니다 (추가 구간 보정 불필요)",
+    "doc.flat": "구간끼리 유독 튀는 곳은 없습니다 (전체 톤은 위 AI 진단 참고)",
     "doc.listen": "▶ 이 구간 듣기",
     "doc.andMore": "외 {n}건",
     "doc.boom": "저역 과다·부밍 (20~140Hz)",
@@ -3543,7 +3545,7 @@ var I18N = {
     "gpu.stem.bass": "Bass",
     "gpu.stem.other": "Backing",
     "gpu.eq.hp": "{freq}Hz rumble cut",
-    "gpu.pickSong": "Choose a track file (WAV)",
+    "gpu.pickSong": "Track file (step 1 track auto-linked · choose another file)",
     "gpu.songCount": "· {n} tracks",
     "gpu.songs.empty": "No file selected yet. Choose a WAV file above.",
     "gpu.song.original": "Original",
@@ -4134,6 +4136,8 @@ var I18N = {
     "gpu.file.bad": "Only WAV files can be uploaded.",
     "gpu.file.selected": "{name} selected",
     "gpu.file.choose": "Choose a WAV file (up to 200MB)",
+    "gpu.file.auto": "Step 1 track auto-linked · {name}",
+    "gpu.msg.convert": "Converting the track to WAV…",
     "pay.betaNotice": "Every feature is free during the open beta. Paid plans open after the beta.",
     "err.network": "Check your network connection.",
     "auth.socialOff": "Social sign-in is coming soon. Please use email.",
@@ -4313,7 +4317,7 @@ var I18N = {
     "toast.sb.light": "Light fix applied — EQ 50% strength, minimal compression/saturation",
     "doc.title": "Section AI MUSIC DOCTOR",
     "doc.sub": "{win}s window scan · up to 4 spots",
-    "doc.flat": "Every section is evenly stable (no extra section correction needed)",
+    "doc.flat": "No section stands out as unusually spiky (see the AI diagnosis above for overall tone)",
     "doc.listen": "▶ Play this section",
     "doc.andMore": "and {n} more",
     "doc.boom": "Excess low end / boom (20–140 Hz)",
@@ -4461,7 +4465,7 @@ var I18N = {
     "gpu.stem.bass": "ベース",
     "gpu.stem.other": "伴奏",
     "gpu.eq.hp": "{freq}Hz ランブル整理",
-    "gpu.pickSong": "曲ファイルを選択（WAV）",
+    "gpu.pickSong": "曲ファイル（ステップ1の曲を自動接続・別のファイルに変更）",
     "gpu.songCount": "· {n}曲",
     "gpu.songs.empty": "まだファイルが選択されていません。上でWAVファイルを選んでください。",
     "gpu.song.original": "原曲",
@@ -5052,6 +5056,8 @@ var I18N = {
     "gpu.file.bad": "WAVファイルのみアップロードできます。",
     "gpu.file.selected": "{name} を選択",
     "gpu.file.choose": "WAVファイルを選択（最大200MB）",
+    "gpu.file.auto": "ステップ1の曲を自動接続 · {name}",
+    "gpu.msg.convert": "曲をWAVに変換中…",
     "pay.betaNotice": "無料オープンベータ期間中は全機能を無料で利用できます。有料への切り替えはベータ終了後に開始します。",
     "err.network": "ネットワーク接続をご確認ください。",
     "auth.socialOff": "ソーシャルログインは準備中です。メールでご利用ください。",
@@ -5231,7 +5237,7 @@ var I18N = {
     "toast.sb.light": "弱い補正を適用 — EQ 50%・コンプ/サチュレーション最小",
     "doc.title": "区間別 AI MUSIC DOCTOR",
     "doc.sub": "{win} 秒ウィンドウ分割スキャン・最大 4 か所",
-    "doc.flat": "全区間が均等に安定しています（区間補正は不要）",
+    "doc.flat": "区間ごとに特に飛び抜けて目立つ場所はありません（全体的なトーンは上のAI診断を参照）",
     "doc.listen": "▶ この区間を聴く",
     "doc.andMore": "ほか {n} 件",
     "doc.boom": "低域過多・ブーミング（20~140Hz）",
@@ -5379,7 +5385,7 @@ var I18N = {
     "gpu.stem.bass": "贝斯",
     "gpu.stem.other": "伴奏",
     "gpu.eq.hp": "{freq}Hz 低频轰鸣清理",
-    "gpu.pickSong": "选择曲目文件（WAV）",
+    "gpu.pickSong": "歌曲文件（自动连接第1步歌曲 · 更换其他文件）",
     "gpu.songCount": "· {n} 首",
     "gpu.songs.empty": "尚未选择文件，请在上方选择 WAV 文件。",
     "gpu.song.original": "原曲",
@@ -5970,6 +5976,8 @@ var I18N = {
     "gpu.file.bad": "只能上传 WAV 文件。",
     "gpu.file.selected": "已选择 {name}",
     "gpu.file.choose": "选择 WAV 文件（最大 200MB）",
+    "gpu.file.auto": "已自动连接第1步的歌曲 · {name}",
+    "gpu.msg.convert": "正在将歌曲转换为 WAV…",
     "pay.betaNotice": "免费公开测试期间全部功能均可免费使用。付费转换将在测试结束后开放。",
     "err.network": "请检查网络连接。",
     "auth.socialOff": "社交账号登录正在准备中，请使用邮箱注册/登录。",
@@ -6149,7 +6157,7 @@ var I18N = {
     "toast.sb.light": "已应用轻度修正 — EQ 50% 强度·压缩/饱和最小",
     "doc.title": "分段 AI MUSIC DOCTOR",
     "doc.sub": "{win} 秒窗口分段扫描 · 最多 4 处",
-    "doc.flat": "全曲各段均匀稳定（无需额外分段修正）",
+    "doc.flat": "各段之间没有特别突兀的地方（整体音色请参考上方的 AI 诊断）",
     "doc.listen": "▶ 试听此段",
     "doc.andMore": "等 {n} 处",
     "doc.boom": "低频过强·轰鸣 (20~140Hz)",
@@ -6297,7 +6305,7 @@ var I18N = {
     "gpu.stem.bass": "Bajo",
     "gpu.stem.other": "Instrumental",
     "gpu.eq.hp": "Limpieza de retumbe {freq}Hz",
-    "gpu.pickSong": "Elige el archivo de la canción (WAV)",
+    "gpu.pickSong": "Archivo de pista (pista del paso 1 auto-conectada · cambiar archivo)",
     "gpu.songCount": "· {n} pistas",
     "gpu.songs.empty": "Aún no hay archivo seleccionado. Elige un WAV arriba.",
     "gpu.song.original": "Original",
@@ -6888,6 +6896,8 @@ var I18N = {
     "gpu.file.bad": "Solo se pueden subir archivos WAV.",
     "gpu.file.selected": "{name} seleccionado",
     "gpu.file.choose": "Elige un archivo WAV (hasta 200MB)",
+    "gpu.file.auto": "Pista del paso 1 conectada automáticamente · {name}",
+    "gpu.msg.convert": "Convirtiendo la pista a WAV…",
     "pay.betaNotice": "Durante la beta abierta todas las funciones son gratis. Los planes de pago se abrirán al terminar la beta.",
     "err.network": "Revisa tu conexión de red.",
     "auth.socialOff": "El inicio con redes sociales estará disponible pronto. Usa tu correo.",
@@ -7067,7 +7077,7 @@ var I18N = {
     "toast.sb.light": "Ajuste ligero aplicado — EQ al 50%, compresión/saturación mínimas",
     "doc.title": "AI MUSIC DOCTOR por tramos",
     "doc.sub": "Escaneo en ventanas de {win} s · hasta 4 tramos",
-    "doc.flat": "Todas las secciones son uniformemente estables (no hace falta corrección por tramos)",
+    "doc.flat": "Ninguna sección destaca por salirse de lo normal (para el tono general, consulta el diagnóstico de IA de arriba)",
     "doc.listen": "▶ Escuchar este tramo",
     "doc.andMore": "y {n} más",
     "doc.boom": "Graves excesivos / retumbe (20–140 Hz)",
@@ -7141,36 +7151,58 @@ function guestCanRender(){
   if (audio && audio.trackHash && used === audio.trackHash) return true;   /* 같은 곡 재조정은 무료 */
   return false;
 }
-/* 곡 지문(track_hash): 파일명 + 크기 + 길이 + 앞뒤 샘플 → SHA-256(앞 12바이트) */
-function quickTrackHash(name, size, dur){
-  var s = String(name || '') + '|' + (size || 0) + '|' + (dur || 0);
+/* 곡 지문(track_hash): 순수 오디오 데이터만 사용한다.
+   파일명·파일 크기는 절대 넣지 않으므로 같은 곡의 파일 이름만 바꿔도 같은 지문이 나오고,
+   길이·샘플레이트·채널 수 + 앞·중간·뒤 구간 샘플 체크섬(채널별)으로 다른 곡과 겹치기 어렵다. */
+function audioFingerprint(buf){
+  if (!buf || !buf.length) return '';
+  var n = buf.length, sr = buf.sampleRate || 0, ch = buf.numberOfChannels || 1;
+  var k = Math.min(4096, n);
+  var starts = [0, Math.max(0, Math.floor((n - k) / 2)), Math.max(0, n - k)];
+  var parts = [n, sr, ch];
+  for (var c = 0; c < ch; c++){
+    var data;
+    try { data = buf.getChannelData(c); } catch(e){ continue; }
+    var acc = 5381 >>> 0;
+    for (var sIdx = 0; sIdx < 3; sIdx++){
+      var st = starts[sIdx];
+      /* 구간 위치(앞·중간·뒤)를 먼저 섞는다 */
+      acc = ((acc * 33) ^ ((st + 1) & 0xffff)) >>> 0;
+      for (var i = st; i < st + k && i < n; i++){
+        var q = Math.round(data[i] * 100000);
+        acc = ((acc * 33) ^ (q | 0)) >>> 0;
+      }
+    }
+    parts.push(acc.toString(16));
+  }
+  return parts.join(':');
+}
+/* 디코딩 직후 동기적으로 쓰는 경량 순수 오디오 지문(체크섬 문자열 자체를 접는다) */
+function quickAudioHash(buf){
+  var sig = audioFingerprint(buf);
+  if (!sig) return '';
   var h = 5381;
-  for (var i = 0; i < s.length; i++){ h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; }
-  return 'th_' + h.toString(16) + '_' + (size || 0).toString(36);
+  for (var i = 0; i < sig.length; i++) h = ((h * 33) ^ sig.charCodeAt(i)) >>> 0;
+  return 'thq_' + h.toString(16);
 }
 function computeTrackHash(file, buf){
   return new Promise(function(resolve){
-    var base = String(file.name || '') + '|' + (file.size || 0) + '|' + (buf && buf.duration ? buf.duration.toFixed(3) : '0');
-    function finish(extra){
-      var s = base + '|' + extra;
+    var sig = audioFingerprint(buf);
+    function finish(str){
       if (window.crypto && window.crypto.subtle && window.TextEncoder){
         try {
-          window.crypto.subtle.digest('SHA-256', new window.TextEncoder().encode(s)).then(function(d){
+          window.crypto.subtle.digest('SHA-256', new window.TextEncoder().encode('aimx-audio-v1:' + str)).then(function(d){
             var b = new Uint8Array(d), hex = '';
             for (var i = 0; i < 12; i++) hex += ('0' + b[i].toString(16)).slice(-2);
             resolve('th_' + hex);
-          }).catch(function(){ resolve(quickTrackHash(file.name, file.size, buf && buf.duration)); });
+          }).catch(function(){ resolve(quickAudioHash(buf) || 'thq_0'); });
           return;
         } catch(e){}
       }
-      resolve(quickTrackHash(file.name, file.size, buf && buf.duration));
+      resolve(quickAudioHash(buf) || 'thq_0');
     }
-    try {
-      var ch = buf.getChannelData(0), n = buf.length, k = Math.min(2048, n), parts = [];
-      for (var i = 0; i < k; i++) parts.push(Math.round(ch[i] * 100000));
-      for (var j = Math.max(0, n - k); j < n; j++) parts.push(Math.round(ch[j] * 100000));
-      finish(parts.join(','));
-    } catch(e){ finish(''); }
+    if (!sig){ resolve(quickAudioHash(buf) || 'thq_0'); return; }
+    finish(sig);
   });
 }
 /* IndexedDB 임시 보관 — 로그인/새로고침 후에도 올린 곡이 사라지지 않게 */
@@ -7745,6 +7777,8 @@ function clearSession(){
   try { localStorage.removeItem('aimm_plan'); } catch(e){}
   updateAccountUI();
   updatePlanUI();
+  /* 로그아웃하면 저장 버튼의 blob: 링크를 즉시 제거한다 */
+  if (typeof window.__aimxSyncDownload === 'function') window.__aimxSyncDownload();
   if (typeof loadSurvey === 'function') loadSurvey();
   if (typeof window.__aimmGpuRefresh === 'function') window.__aimmGpuRefresh();
 }
@@ -7838,6 +7872,7 @@ function refreshAuthSession(){
       saveSession(ns);
       account = accountFromSession(ns) || account;
       try { acctSave(); } catch(e){}
+      if (typeof window.__aimxSyncDownload === 'function') window.__aimxSyncDownload();
       return ns;
     }
     return null;
@@ -7854,6 +7889,7 @@ function onSessionExpired(){
   S.plan = 'free';
   updateAccountUI();
   updatePlanUI();
+  if (typeof window.__aimxSyncDownload === 'function') window.__aimxSyncDownload();
   if (typeof loadSurvey === 'function') loadSurvey();
   if (typeof window.__aimmGpuRefresh === 'function') window.__aimmGpuRefresh();
   if (typeof openAuth === 'function'){
@@ -7974,6 +8010,8 @@ function doAuthSubmit(){
     saveSession(sess);
     account = accountFromSession(sess);
     acctSave();
+    /* 로그인 완료 → 게스트로 렌더해 둔 완성본이 있으면 저장 링크 연결 */
+    if (typeof window.__aimxSyncDownload === 'function') window.__aimxSyncDownload();
     closeModal('authModal');
     toast(t('auth.welcome', { name: account.name }));
     var m0 = el('authMsg'); if (m0) m0.textContent = '';
@@ -11701,7 +11739,8 @@ function loadTrack(file, restored){
   var ac = getAC();
   if (!ac){ toast(t('toast.noAudio')); return; }
   audio.state = 'reading';
-  audio.trackHash = quickTrackHash(file.name, file.size, 0);
+  audio.file = file;
+  audio.trackHash = '';
   updateTrackLabels();
   el('decodeBar').style.width = '15%';
   var fr = new FileReader();
@@ -11712,8 +11751,8 @@ function loadTrack(file, restored){
       audio.sessKey = '';
       audio.state = 'ready';
       audio.info = { dur: buf.duration, sr: buf.sampleRate, ch: buf.numberOfChannels };
-      audio.trackHash = quickTrackHash(file.name, file.size, buf.duration);
-      /* 곡 지문(파일명+크기+길이+앞뒤 샘플) 계산 + IndexedDB 임시 보관(로그인/새로고침 후 복원)
+      audio.trackHash = quickAudioHash(buf);
+      /* 곡 지문(순수 오디오: 길이·샘플레이트·채널 + 앞/중간/뒤 구간 체크섬) 계산 + IndexedDB 임시 보관(로그인/새로고침 후 복원)
          · decodeAudioData 가 FileReader 결과 ArrayBuffer 를 detach 하므로 보관용은 파일에서 다시 읽는다 */
       computeTrackHash(file, buf).then(function(h){
         if (audio.orig !== buf) return;
@@ -11726,7 +11765,10 @@ function loadTrack(file, restored){
           }).catch(function(){});
         } catch(e){}
         updatePlanUI();
+        /* GPU 패널: 1단계 곡 자동 연결 갱신 */
+        if (typeof window.__aimxGpuSyncTrack === 'function'){ try { window.__aimxGpuSyncTrack(); } catch(e){} }
       });
+      if (typeof window.__aimxGpuSyncTrack === 'function'){ try { window.__aimxGpuSyncTrack(); } catch(e){} }
       el('dropTrack').classList.add('loaded');
       updateTrackLabels();
       el('mDur').textContent = fmtTime(buf.duration);
@@ -12053,9 +12095,39 @@ function applyMatch(){
 /* =========================================================
    15. 렌더링 · 저장
    ========================================================= */
-var renderBusy = false, lastUrl = null, renderState = 'idle', lastRender = { lufs: 0, peak: 0, err: '', buf: null, bits: 0 };
+var renderBusy = false, lastUrl = null, lastFileBlob = null, lastFileFmt = 'wav', renderState = 'idle', lastRender = { lufs: 0, peak: 0, err: '', buf: null, bits: 0 };
 var SAVE_FMT = (lsGet('fmt', 'wav') === 'mp3') ? 'mp3' : 'wav';
 var mp3Busy = false;
+/* 다운로드 링크 연결/해제 — 비로그인 게스트에게는 blob: URL을 절대 노출하지 않는다.
+   (PC 우클릭 '링크 저장'·모바일 길게 눌러 저장 우회 원천 차단) */
+function detachDlLink(){
+  var dl = el('dlBtn');
+  if (!dl) return;
+  dl.removeAttribute('href');
+  dl.removeAttribute('download');
+  dl.setAttribute('role', 'button');
+  dl.setAttribute('aria-disabled', 'true');
+}
+function attachDlLink(blob, fname){
+  var dl = el('dlBtn');
+  if (!dl) return false;
+  if (!account || !blob){ detachDlLink(); return false; }
+  if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} }
+  lastUrl = URL.createObjectURL(blob);
+  dl.href = lastUrl;
+  dl.setAttribute('download', fname || renderFileName(S, SAVE_FMT));
+  dl.removeAttribute('role');
+  dl.removeAttribute('aria-disabled');
+  dl.className = 'save-hero ready';
+  return true;
+}
+/* 현재 완성본 Blob을 로그인 상태일 때만 #dlBtn 에 연결한다 (로그인 완료 직후 호출) */
+function syncDlLink(){
+  if (!account || renderState !== 'done' || !lastFileBlob){ detachDlLink(); return; }
+  var snap = (lastRender && lastRender.snapshot) ? lastRender.snapshot : null;
+  attachDlLink(lastFileBlob, renderFileName(snap || S, lastFileFmt === 'mp3' ? 'mp3' : 'wav'));
+}
+window.__aimxSyncDownload = syncDlLink;
 function renderFileName(v, fmt){
   var st = v || S;
   var nm = v ? (v.trackName || '') : (audio.name || '');
@@ -12099,9 +12171,11 @@ function clearRender(){
   if (player.playing && player.nodes && player.nodes.final) stopPlay(true);
   renderState = 'idle';
   if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} lastUrl = null; }
+  lastFileBlob = null; lastFileFmt = 'wav';
   lastRender = { lufs: 0, peak: 0, err: '', buf: null, bits: 0 };
   var dl = el('dlBtn');
-  if (dl){ dl.className = 'save-hero pending'; dl.removeAttribute('href'); dl.setAttribute('download', 'AI_MIXMASTER.wav'); }
+  if (dl) dl.className = 'save-hero pending';
+  detachDlLink();
   var defs = { rLufs: '-- LUFS', rPeak: '-- dBTP', rCrest: '-- dB', rDur: '--:--' };
   for (var k in defs){ var e = el(k); if (e) e.textContent = defs[k]; }
   var rb = el('renderBar'); if (rb) rb.style.width = '0%';
@@ -12129,10 +12203,8 @@ function reencodeDownload(){
   var snap = lastRender.snapshot || null;
   var bits = (snap && (snap.bit === 24 || snap.bit === 16)) ? snap.bit : S.bit;
   var blob = encodeWav(lastRender.buf, bits);
-  if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} }
-  lastUrl = URL.createObjectURL(blob);
-  var dl = el('dlBtn');
-  if (dl){ dl.href = lastUrl; dl.setAttribute('download', renderFileName(snap || S, 'wav')); dl.className = 'save-hero ready'; }
+  lastFileBlob = blob; lastFileFmt = 'wav';
+  attachDlLink(blob, renderFileName(snap || S, 'wav'));
   lastRender.bits = bits;
   updateRenderLabels();
   updateLmNote();
@@ -12151,10 +12223,8 @@ function reencodeFormat(){
     encodeMp3(lastRender.buf, 320).then(function(blob){
       mp3Busy = false;
       if (renderState !== 'done') return;
-      if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} }
-      lastUrl = URL.createObjectURL(blob);
-      var d2 = el('dlBtn');
-      if (d2){ d2.href = lastUrl; d2.setAttribute('download', renderFileName(snap || S, 'mp3')); d2.className = 'save-hero ready'; }
+      lastFileBlob = blob; lastFileFmt = 'mp3';
+      attachDlLink(blob, renderFileName(snap || S, 'mp3'));
       lastRender.bits = bits;
       updateRenderLabels();
       updateLmNote();
@@ -12234,7 +12304,7 @@ function updateRenderLabels(){
     if (renderState === 'done' && !mp3Busy) dl.classList.add('ready'); else dl.classList.remove('ready');
   }
   var dbtn = el('discardRenderBtn');
-  if (dbtn) dbtn.disabled = !(renderState === 'done' && !!lastUrl);
+  if (dbtn) dbtn.disabled = !(renderState === 'done' && lastRender && lastRender.buf);
   var cb = el('cmpBefore');
   if (cb) cb.textContent = (audio.an && audio.an.lufs) ? audio.an.lufs.toFixed(1) + ' LUFS' : '-- LUFS';
   var ca = el('cmpAfter');
@@ -12417,7 +12487,9 @@ function doRenderCore(){
   el('renderBar').style.width = '12%';
   var dl = el('dlBtn');
   dl.className = 'save-hero pending';
-  dl.removeAttribute('href');
+  detachDlLink();
+  if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} lastUrl = null; }
+  lastFileBlob = null; lastFileFmt = 'wav';
   el('stateText').textContent = 'RENDERING';
   getAC();
   ensureSessionBufsIfNeeded();
@@ -12456,12 +12528,10 @@ function doRenderCore(){
         post.peakDb = CEIL_DB; post.crest = post.peakDb - post.rmsDb;
       }
       var blob = encodeWav(rendered, snap.bit);
-      if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} }
-      lastUrl = URL.createObjectURL(blob);
+      lastFileBlob = blob; lastFileFmt = 'wav';
       var fname = renderFileName(snap);
-      dl.href = lastUrl;
-      dl.setAttribute('download', fname);
-      dl.className = 'save-hero ready';
+      /* 비로그인 게스트에게는 blob: URL을 연결하지 않는다 — 로그인 후에만 저장 링크 연결 */
+      attachDlLink(blob, fname);
       el('rLufs').textContent = post.lufs.toFixed(1) + ' LUFS';
       el('rPeak').textContent = post.peakDb.toFixed(1) + ' dBTP';
       el('rCrest').textContent = post.crest.toFixed(1) + ' dB';
@@ -12507,9 +12577,12 @@ function doRenderCore(){
       mp3Busy = false;
       /* 실패하면 이전 렌더의 버퍼·다운로드 링크가 남지 않게 정리한다 */
       if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} lastUrl = null; }
+      lastFileBlob = null;
       lastRender = { lufs: 0, peak: 0, err: (err && err.message) ? err.message : t('err.unknown'), buf: null, bits: snap.bit, snapshot: null, settingsChanged: false };
       var dl2 = el('dlBtn');
-      if (dl2){ dl2.className = 'save-hero pending'; dl2.removeAttribute('href'); }
+      if (dl2) dl2.className = 'save-hero pending';
+      lastFileBlob = null; lastFileFmt = 'wav';
+      detachDlLink();
       el('renderBar').style.width = '0%';
       el('stateText').textContent = 'READY';
       updateRenderLabels();
@@ -12580,6 +12653,7 @@ function goTab(name, opts){
   }
   try { sessionStorage.setItem(TAB_KEY, name); } catch(e){}
   if (typeof window.__aimxGpuRefreshChips === 'function'){ try { window.__aimxGpuRefreshChips(); } catch(e){} }
+  if (typeof window.__aimxGpuSyncTrack === 'function'){ try { window.__aimxGpuSyncTrack(); } catch(e){} }
   /* 캔버스는 숨은 동안 크기가 0이라, 탭을 열 때 다시 그린다 */
   setTimeout(function(){
     themeCache = null;
@@ -12682,6 +12756,29 @@ window.__aimmOpenAuth = function(msg){ openAuth('login', msg); };
 window.__aimmToast = toast;
 window.__aimmRefreshServerMe = refreshServerMe;
 window.__aimxTrackHash = function(){ return (audio && audio.trackHash) ? audio.trackHash : ''; };
+/* GPU 패널이 1단계 업로드 곡을 자동 연결할 수 있게 공개 (AudioBuffer + 원본 파일 + 이름 + 지문) */
+window.__aimxStepTrack = function(){
+  if (!audio || !audio.orig) return null;
+  return { name: audio.name || 'track.wav', orig: audio.orig, file: audio.file || null, hash: audio.trackHash || '' };
+};
+/* GPU 업로드용 WAV Blob 생성 — 필요하면 sr 로 리샘플 후 encodeWav (기본 24bit) */
+window.__aimxEncodeWavFile = function(buf, bits, sr){
+  return new Promise(function(resolve, reject){
+    if (!buf){ reject(new Error('no audio buffer')); return; }
+    function enc(b){ try { resolve(encodeWav(b, bits === 16 ? 16 : 24)); } catch(e){ reject(e); } }
+    if (!sr || buf.sampleRate === sr){ enc(buf); return; }
+    try {
+      var ch = Math.max(1, Math.min(2, buf.numberOfChannels || 1));
+      var len = Math.max(1, Math.ceil(buf.duration * sr));
+      var off = new OAC(ch, len, sr);
+      var src = off.createBufferSource();
+      src.buffer = buf;
+      src.connect(off.destination);
+      src.start(0);
+      off.startRendering().then(enc).catch(reject);
+    } catch(e){ reject(e); }
+  });
+};
 
 /* 확인 메일 링크(#access_token=...&refresh_token=...)로 돌아오면 바로 로그인 처리하고 주소를 정리한다.
    가입 직후 재로그인 단계를 없애고, IndexedDB 에 보관한 곡으로 이어서 작업할 수 있게 한다. */
@@ -12716,6 +12813,7 @@ function handleAuthHash(){
     account = accountFromSession(sess);
     if (account){
       acctSave();
+      if (typeof window.__aimxSyncDownload === 'function') window.__aimxSyncDownload();
       if (account.name || account.email) toast(t('auth.welcome', { name: account.name || account.email }));
     }
     return refreshServerMe().then(function(){
@@ -12983,13 +13081,17 @@ function bindEvents(){
   if (dlSave){
     dlSave.addEventListener('click', function(ev){
       if (mp3Busy){ if (ev) ev.preventDefault(); return; }
-      if (renderState !== 'done' || !lastUrl){ if (ev) ev.preventDefault(); return; }
-      /* 게스트도 완성본 미리듣기까지는 무료 — 파일 다운로드(저장) 시점에만 로그인 모달 */
+      if (renderState !== 'done' || !lastRender || !lastRender.buf){ if (ev) ev.preventDefault(); return; }
+      /* 게스트도 완성본 미리듣기까지는 무료 — 파일 다운로드(저장) 시점에만 로그인 모달.
+         비로그인 상태에는 href 자체가 없으므로 우클릭·길게 눌러도 저장되지 않는다. */
       if (!account){
         if (ev) ev.preventDefault();
         openAuth('login', t('auth.needLoginSave'));
         return;
       }
+      /* 렌더 후 로그인한 경우 등 링크가 아직 없으면 여기서 연결한다 */
+      if (!lastUrl) syncDlLink();
+      if (!lastUrl){ if (ev) ev.preventDefault(); return; }
       window.__aimxSaved = true;
       updateStepper();
       toast(t('toast.saved'));
@@ -13299,11 +13401,12 @@ if (document.readyState === 'loading'){
   var LS = 'aimx_gpu_job';
   var LS_SET = 'aimx_gpu_settings';
   var S = {
-    file: null, sel: null, job: null, busy: false, quota: null, settings: null,
+    file: null, manualFile: null, sel: null, job: null, busy: false, quota: null, settings: null,
     beta: null, stage: { k: 'gpu.stage.checking' }, msg: { k: 'gpu.msg.idle' },
     hw: { cls: '', k: 'gpu.hw.checking' }, engine: null, result: null
   };
   var D = null;
+  var lastStepKey = null, autoCache = null;
 
   function el(id){ return document.getElementById(id); }
   function setText(id, txt){ var e = el(id); if (e) e.textContent = txt; }
@@ -13506,6 +13609,82 @@ if (document.readyState === 'loading'){
     for (var k2 = 0; k2 < items.length; k2++) box.appendChild(chip(items[k2]));
   }
 
+  /* ---------- 1단계 업로드 곡 자동 연결 (WAV 재선택 제거 · MP3/M4A/FLAC 등은 WAV로 변환) ---------- */
+  function isWavName(n){ return /\.wav$/i.test(String(n || '')); }
+  function wavNameFor(n){
+    n = String(n || 'track');
+    return isWavName(n) ? n : n.replace(/\.[^.]+$/, '') + '.wav';
+  }
+  function stepTrackInfo(){
+    try { return (typeof window.__aimxStepTrack === 'function') ? window.__aimxStepTrack() : null; } catch(e){ return null; }
+  }
+  function autoFileFor(st, gs){
+    var sr = (gs && gs.sample_rate === 44100) ? 44100 : 48000;
+    if (st.file && isWavName(st.file.name) && st.file.size > 0){
+      return { name: st.file.name, size: st.file.size, auto: true, wavFile: true, origName: st.name || st.file.name, hash: st.hash || st.name || '' };
+    }
+    var ch = Math.max(1, Math.min(2, st.orig.numberOfChannels || 1));
+    var len = Math.ceil((st.orig.duration || 0) * sr);
+    return { name: wavNameFor(st.name), size: 44 + len * ch * 3, auto: true, wavFile: false, origName: st.name || wavNameFor(st.name), hash: st.hash || st.name || '' };
+  }
+  function paintFileName(){
+    if (!S.file){ setText('gpuFileName', tt('gpu.file.choose')); return; }
+    if (S.file.auto) setText('gpuFileName', tt('gpu.file.auto', { name: S.file.origName || S.file.name }));
+    else setText('gpuFileName', tt('gpu.file.selected', { name: S.file.name }));
+  }
+  /* 1단계에 곡이 올라와 있으면 파일을 다시 고르지 않아도 자동 연결한다.
+     1단계 곡이 바뀌면 '다른 파일로 바꾸기'로 고른 수동 선택은 풀고 새 1단계 곡에 연결한다. */
+  function syncStepTrack(){
+    if (S.busy) return;
+    var st = stepTrackInfo();
+    var key = st ? (st.hash || st.name || 'step') : '';
+    if (key !== lastStepKey){
+      lastStepKey = key;
+      S.manualFile = null;
+      autoCache = null;
+    }
+    if (S.manualFile){
+      if (S.file !== S.manualFile){ S.file = S.manualFile; paintFileName(); renderSongs(); updateRunBtn(); }
+      return;
+    }
+    var next = (st && st.orig) ? autoFileFor(st, currentSettings()) : null;
+    var curKey = S.file ? (S.file.auto ? 'auto:' + S.file.name + ':' + S.file.size : 'manual:' + S.file.name) : '';
+    var nextKey = next ? 'auto:' + next.name + ':' + next.size : '';
+    if (curKey !== nextKey){
+      S.file = next;
+      paintFileName();
+      renderSongs();
+      updateRunBtn();
+      setMsg('gpu.msg.idle');
+    }
+  }
+  window.__aimxGpuSyncTrack = syncStepTrack;
+
+  /* GPU 업로드용 실제 File 준비 — 자동 연결 곡이 WAV가 아니면 클라이언트에서 24bit WAV로 변환 */
+  function resolveUploadFile(gs){
+    var f = S.file;
+    if (!f) return Promise.reject({ code: 'file_not_found', error: tt('gpu.err.file_not_found') });
+    if (!f.auto) return Promise.resolve(f);
+    var st = stepTrackInfo();
+    if (!st || !st.orig) return Promise.reject({ code: 'source_missing', error: tt('gpu.err.source_missing') });
+    if (st.file && isWavName(st.file.name) && st.file.size > 0){
+      if (st.file.size > 200 * 1024 * 1024) return Promise.reject({ code: 'too_large', params: { mb: 200 }, error: tt('gpu.file.big') });
+      return Promise.resolve(st.file);
+    }
+    var sr = (gs && gs.sample_rate === 44100) ? 44100 : 48000;
+    var key = (st.hash || st.name || 'track') + '|' + sr + '|' + Math.round((st.orig.duration || 0) * 1000);
+    if (autoCache && autoCache.key === key) return Promise.resolve(autoCache.file);
+    setMsg('gpu.msg.convert');
+    if (typeof window.__aimxEncodeWavFile !== 'function') return Promise.reject({ error: 'encoder unavailable' });
+    return window.__aimxEncodeWavFile(st.orig, 24, sr).then(function(blob){
+      if (!blob || !blob.size) throw { code: 'source_missing', error: tt('gpu.err.source_missing') };
+      if (blob.size > 200 * 1024 * 1024) throw { code: 'too_large', params: { mb: 200 }, error: tt('gpu.file.big') };
+      var file = new File([blob], wavNameFor(st.name), { type: 'audio/wav' });
+      autoCache = { key: key, file: file };
+      return file;
+    });
+  }
+
   function renderSongs(){
     var box = el('gpuSongs');
     if (!box) return;
@@ -13517,7 +13696,7 @@ if (document.readyState === 'loading'){
       card.type = 'button';
       card.className = 'gpu-song on';
       var tick = document.createElement('span'); tick.className = 'tick'; tick.textContent = '✓';
-      var n = document.createElement('span'); n.className = 'n'; n.textContent = S.file.name;
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = (S.file.auto && S.file.origName) ? S.file.origName : S.file.name;
       var s = document.createElement('span'); s.className = 's'; s.textContent = mb + 'MB · WAV';
       card.appendChild(tick); card.appendChild(n); card.appendChild(s);
       box.appendChild(card);
@@ -13768,13 +13947,17 @@ if (document.readyState === 'loading'){
     S.result = null;
     var resBox = el('gpuResult'); if (resBox) resBox.hidden = true;
     var emptyNote = el('gpuResultEmpty'); if (emptyNote) emptyNote.hidden = false;
-    setMsg('gpu.msg.prep');
     var gs = currentSettings();
     saveSettings(gs);
     renderPreset();
     var bit = (gs && gs.bit === 16) ? 16 : 24;
     var sr = (gs && gs.sample_rate === 44100) ? 44100 : 48000;
-    api('/api/job', { filename: S.file.name, size: S.file.size, bit_depth: bit, sample_rate: sr, track_hash: (typeof window.__aimxTrackHash === 'function' ? window.__aimxTrackHash() : '') }).then(function(d){
+    var upFile = null;
+    resolveUploadFile(gs).then(function(file){
+      upFile = file;
+      setMsg('gpu.msg.prep');
+      return api('/api/job', { filename: upFile.name, size: upFile.size, bit_depth: bit, sample_rate: sr, track_hash: (typeof window.__aimxTrackHash === 'function' ? window.__aimxTrackHash() : '') });
+    }).then(function(d){
       if (d && d.survey_required){
         S.busy = false; updateRunBtn(); setBar(0); setStage('gpu.stage.wait');
         loadSurvey(); openSurvey(true);
@@ -13790,7 +13973,7 @@ if (document.readyState === 'loading'){
       try { localStorage.setItem(LS, S.job); } catch(e){}
       setStage('gpu.stage.upload');
       setBar(4);
-      return uploadFile(S.file, d.job.upload_url);
+      return uploadFile(upFile, d.job.upload_url);
     }).then(function(){
       setStage('gpu.stage.handoff');
       setBar(38);
@@ -13813,11 +13996,11 @@ if (document.readyState === 'loading'){
     updateRunBtn();
     paintMsg();
     setText('gpuStage', tt(S.stage.k, S.stage.v));
-    if (S.file) setText('gpuFileName', tt('gpu.file.selected', { name: S.file.name }));
+    paintFileName();
     if (S.result) renderResult();
   }
   window.__aimxGpuRelang = relang;
-  window.__aimxGpuRefreshChips = renderPreset;
+  window.__aimxGpuRefreshChips = function(){ syncStepTrack(); renderPreset(); };
 
   function init(){
     var panel = el('gpuPanel');
@@ -13850,9 +14033,10 @@ if (document.readyState === 'loading'){
         ev.target.value = '';
         return;
       }
+      S.manualFile = f;
       S.file = f;
       S.sel = { name: f.name };
-      setText('gpuFileName', tt('gpu.file.selected', { name: f.name }));
+      paintFileName();
       renderSongs();
       updateRunBtn();
       setMsg('gpu.msg.idle');
@@ -13876,6 +14060,7 @@ if (document.readyState === 'loading'){
     renderSongs();
     updateRunBtn();
     loadSettings();
+    syncStepTrack();
     var prev = null;
     try { prev = localStorage.getItem(LS); } catch(e){ prev = null; }
     if (prev && isLoggedIn()){

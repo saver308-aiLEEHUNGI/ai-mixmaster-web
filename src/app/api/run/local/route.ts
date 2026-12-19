@@ -1,6 +1,6 @@
 import { resolveAuth } from "@/lib/auth";
 import { json, err, readBody } from "@/lib/http";
-import { getUsageSummary } from "@/lib/usage";
+import { getUsageSummary, getTrackRevisionState, FREE_RERENDERS_PER_TRACK } from "@/lib/usage";
 import { getServiceClient } from "@/lib/supabase";
 import { monthKst } from "@/lib/r2";
 
@@ -15,7 +15,7 @@ function normalizeRunId(raw: unknown): string | null {
   return v;
 }
 
-/** 곡 지문(track_hash) 정규화 — 파일명+크기+길이+앞뒤 샘플 기반 해시 */
+/** 곡 지문(track_hash) 정규화 — 순수 오디오(길이·샘플레이트·채널·앞/중간/뒤 구간 체크섬) 기반 해시 */
 function normalizeTrackHash(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const v = raw.trim();
@@ -26,8 +26,10 @@ function normalizeTrackHash(raw: unknown): string | null {
 /**
  * POST /api/run/local — 브라우저(기기 안) 렌더 1회 완료 기록. 월 한도·설문 게이트를 서버가 강제한다.
  *   · run_id 멱등: 이미 기록된 run_id → 차감 없이 { ok:true, idempotent:true }
- *   · 곡 단위 차감(track_hash): 같은 달에 같은 곡을 다시 렌더하면 사용 횟수를 추가 차감하지 않는다
- *       → { ok:true, repeat:true, charged:false } (신규 곡 최초 1회만 1곡 차감)
+ *   · 곡 단위 차감(track_hash): 같은 달에 같은 곡을 다시 렌더하면 무료 재렌더 행(charged:false)을 남기고
+ *       곡당 월 10회까지 추가 차감 없이 허용 → { ok:true, repeat:true, charged:false }
+ *       최초 1회 차감(charged:true) + 무료 재렌더 10회(charged:false) = 총 11회까지 무차감.
+ *       무료 재렌더 10회를 넘기면 새 곡처럼 1곡을 차감한다(charged:true 행 추가).
  */
 export async function POST(req: Request) {
   const auth = await resolveAuth(req);
@@ -58,25 +60,37 @@ export async function POST(req: Request) {
       return json({
         ok: true,
         ...extra,
+        free_rerender_limit: FREE_RERENDERS_PER_TRACK,
         usage: { used: s0.used, limit: s0.limit, total: s0.total, month },
       });
     };
     const idempotentResponse = async () => await usageResponse({ idempotent: true });
     if (await findExisting()) return await idempotentResponse();
 
-    /* 같은 달에 같은 곡(track_hash)을 이미 처리했으면 추가 차감 없이 통과 */
-    if (trackHash) {
-      const { data: sameTrack, error: eTr } = await db
-        .from("aimm_runs")
-        .select("id")
-        .eq("user_id", auth.user.id)
-        .eq("month", month)
-        .eq("track_hash", trackHash)
-        .limit(1)
-        .maybeSingle();
-      if (eTr) throw new Error(eTr.message);
-      if (sameTrack) return await usageResponse({ repeat: true, charged: false });
-    }
+    /* 같은 달에 같은 곡(track_hash)이 이미 있고 무료 재렌더 상한(10회) 이내면
+       charged:false 이력 행을 남기고 추가 차감 없이 통과한다 */
+    const rev = trackHash ? await getTrackRevisionState(auth.user.id, month, trackHash) : null;
+    const recordRevision = async (state: Awaited<ReturnType<typeof getTrackRevisionState>>) => {
+      const { error } = await db.from("aimm_runs").insert({
+        user_id: auth.user.id,
+        kind: "local",
+        month,
+        run_id: runId,
+        track_hash: trackHash,
+        charged: false,
+      });
+      if (error) {
+        /* 동시 재시도가 같은 run_id 로 둘 다 insert 를 시도하면 하나만 성공한다 — 진 쪽은 이미 기록됨으로 본다 */
+        if (runId && (error as { code?: string }).code === "23505") return json({ ok: true, idempotent: true });
+        return err("run_failed", error.message, 500);
+      }
+      return await usageResponse({
+        repeat: true,
+        charged: false,
+        free_left: Math.max(0, state.freeLeft - 1),
+      });
+    };
+    if (rev && rev.repeatAllowed) return await recordRevision(rev);
 
     const s = await getUsageSummary(auth.user.id);
     if (s.survey.required) {
@@ -92,17 +106,10 @@ export async function POST(req: Request) {
     }
     if (s.used >= s.limit) {
       if (await findExisting()) return await idempotentResponse();
-      /* 동시 요청으로 같은 곡이 방금 기록된 경우도 차감 없이 통과 */
+      /* 동시 요청으로 같은 곡이 방금 기록돼 무료 재렌더 상한 이내가 된 경우도 차감 없이 통과 */
       if (trackHash) {
-        const { data: sameTrack2 } = await db
-          .from("aimm_runs")
-          .select("id")
-          .eq("user_id", auth.user.id)
-          .eq("month", month)
-          .eq("track_hash", trackHash)
-          .limit(1)
-          .maybeSingle();
-        if (sameTrack2) return await usageResponse({ repeat: true, charged: false });
+        const rev2 = await getTrackRevisionState(auth.user.id, month, trackHash);
+        if (rev2.repeatAllowed) return await recordRevision(rev2);
       }
       return err(
         "quota_exhausted",
@@ -118,6 +125,7 @@ export async function POST(req: Request) {
       month,
       run_id: runId,
       track_hash: trackHash,
+      charged: true,
     });
     if (error) {
       /* 동시 재시도가 같은 run_id 로 둘 다 insert 를 시도하면 하나만 성공한다 — 진 쪽은 이미 기록됨으로 본다 */
@@ -126,7 +134,12 @@ export async function POST(req: Request) {
       }
       return err("run_failed", error.message, 500);
     }
-    return await usageResponse({ charged: true, repeat: false });
+    return await usageResponse({
+      charged: true,
+      repeat: false,
+      /* 같은 곡의 무료 재렌더 10회를 넘겨 새 곡처럼 차감된 경우 표시 */
+      rerender_limit_exceeded: Boolean(rev && rev.hasTrack && !rev.repeatAllowed),
+    });
   } catch (e) {
     return err("run_failed", (e as Error).message, 500);
   }

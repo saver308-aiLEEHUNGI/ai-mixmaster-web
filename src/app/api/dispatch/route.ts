@@ -1,7 +1,7 @@
 import { resolveAuth } from "@/lib/auth";
 import { json, err, readBody } from "@/lib/http";
 import { getServiceClient } from "@/lib/supabase";
-import { getUsageSummary } from "@/lib/usage";
+import { getUsageSummary, getTrackRevisionState } from "@/lib/usage";
 import { headObject, presignGet, presignPut, readObjectPrefix, monthKst } from "@/lib/r2";
 import { dispatchToEngine } from "@/lib/engine";
 import { buildWorkerRequest } from "@/lib/gpu-params";
@@ -85,20 +85,16 @@ export async function POST(req: Request) {
       .eq("job_id", jobId)
       .maybeSingle();
 
-    // 같은 달에 같은 곡(track_hash)을 이미 처리했으면 추가 차감 없이 통과한다 (곡 단위 차감 · 재조정 무료).
+    // 같은 달에 같은 곡(track_hash)이 이미 있고 무료 재렌더 상한(10회) 이내면 charged:false 이력 행을 남기고
+    // 추가 차감 없이 통과한다 (최초 1회 차감 + 무료 재렌더 10회 = 총 11회까지 무차감).
+    // 무료 재렌더 10회를 넘기면 새 곡처럼 1곡 차감한다.
     let repeatTrack = false;
-    if (!existingRun && job.track_hash) {
-      const { data: tr } = await db
-        .from("aimm_runs")
-        .select("id")
-        .eq("user_id", user.id)
-        .eq("month", month)
-        .eq("track_hash", job.track_hash)
-        .limit(1)
-        .maybeSingle();
-      repeatTrack = Boolean(tr);
+    if (!existingRun && job.track_hash){
+      const rev = await getTrackRevisionState(user.id, month, job.track_hash);
+      repeatTrack = rev.repeatAllowed;
     }
     const needsCharge = !existingRun && !repeatTrack;
+    const isFreeRevision = !existingRun && repeatTrack;
 
     if (needsCharge) {
       const summary = await getUsageSummary(user.id);
@@ -164,7 +160,12 @@ export async function POST(req: Request) {
 
     if (needsCharge) {
       await db.from("aimm_runs").upsert(
-        { user_id: user.id, job_id: jobId, kind: "gpu", month, track_hash: job.track_hash ?? null },
+        { user_id: user.id, job_id: jobId, kind: "gpu", month, track_hash: job.track_hash ?? null, charged: true },
+        { onConflict: "job_id", ignoreDuplicates: true },
+      );
+    } else if (isFreeRevision) {
+      await db.from("aimm_runs").upsert(
+        { user_id: user.id, job_id: jobId, kind: "gpu", month, track_hash: job.track_hash ?? null, charged: false },
         { onConflict: "job_id", ignoreDuplicates: true },
       );
     }
@@ -175,7 +176,7 @@ export async function POST(req: Request) {
     }
     if (!result.accepted) {
       await db.from("aimm_jobs").update({ status: "failed", error: result.error ?? "GPU 처리 요청 실패" }).eq("id", jobId);
-      await db.from("aimm_runs").delete().eq("job_id", jobId);
+      if (needsCharge || isFreeRevision) await db.from("aimm_runs").delete().eq("job_id", jobId);
       return err("engine_error", result.error ?? "GPU 처리 요청에 실패했습니다.", 502);
     }
 
@@ -184,7 +185,7 @@ export async function POST(req: Request) {
       .update({ status: "processing", dispatched_at: new Date().toISOString(), engine: "modal" })
       .eq("id", jobId);
 
-    return json({ ok: true, dispatched: true });
+    return json({ ok: true, dispatched: true, charged: needsCharge, repeat: isFreeRevision });
   } catch (e) {
     return err("dispatch_failed", (e as Error).message, 500);
   }

@@ -54,9 +54,10 @@ export async function GET(req: Request) {
     }
 
     const { count: usersCount } = await db.from("users").select("id", { count: "exact", head: true });
-    const { count: runCount, error: re } = await db.from("aimm_runs").select("id", { count: "exact", head: true });
+    /* 실행/사용 집계는 실제로 차감된 행(charged = true)만 센다 — 무료 재렌더 행(charged = false) 제외 */
+    const { count: runCount, error: re } = await db.from("aimm_runs").select("id", { count: "exact", head: true }).eq("charged", true);
     if (re) return err("summary_failed", re.message, 500);
-    const { data: runKinds } = await db.from("aimm_runs").select("kind");
+    const { data: runKinds } = await db.from("aimm_runs").select("kind").eq("charged", true);
     const kindCounts = { gpu: 0, local: 0 };
     for (const r of (runKinds ?? []) as RunRow[]) {
       if (r.kind === "gpu") kindCounts.gpu += 1;
