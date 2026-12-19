@@ -7881,6 +7881,8 @@ function applyServerMe(d){
   if (S.plan !== srvPlan){ S.plan = srvPlan; applyPlanGates(); }
   updatePlanUI();
   updateAccountUI();
+  /* GPU 패널의 "이번 달 남은 곡" 도 같은 서버 카운터로 즉시 동기화 (이중 표기·지연 제거) */
+  if (typeof window.__aimmGpuRefresh === 'function'){ try { window.__aimmGpuRefresh(); } catch(e){} }
 }
 function refreshServerMe(){
   if (!account){ SERVER_ME = null; updatePlanUI(); updateAccountUI(); return Promise.resolve(null); }
