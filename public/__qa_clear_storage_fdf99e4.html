@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>QA storage reset</title>
+<pre id="qa-reset-result">pending</pre>
+<script>
+try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
+try { indexedDB.deleteDatabase('aimx_tmp'); } catch (e) {}
+document.getElementById('qa-reset-result').textContent = 'cleared';
+</script>
