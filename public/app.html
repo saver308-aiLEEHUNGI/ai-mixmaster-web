@@ -1710,6 +1710,13 @@
   .suno-ai-banner{ margin:0 0 8px; padding:10px 12px; border-radius:11px; font-size:.78rem; font-weight:800; line-height:1.55; }
   .suno-ai-banner.is-example{ border:1px solid rgba(255,176,32,.65); background:rgba(255,176,32,.13); color:var(--amber); }
   .suno-ai-banner.is-ai{ border:1px solid rgba(62,224,164,.55); background:rgba(62,224,164,.11); color:var(--emerald); }
+  .suno-prov-pick{ display:flex; gap:6px; margin:0 0 8px; flex-wrap:wrap; }
+  .suno-prov-btn{ flex:1 1 130px; min-height:44px; padding:9px 10px; border-radius:10px; border:1px solid var(--line-2); background:var(--panel-2); color:var(--muted); font:inherit; font-size:.78rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:4px; transition:border-color .15s, background .15s, color .15s; }
+  .suno-prov-btn.is-on{ border-color:var(--gold); color:var(--gold-2); background:rgba(226,183,106,.14); box-shadow:0 0 0 1px rgba(226,183,106,.35) inset; }
+  .suno-prov-btn:disabled{ opacity:.6; cursor:wait; }
+  .suno-prov-btn:active{ transform:translateY(1px); }
+  .suno-ai-engine{ margin:0 0 8px; padding:8px 11px; border-radius:10px; border:1px dashed rgba(62,224,164,.5); background:rgba(62,224,164,.08); color:var(--emerald); font-size:.72rem; font-weight:800; line-height:1.5; word-break:break-word; overflow-wrap:anywhere; }
+  .suno-ai-engine.is-fallback{ border-color:rgba(255,176,32,.6); background:rgba(255,176,32,.12); color:var(--amber); }
   .suno-open-row{ margin-top:8px; }
   .suno-open-row .btn{ flex:1 1 180px; justify-content:center; }
   .suno-out-head{ flex-wrap:wrap; }
@@ -2845,12 +2852,17 @@
         <label class="suno-title-lbl" for="sunoTitleInput" data-i18n="suno.title.label">곡 제목</label>
         <input id="sunoTitleInput" class="suno-title-input" type="text" maxlength="120" autocomplete="off" placeholder="곡 제목을 입력하세요">
       </div>
+      <div class="suno-prov-pick" id="sunoProvPick" role="radiogroup" aria-label="AI 작사 엔진 선택" data-i18n-aria="suno.prov.label">
+        <button class="suno-prov-btn is-on" type="button" role="radio" aria-checked="true" data-prov="claude" data-i18n="suno.prov.claude">✨ 클로드 (Claude)</button>
+        <button class="suno-prov-btn" type="button" role="radio" aria-checked="false" data-prov="openai" data-i18n="suno.prov.openai">⚡ GPT (OpenAI)</button>
+      </div>
       <div class="suno-ai-row">
         <button class="btn btn-gold btn-sm suno-ai-btn" id="sunoAiBtn" type="button"><span data-i18n="suno.ai.btn">✨ AI 맞춤 작사 (나만의 새 가사)</span></button>
         <span class="suno-ai-quota" id="sunoAiQuota"></span>
       </div>
       <div class="suno-ai-banner is-example" id="sunoExampleWarn" data-i18n="suno.ai.exampleWarn">⚠️ 예시 가사입니다 — 그대로 쓰면 다른 분과 겹칠 수 있으니 직접 고쳐 쓰거나 [✨ AI 맞춤 작사]를 이용해 주세요</div>
       <div class="suno-ai-banner is-ai" id="sunoAiBadge" hidden data-i18n="suno.ai.aiBadge">✨ AI가 만든 맞춤 가사 초안입니다 — 직접 다듬을수록 내 창작이 됩니다</div>
+      <div class="suno-ai-engine" id="sunoAiEngine" hidden></div>
       <div class="suno-lyrics-meta" id="sunoLyricsMeta"></div>
       <textarea class="suno-lyrics" id="sunoLyricsOut" spellcheck="false" autocomplete="off" aria-label="Lyrics"></textarea>
       <div class="suno-lyric-actions">
@@ -3231,6 +3243,14 @@ var I18N = {
     "suno.version": "버전 {n}",
     "suno.rewrite": "다른 표현으로 다시 쓰기",
     "suno.ai.btn": "✨ AI 맞춤 작사 (나만의 새 가사)",
+    "suno.prov.label": "AI 작사 엔진 선택",
+    "suno.prov.claude": "✨ 클로드 (Claude)",
+    "suno.prov.openai": "⚡ GPT (OpenAI)",
+    "suno.prov.claudeShort": "✨ Claude",
+    "suno.prov.gptShort": "⚡ GPT",
+    "suno.ai.engine.used": "{engine}로 작성됨 · {model}",
+    "suno.ai.engine.fallback": "⚠️ {req} 연결이 원활하지 않아 {used}로 자동 백업해 작성했습니다 · {model}",
+    "suno.ai.fallbackToast": "⚠️ {req} 연결이 어려워 {used}로 자동 백업해 가사를 썼습니다",
     "suno.ai.generating": "✨ AI가 새 가사를 쓰는 중…",
     "suno.ai.quota": "이번 달 AI 작사 {used}/{limit}회",
     "suno.ai.unlimited": "이번 달 AI 작사 무제한",
@@ -4394,6 +4414,14 @@ var I18N = {
     "suno.version": "Version {n}",
     "suno.rewrite": "Rewrite with a different expression",
     "suno.ai.btn": "✨ AI Custom Lyrics (a brand-new song for you)",
+    "suno.prov.label": "Choose AI lyric engine",
+    "suno.prov.claude": "✨ Claude (Anthropic)",
+    "suno.prov.openai": "⚡ GPT (OpenAI)",
+    "suno.prov.claudeShort": "✨ Claude",
+    "suno.prov.gptShort": "⚡ GPT",
+    "suno.ai.engine.used": "Written by {engine} · {model}",
+    "suno.ai.engine.fallback": "⚠️ {req} was unavailable, so {used} automatically backed up and wrote this · {model}",
+    "suno.ai.fallbackToast": "⚠️ {req} was unavailable — {used} automatically backed up and wrote your lyrics",
     "suno.ai.generating": "✨ AI is writing new lyrics…",
     "suno.ai.quota": "AI lyrics this month: {used}/{limit}",
     "suno.ai.unlimited": "AI lyrics this month: Unlimited",
@@ -5557,6 +5585,14 @@ var I18N = {
     "suno.version": "バージョン {n}",
     "suno.rewrite": "別の表現で書き直す",
     "suno.ai.btn": "✨ AI カスタム作詞（あなただけの新しい歌詞）",
+    "suno.prov.label": "AI作詞エンジンを選択",
+    "suno.prov.claude": "✨ クロード (Claude)",
+    "suno.prov.openai": "⚡ GPT (OpenAI)",
+    "suno.prov.claudeShort": "✨ Claude",
+    "suno.prov.gptShort": "⚡ GPT",
+    "suno.ai.engine.used": "{engine} で執筆 · {model}",
+    "suno.ai.engine.fallback": "⚠️ {req} に接続できなかったため、{used} が自動バックアップで執筆しました · {model}",
+    "suno.ai.fallbackToast": "⚠️ {req} に接続できなかったため、{used} が自動バックアップで歌詞を書きました",
     "suno.ai.generating": "✨ AI が新しい歌詞を書いています…",
     "suno.ai.quota": "今月の AI 作詞 {used}/{limit}回",
     "suno.ai.unlimited": "今月の AI 作詞 無制限",
@@ -6720,6 +6756,14 @@ var I18N = {
     "suno.version": "版本 {n}",
     "suno.rewrite": "换一种表达重写",
     "suno.ai.btn": "✨ AI 定制作词（专属于你的新歌词）",
+    "suno.prov.label": "选择 AI 作词引擎",
+    "suno.prov.claude": "✨ Claude (Anthropic)",
+    "suno.prov.openai": "⚡ GPT (OpenAI)",
+    "suno.prov.claudeShort": "✨ Claude",
+    "suno.prov.gptShort": "⚡ GPT",
+    "suno.ai.engine.used": "由 {engine} 创作 · {model}",
+    "suno.ai.engine.fallback": "⚠️ {req} 连接不畅，已自动改用 {used} 备份创作 · {model}",
+    "suno.ai.fallbackToast": "⚠️ {req} 连接不畅，已自动改用 {used} 备份创作歌词",
     "suno.ai.generating": "✨ AI 正在创作新歌词…",
     "suno.ai.quota": "本月 AI 作词 {used}/{limit} 次",
     "suno.ai.unlimited": "本月 AI 作词 无限",
@@ -7883,6 +7927,14 @@ var I18N = {
     "suno.version": "Versión {n}",
     "suno.rewrite": "Reescribir con otra expresión",
     "suno.ai.btn": "✨ Letra personalizada con IA (una canción nueva para ti)",
+    "suno.prov.label": "Elige el motor de letras con IA",
+    "suno.prov.claude": "✨ Claude (Anthropic)",
+    "suno.prov.openai": "⚡ GPT (OpenAI)",
+    "suno.prov.claudeShort": "✨ Claude",
+    "suno.prov.gptShort": "⚡ GPT",
+    "suno.ai.engine.used": "Escrita por {engine} · {model}",
+    "suno.ai.engine.fallback": "⚠️ {req} no estaba disponible; {used} escribió esta letra como respaldo automático · {model}",
+    "suno.ai.fallbackToast": "⚠️ {req} no estaba disponible: {used} escribió la letra como respaldo automático",
     "suno.ai.generating": "✨ La IA está escribiendo la letra…",
     "suno.ai.quota": "Letras con IA este mes: {used}/{limit}",
     "suno.ai.unlimited": "Letras con IA este mes: ilimitado",
@@ -14154,7 +14206,7 @@ var SUNO_V6 = {
  }
 };
 
-var SUNO = { genre:'kpop', moods:['breakup'], vocal:'female', tempo:'default', clean:true, keyword:'', theme:'', seed:0, title:'', titleTouched:false, titleAuto:'', ai:false, aiText:'', aiTitle:'', aiDraft:'', templateDraft:'', dirty:false, savedVocal:null, linkedTrackHash:'', aiPending:null };
+var SUNO = { genre:'kpop', moods:['breakup'], vocal:'female', tempo:'default', clean:true, keyword:'', theme:'', seed:0, title:'', titleTouched:false, titleAuto:'', ai:false, aiText:'', aiTitle:'', aiDraft:'', templateDraft:'', dirty:false, savedVocal:null, linkedTrackHash:'', aiPending:null, aiEngine:null, provider: (function(){ try { return lsGet('suno_provider','claude') === 'openai' ? 'openai' : 'claude'; } catch(e){ return 'claude'; } })() };
 var SUNO_AI_USAGE = null;
 var SUNO_AI_BUSY = false;
 var SUNO_AI_REQ = 0;
@@ -14540,9 +14592,9 @@ function openSuno(){
   if (typeof sunoRefreshAiUsage === 'function') sunoRefreshAiUsage();
 }
 
-function sunoResetAi(){ SUNO.ai = false; SUNO.aiText = ''; SUNO.aiTitle = ''; SUNO.aiDraft = ''; SUNO.aiPending = null; }
+function sunoResetAi(){ SUNO.ai = false; SUNO.aiText = ''; SUNO.aiTitle = ''; SUNO.aiDraft = ''; SUNO.aiPending = null; SUNO.aiEngine = null; }
 function sunoResetToExample(){
-  SUNO.dirty = false; SUNO.ai = false; SUNO.aiText = ''; SUNO.aiTitle = ''; SUNO.aiDraft = '';
+  SUNO.dirty = false; SUNO.ai = false; SUNO.aiText = ''; SUNO.aiTitle = ''; SUNO.aiDraft = ''; SUNO.aiEngine = null;
   var rc = el('sunoRewriteConfirm'); if (rc) rc.hidden = true;
   renderSuno();
   toast(t('suno.resetExampleDone'));
@@ -14559,6 +14611,7 @@ function sunoSetVocal(id){
       SUNO.savedVocal = {
         lyrics: sunoCurrentLyrics(), ai: !!SUNO.ai, aiText: SUNO.aiText || '',
         aiTitle: SUNO.aiTitle || '', aiDraft: SUNO.aiDraft || '',
+        aiEngine: SUNO.aiEngine || null,
         dirty: !!SUNO.dirty, templateDraft: SUNO.templateDraft || ''
       };
     }
@@ -14573,7 +14626,7 @@ function sunoSetVocal(id){
     SUNO.savedVocal = null;
     if (sv){
       SUNO.ai = !!sv.ai; SUNO.aiText = sv.aiText || ''; SUNO.aiTitle = sv.aiTitle || '';
-      SUNO.aiDraft = sv.aiDraft || ''; SUNO.dirty = !!sv.dirty;
+      SUNO.aiDraft = sv.aiDraft || ''; SUNO.aiEngine = sv.aiEngine || null; SUNO.dirty = !!sv.dirty;
       SUNO.templateDraft = sv.templateDraft || '';
       if (lyEl) lyEl.value = sv.lyrics || '';
       renderSuno({ keepLyrics: true });
@@ -14604,6 +14657,28 @@ function sunoAiQuotaText(){
   if (u.unlimited) return t('suno.ai.unlimited');
   return t('suno.ai.quota', { used: u.used, limit: u.limit });
 }
+function sunoProvShort(p){ return p === 'openai' ? t('suno.prov.gptShort') : t('suno.prov.claudeShort'); }
+function sunoEngineBadgeText(e){
+  if (!e || !e.provider_used) return '';
+  var used = sunoProvShort(e.provider_used);
+  var req = e.requested || (e.provider_used === 'openai' ? 'claude' : 'openai');
+  if (e.fallback) return t('suno.ai.engine.fallback', { req: sunoProvShort(req), used: used, model: e.model_used || '' });
+  return t('suno.ai.engine.used', { engine: used, model: e.model_used || '' });
+}
+function sunoEngineToast(e){
+  if (e && e.fallback && e.provider_used){
+    var req = e.requested || (e.provider_used === 'openai' ? 'claude' : 'openai');
+    return t('suno.ai.fallbackToast', { req: sunoProvShort(req), used: sunoProvShort(e.provider_used) });
+  }
+  return t('suno.ai.done');
+}
+function sunoSetProvider(p){
+  p = (p === 'openai') ? 'openai' : 'claude';
+  if (SUNO.provider === p) return;
+  SUNO.provider = p;
+  try { lsSet('suno_provider', p); } catch(e){}
+  sunoUpdateAiUI();
+}
 function sunoUpdateAiUI(){
   var btn = el('sunoAiBtn'), q = el('sunoAiQuota'), warn = el('sunoExampleWarn'), badge = el('sunoAiBadge');
   if (btn){
@@ -14624,6 +14699,25 @@ function sunoUpdateAiUI(){
   }
   var ack = el('sunoAutoSaveChk');
   if (ack){ var onA = sunoAutoSaveEnabled(); if (ack.checked !== onA) ack.checked = onA; }
+  var provBtns = document.querySelectorAll('.suno-prov-btn');
+  for (var pi = 0; pi < provBtns.length; pi++){
+    var pv = provBtns[pi].getAttribute('data-prov') === 'openai' ? 'openai' : 'claude';
+    var onP = pv === (SUNO.provider === 'openai' ? 'openai' : 'claude');
+    provBtns[pi].classList.toggle('is-on', onP);
+    provBtns[pi].setAttribute('aria-checked', onP ? 'true' : 'false');
+    provBtns[pi].disabled = !!SUNO_AI_BUSY;
+  }
+  var eng = el('sunoAiEngine');
+  if (eng){
+    if (isAi && SUNO.aiEngine && SUNO.aiEngine.provider_used){
+      eng.hidden = false;
+      eng.className = 'suno-ai-engine' + (SUNO.aiEngine.fallback ? ' is-fallback' : '');
+      eng.textContent = sunoEngineBadgeText(SUNO.aiEngine);
+    } else {
+      eng.hidden = true;
+      eng.textContent = '';
+    }
+  }
   var pbox = el('sunoAiPendingBox');
   if (pbox){
     var pend = SUNO.aiPending;
@@ -14711,12 +14805,12 @@ function sunoApplyPendingAi(){
   if (!p) return;
   SUNO.aiPending = null;
   SUNO.ai = true; SUNO.aiText = String(p.lyrics || ''); SUNO.aiTitle = String(p.title || '');
-  SUNO.aiDraft = SUNO.aiText; SUNO.dirty = false;
+  SUNO.aiDraft = SUNO.aiText; SUNO.aiEngine = p.engine || null; SUNO.dirty = false;
   var ly = el('sunoLyricsOut'); if (ly) ly.value = SUNO.aiText;
   SUNO.title = SUNO.aiTitle || SUNO.title; SUNO.titleAuto = SUNO.title; SUNO.titleTouched = false;
   sunoLinkCurrentTrack(true);
   renderSuno();
-  toast(t('suno.ai.done'));
+  toast(sunoEngineToast(SUNO.aiEngine));
 }
 function sunoDismissPendingAi(){
   if (!SUNO.aiPending) return;
@@ -14732,7 +14826,7 @@ function sunoGenerateAi(){
   var th = LYR_THEMES[tid] || LYR_THEMES.rain;
   var tb = th[lg] || th.ko;
   var story = String(SUNO.keyword || '').replace(/^\s+|\s+$/g, '') || (tb && tb.story) || '';
-  var body = { genre: SUNO.genre, moods: SUNO.moods.slice(), vocal: SUNO.vocal, tempo: SUNO.tempo, story: story, lang: lg, cleanMix: !!SUNO.clean };
+  var body = { genre: SUNO.genre, moods: SUNO.moods.slice(), vocal: SUNO.vocal, tempo: SUNO.tempo, story: story, lang: lg, cleanMix: !!SUNO.clean, provider: (SUNO.provider === 'openai' ? 'openai' : 'claude') };
   
   /* 요청 시작 시점의 원고·설정 버전을 기억한다 — 응답 대기 중 사용자가 가사를 고치거나
      보컬/장르/언어를 바꿨다면 현재 원고를 덮어쓰지 않고 새 AI 초안을 비교용으로 보관한다. */
@@ -14746,23 +14840,24 @@ function sunoGenerateAi(){
     SUNO_AI_BUSY = false;
     if (d && d.ok && d.lyrics){
       if (d.usage) SUNO_AI_USAGE = { used: d.usage.used, limit: d.usage.limit, remaining: d.usage.remaining, unlimited: !!d.usage.unlimited, plan: d.usage.plan || (SUNO_AI_USAGE && SUNO_AI_USAGE.plan) };
+      var engInfo = { provider_used: d.provider_used || '', requested: d.provider_requested || body.provider, fallback: !!d.fallback, model_used: d.model_used || '' };
       var curLy = sunoCurrentLyrics();
       var lyricsChanged = curLy !== start.lyrics;
       var contextChanged = SUNO.vocal !== start.vocal || SUNO.genre !== start.genre || sunoLyricLang() !== start.lang;
       if (lyricsChanged || contextChanged){
         /* 응답 대기 중 수동 수정/설정 변경 — 현재 원고 보존, 새 AI 초안은 보관 후 비교 적용 */
-        SUNO.aiPending = { lyrics: String(d.lyrics), title: String(d.title || ''), reason: contextChanged ? 'context' : 'edited', at: Date.now() };
+        SUNO.aiPending = { lyrics: String(d.lyrics), title: String(d.title || ''), reason: contextChanged ? 'context' : 'edited', at: Date.now(), engine: engInfo };
         renderSuno({ keepLyrics: true });
         sunoUpdateAiUI();
         toast(t('suno.ai.preserved'));
         return;
       }
       SUNO.ai = true; SUNO.aiText = String(d.lyrics); SUNO.aiTitle = String(d.title || '');
-      SUNO.aiDraft = SUNO.aiText; SUNO.dirty = false;
+      SUNO.aiDraft = SUNO.aiText; SUNO.aiEngine = engInfo; SUNO.dirty = false;
       var lyGen = el('sunoLyricsOut'); if (lyGen) lyGen.value = SUNO.aiText;
       SUNO.title = SUNO.aiTitle || SUNO.title; SUNO.titleAuto = SUNO.title; SUNO.titleTouched = false;
       sunoLinkCurrentTrack(true);
-      renderSuno(); toast(t('suno.ai.done')); return;
+      renderSuno(); toast(sunoEngineToast(engInfo)); return;
     }
     if (d && d.code === 'unauthorized'){
       sunoUpdateAiUI(); toast(t('suno.ai.guestToast')); openAuth('login', t('suno.ai.guestMsg')); return;
@@ -20635,6 +20730,10 @@ function bindEvents(){
   });
   var sunoAiBtn = el('sunoAiBtn');
   if (sunoAiBtn) sunoAiBtn.addEventListener('click', sunoGenerateAi);
+  var provPick = document.querySelectorAll('.suno-prov-btn');
+  for (var pbi = 0; pbi < provPick.length; pbi++){
+    provPick[pbi].addEventListener('click', function(){ sunoSetProvider(this.getAttribute('data-prov')); });
+  }
   var sunoCopyOpenBtn = el('sunoCopyOpenBtn');
   if (sunoCopyOpenBtn) sunoCopyOpenBtn.addEventListener('click', sunoCopyAndOpen);
   var sunoSaveRoomBtn = el('sunoSaveRoomBtn');

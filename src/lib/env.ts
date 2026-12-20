@@ -46,6 +46,9 @@ export const env = {
   get openaiApiKey() {
     return read("OPENAI_API_KEY");
   },
+  get anthropicApiKey() {
+    return read("ANTHROPIC_API_KEY");
+  },
 };
 
 export function isSupabaseConfigured(): boolean {

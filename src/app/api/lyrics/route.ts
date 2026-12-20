@@ -8,12 +8,23 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
-const MODEL = "gpt-4o-mini";
+const OPENAI_MODEL = "gpt-4o-mini";
+const CLAUDE_MODEL = "claude-haiku-4-5-20251001";
+/** 전체 응답 예산 — maxDuration(30s) 안에서 주 공급자 실패 시 백업 공급자까지 시도한다. */
+const TOTAL_BUDGET_MS = 27000;
+/** 주 공급자 1차 시도 상한 — 백업 공급자가 쓸 시간을 남겨 둔다. */
+const PRIMARY_ATTEMPT_CAP_MS = 16000;
+
 const MONTHLY_LIMITS = { free: 5, starter: 50, pro: 150 } as const;
 type PlanId = keyof typeof MONTHLY_LIMITS;
 
 const LANGS = ["ko", "en", "ja", "zh", "es"] as const;
 type LangId = (typeof LANGS)[number];
+
+type Provider = "claude" | "openai";
+type LyricsData = { title: string; lyrics: string };
+type ProviderSuccess = { provider: Provider; model: string; data: LyricsData };
+type ProviderFailure = { provider: Provider; status?: number; reason: string };
 
 const GENRE_LABELS: Record<string, string> = {
   kpop: "K-POP / dance pop",
@@ -189,7 +200,7 @@ function buildUserPrompt(input: {
   ].join("\n");
 }
 
-function parseModelJson(content: string): { title: string; lyrics: string } | null {
+function parseModelJson(content: string): LyricsData | null {
   let text = content.trim();
   text = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
   const tryParse = (s: string): { title?: unknown; lyrics?: unknown } | null => {
@@ -211,6 +222,124 @@ function parseModelJson(content: string): { title: string; lyrics: string } | nu
   const lyrics = typeof obj.lyrics === "string" ? obj.lyrics.trim() : "";
   if (!lyrics) return null;
   return { title: title || "AI 맞춤 가사", lyrics };
+}
+
+/** 요청 body.provider → 'claude' | 'openai'. 값이 없거나 알 수 없으면 화면 기본값과 같은 'claude'. */
+function normalizeProvider(raw: unknown): Provider {
+  const p = String(raw ?? "").trim().toLowerCase();
+  if (p === "openai" || p === "gpt" || p === "chatgpt") return "openai";
+  if (p === "claude" || p === "anthropic") return "claude";
+  return "claude";
+}
+
+async function callOpenaiLyrics(
+  apiKey: string,
+  prompts: { system: string; user: string },
+  timeoutMs: number,
+): Promise<ProviderSuccess | ProviderFailure> {
+  type OpenAiResponse = {
+    choices?: { message?: { content?: string } }[];
+    error?: { message?: string };
+  };
+  try {
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: OPENAI_MODEL,
+        temperature: 0.88,
+        max_tokens: 1100,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: prompts.system },
+          { role: "user", content: prompts.user },
+        ],
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const raw = await res.text();
+    let apiJson: OpenAiResponse | null = null;
+    try {
+      apiJson = JSON.parse(raw) as OpenAiResponse;
+    } catch {
+      apiJson = null;
+    }
+    if (!res.ok) {
+      const msg = apiJson?.error?.message || `OpenAI HTTP ${res.status}`;
+      console.error("[api/lyrics] OpenAI error:", res.status, msg.slice(0, 300));
+      return { provider: "openai", status: res.status, reason: msg.slice(0, 300) };
+    }
+    const content = apiJson?.choices?.[0]?.message?.content ?? "";
+    const parsed = parseModelJson(content);
+    if (!parsed) {
+      console.error("[api/lyrics] invalid OpenAI output:", content.slice(0, 200));
+      return { provider: "openai", reason: "invalid model output" };
+    }
+    return { provider: "openai", model: OPENAI_MODEL, data: parsed };
+  } catch (e) {
+    const error = e as Error;
+    console.error("[api/lyrics] OpenAI request failed:", error?.name || "Error", String(error?.message || "").slice(0, 200));
+    return { provider: "openai", reason: String(error?.message || "network error").slice(0, 300) };
+  }
+}
+
+async function callClaudeLyrics(
+  apiKey: string,
+  prompts: { system: string; user: string },
+  timeoutMs: number,
+): Promise<ProviderSuccess | ProviderFailure> {
+  type ClaudeResponse = {
+    content?: { type?: string; text?: string }[];
+    error?: { type?: string; message?: string };
+    stop_reason?: string;
+  };
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "x-api-key": apiKey,
+        "anthropic-version": "2023-06-01",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        model: CLAUDE_MODEL,
+        max_tokens: 1100,
+        temperature: 0.88,
+        system: prompts.system,
+        messages: [{ role: "user", content: prompts.user }],
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const raw = await res.text();
+    let apiJson: ClaudeResponse | null = null;
+    try {
+      apiJson = JSON.parse(raw) as ClaudeResponse;
+    } catch {
+      apiJson = null;
+    }
+    if (!res.ok) {
+      const msg = apiJson?.error?.message || `Anthropic HTTP ${res.status}`;
+      console.error("[api/lyrics] Claude error:", res.status, msg.slice(0, 300));
+      return { provider: "claude", status: res.status, reason: msg.slice(0, 300) };
+    }
+    const content = (apiJson?.content ?? [])
+      .filter((b) => b && b.type === "text" && typeof b.text === "string")
+      .map((b) => b.text as string)
+      .join("");
+    const parsed = parseModelJson(content);
+    if (!parsed) {
+      console.error("[api/lyrics] invalid Claude output:", content.slice(0, 200));
+      return { provider: "claude", reason: "invalid model output" };
+    }
+    return { provider: "claude", model: CLAUDE_MODEL, data: parsed };
+  } catch (e) {
+    const error = e as Error;
+    console.error("[api/lyrics] Claude request failed:", error?.name || "Error", String(error?.message || "").slice(0, 200));
+    return { provider: "claude", reason: String(error?.message || "network error").slice(0, 300) };
+  }
 }
 
 export async function GET(req: Request) {
@@ -245,6 +374,7 @@ export async function POST(req: Request) {
     const langRaw = String(body.lang ?? "ko").trim().toLowerCase();
     const lang: LangId = (LANGS as readonly string[]).includes(langRaw) ? (langRaw as LangId) : "ko";
     const cleanMix = body.cleanMix !== false;
+    const requested = normalizeProvider(body.provider);
 
     const plan = await resolvePlan(auth.user);
     const month = monthKst();
@@ -259,67 +389,71 @@ export async function POST(req: Request) {
       );
     }
 
-    const apiKey = env.openaiApiKey;
-    if (!apiKey) {
-      return err("lyrics_unconfigured", "OpenAI API 키가 서버에 설정되지 않았습니다.", 500);
-    }
-
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        temperature: 0.88,
-        max_tokens: 1100,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: systemPrompt(lang) },
-          {
-            role: "user",
-            content: buildUserPrompt({ genre, moods, vocal, tempo, story, lang, cleanMix }),
-          },
-        ],
-      }),
-      signal: AbortSignal.timeout(30000),
-    });
-
-    type OpenAiResponse = {
-      choices?: { message?: { content?: string } }[];
-      error?: { message?: string };
+    const prompts = {
+      system: systemPrompt(lang),
+      user: buildUserPrompt({ genre, moods, vocal, tempo, story, lang, cleanMix }),
     };
-    const raw = await res.text();
-    let apiJson: OpenAiResponse | null = null;
-    try {
-      apiJson = JSON.parse(raw) as OpenAiResponse;
-    } catch {
-      apiJson = null;
+
+    /* 선택한 공급자를 먼저 시도하고, 실패(키 없음·네트워크·429·5xx·타임아웃·파싱 실패)하면
+       다른 공급자로 자동 백업한다. 전체 예산(TOTAL_BUDGET_MS) 안에서만 시도한다. */
+    const startedAt = Date.now();
+    const order: Provider[] = requested === "claude" ? ["claude", "openai"] : ["openai", "claude"];
+    let success: ProviderSuccess | null = null;
+    let lastFailure: ProviderFailure | null = null;
+    let missingKeys = 0;
+    const tried: string[] = [];
+
+    for (let i = 0; i < order.length; i++) {
+      const provider = order[i];
+      const remaining = TOTAL_BUDGET_MS - (Date.now() - startedAt);
+      if (remaining < 1500) {
+        console.error("[api/lyrics] budget exhausted before", provider);
+        break;
+      }
+      const timeoutMs = i === 0 ? Math.min(remaining, PRIMARY_ATTEMPT_CAP_MS) : remaining;
+      const apiKey = provider === "claude" ? env.anthropicApiKey : env.openaiApiKey;
+      if (!apiKey) {
+        missingKeys += 1;
+        console.error(`[api/lyrics] ${provider} API key is missing — trying backup provider if available`);
+        lastFailure = { provider, reason: "missing api key" };
+        continue;
+      }
+      tried.push(provider);
+      const out =
+        provider === "claude"
+          ? await callClaudeLyrics(apiKey, prompts, timeoutMs)
+          : await callOpenaiLyrics(apiKey, prompts, timeoutMs);
+      if ("data" in out) {
+        success = out;
+        break;
+      }
+      lastFailure = out;
     }
-    if (!res.ok) {
-      const msg = apiJson?.error?.message || `OpenAI HTTP ${res.status}`;
-      console.error("[api/lyrics] OpenAI error:", res.status, msg.slice(0, 300));
+
+    if (!success) {
+      if (missingKeys === order.length) {
+        return err("lyrics_unconfigured", "AI 작사 API 키가 서버에 설정되지 않았습니다.", 500);
+      }
       return err("lyrics_failed", "AI 작사 요청에 실패했습니다.", 502, undefined, {
-        upstream: res.status,
+        upstream: lastFailure?.status ?? null,
+        tried,
       });
     }
-    const content = apiJson?.choices?.[0]?.message?.content ?? "";
-    const parsed = parseModelJson(content);
-    if (!parsed) {
-      console.error("[api/lyrics] invalid model output:", content.slice(0, 200));
-      return err("lyrics_invalid", "AI가 올바른 가사를 만들지 못했습니다. 다시 시도해 주세요.", 502);
-    }
+
+    const fallback = success.provider !== requested;
+    const parsed = success.data;
 
     const db = getServiceClient();
     const { error: insErr } = await db.from("aimm_lyrics_runs").insert({
       user_id: auth.user.id,
       month,
       genre,
-      mood: moods.join(","),
+      mood: moods.join(", "),
       lang,
       theme: story || null,
-      model: MODEL,
+      model: success.model,
+      provider: success.provider,
+      fallback,
       charged: true,
     });
     if (insErr) {
@@ -331,6 +465,10 @@ export async function POST(req: Request) {
       ok: true,
       title: parsed.title,
       lyrics: parsed.lyrics,
+      provider_requested: requested,
+      provider_used: success.provider,
+      fallback,
+      model_used: success.model,
       usage: usagePayload(plan, newUsed),
     });
   } catch (e) {
