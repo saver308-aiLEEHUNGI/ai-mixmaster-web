@@ -1421,20 +1421,20 @@
   .render-snap .pv-note{ margin:7px 0 0; font-size:.7rem; line-height:1.5; color:var(--muted); }
   .sd-card{
     margin-top:10px; padding:11px 12px 10px; border-radius:13px; text-align:left;
-    border:1px solid rgba(125,211,252,.4);
-    background:linear-gradient(180deg,rgba(18,36,54,.62),rgba(13,22,36,.62));
+    border:1px solid var(--line-2);
+    background:linear-gradient(180deg,rgba(95,216,232,.08),rgba(0,0,0,0) 58%),var(--panel-2);
   }
   .sd-card[hidden]{ display:none !important; }
   .sd-card .sd-head{ display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; }
-  .sd-card .sd-t{ font-size:.72rem; font-weight:900; letter-spacing:.02em; color:#7dd3fc; }
+  .sd-card .sd-t{ font-size:.72rem; font-weight:900; letter-spacing:.02em; color:var(--cyan); }
   .sd-card .sd-badge{
     display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px;
-    font-size:.64rem; font-weight:800; line-height:1.5; border:1px solid rgba(125,211,252,.45);
-    background:rgba(125,211,252,.12); color:#bae6fd;
+    font-size:.64rem; font-weight:800; line-height:1.5; border:1px solid var(--line-2);
+    background:var(--panel-3); color:var(--muted);
   }
-  .sd-card .sd-badge.direct{ border-color:rgba(226,183,106,.65); background:rgba(226,183,106,.15); color:#ffe6a2; }
-  .sd-card .sd-badge.auto{ border-color:rgba(52,211,153,.55); background:rgba(52,211,153,.13); color:#a7f3d0; }
-  .sd-card .sd-badge.bypass{ border-color:rgba(148,163,184,.55); background:rgba(148,163,184,.13); color:#cbd5e1; }
+  .sd-card .sd-badge.direct{ border-color:var(--gold); background:rgba(226,183,106,.16); color:var(--gold-2); }
+  .sd-card .sd-badge.auto{ border-color:var(--emerald); background:rgba(62,224,164,.14); color:var(--emerald); }
+  .sd-card .sd-badge.bypass{ border-color:var(--line-2); background:var(--panel-3); color:var(--muted); }
   .sd-card .sd-track{ margin-top:6px; font-size:.75rem; line-height:1.5; color:var(--muted); overflow-wrap:anywhere; }
   .sd-card .sd-track b{ color:var(--txt); font-weight:800; }
   .sd-card .sd-sum{ margin-top:4px; font-size:.82rem; font-weight:900; line-height:1.5; color:var(--txt); word-break:keep-all; overflow-wrap:anywhere; }
@@ -1452,7 +1452,7 @@
     font-family:'JetBrains Mono',monospace; overflow-wrap:anywhere;
   }
   .sd-card .sd-proof[hidden]{ display:none !important; }
-  .sd-card .sd-proof code{ color:#bae6fd; font-family:inherit; }
+  .sd-card .sd-proof code{ color:var(--cyan); font-family:inherit; }
   .gpu-audio-wrap{ margin-top:8px; padding:9px 10px; border:1px solid var(--line-2); border-radius:11px; background:var(--panel-2); }
   .gpu-audio-lb{ font-size:.7rem; font-weight:800; color:var(--gold-2); margin-bottom:6px; letter-spacing:.02em; }
   .gpu-audio{ display:block; width:100%; height:40px; border-radius:9px; }
