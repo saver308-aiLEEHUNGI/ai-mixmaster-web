@@ -1454,6 +1454,36 @@
   }
   .sd-card .sd-proof[hidden]{ display:none !important; }
   .sd-card .sd-proof code{ color:var(--cyan); font-family:inherit; }
+  /* 💿 유통 신고 도우미 (DistroKid · Spotify) — 사운드 디렉팅 카드 아래 접이식 안내 */
+  details.dg-card{ margin-top:8px; padding:10px 12px 11px; }
+  details.dg-card > summary{ list-style:none; cursor:pointer; display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; min-height:44px; }
+  details.dg-card > summary::-webkit-details-marker{ display:none; }
+  details.dg-card > summary .dg-t{ flex:1 1 60%; min-width:0; font-size:.76rem; font-weight:900; letter-spacing:.01em; color:var(--gold-2); overflow-wrap:anywhere; }
+  details.dg-card > summary .dg-caret{ margin-left:auto; font-size:.7rem; color:var(--muted); transition:transform .15s; }
+  details.dg-card[open] > summary .dg-caret{ transform:rotate(180deg); }
+  details.dg-card .dg-badge{ display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:.62rem; font-weight:800; line-height:1.5; border:1px solid var(--line-2); background:var(--panel-3); color:var(--muted); white-space:nowrap; }
+  details.dg-card .dg-badge.assisted{ border-color:var(--gold); background:rgba(226,183,106,.16); color:var(--gold-2); }
+  details.dg-card .dg-badge.generated{ border-color:var(--cyan); background:rgba(88,196,221,.13); color:var(--cyan); }
+  details.dg-card .dg-badge.none{ border-color:var(--emerald); background:rgba(62,224,164,.14); color:var(--emerald); }
+  .dg-body{ margin-top:6px; display:flex; flex-direction:column; gap:8px; }
+  .dg-sec{ border:1px solid var(--line-2); border-radius:11px; padding:8px 9px; background:var(--panel-3); min-width:0; }
+  .dg-h{ font-size:.7rem; font-weight:900; letter-spacing:.01em; color:var(--cyan); }
+  .dg-sub{ margin:4px 0 0; font-size:.66rem; line-height:1.5; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere; }
+  .dg-kv{ margin-top:6px; display:flex; flex-direction:column; gap:4px; }
+  .dg-row{ display:flex; flex-wrap:wrap; align-items:center; gap:3px 5px; font-size:.7rem; line-height:1.5; color:var(--muted); overflow-wrap:anywhere; word-break:keep-all; }
+  .dg-row b{ color:var(--txt); font-weight:800; overflow-wrap:anywhere; }
+  .dg-tags{ display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+  .dg-tag{ display:inline-flex; align-items:center; font-size:.62rem; font-weight:800; border:1px solid var(--line-2); background:var(--panel-2); color:var(--muted); border-radius:999px; padding:2px 8px; line-height:1.5; overflow-wrap:anywhere; }
+  .dg-tag.on{ border-color:var(--gold); color:var(--gold-2); background:rgba(226,183,106,.16); }
+  .dg-reason{ margin:6px 0 0; font-size:.68rem; line-height:1.55; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere; }
+  .dg-credit{ margin-top:7px; font-size:.64rem; line-height:1.5; color:var(--muted); font-family:'JetBrains Mono',monospace; overflow-wrap:anywhere; }
+  .dg-line-btn{ display:block; width:100%; text-align:left; margin-top:7px; padding:7px 8px; border:1px dashed var(--line-2); border-radius:9px; background:transparent; color:var(--muted); font-size:.64rem; line-height:1.5; cursor:pointer; font-family:'JetBrains Mono',monospace; overflow-wrap:anywhere; min-height:40px; }
+  .dg-line-btn:disabled{ opacity:.6; cursor:default; }
+  .dg-line-btn code{ color:var(--cyan); font-family:inherit; }
+  .dg-line-copy{ color:var(--gold-2); font-weight:800; white-space:nowrap; }
+  .dg-mini-btn{ display:inline-flex; align-items:center; justify-content:center; gap:4px; margin-top:6px; min-height:38px; padding:6px 10px; border-radius:9px; border:1px solid var(--line-2); background:var(--panel-2); color:var(--txt); font-size:.66rem; font-weight:800; cursor:pointer; }
+  .dg-copy-btn{ width:100%; justify-content:center; min-height:46px; font-size:.86rem; font-weight:900; border-radius:12px; margin-top:0; }
+  .dg-warn{ margin:0; font-size:.66rem; line-height:1.55; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere; }
   .gpu-audio-wrap{ margin-top:8px; padding:9px 10px; border:1px solid var(--line-2); border-radius:11px; background:var(--panel-2); }
   .gpu-audio-lb{ font-size:.7rem; font-weight:800; color:var(--gold-2); margin-bottom:6px; letter-spacing:.02em; }
   .gpu-audio{ display:block; width:100%; height:40px; border-radius:9px; }
@@ -2304,6 +2334,31 @@
       <p class="sd-desc" id="sdDesc" data-i18n="sd.desc">작업 과정 기록입니다 — 법적 효력을 보장하지 않으며, 구체적 권리 판단은 별도 기준과 법률 자문을 따릅니다.</p>
       <p class="sd-proof" id="sdProof" hidden></p>
     </div>
+    <details class="sd-card dg-card" id="distroGuideCard" hidden>
+      <summary class="dg-sum">
+        <span class="dg-t" data-i18n="dg.title">💿 유통 신고 도우미 (DistroKid · Spotify)</span>
+        <span class="dg-badge" id="dgBadge"></span>
+        <span class="dg-caret" aria-hidden="true">▾</span>
+      </summary>
+      <div class="dg-body">
+        <div class="dg-sec">
+          <div class="dg-h" data-i18n="dg.spec.title">🎵 음원 파일 규격</div>
+          <div class="dg-kv" id="dgSpec"></div>
+        </div>
+        <div class="dg-sec">
+          <div class="dg-h" data-i18n="dg.ai.title">🤖 AI 사용 · 크레딧 표기 안내</div>
+          <p class="dg-sub" data-i18n="dg.ai.sub">DistroKid · Spotify · TuneCore 정책에 맞춰 AI 사용 표기를 확인하세요.</p>
+          <div class="dg-tags" id="dgAiTags"></div>
+          <p class="dg-reason" id="dgAiReason"></p>
+          <div class="dg-kv" id="dgAi"></div>
+          <div class="dg-credit" id="dgCreditLine"></div>
+          <button class="dg-line-btn" type="button" id="dgFpCopyBtn"><span data-i18n="sd.proof">기록 시점 지문 (SHA-256)</span>: <code id="dgFp">—</code> <span class="dg-line-copy" data-i18n="dg.copy">📋 복사</span></button>
+          <div><button class="dg-mini-btn" type="button" id="dgLineCopyBtn"><span data-i18n="dg.copyLine">📋 한 줄 요약 복사</span></button></div>
+        </div>
+        <button class="btn btn-gold dg-copy-btn" type="button" id="dgCopyBtn"><span id="dgCopyBtnLabel" data-i18n="dg.copyBtn">📋 유통 등록 메모 복사</span></button>
+        <p class="dg-warn" data-i18n="dg.warn">실제 음원 유통 시에는 각 유통사(DistroKid 등)의 최신 AI 음원 정책과 수익 정산 약관을 반드시 직접 확인해 주세요.</p>
+      </div>
+    </details>
     </div>
     <p class="next-note" style="text-align:left;margin-top:6px;" data-i18n="save.hint">저장을 누르면 폰의 저장·공유 화면이 열립니다. PC에서는 다운로드 폴더에 저장됩니다.</p>
     <details class="exp" id="plainTerms" style="margin-top:9px;text-align:left;">
@@ -3265,6 +3320,43 @@ var I18N = {
     "sd.it.target": "타깃 LUFS",
     "sd.it.pitch": "키 {v}반음",
     "sd.it.deess": "동적 디에서",
+    "dg.title": "💿 유통 신고 도우미 (DistroKid · Spotify)",
+    "dg.spec.title": "🎵 음원 파일 규격",
+    "dg.spec.rec": "권장 규격: 24-bit / 16-bit WAV · 샘플레이트 44.1kHz / 48kHz",
+    "dg.spec.actual": "완성본: {bits}-bit WAV · {sr} · {dur}",
+    "dg.spec.loud": "실측 음량: {lufs} LUFS · 트루피크 {peak} dBTP (-14 LUFS / -1.0 dBTP 기준)",
+    "dg.ai.title": "🤖 AI 사용 · 크레딧 표기 안내",
+    "dg.ai.sub": "DistroKid · Spotify · TuneCore 정책에 맞춰 AI 사용 표기를 확인하세요.",
+    "dg.ai.tag.assisted": "AI-assisted",
+    "dg.ai.tag.generated": "AI-generated",
+    "dg.ai.tag.none": "해당 없음 (AI 미사용)",
+    "dg.ai.reason.assisted": "AI를 일부 활용하고 사람이 직접 다듬은 곡입니다 — AI-assisted 표기 권장",
+    "dg.ai.reason.generated": "AI 초안을 수정 없이 그대로 사용했습니다 — AI-generated 표기 권장",
+    "dg.ai.reason.none": "원본 유지 + AI 가사 미사용 — AI 표기 불필요",
+    "dg.ai.lyrics.lb": "작사",
+    "dg.ai.lyrics.aiEdited": "AI 초안 직접 수정 ({ratio}%)",
+    "dg.ai.lyrics.aiRaw": "AI 초안 그대로 (수정 0%)",
+    "dg.ai.lyrics.direct": "직접 작성·수정 ({ratio}%)",
+    "dg.ai.lyrics.instr": "연주곡 (가사 없음)",
+    "dg.ai.lyrics.example": "예시 가사 그대로 (미수정)",
+    "dg.ai.lyrics.nolog": "작성 기록 없음 (Suno 도우미 미사용)",
+    "dg.ai.sunoTitle": "Suno 제목",
+    "dg.ai.sound": "사운드",
+    "dg.ai.creditLine": "{tag} · 작사: {lyrics} · 사운드: {sound} · 지문: {fp}",
+    "dg.copy": "📋 복사",
+    "dg.copyLine": "📋 한 줄 요약 복사",
+    "dg.copyBtn": "📋 유통 등록 메모 복사",
+    "dg.copied": "유통 등록 메모를 복사했습니다 ✓",
+    "dg.copiedTag": "✓ 복사됨",
+    "dg.warn": "실제 음원 유통 시에는 각 유통사(DistroKid 등)의 최신 AI 음원 정책과 수익 정산 약관을 반드시 직접 확인해 주세요.",
+    "dg.memo.title": "[AI MIX MASTERING 유통 등록 메모]",
+    "dg.memo.song": "곡명: {v}",
+    "dg.memo.sunoTitle": "Suno 제목: {v}",
+    "dg.memo.spec": "음원 규격: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (권장 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
+    "dg.memo.lyrics": "가사: {v}",
+    "dg.memo.sound": "사운드: {v}",
+    "dg.memo.advice": "권장 표기: {v}",
+    "dg.memo.date": "기록 시각: {v}",
     "rn.snap.deess": "디에서 ON",
     "rn.snap.staleNote": "설정이 변경됨 · 다시 렌더하면 반영됩니다 (완성본 파일은 그대로 유지)",
     "pv.edit": "🎧 편집 미리듣기 (변경된 설정)",
@@ -4343,6 +4435,43 @@ var I18N = {
     "sd.it.target": "Target LUFS",
     "sd.it.pitch": "Key {v} semitones",
     "sd.it.deess": "Dynamic de-esser",
+    "dg.title": "💿 Distribution Report Helper (DistroKid · Spotify)",
+    "dg.spec.title": "🎵 Audio File Spec",
+    "dg.spec.rec": "Recommended: 24-bit / 16-bit WAV · sample rate 44.1kHz / 48kHz",
+    "dg.spec.actual": "Final file: {bits}-bit WAV · {sr} · {dur}",
+    "dg.spec.loud": "Measured loudness: {lufs} LUFS · true peak {peak} dBTP (-14 LUFS / -1.0 dBTP reference)",
+    "dg.ai.title": "🤖 AI Use · Credit Label Guide",
+    "dg.ai.sub": "Check your AI disclosure against DistroKid · Spotify · TuneCore policies.",
+    "dg.ai.tag.assisted": "AI-assisted",
+    "dg.ai.tag.generated": "AI-generated",
+    "dg.ai.tag.none": "Not applicable (no AI)",
+    "dg.ai.reason.assisted": "AI was used as an aid and a person shaped the result — AI-assisted label recommended",
+    "dg.ai.reason.generated": "An AI draft was used as-is without edits — AI-generated label recommended",
+    "dg.ai.reason.none": "Original kept, no AI lyrics — no AI label needed",
+    "dg.ai.lyrics.lb": "Lyrics",
+    "dg.ai.lyrics.aiEdited": "AI draft edited by hand ({ratio}%)",
+    "dg.ai.lyrics.aiRaw": "AI draft used as-is (0% edited)",
+    "dg.ai.lyrics.direct": "Written · edited directly ({ratio}%)",
+    "dg.ai.lyrics.instr": "Instrumental (no lyrics)",
+    "dg.ai.lyrics.example": "Example lyrics as-is (unedited)",
+    "dg.ai.lyrics.nolog": "No writing record (Suno helper not used)",
+    "dg.ai.sunoTitle": "Suno title",
+    "dg.ai.sound": "Sound",
+    "dg.ai.creditLine": "{tag} · Lyrics: {lyrics} · Sound: {sound} · Digest: {fp}",
+    "dg.copy": "📋 Copy",
+    "dg.copyLine": "📋 Copy one-line summary",
+    "dg.copyBtn": "📋 Copy distribution note",
+    "dg.copied": "Distribution note copied ✓",
+    "dg.copiedTag": "✓ Copied",
+    "dg.warn": "Before distributing your track, always check each distributor's (e.g. DistroKid) latest AI music policy and revenue-sharing terms yourself.",
+    "dg.memo.title": "[AI MIX MASTERING distribution note]",
+    "dg.memo.song": "Track: {v}",
+    "dg.memo.sunoTitle": "Suno title: {v}",
+    "dg.memo.spec": "Audio spec: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (recommended 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
+    "dg.memo.lyrics": "Lyrics: {v}",
+    "dg.memo.sound": "Sound: {v}",
+    "dg.memo.advice": "Suggested label: {v}",
+    "dg.memo.date": "Recorded at: {v}",
     "rn.snap.deess": "De-esser ON",
     "rn.snap.staleNote": "Settings changed · render again to apply (your finished file stays available)",
     "pv.edit": "🎧 Edit preview (new settings)",
@@ -5421,6 +5550,43 @@ var I18N = {
     "sd.it.target": "ターゲット LUFS",
     "sd.it.pitch": "キー {v}半音",
     "sd.it.deess": "ダイナミック・デエッサー",
+    "dg.title": "💿 配信申告ヘルパー (DistroKid · Spotify)",
+    "dg.spec.title": "🎵 音源ファイル規格",
+    "dg.spec.rec": "推奨規格: 24-bit / 16-bit WAV · サンプルレート 44.1kHz / 48kHz",
+    "dg.spec.actual": "完成ファイル: {bits}-bit WAV · {sr} · {dur}",
+    "dg.spec.loud": "実測音量: {lufs} LUFS · トゥルーピーク {peak} dBTP (-14 LUFS / -1.0 dBTP 基準)",
+    "dg.ai.title": "🤖 AI使用 · クレジット表記ガイド",
+    "dg.ai.sub": "DistroKid · Spotify · TuneCore のポリシーに合わせてAI使用表記を確認してください。",
+    "dg.ai.tag.assisted": "AI-assisted",
+    "dg.ai.tag.generated": "AI-generated",
+    "dg.ai.tag.none": "該当なし (AI未使用)",
+    "dg.ai.reason.assisted": "AIを一部活用し人が直接仕上げた曲です — AI-assisted 表記を推奨",
+    "dg.ai.reason.generated": "AI草案を修正せずそのまま使用しました — AI-generated 表記を推奨",
+    "dg.ai.reason.none": "原音維持 + AI歌詞未使用 — AI表記は不要",
+    "dg.ai.lyrics.lb": "作詞",
+    "dg.ai.lyrics.aiEdited": "AI草案を直接修正 ({ratio}%)",
+    "dg.ai.lyrics.aiRaw": "AI草案そのまま (修正 0%)",
+    "dg.ai.lyrics.direct": "直接作成・修正 ({ratio}%)",
+    "dg.ai.lyrics.instr": "インスト曲 (歌詞なし)",
+    "dg.ai.lyrics.example": "サンプル歌詞そのまま (未修正)",
+    "dg.ai.lyrics.nolog": "作成記録なし (Sunoヘルパー未使用)",
+    "dg.ai.sunoTitle": "Suno タイトル",
+    "dg.ai.sound": "サウンド",
+    "dg.ai.creditLine": "{tag} · 作詞: {lyrics} · サウンド: {sound} · 指紋: {fp}",
+    "dg.copy": "📋 コピー",
+    "dg.copyLine": "📋 1行要約をコピー",
+    "dg.copyBtn": "📋 配信登録メモをコピー",
+    "dg.copied": "配信登録メモをコピーしました ✓",
+    "dg.copiedTag": "✓ コピー済み",
+    "dg.warn": "実際に音源を配信する際は、各配信サービス（DistroKid等）の最新のAI音源ポリシーと収益分配規約を必ずご自身でご確認ください。",
+    "dg.memo.title": "[AI MIX MASTERING 配信登録メモ]",
+    "dg.memo.song": "曲名: {v}",
+    "dg.memo.sunoTitle": "Suno タイトル: {v}",
+    "dg.memo.spec": "音源規格: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (推奨 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
+    "dg.memo.lyrics": "歌詞: {v}",
+    "dg.memo.sound": "サウンド: {v}",
+    "dg.memo.advice": "推奨表記: {v}",
+    "dg.memo.date": "記録日時: {v}",
     "rn.snap.deess": "デエッサー ON",
     "rn.snap.staleNote": "設定が変更されました · 再レンダリングで反映されます（完成ファイルはそのまま保持）",
     "pv.edit": "🎧 編集プレビュー（変更した設定）",
@@ -6499,6 +6665,43 @@ var I18N = {
     "sd.it.target": "目标 LUFS",
     "sd.it.pitch": "调性 {v} 半音",
     "sd.it.deess": "动态去齿音",
+    "dg.title": "💿 发行申报助手 (DistroKid · Spotify)",
+    "dg.spec.title": "🎵 音源文件规格",
+    "dg.spec.rec": "推荐规格: 24-bit / 16-bit WAV · 采样率 44.1kHz / 48kHz",
+    "dg.spec.actual": "成品文件: {bits}-bit WAV · {sr} · {dur}",
+    "dg.spec.loud": "实测响度: {lufs} LUFS · 真峰值 {peak} dBTP (-14 LUFS / -1.0 dBTP 基准)",
+    "dg.ai.title": "🤖 AI使用 · 署名标注指南",
+    "dg.ai.sub": "请对照 DistroKid · Spotify · TuneCore 政策确认 AI 使用标注。",
+    "dg.ai.tag.assisted": "AI-assisted",
+    "dg.ai.tag.generated": "AI-generated",
+    "dg.ai.tag.none": "不适用 (未使用 AI)",
+    "dg.ai.reason.assisted": "部分使用 AI 并由人工打磨 — 建议标注 AI-assisted",
+    "dg.ai.reason.generated": "AI 初稿未经修改直接使用 — 建议标注 AI-generated",
+    "dg.ai.reason.none": "保留原音 + 未使用 AI 歌词 — 无需 AI 标注",
+    "dg.ai.lyrics.lb": "作词",
+    "dg.ai.lyrics.aiEdited": "AI 初稿手工修改 ({ratio}%)",
+    "dg.ai.lyrics.aiRaw": "AI 初稿原样使用 (修改 0%)",
+    "dg.ai.lyrics.direct": "直接创作·修改 ({ratio}%)",
+    "dg.ai.lyrics.instr": "纯音乐 (无歌词)",
+    "dg.ai.lyrics.example": "示例歌词原样 (未修改)",
+    "dg.ai.lyrics.nolog": "无创作记录 (未使用 Suno 助手)",
+    "dg.ai.sunoTitle": "Suno 标题",
+    "dg.ai.sound": "声音",
+    "dg.ai.creditLine": "{tag} · 作词: {lyrics} · 声音: {sound} · 指纹: {fp}",
+    "dg.copy": "📋 复制",
+    "dg.copyLine": "📋 复制一行摘要",
+    "dg.copyBtn": "📋 复制发行登记备注",
+    "dg.copied": "已复制发行登记备注 ✓",
+    "dg.copiedTag": "✓ 已复制",
+    "dg.warn": "实际发行音源时，请务必自行确认各发行商（如 DistroKid 等）最新的 AI 音源政策与收益结算条款。",
+    "dg.memo.title": "[AI MIX MASTERING 发行登记备注]",
+    "dg.memo.song": "曲名: {v}",
+    "dg.memo.sunoTitle": "Suno 标题: {v}",
+    "dg.memo.spec": "音源规格: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (推荐 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
+    "dg.memo.lyrics": "歌词: {v}",
+    "dg.memo.sound": "声音: {v}",
+    "dg.memo.advice": "建议标注: {v}",
+    "dg.memo.date": "记录时间: {v}",
     "rn.snap.deess": "去齿音 ON",
     "rn.snap.staleNote": "设置已更改 · 重新渲染即可应用（已完成文件保持不变）",
     "pv.edit": "🎧 编辑预览（修改后的设置）",
@@ -7577,6 +7780,43 @@ var I18N = {
     "sd.it.target": "LUFS objetivo",
     "sd.it.pitch": "Tono {v} semitonos",
     "sd.it.deess": "De-esser dinámico",
+    "dg.title": "💿 Asistente de declaración de distribución (DistroKid · Spotify)",
+    "dg.spec.title": "🎵 Especificación del archivo de audio",
+    "dg.spec.rec": "Recomendado: 24-bit / 16-bit WAV · frecuencia de muestreo 44.1kHz / 48kHz",
+    "dg.spec.actual": "Archivo final: {bits}-bit WAV · {sr} · {dur}",
+    "dg.spec.loud": "Sonoridad medida: {lufs} LUFS · pico real {peak} dBTP (referencia -14 LUFS / -1.0 dBTP)",
+    "dg.ai.title": "🤖 Guía de uso de IA · créditos",
+    "dg.ai.sub": "Revisa el aviso de uso de IA según las políticas de DistroKid · Spotify · TuneCore.",
+    "dg.ai.tag.assisted": "AI-assisted",
+    "dg.ai.tag.generated": "AI-generated",
+    "dg.ai.tag.none": "No aplica (sin IA)",
+    "dg.ai.reason.assisted": "Se usó IA como apoyo y una persona lo afinó — se recomienda AI-assisted",
+    "dg.ai.reason.generated": "Se usó un borrador de IA tal cual, sin cambios — se recomienda AI-generated",
+    "dg.ai.reason.none": "Se conservó el original y no hay letra de IA — no hace falta marca de IA",
+    "dg.ai.lyrics.lb": "Letra",
+    "dg.ai.lyrics.aiEdited": "Borrador de IA editado a mano ({ratio}%)",
+    "dg.ai.lyrics.aiRaw": "Borrador de IA tal cual (0% editado)",
+    "dg.ai.lyrics.direct": "Escrita y editada directamente ({ratio}%)",
+    "dg.ai.lyrics.instr": "Instrumental (sin letra)",
+    "dg.ai.lyrics.example": "Letra de ejemplo tal cual (sin editar)",
+    "dg.ai.lyrics.nolog": "Sin registro de escritura (Suno no usado)",
+    "dg.ai.sunoTitle": "Título de Suno",
+    "dg.ai.sound": "Sonido",
+    "dg.ai.creditLine": "{tag} · Letra: {lyrics} · Sonido: {sound} · Huella: {fp}",
+    "dg.copy": "📋 Copiar",
+    "dg.copyLine": "📋 Copiar resumen en una línea",
+    "dg.copyBtn": "📋 Copiar nota de registro de distribución",
+    "dg.copied": "Nota de distribución copiada ✓",
+    "dg.copiedTag": "✓ Copiado",
+    "dg.warn": "Antes de distribuir tu música, comprueba siempre por tu cuenta las políticas más recientes de IA y las condiciones de reparto de ingresos de cada distribuidora (DistroKid, etc.).",
+    "dg.memo.title": "[AI MIX MASTERING nota de registro de distribución]",
+    "dg.memo.song": "Canción: {v}",
+    "dg.memo.sunoTitle": "Título de Suno: {v}",
+    "dg.memo.spec": "Especificación: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (recomendado 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
+    "dg.memo.lyrics": "Letra: {v}",
+    "dg.memo.sound": "Sonido: {v}",
+    "dg.memo.advice": "Marca sugerida: {v}",
+    "dg.memo.date": "Registrado: {v}",
     "rn.snap.deess": "Des-ess ON",
     "rn.snap.staleNote": "Configuración cambiada · vuelve a renderizar para aplicarla (el archivo terminado se mantiene)",
     "pv.edit": "🎧 Vista previa editada (ajustes nuevos)",
@@ -9236,7 +9476,7 @@ function recordLocalRun(runId, retried, trackHash, bypass, contrib){
   api('/api/run/local', body).then(function(d){
     if (d && d.ok){
       /* 서버가 만든 기록 시점 지문(proof_hash)을 3단계 사운드 디렉팅 카드에 표시한다 */
-      if (d.proof_hash && lastRender){ lastRender.proofHash = d.proof_hash; if (typeof paintSoundDirecting === 'function') paintSoundDirecting(); }
+      if (d.proof_hash && lastRender){ lastRender.proofHash = d.proof_hash; if (typeof paintSoundDirecting === 'function') paintSoundDirecting(); } if (typeof paintDistroGuide === 'function') paintDistroGuide();
       if (d.bypass && d.charged === false) toast(t('toast.bypassFree'));
       else if (d.repeat) toast(t('toast.repeatFree'));
       refreshServerMe().then(function(){ loadSurvey(); });
@@ -13965,6 +14205,7 @@ function renderSuno(opts){
   if (typeof sunoUpdateAiUI === 'function') sunoUpdateAiUI();
 }
 function openSuno(){
+  SUNO.opened = true;
   var m = el('sunoModal');
   if (m){ try { m.scrollTop = 0; } catch(e){} }
   var rc0 = el('sunoRewriteConfirm'); if (rc0) rc0.hidden = true;
@@ -18405,6 +18646,7 @@ function updateRenderLabels(){
   if (ca) ca.textContent = (renderState === 'done' && lastRender) ? lastRender.lufs.toFixed(1) + ' LUFS' : '-- LUFS';
   paintRenderSnapshot();
   paintSoundDirecting();
+  paintDistroGuide();
   paintPreviewSwitch();
   updateStepper();
   if (typeof syncEnvUI === 'function') syncEnvUI();
@@ -18457,7 +18699,8 @@ function captureRenderSnapshot(){
     refMatch: !!SD_REF_MATCH.on,
     refCount: SD_REF_MATCH.count || 0,
     sdBase: (SD_AUTO ? sdCloneBase() : sdGenreDefaults(S.genre, [0,0,0,0])),
-    runId: makeRunId()
+    runId: makeRunId(),
+    sunoMeta: sunoDistroMeta()
   };
   if (snap.deess){
     if (audio.workDe) snap.deessBuf = audio.workDe;
@@ -19175,6 +19418,220 @@ function paintSoundDirecting(){
   }
 }
 
+/* =========================================================
+   💿 유통 신고 도우미 (DistroKid · Spotify) — 3단계 완료 화면 (#soundDirectingCard 아래)
+   렌더 스냅샷(곡명·비트·샘플레이트·실측 음량) · 사운드 디렉팅 기록 ·
+   Suno 프롬프트 도우미 상태(작사/제목/AI 사용)로 유통사 등록용 메모를 자동 정리한다.
+   ========================================================= */
+function sunoDistroMeta(){
+  var vocal = SUNO.vocal || '';
+  var instr = vocal === 'instr';
+  var lyrics = '';
+  try { lyrics = instr ? '' : sunoCurrentLyrics(); } catch(e){ lyrics = ''; }
+  var ai = !instr && !!SUNO.ai && !!SUNO.aiText;
+  var ratio = 0;
+  try { ratio = sunoEditRatio(); } catch(e){ ratio = 0; }
+  return {
+    used: !!(SUNO.opened || SUNO.ai || SUNO.dirty || SUNO.titleTouched),
+    instr: instr,
+    ai: ai,
+    edited: !!SUNO.dirty,
+    title: String(SUNO.title || '').replace(/^\s+|\s+$/g, ''),
+    lyricsLen: lyrics.length,
+    hasLyrics: lyrics.replace(/\s/g, '').length > 0,
+    editRatio: Math.max(0, Math.min(100, Math.round(ratio || 0)))
+  };
+}
+function distroSrLabel(sr){
+  var n = Number(sr) || 0;
+  if (!n) return '—';
+  return String(Math.round(n / 100) / 10).replace(/\.0$/, '') + 'kHz';
+}
+function distroAdvice(sd, suno){
+  var manual = sd.manual_count || 0;
+  var aiLyr = !!(suno && suno.ai);
+  var edited = !!(suno && (suno.edited || (suno.ai && (suno.editRatio || 0) > 0)));
+  if (sd.bypass && !aiLyr) return 'none';
+  if (aiLyr && !edited && manual === 0) return 'generated';
+  return 'assisted';
+}
+function distroLyricsLabel(suno){
+  if (!suno || !suno.used) return t('dg.ai.lyrics.nolog');
+  if (suno.instr) return t('dg.ai.lyrics.instr');
+  if (suno.ai){
+    var r = Math.max(0, Math.round(suno.editRatio || 0));
+    return r > 0 ? t('dg.ai.lyrics.aiEdited', { ratio: r }) : t('dg.ai.lyrics.aiRaw');
+  }
+  if (suno.edited) return t('dg.ai.lyrics.direct', { ratio: Math.max(0, Math.round(suno.editRatio || 0)) });
+  return t('dg.ai.lyrics.example');
+}
+function distroSdBadgeText(sd){
+  return t(sd.bypass ? 'sd.badge.bypass' : (sd.manual_count >= 2 ? 'sd.badge.direct' : (sd.manual_count === 1 ? 'sd.badge.fine' : 'sd.badge.auto')));
+}
+function distroGuideData(){
+  var lr = lastRender || {};
+  var snap = lr.snapshot || null;
+  if (renderState !== 'done' || !snap) return null;
+  var sd = collectSoundDirecting(snap);
+  snap.sd = sd;
+  if (!snap.sunoMeta) snap.sunoMeta = sunoDistroMeta();
+  var suno = snap.sunoMeta;
+  var sr = (lr.buf && lr.buf.sampleRate) || (snap.work && snap.work.sampleRate) || 0;
+  var bits = (lr.bits === 24) ? 24 : 16;
+  var lufs = (typeof lr.lufs === 'number' && isFinite(lr.lufs)) ? lr.lufs : null;
+  var peak = (typeof lr.peak === 'number' && isFinite(lr.peak)) ? lr.peak : null;
+  var dur = (lr.buf && isFinite(lr.buf.duration)) ? lr.buf.duration : 0;
+  var trackName = sd.track_title || String(snap.trackName || '').replace(/\.[^.]+$/, '').trim() || t('hist.untitled');
+  return {
+    lr: lr, snap: snap, sd: sd, suno: suno, sr: sr, bits: bits, lufs: lufs, peak: peak, dur: dur,
+    trackName: trackName, advice: distroAdvice(sd, suno),
+    proof: String(lr.proofHash || lr.proofLocal || '')
+  };
+}
+/* 서버 proof_hash가 없는 경우(게스트·미니앱)를 위한 로컬 SHA-256 기록 지문 */
+function startLocalDistroDigest(lr){
+  if (!lr || !lr.snapshot || lr.proofHash || lr.proofLocal || lr.proofLocalBusy) return;
+  var snap = lr.snapshot;
+  var sd = snap.sd || collectSoundDirecting(snap);
+  if (!lr.completedAt) lr.completedAt = new Date().toISOString();
+  var rec = {
+    v: 1, track: snap.trackName || '',
+    bit: (lr.bits === 24) ? 24 : 16,
+    sample_rate: (lr.buf && lr.buf.sampleRate) || (snap.work && snap.work.sampleRate) || 0,
+    lufs: (typeof lr.lufs === 'number') ? Math.round(lr.lufs * 100) / 100 : null,
+    peak: (typeof lr.peak === 'number') ? Math.round(lr.peak * 100) / 100 : null,
+    summary: sd.contrib_summary || '', manual_count: sd.manual_count || 0, bypass: !!sd.bypass,
+    suno: snap.sunoMeta || null, at: lr.completedAt
+  };
+  function done(hex){
+    lr.proofLocalBusy = false;
+    if (hex) lr.proofLocal = hex;
+    if (typeof paintDistroGuide === 'function') paintDistroGuide();
+  }
+  if (window.crypto && window.crypto.subtle && window.TextEncoder){
+    lr.proofLocalBusy = true;
+    try {
+      window.crypto.subtle.digest('SHA-256', new window.TextEncoder().encode('aimx-distro-v1:' + JSON.stringify(rec))).then(function(d){
+        var b = new Uint8Array(d), hex = '';
+        for (var i = 0; i < b.length; i++) hex += ('0' + b[i].toString(16)).slice(-2);
+        done(hex);
+      }).catch(function(){ done(''); });
+      return;
+    } catch(e){ lr.proofLocalBusy = false; }
+  }
+}
+function buildDistroMemo(){
+  var d = distroGuideData();
+  if (!d) return '';
+  var tag = t('dg.ai.tag.' + d.advice);
+  var lufsTxt = (d.lufs === null) ? '—' : d.lufs.toFixed(1);
+  var peakTxt = (d.peak === null) ? '—' : d.peak.toFixed(1);
+  var lines = [];
+  lines.push(t('dg.memo.title'));
+  lines.push(t('dg.memo.song', { v: d.trackName }));
+  if (d.suno && d.suno.title) lines.push(t('dg.memo.sunoTitle', { v: d.suno.title }));
+  lines.push(t('dg.memo.spec', { bits: d.bits, sr: distroSrLabel(d.sr), lufs: lufsTxt, peak: peakTxt }));
+  lines.push(t('dg.memo.lyrics', { v: distroLyricsLabel(d.suno) }));
+  lines.push(t('dg.memo.sound', { v: d.sd.contrib_summary || '' }));
+  lines.push(t('dg.memo.advice', { v: tag }));
+  lines.push(t('sd.proof') + ': ' + (d.proof || '—'));
+  lines.push(t('dg.memo.date', { v: d.lr.completedAt || '' }));
+  lines.push(t('dg.warn'));
+  return lines.join('\n');
+}
+function buildDistroLine(){
+  var d = distroGuideData();
+  if (!d) return '';
+  var fp = d.proof ? (d.proof.slice(0, 16) + '…') : '—';
+  return t('dg.ai.creditLine', {
+    tag: t('dg.ai.tag.' + d.advice), lyrics: distroLyricsLabel(d.suno),
+    sound: d.sd.contrib_summary || '', fp: fp
+  });
+}
+function distroCopyOut(text, okMsg, btn){
+  if (!text) return;
+  var done = function(ok){
+    if (!ok){ toast(t('suno.copyFail')); return; }
+    toast(t(okMsg || 'dg.copied'));
+    if (btn){
+      var lb = btn.querySelector('[data-i18n]');
+      if (lb){
+        var key = lb.getAttribute('data-i18n');
+        if (key){
+          lb.textContent = t('dg.copiedTag');
+          clearTimeout(window.__dgCopiedT);
+          window.__dgCopiedT = setTimeout(function(){ lb.textContent = t(key); }, 1800);
+        }
+      }
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    try {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(sunoCopyTextSync(text)); });
+      return;
+    } catch(e){}
+  }
+  done(sunoCopyTextSync(text));
+}
+/* 3단계 완료 화면: 💿 유통 신고 도우미 카드 */
+function paintDistroGuide(){
+  var box = el('distroGuideCard');
+  if (!box) return;
+  var d = distroGuideData();
+  if (!d){ box.hidden = true; return; }
+  var lr = d.lr;
+  if (!lr.proofHash && !lr.proofLocal) startLocalDistroDigest(lr);
+  box.hidden = false;
+  var tag = t('dg.ai.tag.' + d.advice);
+  var badge = el('dgBadge');
+  if (badge){ badge.className = 'dg-badge ' + d.advice; badge.textContent = tag; }
+  var lufsTxt = (d.lufs === null) ? '—' : d.lufs.toFixed(1);
+  var peakTxt = (d.peak === null) ? '—' : d.peak.toFixed(1);
+  var durTxt = d.dur ? fmtTime(d.dur) : '—';
+  var spec = el('dgSpec');
+  if (spec){
+    spec.innerHTML =
+      '<div class="dg-row">' + esc(t('dg.spec.rec')) + '</div>' +
+      '<div class="dg-row"><b>' + esc(t('dg.spec.actual', { bits: d.bits, sr: distroSrLabel(d.sr), dur: durTxt })) + '</b></div>' +
+      '<div class="dg-row">' + esc(t('dg.spec.loud', { lufs: lufsTxt, peak: peakTxt })) + '</div>';
+  }
+  var tags = el('dgAiTags');
+  if (tags){
+    var order = ['assisted', 'generated', 'none'], html = '';
+    for (var i = 0; i < order.length; i++){
+      var on = order[i] === d.advice;
+      html += '<span class="dg-tag' + (on ? ' on' : '') + '">' + (on ? '✓ ' : '') + esc(t('dg.ai.tag.' + order[i])) + '</span>';
+    }
+    tags.innerHTML = html;
+  }
+  var reason = el('dgAiReason');
+  if (reason) reason.textContent = t('dg.ai.reason.' + d.advice);
+  var ai = el('dgAi');
+  if (ai){
+    ai.innerHTML =
+      '<div class="dg-row"><span>' + esc(t('dg.ai.lyrics.lb')) + '</span> · <b>' + esc(distroLyricsLabel(d.suno)) + '</b></div>' +
+      '<div class="dg-row"><span>' + esc(t('dg.ai.sunoTitle')) + '</span> · <b>' + esc((d.suno && d.suno.title) || '—') + '</b></div>' +
+      '<div class="dg-row"><span>' + esc(t('dg.ai.sound')) + '</span> · <b>' + esc(d.sd.contrib_summary || '') + '</b> <span class="dg-tag">' + esc(distroSdBadgeText(d.sd)) + '</span></div>';
+  }
+  var line = el('dgCreditLine');
+  if (line) line.textContent = buildDistroLine();
+  var fpEl = el('dgFp');
+  if (fpEl) fpEl.textContent = d.proof ? (d.proof.slice(0, 16) + '…') : '—';
+  var fpBtn = el('dgFpCopyBtn');
+  if (fpBtn) fpBtn.disabled = !d.proof;
+}
+window.__aimxDistroAdvice = distroAdvice;
+window.__aimxDistroSr = distroSrLabel;
+window.__aimxDistroData = distroGuideData;
+window.__aimxDistroMemo = buildDistroMemo;
+window.__aimxDistroLine = buildDistroLine;
+document.addEventListener('click', function(ev){
+  var tgt = ev.target;
+  if (!tgt || !tgt.closest) return;
+  if (tgt.closest('#dgCopyBtn')){ ev.preventDefault(); distroCopyOut(buildDistroMemo(), 'dg.copied', el('dgCopyBtn')); return; }
+  if (tgt.closest('#dgFpCopyBtn')){ ev.preventDefault(); var dg = distroGuideData(); if (dg && dg.proof) distroCopyOut(t('sd.proof') + ': ' + dg.proof, 'suno.copied', null); return; }
+  if (tgt.closest('#dgLineCopyBtn')){ ev.preventDefault(); distroCopyOut(buildDistroLine(), 'dg.copied', el('dgLineCopyBtn')); return; }
+});
 window.__aimxGpuSettings = function(){
   var i, eq = [], mb = [], stems = [], muted = [], solo = [], sess = [];
   for (i = 0; i < 6; i++) eq.push(Math.round(clamp(S.eq[i] + charOffset(i), -12, 12) * 10) / 10);
