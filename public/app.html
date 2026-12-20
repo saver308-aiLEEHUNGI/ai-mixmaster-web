@@ -1612,6 +1612,7 @@
   .suno-srow span{ font-size:.68rem; line-height:1.45; color:var(--muted); }
   @media (max-width:420px){ .suno-srow{ flex-direction:column; gap:1px; } .suno-srow code{ min-width:0; } }
   .suno-theme-hint{ margin:8px 0 0; padding:8px 10px; border-radius:10px; border:1px dashed rgba(226,183,106,.45); background:rgba(226,183,106,.08); font-size:.72rem; line-height:1.5; color:var(--gold-2); }
+  .suno-save-hint{ margin:6px 0 0; font-size:.7rem; line-height:1.45; color:var(--muted); }
   .suno-title-row{ display:flex; flex-direction:column; gap:4px; margin:0 0 8px; }
   .suno-title-lbl{ font-size:.7rem; font-weight:800; color:var(--muted); }
   .suno-title-input{ width:100%; border:1px solid var(--line-2); border-radius:10px; background:var(--panel-2); color:var(--txt); padding:10px 11px; font:inherit; font-size:.88rem; font-weight:700; }
@@ -2722,6 +2723,7 @@
         <button class="btn btn-gold btn-sm" id="sunoCopyOpenBtn" type="button">🎵 <span data-i18n="suno.copyOpen">가사 복사 & Suno 열기</span></button>
         <button class="btn btn-emerald btn-sm" id="sunoSaveRoomBtn" type="button">💾 <span data-i18n="suno.saveRoom">내 방(K-AI MUSIC)에 저장</span></button>
       </div>
+      <p class="suno-save-hint" data-i18n="suno.save.autoHint">복사·Suno 이동 시에도 자동 저장됩니다</p>
       <p class="suno-theme-hint" id="sunoThemeHint" hidden></p>
     </div>
 
@@ -3099,6 +3101,8 @@ var I18N = {
     "suno.save.titleReq": "곡 제목을 입력해 주세요.",
     "suno.save.empty": "저장할 가사가 없습니다.",
     "suno.save.error": "저장에 실패했습니다. 잠시 뒤 다시 시도해 주세요.",
+    "suno.save.autoDone": "복사 및 내 방에 자동 저장했습니다 ✓",
+    "suno.save.autoHint": "복사·Suno 이동 시에도 자동 저장됩니다",
     "toast.bypassFree": "원본 유지는 곡 수 차감 없이 저장되었습니다.",
     "suno.copy.lyrics": "가사 전체 복사",
     "src.input": "내 음원 (Before)",
@@ -4136,6 +4140,8 @@ var I18N = {
     "suno.save.titleReq": "Please enter a song title.",
     "suno.save.empty": "There are no lyrics to save.",
     "suno.save.error": "Saving failed. Please try again in a moment.",
+    "suno.save.autoDone": "Copied and auto-saved to My Room ✓",
+    "suno.save.autoHint": "Also auto-saved when you copy or open Suno",
     "toast.bypassFree": "Original kept and saved without using a song credit.",
     "suno.copy.lyrics": "Copy all lyrics",
     "src.input": "My track (Before)",
@@ -5173,6 +5179,8 @@ var I18N = {
     "suno.save.titleReq": "曲タイトルを入力してください。",
     "suno.save.empty": "保存する歌詞がありません。",
     "suno.save.error": "保存に失敗しました。少し後でもう一度お試しください。",
+    "suno.save.autoDone": "コピーしてマイ・ルームに自動保存しました ✓",
+    "suno.save.autoHint": "コピー・Suno 移動時も自動保存されます",
     "toast.bypassFree": "原曲のまま保存しました。曲数のカウントは消費しません。",
     "suno.copy.lyrics": "歌詞全体をコピー",
     "src.input": "マイ音源 (Before)",
@@ -6210,6 +6218,8 @@ var I18N = {
     "suno.save.titleReq": "请输入歌曲标题。",
     "suno.save.empty": "没有可保存的歌词。",
     "suno.save.error": "保存失败，请稍后再试。",
+    "suno.save.autoDone": "已复制并自动保存到我的房间 ✓",
+    "suno.save.autoHint": "复制或打开 Suno 时也会自动保存",
     "toast.bypassFree": "已按原曲保存，不消耗曲目次数。",
     "suno.copy.lyrics": "复制全部歌词",
     "src.input": "我的音频 (Before)",
@@ -7247,6 +7257,8 @@ var I18N = {
     "suno.save.titleReq": "Escribe el título de la canción.",
     "suno.save.empty": "No hay letra para guardar.",
     "suno.save.error": "No se pudo guardar. Inténtalo de nuevo en un momento.",
+    "suno.save.autoDone": "Copiado y guardado automáticamente en Mi sala ✓",
+    "suno.save.autoHint": "También se guarda automáticamente al copiar o abrir Suno",
     "toast.bypassFree": "Original guardado sin consumir una canción.",
     "suno.copy.lyrics": "Copiar toda la letra",
     "src.input": "Mi pista (Antes)",
@@ -13747,10 +13759,52 @@ function sunoGenerateAi(){
   }).catch(function(){ SUNO_AI_BUSY = false; sunoUpdateAiUI(); toast(t('err.network')); });
 }
 function sunoCurrentLyrics(){ var ly = el('sunoLyricsOut'); return ly ? String(ly.value || '') : ''; }
+var SUNO_LAST_SAVED_SIG = '';
+var SUNO_AUTO_PENDING_SIG = '';
+function sunoNoteBody(){
+  var lyrics = sunoCurrentLyrics();
+  if (!lyrics) return null;
+  var ti = el('sunoTitleInput');
+  var title = String((ti ? ti.value : SUNO.title) || '').replace(/^\s+|\s+$/g, '');
+  if (!title) return null;
+  var moodLabels = [];
+  for (var i=0;i<SUNO.moods.length;i++) moodLabels.push(t('suno.m.' + SUNO.moods[i]));
+  return {
+    title: title.slice(0, 120),
+    lyrics: lyrics,
+    stylePrompt: sunoBuildStyle(),
+    excludeStyles: sunoBuildExclude(),
+    genre: t('suno.g.' + SUNO.genre),
+    mood: moodLabels.join(', ').slice(0, 120),
+    source: sunoIsAiActive() ? 'ai' : 'template'
+  };
+}
+function sunoNoteSig(body){
+  return body.title + '|' + body.lyrics + '|' + body.stylePrompt + '|' + body.excludeStyles;
+}
+/* 복사·Suno 이동 시 백그라운드 자동 저장 — 복사·새 창 열기를 막지 않고, 같은 내용 연속 저장은 건너뜀 */
+function sunoAutoSaveNote(){
+  if (!account) return;
+  var body = sunoNoteBody();
+  if (!body) return;
+  var sig = sunoNoteSig(body);
+  if (sig === SUNO_LAST_SAVED_SIG || sig === SUNO_AUTO_PENDING_SIG) return;
+  SUNO_AUTO_PENDING_SIG = sig;
+  api('/api/lyrics-notes', body).then(function(d){
+    if (SUNO_AUTO_PENDING_SIG === sig) SUNO_AUTO_PENDING_SIG = '';
+    if (d && d.ok){
+      SUNO_LAST_SAVED_SIG = sig;
+      toast(t('suno.save.autoDone'));
+    }
+  }).catch(function(){
+    if (SUNO_AUTO_PENDING_SIG === sig) SUNO_AUTO_PENDING_SIG = '';
+  });
+}
 function sunoCopyAndOpen(){
   var text = sunoCurrentLyrics();
   if (!text){ toast(t('suno.copyFail')); return; }
   try { window.open('https://suno.com/create', '_blank', 'noopener'); } catch(e){}
+  sunoAutoSaveNote();
   if (navigator.clipboard && navigator.clipboard.writeText){
     try { navigator.clipboard.writeText(text).then(function(){ toast(t('suno.copyOpen.done')); }, function(){ sunoCopyFail(text); }); return; } catch(e){}
   }
@@ -13764,23 +13818,14 @@ function sunoSaveRoom(){
   var ti = el('sunoTitleInput');
   var title = String((ti ? ti.value : SUNO.title) || '').replace(/^\s+|\s+$/g, '');
   if (!title){ toast(t('suno.save.titleReq')); return; }
-  var moodLabels = [];
-  for (var i=0;i<SUNO.moods.length;i++) moodLabels.push(t('suno.m.' + SUNO.moods[i]));
-  var body = {
-    title: title.slice(0, 120),
-    lyrics: lyrics,
-    stylePrompt: sunoBuildStyle(),
-    excludeStyles: sunoBuildExclude(),
-    genre: t('suno.g.' + SUNO.genre),
-    mood: moodLabels.join(', ').slice(0, 120),
-    source: sunoIsAiActive() ? 'ai' : 'template'
-  };
-  
+  var body = sunoNoteBody();
+  if (!body) return;
+  var sig = sunoNoteSig(body);
   SUNO_SAVE_BUSY = true; sunoUpdateAiUI();
   var pr = api('/api/lyrics-notes', body);
   pr.then(function(d){
     SUNO_SAVE_BUSY = false; sunoUpdateAiUI();
-    if (d && d.ok){ toast(t('suno.save.done')); return; }
+    if (d && d.ok){ SUNO_LAST_SAVED_SIG = sig; toast(t('suno.save.done')); return; }
     if (d && d.code === 'unauthorized'){ toast(t('suno.save.guestToast')); openAuth('login', t('suno.save.guestMsg')); return; }
     toast(d && d.error ? String(d.error) : t('suno.save.error'));
   }).catch(function(){ SUNO_SAVE_BUSY = false; sunoUpdateAiUI(); toast(t('err.network')); });
@@ -18759,7 +18804,11 @@ function bindEvents(){
       if (kind === 'style') sunoCopyText(sunoBuildStyle());
       else if (kind === 'exclude') sunoCopyText(sunoBuildExclude());
       else if (kind === 'struct') sunoCopyText(sunoBuildStruct());
-      else if (kind === 'lyrics') sunoCopyText(el('sunoLyricsOut') ? el('sunoLyricsOut').value : sunoBuildLyrics());
+      else if (kind === 'lyrics'){
+        var ltxt = el('sunoLyricsOut') ? el('sunoLyricsOut').value : sunoBuildLyrics();
+        sunoCopyText(ltxt);
+        sunoAutoSaveNote();
+      }
       return;
     }
   });
