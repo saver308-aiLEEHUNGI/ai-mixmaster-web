@@ -30,6 +30,8 @@ function normalizeTrackHash(raw: unknown): string | null {
  *       곡당 월 10회까지 추가 차감 없이 허용 → { ok:true, repeat:true, charged:false }
  *       최초 1회 차감(charged:true) + 무료 재렌더 10회(charged:false) = 총 11회까지 무차감.
  *       무료 재렌더 10회를 넘기면 새 곡처럼 1곡을 차감한다(charged:true 행 추가).
+ *   · bypass:true (‘원본 유지’ 저장): 월 곡 수 한도(used)를 차감하지 않도록 charged:false로 기록만 한다.
+ *       이 행은 무료 재렌더 10회 집계에 섞이지 않도록 track_hash 없이 남긴다.
  */
 export async function POST(req: Request) {
   const auth = await resolveAuth(req);
@@ -39,6 +41,7 @@ export async function POST(req: Request) {
     const body = await readBody(req);
     const runId = normalizeRunId(body.run_id ?? body.runId ?? body.idempotency_key);
     const trackHash = normalizeTrackHash(body.track_hash ?? body.trackHash);
+    const bypass = body.bypass === true || body.bypass === "true" || body.bypass === 1;
     const db = getServiceClient();
     const month = monthKst();
 
@@ -66,6 +69,26 @@ export async function POST(req: Request) {
     };
     const idempotentResponse = async () => await usageResponse({ idempotent: true });
     if (await findExisting()) return await idempotentResponse();
+
+    /* ‘원본 유지’(bypass) 저장: 곡 수 한도를 차감하지 않는 기록만 남긴다.
+       track_hash 를 비워 두어 무료 재렌더 10회(charged:false) 집계와도 섞이지 않게 한다. */
+    if (bypass) {
+      const { error } = await db.from("aimm_runs").insert({
+        user_id: auth.user.id,
+        kind: "local",
+        month,
+        run_id: runId,
+        track_hash: null,
+        charged: false,
+      });
+      if (error) {
+        if (runId && (error as { code?: string }).code === "23505") {
+          return json({ ok: true, idempotent: true });
+        }
+        return err("run_failed", error.message, 500);
+      }
+      return await usageResponse({ repeat: false, charged: false, bypass: true });
+    }
 
     /* 같은 달에 같은 곡(track_hash)이 이미 있고 무료 재렌더 상한(10회) 이내면
        charged:false 이력 행을 남기고 추가 차감 없이 통과한다 */

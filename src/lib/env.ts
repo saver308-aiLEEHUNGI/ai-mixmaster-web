@@ -43,6 +43,9 @@ export const env = {
       .map((s) => s.trim().toLowerCase())
       .filter(Boolean);
   },
+  get openaiApiKey() {
+    return read("OPENAI_API_KEY");
+  },
 };
 
 export function isSupabaseConfigured(): boolean {
