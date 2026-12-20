@@ -3158,6 +3158,7 @@ var I18N = {
     "suno.ai.rewriteConfirmUnlimited": "관리자 계정은 AI 작사가 무제한입니다. 새로 쓸까요?",
     "suno.ai.rewriteConfirmGeneric": "AI 작사 1회가 사용됩니다. 새로 쓸까요?",
     "suno.dirtyRewriteConfirm": "직접 고친 가사가 사라집니다. 새 예시 표현으로 바꿀까요?",
+    "suno.backToExampleConfirm": "AI 가사나 직접 고친 가사가 사라집니다. 예시 가사로 되돌릴까요?",
     "suno.continue": "계속",
     "suno.title.label": "곡 제목",
     "suno.title.ph": "곡 제목을 입력하세요",
@@ -4235,6 +4236,7 @@ var I18N = {
     "suno.ai.rewriteConfirmUnlimited": "AI lyrics are unlimited on the admin account. Write a new one?",
     "suno.ai.rewriteConfirmGeneric": "1 AI lyric credit will be used. Write a new one?",
     "suno.dirtyRewriteConfirm": "The lyrics you edited will be lost. Switch to the new example lyrics?",
+    "suno.backToExampleConfirm": "Your AI lyrics or edited lyrics will be lost. Reset to the example lyrics?",
     "suno.continue": "Continue",
     "suno.title.label": "Song title",
     "suno.title.ph": "Enter a song title",
@@ -5312,6 +5314,7 @@ var I18N = {
     "suno.ai.rewriteConfirmUnlimited": "管理者アカウントは AI 作詞が無制限です。新しく書きますか？",
     "suno.ai.rewriteConfirmGeneric": "AI 作詞を1回使用します。新しく書きますか？",
     "suno.dirtyRewriteConfirm": "自分で編集した歌詞が消えます。新しいサンプル表現に変えますか？",
+    "suno.backToExampleConfirm": "AI 歌詞や自分で編集した歌詞が消えます。サンプル歌詞に戻しますか？",
     "suno.continue": "続ける",
     "suno.title.label": "曲タイトル",
     "suno.title.ph": "曲タイトルを入力",
@@ -6389,6 +6392,7 @@ var I18N = {
     "suno.ai.rewriteConfirmUnlimited": "管理员账户 AI 作词无限。要重新写吗？",
     "suno.ai.rewriteConfirmGeneric": "将使用 1 次 AI 作词。要重新写吗？",
     "suno.dirtyRewriteConfirm": "你亲自修改的歌词将消失。要换成新的示例表达吗？",
+    "suno.backToExampleConfirm": "AI 歌词或你亲自修改的歌词将消失。要恢复为示例歌词吗？",
     "suno.continue": "继续",
     "suno.title.label": "歌曲标题",
     "suno.title.ph": "请输入歌曲标题",
@@ -7466,6 +7470,7 @@ var I18N = {
     "suno.ai.rewriteConfirmUnlimited": "En la cuenta de administrador las letras con IA son ilimitadas. ¿Escribir una nueva?",
     "suno.ai.rewriteConfirmGeneric": "Se usará 1 crédito de letra con IA. ¿Escribir una nueva?",
     "suno.dirtyRewriteConfirm": "Se perderá la letra que editaste. ¿Cambiar a la nueva letra de ejemplo?",
+    "suno.backToExampleConfirm": "Se perderán tus letras con IA o tus letras editadas. ¿Restablecer a la letra de ejemplo?",
     "suno.continue": "Continuar",
     "suno.title.label": "Título de la canción",
     "suno.title.ph": "Escribe el título de la canción",
@@ -14064,13 +14069,13 @@ function sunoRefreshAiUsage(){
     return d;
   }).catch(function(){ return null; });
 }
-var SUNO_RW_MODE = 'ai'; /* #sunoRewriteConfirm 이 어느 경로의 확인인지: 'ai' | 'dirty' */
+var SUNO_RW_MODE = 'ai'; /* #sunoRewriteConfirm 이 어느 경로의 확인인지: 'ai' | 'dirty' | 'example' */
 function sunoRewriteConfirmPaint(mode, msgText){
   var box = el('sunoRewriteConfirm'), msg = el('sunoRewriteConfirmMsg'), okBtn = el('sunoRewriteOkBtn');
   if (!box || !msg) return null;
   SUNO_RW_MODE = mode;
   msg.textContent = msgText;
-  if (okBtn) okBtn.textContent = t(mode === 'dirty' ? 'suno.continue' : 'suno.ai.confirmYes');
+  if (okBtn) okBtn.textContent = t(mode === 'ai' ? 'suno.ai.confirmYes' : 'suno.continue');
   box.hidden = false;
   try { box.scrollIntoView({ block: 'nearest' }); } catch(e){}
   return box;
@@ -14099,6 +14104,11 @@ function sunoAskRewriteAi(){
    → 인라인 확인 후 [계속] 을 눌렀을 때만 고친 가사를 버리고 새 예시 버전을 만든다. */
 function sunoAskRewriteDirty(){
   sunoRewriteConfirmPaint('dirty', t('suno.dirtyRewriteConfirm'));
+}
+/* AI 가사(SUNO.ai) 또는 직접 고친 가사(SUNO.dirty) 상태에서 [예시로 되돌리기]
+   → 인라인 확인 후 [계속] 을 눌렀을 때만 예시 가사로 되돌린다. */
+function sunoAskResetExample(){
+  sunoRewriteConfirmPaint('example', t('suno.backToExampleConfirm'));
 }
 function sunoGenerateAi(){
   if (SUNO_AI_BUSY) return;
@@ -19549,11 +19559,15 @@ function bindEvents(){
   var sunoSaveRoomBtn = el('sunoSaveRoomBtn');
   if (sunoSaveRoomBtn) sunoSaveRoomBtn.addEventListener('click', sunoSaveRoom);
   var sunoResetExampleBtn = el('sunoResetExampleBtn');
-  if (sunoResetExampleBtn) sunoResetExampleBtn.addEventListener('click', sunoResetToExample);
+  if (sunoResetExampleBtn) sunoResetExampleBtn.addEventListener('click', function(){
+    if (SUNO.ai || SUNO.dirty){ sunoAskResetExample(); return; }
+    sunoResetToExample();
+  });
   var sunoRewriteOkBtn = el('sunoRewriteOkBtn');
   if (sunoRewriteOkBtn) sunoRewriteOkBtn.addEventListener('click', function(){
     var rc = el('sunoRewriteConfirm'); if (rc) rc.hidden = true;
     if (SUNO_RW_MODE === 'dirty'){ sunoNextExample(); return; }
+    if (SUNO_RW_MODE === 'example'){ sunoResetToExample(); return; }
     sunoGenerateAi();
   });
   var sunoRewriteCancelBtn = el('sunoRewriteCancelBtn');
