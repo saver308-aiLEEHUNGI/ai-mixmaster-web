@@ -1287,6 +1287,7 @@
       <b id="planBadge">Free</b><span class="plan-quota" id="planQuota">2/2</span>
     </button>
     <button class="chip csb-chip" id="csBoardBtn" type="button" aria-haspopup="dialog" aria-controls="csBoardModal" data-i18n-title="csb.open" title="문의 · 의견">💬 <span data-i18n="csb.open">문의 · 의견</span></button>
+    <button class="chip suno-topchip" id="sunoBtn" type="button" aria-haspopup="dialog" aria-controls="sunoModal" data-i18n-title="suno.open" title="Suno 프롬프트 도우미">🎹 <span data-i18n="suno.open">Suno 프롬프트 도우미</span></button>
     <label class="lang-chip" for="langSelect" title="Language">
       <span aria-hidden="true">🌐</span>
       <select id="langSelect" aria-label="Language" data-i18n-aria="lang.label">
@@ -1521,6 +1522,84 @@
   .doc-type{ font-size:.75rem; font-weight:800; }
   .doc-desc{ font-size:.64rem; color:var(--muted); line-height:1.45; }
   .doc-listen{ flex-shrink:0; white-space:nowrap; }
+
+  /* ---------- 🎹 Suno 프롬프트 도우미 ---------- */
+  .suno-topchip{ cursor:pointer; gap:4px; }
+  .suno-topchip:hover{ border-color:var(--gold); }
+  @media (max-width:560px){ .suno-topchip{ display:none; } }
+  .suno-sheet{ max-width:720px; }
+  .suno-sheet [hidden]{ display:none !important; }
+  .suno-sheet .sheet-title{ font-size:1.15rem; }
+  .suno-sec{ border:1px solid var(--line); border-radius:14px; background:var(--panel-2); padding:11px 12px; margin-bottom:10px; }
+  .suno-sec-t{ display:flex; align-items:center; gap:7px; font-size:.8rem; font-weight:900; letter-spacing:.02em; color:var(--gold-2); margin-bottom:8px; }
+  .suno-step{ width:20px; height:20px; flex-shrink:0; border-radius:7px; display:grid; place-items:center; font-size:.66rem; font-weight:900; color:#1a1204; background:linear-gradient(180deg,#ffe6a2,#dcae54); border:1px solid #7c5a17; }
+  .suno-tag{ margin-left:auto; font-size:.62rem; font-weight:700; color:var(--dim); letter-spacing:0; }
+  .suno-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .suno-genres{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  @media (max-width:620px){ .suno-genres{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .suno-chip{
+    display:inline-flex; align-items:center; justify-content:center; text-align:center;
+    min-height:40px; padding:7px 11px; border-radius:11px; cursor:pointer;
+    border:1px solid var(--line-2); background:var(--panel-3); color:var(--muted);
+    font-size:.74rem; font-weight:800; line-height:1.25; letter-spacing:-.01em;
+    transition:border-color .15s, background .15s, color .15s, transform .1s;
+  }
+  .suno-genres .suno-chip{ width:100%; padding:8px 7px; font-size:.72rem; }
+  .suno-chip:active{ transform:translateY(1px); }
+  .suno-chip.on{
+    color:var(--gold-2); border-color:rgba(226,183,106,.78);
+    background:linear-gradient(180deg, rgba(226,183,106,.22), rgba(226,183,106,.05)), var(--panel-2);
+    box-shadow: inset 0 0 0 1px rgba(226,183,106,.16);
+  }
+  .suno-grid2{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .suno-grid2 .suno-sec{ margin-bottom:10px; }
+  @media (max-width:620px){ .suno-grid2{ grid-template-columns:1fr; gap:0; } }
+  .suno-clean-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    border:1px solid var(--line); border-radius:14px; background:var(--panel-2);
+    padding:11px 12px; margin-bottom:10px;
+  }
+  .suno-clean-row b{ display:block; font-size:.8rem; font-weight:900; color:var(--gold-2); }
+  .suno-clean-row span{ display:block; margin-top:3px; font-size:.66rem; line-height:1.5; color:var(--muted); }
+  .suno-kw-lbl{ display:block; font-size:.72rem; font-weight:800; color:var(--muted); margin-bottom:5px; }
+  .suno-kw{
+    width:100%; box-sizing:border-box; border:1px solid var(--line-2); border-radius:10px;
+    background:var(--panel-3); color:var(--txt); padding:9px 10px; font:inherit; font-size:.8rem;
+  }
+  .suno-kw:focus{ outline:none; border-color:var(--gold); }
+  .suno-summary{ display:flex; flex-direction:column; gap:6px; margin:2px 0 10px; }
+  .suno-summary > b{ font-size:.64rem; font-weight:900; letter-spacing:.08em; color:var(--dim); text-transform:uppercase; }
+  .suno-sum-pills{ display:flex; flex-wrap:wrap; gap:5px; }
+  .suno-out-card{ border:1px solid var(--line); border-radius:14px; background:var(--panel-2); padding:11px 12px; margin-bottom:10px; }
+  .suno-out-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; }
+  .suno-out-head b{ font-size:.76rem; font-weight:900; letter-spacing:.02em; color:var(--gold-2); }
+  .suno-copy{ flex-shrink:0; }
+  .suno-out{
+    margin:0; padding:10px 11px; border-radius:11px; border:1px solid var(--line);
+    background:var(--panel-3); color:var(--txt);
+    font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size:.72rem; line-height:1.55; white-space:pre-wrap; word-break:break-word;
+    user-select:text; -webkit-user-select:text;
+  }
+  .suno-struct{ display:flex; flex-direction:column; gap:4px; }
+  .suno-srow{ display:flex; align-items:baseline; gap:8px; padding:5px 8px; border-radius:8px; background:var(--panel-3); border:1px solid var(--line); }
+  .suno-srow code{ flex-shrink:0; min-width:96px; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:.7rem; font-weight:800; color:var(--gold); }
+  .suno-srow span{ font-size:.68rem; line-height:1.45; color:var(--muted); }
+  @media (max-width:420px){ .suno-srow{ flex-direction:column; gap:1px; } .suno-srow code{ min-width:0; } }
+  .suno-theme-hint{ margin:8px 0 0; padding:8px 10px; border-radius:10px; border:1px dashed rgba(226,183,106,.45); background:rgba(226,183,106,.08); font-size:.72rem; line-height:1.5; color:var(--gold-2); }
+  .suno-foot{ display:flex; flex-direction:column; gap:9px; margin-top:2px; }
+  .suno-tip{ margin:0; font-size:.74rem; }
+  .suno-go{ justify-content:center; }
+  .suno-cta{
+    display:flex; align-items:center; justify-content:center; gap:6px; width:100%;
+    margin:0 0 9px; padding:10px 12px; border-radius:11px; cursor:pointer;
+    border:1px solid rgba(226,183,106,.55); color:var(--gold-2);
+    background:linear-gradient(180deg, rgba(226,183,106,.16), rgba(226,183,106,.04)), var(--panel-2);
+    font-size:.78rem; font-weight:800; line-height:1.3; text-align:center;
+    transition:border-color .15s, transform .1s;
+  }
+  .suno-cta:hover{ border-color:var(--gold); }
+  .suno-cta:active{ transform:translateY(1px); }
 </style>
 
 <!-- ==================== 1 · 믹싱 ==================== -->
@@ -1563,6 +1642,7 @@
         <div class="p-title" data-i18n="src.title">소스 트랙</div>
         <span class="p-note">WAV · MP3 · FLAC · M4A</span>
       </div>
+      <button class="suno-cta" id="sunoSrcBtn" type="button" aria-haspopup="dialog" aria-controls="sunoModal">🎹 <span data-i18n="suno.cta">Suno 프롬프트 도우미 — 장르별 표준 프롬프트 만들기</span></button>
       <label class="drop" id="dropTrack">
         <span class="ico">♪</span>
         <span class="txt">
@@ -2478,6 +2558,85 @@
   </div>
 </div>
 
+<!-- ================= 🎹 Suno 프롬프트 도우미 ================= -->
+<div class="modal" id="sunoModal" role="dialog" aria-modal="true" aria-labelledby="sunoTitle">
+  <div class="sheet suno-sheet">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title" id="sunoTitle">🎹 <span data-i18n="suno.title">Suno 프롬프트 도우미</span></div>
+        <div class="sheet-sub" data-i18n="suno.sub">장르별 히트형 표준 뼈대에 내 가사의 분위기·보컬·템포를 얹어 Suno에 바로 붙여넣을 영문 프롬프트를 만듭니다.</div>
+      </div>
+      <button class="x-btn" type="button" data-close="sunoModal" aria-label="Close">×</button>
+    </div>
+
+    <div class="suno-sec">
+      <div class="suno-sec-t"><span class="suno-step">1</span><span data-i18n="suno.sec.genre">장르별 표준 프롬프트 (뼈대)</span></div>
+      <div class="suno-chips suno-genres" id="sunoGenres" role="group"></div>
+    </div>
+
+    <div class="suno-sec">
+      <div class="suno-sec-t"><span class="suno-step">2</span><span data-i18n="suno.sec.mood">가사 분위기 · 감정</span><span class="suno-tag" data-i18n="suno.multi">여러 개 선택 가능</span></div>
+      <div class="suno-chips" id="sunoMoods" role="group"></div>
+    </div>
+
+    <div class="suno-grid2">
+      <div class="suno-sec">
+        <div class="suno-sec-t"><span class="suno-step">3</span><span data-i18n="suno.sec.vocal">보컬 스타일</span></div>
+        <div class="suno-chips" id="sunoVocals" role="group"></div>
+      </div>
+      <div class="suno-sec">
+        <div class="suno-sec-t"><span class="suno-step">4</span><span data-i18n="suno.sec.tempo">템포</span></div>
+        <div class="suno-chips" id="sunoTempos" role="group"></div>
+      </div>
+    </div>
+
+    <div class="suno-clean-row">
+      <div>
+        <b data-i18n="suno.sec.clean">마스터링 친화 클린 믹스</b>
+        <span data-i18n="suno.clean.note">깨끗한 스튜디오 믹스 · 선명한 보컬 분리 · 균형 잡힌 저역 · 최소한의 룸 리버브</span>
+      </div>
+      <button class="sw on" id="sunoClean" type="button" role="switch" aria-checked="true" aria-label="Clean mix"><i></i></button>
+    </div>
+
+    <div class="suno-sec">
+      <label class="suno-kw-lbl" for="sunoKeyword" data-i18n="suno.sec.keyword">가사 줄거리 · 키워드 (선택)</label>
+      <input id="sunoKeyword" class="suno-kw" type="text" maxlength="90" autocomplete="off" placeholder="예: 비 오는 밤, 헤어진 연인을 그리워하는 마음">
+    </div>
+
+    <div class="suno-summary" id="sunoSummary"></div>
+
+    <div class="suno-out-card">
+      <div class="suno-out-head">
+        <b data-i18n="suno.out.style">① Suno Style Prompt (영문)</b>
+        <button class="btn btn-gold btn-sm suno-copy" type="button" data-suno-copy="style">📋 <span data-i18n="suno.copy">복사</span></button>
+      </div>
+      <pre class="suno-out" id="sunoStyleOut"></pre>
+    </div>
+
+    <div class="suno-out-card">
+      <div class="suno-out-head">
+        <b data-i18n="suno.out.exclude">② Exclude Styles (제외 태그)</b>
+        <button class="btn btn-sm suno-copy" type="button" data-suno-copy="exclude">📋 <span data-i18n="suno.copy">복사</span></button>
+      </div>
+      <pre class="suno-out" id="sunoExclOut"></pre>
+    </div>
+
+    <div class="suno-out-card">
+      <div class="suno-out-head">
+        <b data-i18n="suno.out.struct">③ 가사 구조 가이드</b>
+        <button class="btn btn-sm suno-copy" type="button" data-suno-copy="struct">📋 <span data-i18n="suno.copy.struct">구조 복사</span></button>
+      </div>
+      <div class="suno-struct" id="sunoStructOut"></div>
+      <p class="suno-theme-hint" id="sunoThemeHint" hidden></p>
+    </div>
+
+    <div class="suno-foot">
+      <p class="hintbox suno-tip" data-i18n="suno.tip">Suno에서 곡을 생성한 뒤 WAV(또는 MP3)로 받아 여기 1단계·믹싱에 올리면 스튜디오 사운드로 완성됩니다.</p>
+      <button class="btn btn-emerald suno-go" type="button" id="sunoGoMix">→ <span data-i18n="suno.goMix">1단계 · 믹싱에 올리기</span></button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= AI CS ================= -->
 <button class="cs-fab" id="csFab" type="button" aria-controls="csPanel" aria-expanded="false">💬 <span data-i18n="cs.fab">AI 상담</span></button>
 <section class="cs-panel" id="csPanel" role="dialog" aria-label="AI Support">
@@ -2741,6 +2900,68 @@ var I18N = {
     "mode.console.t": "믹싱·마스터링 콘솔",
     "mode.console.s": "6밴드·스템",
     "src.title": "소스 트랙",
+    "suno.open": "Suno 프롬프트 도우미",
+    "suno.title": "Suno 프롬프트 도우미",
+    "suno.sub": "장르별 히트형 표준 뼈대에 내 가사의 분위기·보컬·템포를 얹어 Suno에 바로 붙여넣을 영문 프롬프트를 만듭니다.",
+    "suno.cta": "Suno 프롬프트 도우미 — 장르별 표준 프롬프트 만들기",
+    "suno.sec.genre": "장르별 표준 프롬프트 (뼈대)",
+    "suno.sec.mood": "가사 분위기 · 감정",
+    "suno.multi": "여러 개 선택 가능",
+    "suno.sec.vocal": "보컬 스타일",
+    "suno.sec.tempo": "템포",
+    "suno.sec.clean": "마스터링 친화 클린 믹스",
+    "suno.clean.note": "깨끗한 스튜디오 믹스 · 선명한 보컬 분리 · 균형 잡힌 저역 · 최소한의 룸 리버브",
+    "suno.sec.keyword": "가사 줄거리 · 키워드 (선택)",
+    "suno.kw.ph": "예: 비 오는 밤, 헤어진 연인을 그리워하는 마음",
+    "suno.summary": "현재 조합",
+    "suno.theme": "주제",
+    "suno.out.style": "① Suno Style Prompt (영문)",
+    "suno.out.exclude": "② Exclude Styles (제외 태그)",
+    "suno.out.struct": "③ 가사 구조 가이드",
+    "suno.copy": "복사",
+    "suno.copy.struct": "구조 복사",
+    "suno.copied": "복사했습니다 ✓",
+    "suno.copyFail": "복사에 실패했습니다. 텍스트를 길게 눌러 직접 복사해 주세요.",
+    "suno.tip": "Suno에서 곡을 생성한 뒤 WAV(또는 MP3)로 받아 여기 1단계·믹싱에 올리면 스튜디오 사운드로 완성됩니다.",
+    "suno.goMix": "1단계 · 믹싱에 올리기",
+    "suno.themeHint": "🎯 주제 \"{kw}\"를 [Verse 1]에는 상황으로, [Chorus]에는 핵심 문장으로 넣어 보세요.",
+    "suno.part.intro": "4~8마디 — 허밍·악기로 분위기를 열기",
+    "suno.part.verse1": "상황·이야기 전개 — 담백하게 시작",
+    "suno.part.prechorus": "감정 고조 — 코러스를 향한 빌드업",
+    "suno.part.chorus": "핵심 후렴 — 귀에 꽂히는 한 줄 + 반복",
+    "suno.part.verse2": "이야기 심화 — 1절과 다른 디테일",
+    "suno.part.bridge": "반전·감정 정점 — 분위기 전환",
+    "suno.part.outro": "여운 — 핵심 한 줄 반복 후 여백",
+    "suno.g.kpop": "K-POP · 댄스 팝",
+    "suno.g.ballad": "감성 발라드 · K-발라드",
+    "suno.g.rockballad": "록 발라드",
+    "suno.g.indie": "인디 · 인디록",
+    "suno.g.trot": "정통 · 세미 트로트",
+    "suno.g.hiphop": "힙합 · R&B",
+    "suno.g.bandrock": "밴드 · 모던 록",
+    "suno.g.citypop": "시티팝 · 신스웨이브",
+    "suno.g.edm": "EDM · 하우스",
+    "suno.g.folk": "어쿠스틱 · 포크",
+    "suno.g.ccm": "CCM · 워십",
+    "suno.g.jazzost": "재즈 · 드라마 OST",
+    "suno.g.lofi": "로파이 · 칠합",
+    "suno.m.breakup": "애절한 · 이별",
+    "suno.m.romance": "설레는 · 사랑",
+    "suno.m.hope": "희망 · 응원",
+    "suno.m.party": "신나는 · 파티",
+    "suno.m.dreamy": "몽환적 · 밤",
+    "suno.m.epic": "웅장한 · 시네마틱",
+    "suno.v.female": "여성",
+    "suno.v.male": "남성",
+    "suno.v.duet": "듀엣",
+    "suno.v.power": "파워 보컬",
+    "suno.v.husky": "허스키 · 소울",
+    "suno.v.clear": "청아 · 미성",
+    "suno.v.instr": "기악곡",
+    "suno.t.default": "장르 권장 · {n} BPM",
+    "suno.t.slow": "느리게 · {n} BPM",
+    "suno.t.normal": "보통 · {n} BPM",
+    "suno.t.fast": "빠르게 · {n} BPM",
     "src.input": "내 음원 (Before)",
     "src.choose": "파일을 선택해 주세요",
     "src.pick": "선택",
@@ -3665,6 +3886,68 @@ var I18N = {
     "mode.console.t": "Mixing · Mastering Console",
     "mode.console.s": "6-band · stems",
     "src.title": "Source track",
+    "suno.open": "Suno Prompt Helper",
+    "suno.title": "Suno Prompt Helper",
+    "suno.sub": "Layer your lyric's mood, vocal and tempo over a hit-style genre foundation and get an English prompt ready to paste into Suno.",
+    "suno.cta": "Suno Prompt Helper — build a genre-based prompt",
+    "suno.sec.genre": "Genre standard prompt (foundation)",
+    "suno.sec.mood": "Lyric mood · emotion",
+    "suno.multi": "Select multiple",
+    "suno.sec.vocal": "Vocal style",
+    "suno.sec.tempo": "Tempo",
+    "suno.sec.clean": "Mastering-friendly clean mix",
+    "suno.clean.note": "Clean studio mix · Crisp vocal separation · Balanced low-end · Minimal room reverb",
+    "suno.sec.keyword": "Lyric story · keyword (optional)",
+    "suno.kw.ph": "e.g. A rainy night, missing a lost love",
+    "suno.summary": "Current combination",
+    "suno.theme": "Theme",
+    "suno.out.style": "① Suno Style Prompt (English)",
+    "suno.out.exclude": "② Exclude Styles (exclude tags)",
+    "suno.out.struct": "③ Lyric structure guide",
+    "suno.copy": "Copy",
+    "suno.copy.struct": "Copy structure",
+    "suno.copied": "Copied ✓",
+    "suno.copyFail": "Copy failed. Press and hold the text to copy it manually.",
+    "suno.tip": "After generating a song in Suno, download it as WAV (or MP3) and upload it here in Step 1 · Mixing to finish it with studio sound.",
+    "suno.goMix": "Go to Step 1 · Mixing",
+    "suno.themeHint": "🎯 Use \"{kw}\" as the scene in [Verse 1] and as the key line in [Chorus].",
+    "suno.part.intro": "4–8 bars — set the mood with hums or instruments",
+    "suno.part.verse1": "Set the scene — start plain and honest",
+    "suno.part.prechorus": "Rising emotion — build into the chorus",
+    "suno.part.chorus": "Main hook — one catchy line, repeated",
+    "suno.part.verse2": "Deepen the story — new details from verse 1",
+    "suno.part.bridge": "Twist and peak — change the color",
+    "suno.part.outro": "Afterglow — echo the hook, then leave space",
+    "suno.g.kpop": "K-POP · Dance Pop",
+    "suno.g.ballad": "Emotional Ballad · K-Ballad",
+    "suno.g.rockballad": "Rock Ballad",
+    "suno.g.indie": "Indie · Indie Rock",
+    "suno.g.trot": "Classic · Semi-Trot",
+    "suno.g.hiphop": "Hip-Hop · R&B",
+    "suno.g.bandrock": "Band · Modern Rock",
+    "suno.g.citypop": "City Pop · Synthwave",
+    "suno.g.edm": "EDM · House",
+    "suno.g.folk": "Acoustic · Folk",
+    "suno.g.ccm": "CCM · Worship",
+    "suno.g.jazzost": "Jazz · Drama OST",
+    "suno.g.lofi": "Lo-Fi · Chillhop",
+    "suno.m.breakup": "Heartbreak",
+    "suno.m.romance": "Fluttering Love",
+    "suno.m.hope": "Hope & Cheer",
+    "suno.m.party": "Party Energy",
+    "suno.m.dreamy": "Dreamy Night",
+    "suno.m.epic": "Epic Cinematic",
+    "suno.v.female": "Female",
+    "suno.v.male": "Male",
+    "suno.v.duet": "Duet",
+    "suno.v.power": "Power Vocal",
+    "suno.v.husky": "Husky Soul",
+    "suno.v.clear": "Clear & Pure",
+    "suno.v.instr": "Instrumental",
+    "suno.t.default": "Genre default · {n} BPM",
+    "suno.t.slow": "Slow · {n} BPM",
+    "suno.t.normal": "Medium · {n} BPM",
+    "suno.t.fast": "Fast · {n} BPM",
     "src.input": "My track (Before)",
     "src.choose": "Choose a file",
     "src.pick": "Select",
@@ -4589,6 +4872,68 @@ var I18N = {
     "mode.console.t": "ミキシング・マスタリング コンソール",
     "mode.console.s": "6バンド・ステム",
     "src.title": "ソーストラック",
+    "suno.open": "Sunoプロンプトヘルパー",
+    "suno.title": "Sunoプロンプトヘルパー",
+    "suno.sub": "ジャンル別のヒット型標準骨組みに、歌詞に合う雰囲気・ボーカル・テンポを重ねて、Sunoにそのまま貼れる英語プロンプトを作ります。",
+    "suno.cta": "Sunoプロンプトヘルパー — ジャンル別標準プロンプトを作る",
+    "suno.sec.genre": "ジャンル別標準プロンプト（骨組み）",
+    "suno.sec.mood": "歌詞の雰囲気・感情",
+    "suno.multi": "複数選択可",
+    "suno.sec.vocal": "ボーカルスタイル",
+    "suno.sec.tempo": "テンポ",
+    "suno.sec.clean": "マスタリング向けクリーンミックス",
+    "suno.clean.note": "クリーンなスタジオミックス・明瞭なボーカル分離・バランスの良い低域・最小限のルームリバーブ",
+    "suno.sec.keyword": "歌詞のあらすじ・キーワード（任意）",
+    "suno.kw.ph": "例：雨の夜、別れた恋人を想う気持ち",
+    "suno.summary": "現在の組み合わせ",
+    "suno.theme": "テーマ",
+    "suno.out.style": "① Suno Style Prompt（英語）",
+    "suno.out.exclude": "② Exclude Styles（除外タグ）",
+    "suno.out.struct": "③ 歌詞構成ガイド",
+    "suno.copy": "コピー",
+    "suno.copy.struct": "構成をコピー",
+    "suno.copied": "コピーしました ✓",
+    "suno.copyFail": "コピーに失敗しました。テキストを長押しして手動でコピーしてください。",
+    "suno.tip": "Sunoで曲を生成したらWAV（またはMP3）でダウンロードし、ここ 1ステージ・ミキシングにアップロードするとスタジオサウンドに仕上がります。",
+    "suno.goMix": "1ステージ・ミキシングへ",
+    "suno.themeHint": "🎯 テーマ「{kw}」を [Verse 1] では状況として、[Chorus] では核心の一文として入れてみてください。",
+    "suno.part.intro": "4〜8小節 — ハミングや楽器で雰囲気を開く",
+    "suno.part.verse1": "状況・物語の展開 — 素直に始める",
+    "suno.part.prechorus": "感情の高まり — サビへのビルドアップ",
+    "suno.part.chorus": "核心サビ — 耳に残る一言＋繰り返し",
+    "suno.part.verse2": "物語を深める — 1番とは違うディテール",
+    "suno.part.bridge": "転換・感情の頂点 — 雰囲気を変える",
+    "suno.part.outro": "余韻 — 核心の一行を繰り返して余白へ",
+    "suno.g.kpop": "K-POP・ダンスポップ",
+    "suno.g.ballad": "感性バラード・K-バラード",
+    "suno.g.rockballad": "ロック・バラード",
+    "suno.g.indie": "インディー・インディーロック",
+    "suno.g.trot": "正統派・セミトロット",
+    "suno.g.hiphop": "ヒップホップ・R&B",
+    "suno.g.bandrock": "バンド・モダンロック",
+    "suno.g.citypop": "シティポップ・シンセウェイブ",
+    "suno.g.edm": "EDM・ハウス",
+    "suno.g.folk": "アコースティック・フォーク",
+    "suno.g.ccm": "CCM・ワーシップ",
+    "suno.g.jazzost": "ジャズ・ドラマOST",
+    "suno.g.lofi": "ローファイ・チルホップ",
+    "suno.m.breakup": "切ない・別れ",
+    "suno.m.romance": "ときめき・愛",
+    "suno.m.hope": "希望・応援",
+    "suno.m.party": "楽しい・パーティー",
+    "suno.m.dreamy": "幻想的・夜",
+    "suno.m.epic": "壮大・シネマティック",
+    "suno.v.female": "女性",
+    "suno.v.male": "男性",
+    "suno.v.duet": "デュエット",
+    "suno.v.power": "パワーボーカル",
+    "suno.v.husky": "ハスキー・ソウル",
+    "suno.v.clear": "透明感・澄んだ声",
+    "suno.v.instr": "インストゥルメンタル",
+    "suno.t.default": "ジャンル推奨 · {n} BPM",
+    "suno.t.slow": "遅め · {n} BPM",
+    "suno.t.normal": "普通 · {n} BPM",
+    "suno.t.fast": "速め · {n} BPM",
     "src.input": "マイ音源 (Before)",
     "src.choose": "ファイルを選択してください",
     "src.pick": "選択",
@@ -5513,6 +5858,68 @@ var I18N = {
     "mode.console.t": "混音 · 母带控制台",
     "mode.console.s": "6 段 · 分轨",
     "src.title": "源音频",
+    "suno.open": "Suno 提示词助手",
+    "suno.title": "Suno 提示词助手",
+    "suno.sub": "先选各曲风的热门标准骨架，再叠加与歌词相配的氛围、人声和速度，生成可直接粘贴到 Suno 的英文提示词。",
+    "suno.cta": "Suno 提示词助手 — 生成各曲风标准提示词",
+    "suno.sec.genre": "各曲风标准提示词（骨架）",
+    "suno.sec.mood": "歌词氛围 · 情感",
+    "suno.multi": "可多选",
+    "suno.sec.vocal": "人声风格",
+    "suno.sec.tempo": "速度",
+    "suno.sec.clean": "利于母带的干净混音",
+    "suno.clean.note": "干净录音室混音 · 清晰人声分离 · 均衡低频 · 极少房间混响",
+    "suno.sec.keyword": "歌词故事 · 关键词（可选）",
+    "suno.kw.ph": "例：雨夜，思念分手的恋人",
+    "suno.summary": "当前组合",
+    "suno.theme": "主题",
+    "suno.out.style": "① Suno Style Prompt（英文）",
+    "suno.out.exclude": "② Exclude Styles（排除标签）",
+    "suno.out.struct": "③ 歌词结构指南",
+    "suno.copy": "复制",
+    "suno.copy.struct": "复制结构",
+    "suno.copied": "已复制 ✓",
+    "suno.copyFail": "复制失败，请长按文本手动复制。",
+    "suno.tip": "在 Suno 生成歌曲后，下载为 WAV（或 MP3）并上传到这里的第 1 步 · 混音，即可完成录音室级音质。",
+    "suno.goMix": "前往第 1 步 · 混音",
+    "suno.themeHint": "🎯 把主题“{kw}”写进 [Verse 1] 的情境和 [Chorus] 的核心句。",
+    "suno.part.intro": "4~8小节 — 用哼唱或乐器铺开氛围",
+    "suno.part.verse1": "铺陈情境 · 故事展开 — 平实起笔",
+    "suno.part.prechorus": "情绪升温 — 为副歌蓄力",
+    "suno.part.chorus": "核心副歌 — 抓耳的一句 + 反复",
+    "suno.part.verse2": "故事深化 — 与第一段不同的细节",
+    "suno.part.bridge": "转折 · 情绪顶点 — 转换氛围",
+    "suno.part.outro": "余韵 — 重复核心一句后留白",
+    "suno.g.kpop": "K-POP · 舞曲流行",
+    "suno.g.ballad": "感性抒情 · K-Ballad",
+    "suno.g.rockballad": "摇滚抒情",
+    "suno.g.indie": "独立音乐 · 独立摇滚",
+    "suno.g.trot": "正统 · 半演歌",
+    "suno.g.hiphop": "嘻哈 · R&B",
+    "suno.g.bandrock": "乐队 · 现代摇滚",
+    "suno.g.citypop": "城市流行 · 合成器浪潮",
+    "suno.g.edm": "EDM · 浩室",
+    "suno.g.folk": "原声 · 民谣",
+    "suno.g.ccm": "CCM · 敬拜",
+    "suno.g.jazzost": "爵士 · 电视剧原声",
+    "suno.g.lofi": "Lo-Fi · 弛放节拍",
+    "suno.m.breakup": "悲伤 · 离别",
+    "suno.m.romance": "心动 · 爱情",
+    "suno.m.hope": "希望 · 应援",
+    "suno.m.party": "欢快 · 派对",
+    "suno.m.dreamy": "梦幻 · 夜晚",
+    "suno.m.epic": "宏大 · 电影感",
+    "suno.v.female": "女声",
+    "suno.v.male": "男声",
+    "suno.v.duet": "对唱",
+    "suno.v.power": "实力高音",
+    "suno.v.husky": "沙哑灵魂",
+    "suno.v.clear": "清澈纯净",
+    "suno.v.instr": "纯音乐",
+    "suno.t.default": "曲风推荐 · {n} BPM",
+    "suno.t.slow": "慢速 · {n} BPM",
+    "suno.t.normal": "中速 · {n} BPM",
+    "suno.t.fast": "快速 · {n} BPM",
     "src.input": "我的音频 (Before)",
     "src.choose": "请选择文件",
     "src.pick": "选择",
@@ -6437,6 +6844,68 @@ var I18N = {
     "mode.console.t": "Consola de mezcla y máster",
     "mode.console.s": "6 bandas · stems",
     "src.title": "Pista original",
+    "suno.open": "Asistente de prompts de Suno",
+    "suno.title": "Asistente de prompts de Suno",
+    "suno.sub": "Elige una base estándar de género, añade el ambiente, la voz y el tempo de tu letra y obtén un prompt en inglés listo para pegar en Suno.",
+    "suno.cta": "Asistente de prompts de Suno — crea un prompt por género",
+    "suno.sec.genre": "Prompt estándar por género (base)",
+    "suno.sec.mood": "Ambiente · emoción de la letra",
+    "suno.multi": "Selección múltiple",
+    "suno.sec.vocal": "Estilo vocal",
+    "suno.sec.tempo": "Tempo",
+    "suno.sec.clean": "Mezcla limpia apta para masterizar",
+    "suno.clean.note": "Mezcla limpia de estudio · Separación vocal nítida · Graves equilibrados · Mínima reverberación de sala",
+    "suno.sec.keyword": "Historia de la letra · palabra clave (opcional)",
+    "suno.kw.ph": "Ej.: Noche de lluvia, extrañar a un amor perdido",
+    "suno.summary": "Combinación actual",
+    "suno.theme": "Tema",
+    "suno.out.style": "① Suno Style Prompt (inglés)",
+    "suno.out.exclude": "② Exclude Styles (etiquetas a excluir)",
+    "suno.out.struct": "③ Guía de estructura de la letra",
+    "suno.copy": "Copiar",
+    "suno.copy.struct": "Copiar estructura",
+    "suno.copied": "Copiado ✓",
+    "suno.copyFail": "No se pudo copiar. Mantén pulsado el texto para copiarlo manualmente.",
+    "suno.tip": "Tras crear la canción en Suno, descárgala en WAV (o MP3) y súbela aquí en el Paso 1 · Mezcla para terminarla con sonido de estudio.",
+    "suno.goMix": "Ir al Paso 1 · Mezcla",
+    "suno.themeHint": "🎯 Usa \"{kw}\" como escena en [Verse 1] y como frase clave en [Chorus].",
+    "suno.part.intro": "4–8 compases — abre el ambiente con tarareo o instrumentos",
+    "suno.part.verse1": "Plantea la historia — empieza con sencillez",
+    "suno.part.prechorus": "Sube la emoción — prepara el estribillo",
+    "suno.part.chorus": "Gancho principal — una frase pegadiza, repetida",
+    "suno.part.verse2": "Profundiza — detalles nuevos frente a la estrofa 1",
+    "suno.part.bridge": "Giro y clímax — cambia el color",
+    "suno.part.outro": "Resplandor — repite el gancho y deja espacio",
+    "suno.g.kpop": "K-POP · Dance Pop",
+    "suno.g.ballad": "Balada Emocional · K-Ballad",
+    "suno.g.rockballad": "Balada Rock",
+    "suno.g.indie": "Indie · Indie Rock",
+    "suno.g.trot": "Clásico · Semi-Trot",
+    "suno.g.hiphop": "Hip-Hop · R&B",
+    "suno.g.bandrock": "Banda · Rock Moderno",
+    "suno.g.citypop": "City Pop · Synthwave",
+    "suno.g.edm": "EDM · House",
+    "suno.g.folk": "Acústico · Folk",
+    "suno.g.ccm": "CCM · Worship",
+    "suno.g.jazzost": "Jazz · Banda Sonora de Drama",
+    "suno.g.lofi": "Lo-Fi · Chillhop",
+    "suno.m.breakup": "Desamor",
+    "suno.m.romance": "Enamoramiento",
+    "suno.m.hope": "Esperanza y ánimo",
+    "suno.m.party": "Fiesta y energía",
+    "suno.m.dreamy": "Noche onírica",
+    "suno.m.epic": "Épico cinematográfico",
+    "suno.v.female": "Voz femenina",
+    "suno.v.male": "Voz masculina",
+    "suno.v.duet": "Dúo",
+    "suno.v.power": "Voz potente",
+    "suno.v.husky": "Voz ronca soul",
+    "suno.v.clear": "Voz clara y pura",
+    "suno.v.instr": "Instrumental",
+    "suno.t.default": "Recomendado · {n} BPM",
+    "suno.t.slow": "Lento · {n} BPM",
+    "suno.t.normal": "Medio · {n} BPM",
+    "suno.t.fast": "Rápido · {n} BPM",
     "src.input": "Mi pista (Antes)",
     "src.choose": "Elige un archivo",
     "src.pick": "Elegir",
@@ -7567,6 +8036,7 @@ function refreshLangUI(){
   if (typeof renderAuthTab === 'function') renderAuthTab();
   renderAccount();
   if (typeof renderSurvey === 'function' && el('surveyModal')) renderSurvey();
+  if (typeof renderSuno === 'function' && el('sunoModal')) renderSuno();
   if (typeof renderCsBoard === 'function' && el('csBoardModal')) renderCsBoard();
   if (typeof window.__aimxGpuRelang === 'function') window.__aimxGpuRelang();
   if (!player.playing) drawScope();
@@ -8622,8 +9092,282 @@ function submitCsBoard(){
   });
 }
 
+/* =========================================================
+   🎹 Suno 프롬프트 도우미 (13 장르 표준 뼈대 + 가사 맞춤 옵션)
+   ========================================================= */
+var SUNO_GENRES = [
+  { id:'kpop', bpm:118, vocal:'female',
+    base:'K-pop dance pop, glossy modern production, punchy drums, bright synth hooks, tight vocal harmonies, hook-driven chorus',
+    instr:'K-pop dance pop instrumental, glossy modern production, punchy drums, bright synth hooks, hook-driven melody',
+    tempo:'tempo 118 BPM, energetic dance groove',
+    excl:['heavy metal','country twang'] },
+  { id:'ballad', bpm:72, vocal:'male',
+    base:'Korean emotional ballad, warm piano and strings, subtle band build, soaring chorus, expressive heartfelt vocal',
+    instr:'Korean emotional ballad instrumental, warm piano and strings, subtle band build, soaring orchestral chorus',
+    tempo:'tempo 72 BPM, slow heartfelt ballad pulse',
+    excl:['heavy distortion','EDM drop','aggressive rap'] },
+  { id:'rockballad', bpm:78, vocal:'power',
+    base:'Korean rock ballad, gentle piano and acoustic guitar intro, clean crunch guitars in the chorus, explosive emotional vocal, soaring anthemic chorus, live band drums',
+    instr:'Korean rock ballad instrumental, gentle piano and acoustic intro, clean crunch guitars in the chorus, soaring anthemic guitar melody, live band drums',
+    tempo:'tempo 78 BPM, slow emotional build to a big chorus',
+    excl:['heavy metal scream','EDM drop','muddy distortion'] },
+  { id:'indie', bpm:112, vocal:'male',
+    base:'Korean indie rock, clean reverb-drenched electric guitar, lively live drums, warm bass, understated distinctive indie vocal, natural band chemistry',
+    instr:'Korean indie rock instrumental, clean reverb-drenched electric guitar, lively live drums, warm bass, natural band chemistry',
+    tempo:'tempo 112 BPM, upbeat indie rock groove',
+    excl:['heavy metal scream','EDM drop','overprocessed autotune'] },
+  { id:'trot', bpm:126, vocal:'male',
+    base:'Korean trot, semi-trot, bouncy shuffle groove, accordion and brass hooks, bright guitar riff, expressive vibrato vocal',
+    instr:'Korean trot instrumental, semi-trot, bouncy shuffle groove, accordion and brass hooks, bright guitar riff',
+    tempo:'tempo 126 BPM, bouncy trot shuffle',
+    excl:['autotune','heavy metal','EDM drop'] },
+  { id:'hiphop', bpm:92, vocal:'male',
+    base:'Hip-hop R&B, smooth 808 bass, crisp hi-hats, warm Rhodes chords, laid-back groove, soulful vocal runs',
+    instr:'Hip-hop R&B instrumental, smooth 808 bass, crisp hi-hats, warm Rhodes chords, laid-back groove',
+    tempo:'tempo 92 BPM, laid-back head-nod groove',
+    excl:['country twang','harsh noise','excessive autotune'] },
+  { id:'bandrock', bpm:128, vocal:'male',
+    base:'Modern rock band, driving electric guitars, punchy live drums, solid bass, anthemic chorus, energetic live-room feel',
+    instr:'Modern rock instrumental, driving electric guitars, punchy live drums, solid bass, anthemic guitar melody',
+    tempo:'tempo 128 BPM, driving modern rock beat',
+    excl:['EDM drop','death metal growl'] },
+  { id:'citypop', bpm:118, vocal:'female',
+    base:'City pop synthwave, funky slap bass, chorused electric guitar, lush analog synths, tight disco drums, nostalgic 80s Tokyo night groove',
+    instr:'City pop synthwave instrumental, funky slap bass, chorused electric guitar, lush analog synths, tight disco drums, nostalgic 80s Tokyo night groove',
+    tempo:'tempo 118 BPM, four-on-the-floor city pop groove',
+    excl:['heavy metal','country twang'] },
+  { id:'edm', bpm:124, vocal:'female',
+    base:'EDM house, punchy four-on-the-floor kick, groovy bassline, bright piano stabs, euphoric synth lead, festival drop, energetic build-up',
+    instr:'EDM house instrumental, punchy four-on-the-floor kick, groovy bassline, bright piano stabs, euphoric synth lead, festival drop, energetic build-up',
+    tempo:'tempo 124 BPM, four-on-the-floor house groove',
+    excl:['heavy metal','country twang','acoustic folk only'] },
+  { id:'folk', bpm:88, vocal:'female',
+    base:'Acoustic folk, fingerpicked acoustic guitar, warm upright bass, gentle shaker and light percussion, intimate natural vocal, cozy organic production',
+    instr:'Acoustic folk instrumental, fingerpicked acoustic guitar, warm upright bass, gentle shaker and light percussion, cozy organic production',
+    tempo:'tempo 88 BPM, gentle acoustic folk strum',
+    excl:['heavy distortion','EDM drop','aggressive rap'] },
+  { id:'ccm', bpm:84, vocal:'female',
+    base:'CCM worship, uplifting acoustic and electric guitars, warm piano and pads, gentle strings, sincere lead vocal, swelling congregational chorus',
+    instr:'CCM worship instrumental, uplifting acoustic and electric guitars, warm piano and pads, gentle strings, swelling anthemic chorus',
+    tempo:'tempo 84 BPM, uplifting worship ballad pulse',
+    excl:['heavy distortion','aggressive rap','EDM drop'] },
+  { id:'jazzost', bpm:76, vocal:'husky',
+    base:'Jazz drama OST, warm grand piano, upright double bass, brushed drums, lush strings, warm expressive vocal, cinematic orchestral swell',
+    instr:'Jazz drama OST instrumental, warm grand piano, upright double bass, brushed drums, lush strings, cinematic orchestral swell',
+    tempo:'tempo 76 BPM, warm nocturnal jazz ballad',
+    excl:['heavy metal','EDM drop','harsh distortion'] },
+  { id:'lofi', bpm:80, vocal:'female',
+    base:'lo-fi chillhop, warm rhodes electric piano, mellow dusty boom-bap beat, soft vinyl warmth, cozy atmospheric pads, relaxed groove',
+    instr:'lo-fi chillhop instrumental, warm rhodes electric piano, mellow dusty boom-bap beat, soft vinyl warmth, cozy atmospheric pads, relaxed groove',
+    tempo:'tempo 80 BPM, relaxed dusty boom-bap groove',
+    exclBase:['harsh clipping','distorted bass','jarring high-frequency hiss'],
+    excl:[] }
+];
+var SUNO_MOODS = [
+  { id:'breakup', tag:'bittersweet breakup mood, melancholic, heartfelt delivery' },
+  { id:'romance', tag:'fluttering romance, warm affectionate mood, sweet melody' },
+  { id:'hope', tag:'hopeful uplifting mood, encouraging anthem energy' },
+  { id:'party', tag:'energetic party mood, festive high energy, danceable' },
+  { id:'dreamy', tag:'dreamy midnight atmosphere, introspective shimmering mood' },
+  { id:'epic', tag:'epic cinematic emotion, grand sweeping climax' }
+];
+var SUNO_VOCALS = [
+  { id:'female', tag:'female lead vocal' },
+  { id:'male', tag:'male lead vocal' },
+  { id:'duet', tag:'male and female duet vocals with harmonies' },
+  { id:'power', tag:'powerful belting vocal, strong vibrato' },
+  { id:'husky', tag:'husky soulful vocal, smoky tone' },
+  { id:'clear', tag:'clear pure airy vocal' },
+  { id:'instr', tag:'instrumental, no vocals' }
+];
+var SUNO_TEMPOS = ['default','slow','normal','fast'];
+var SUNO_EXCL_BASE = ['muddy mix','clipping','distortion','excessive reverb','lo-fi noise','harsh sibilance','off-key vocals','robotic artifacts','abrupt fade-out'];
+var SUNO_CLEAN = 'clean studio mix, crisp vocal separation, balanced low-end, minimal room reverb';
+var SUNO_CLEAN_INSTR = 'clean studio mix, balanced low-end, minimal room reverb';
+var SUNO_STRUCT = [
+  { tag:'[Intro]', hint:'suno.part.intro' },
+  { tag:'[Verse 1]', hint:'suno.part.verse1' },
+  { tag:'[Pre-Chorus]', hint:'suno.part.prechorus' },
+  { tag:'[Chorus]', hint:'suno.part.chorus' },
+  { tag:'[Verse 2]', hint:'suno.part.verse2' },
+  { tag:'[Pre-Chorus]', hint:'suno.part.prechorus' },
+  { tag:'[Chorus]', hint:'suno.part.chorus' },
+  { tag:'[Bridge]', hint:'suno.part.bridge' },
+  { tag:'[Final Chorus]', hint:'suno.part.chorus' },
+  { tag:'[Outro]', hint:'suno.part.outro' }
+];
+var SUNO = { genre:'kpop', moods:['breakup'], vocal:'female', tempo:'default', clean:true, keyword:'' };
+
+function sunoGenre(){
+  for (var i=0;i<SUNO_GENRES.length;i++){ if (SUNO_GENRES[i].id === SUNO.genre) return SUNO_GENRES[i]; }
+  return SUNO_GENRES[0];
+}
+function sunoBpm(mode){
+  var g = sunoGenre();
+  if (mode === 'slow') return Math.max(40, g.bpm - 18);
+  if (mode === 'fast') return g.bpm + 18;
+  return g.bpm;
+}
+function sunoTempoTag(mode){
+  var g = sunoGenre(), n = sunoBpm(mode);
+  if (mode === 'slow') return 'slow tempo, ' + n + ' BPM, relaxed spacious feel';
+  if (mode === 'normal') return 'mid-tempo, ' + n + ' BPM, steady groove';
+  if (mode === 'fast') return 'fast tempo, ' + n + ' BPM, driving energetic feel';
+  return g.tempo;
+}
+function sunoBuildStyle(){
+  var g = sunoGenre();
+  var instr = SUNO.vocal === 'instr';
+  var parts = [];
+  parts.push(instr ? g.instr : g.base);
+  for (var i=0;i<SUNO.moods.length;i++){
+    for (var j=0;j<SUNO_MOODS.length;j++){ if (SUNO_MOODS[j].id === SUNO.moods[i]) parts.push(SUNO_MOODS[j].tag); }
+  }
+  for (i=0;i<SUNO_VOCALS.length;i++){ if (SUNO_VOCALS[i].id === SUNO.vocal) parts.push(SUNO_VOCALS[i].tag); }
+  parts.push(sunoTempoTag(SUNO.tempo));
+  if (SUNO.clean) parts.push(instr ? SUNO_CLEAN_INSTR : SUNO_CLEAN);
+  return parts.join(', ');
+}
+function sunoBuildExclude(){
+  var g = sunoGenre();
+  var instr = SUNO.vocal === 'instr';
+  var list = [];
+  if (g.exclBase){
+    for (var i=0;i<g.exclBase.length;i++) list.push(g.exclBase[i]);
+  } else {
+    for (i=0;i<SUNO_EXCL_BASE.length;i++){
+      var item = SUNO_EXCL_BASE[i];
+      if (instr && (item === 'off-key vocals' || item === 'harsh sibilance')) continue;
+      list.push(item);
+    }
+    for (i=0;i<g.excl.length;i++) list.push(g.excl[i]);
+  }
+  if (instr) list.push('vocals, singing');
+  return list.join(', ');
+}
+function sunoBuildStruct(){
+  var a = [];
+  for (var i=0;i<SUNO_STRUCT.length;i++) a.push(SUNO_STRUCT[i].tag);
+  return a.join('\n');
+}
+function sunoRenderChips(){
+  var h = el('sunoGenres');
+  var i, s;
+  if (h){
+    s = '';
+    for (i=0;i<SUNO_GENRES.length;i++){
+      var g = SUNO_GENRES[i], gon = (g.id === SUNO.genre);
+      s += '<button type="button" class="suno-chip suno-g' + (gon ? ' on' : '') + '" data-suno-genre="' + g.id + '" aria-pressed="' + (gon ? 'true' : 'false') + '">' + esc(t('suno.g.' + g.id)) + '</button>';
+    }
+    h.innerHTML = s;
+  }
+  h = el('sunoMoods');
+  if (h){
+    s = '';
+    for (i=0;i<SUNO_MOODS.length;i++){
+      var m = SUNO_MOODS[i], mon = SUNO.moods.indexOf(m.id) >= 0;
+      s += '<button type="button" class="suno-chip' + (mon ? ' on' : '') + '" data-suno-mood="' + m.id + '" aria-pressed="' + (mon ? 'true' : 'false') + '">' + esc(t('suno.m.' + m.id)) + '</button>';
+    }
+    h.innerHTML = s;
+  }
+  h = el('sunoVocals');
+  if (h){
+    s = '';
+    for (i=0;i<SUNO_VOCALS.length;i++){
+      var v = SUNO_VOCALS[i], von = (v.id === SUNO.vocal);
+      s += '<button type="button" class="suno-chip' + (von ? ' on' : '') + '" data-suno-vocal="' + v.id + '" aria-pressed="' + (von ? 'true' : 'false') + '">' + esc(t('suno.v.' + v.id)) + '</button>';
+    }
+    h.innerHTML = s;
+  }
+  h = el('sunoTempos');
+  if (h){
+    s = '';
+    for (i=0;i<SUNO_TEMPOS.length;i++){
+      var tid = SUNO_TEMPOS[i], ton = (tid === SUNO.tempo);
+      s += '<button type="button" class="suno-chip' + (ton ? ' on' : '') + '" data-suno-tempo="' + tid + '" aria-pressed="' + (ton ? 'true' : 'false') + '">' + esc(t('suno.t.' + tid, { n: sunoBpm(tid) })) + '</button>';
+    }
+    h.innerHTML = s;
+  }
+}
+function renderSuno(){
+  if (!el('sunoModal')) return;
+  var g = sunoGenre(), i, j;
+  sunoRenderChips();
+  var styleEl = el('sunoStyleOut');
+  if (styleEl) styleEl.textContent = sunoBuildStyle();
+  var exEl = el('sunoExclOut');
+  if (exEl) exEl.textContent = sunoBuildExclude();
+  var stEl = el('sunoStructOut');
+  if (stEl){
+    var sh = '';
+    for (i=0;i<SUNO_STRUCT.length;i++){
+      sh += '<div class="suno-srow"><code>' + esc(SUNO_STRUCT[i].tag) + '</code><span>' + esc(t(SUNO_STRUCT[i].hint)) + '</span></div>';
+    }
+    stEl.innerHTML = sh;
+  }
+  var kwIn = el('sunoKeyword');
+  if (kwIn){
+    try { kwIn.placeholder = t('suno.kw.ph'); } catch(e){}
+    try { if (document.activeElement !== kwIn && kwIn.value !== SUNO.keyword) kwIn.value = SUNO.keyword; } catch(e){}
+  }
+  var cleanBtn = el('sunoClean');
+  if (cleanBtn){
+    cleanBtn.classList.toggle('on', !!SUNO.clean);
+    cleanBtn.setAttribute('aria-checked', SUNO.clean ? 'true' : 'false');
+  }
+  var kw = String(SUNO.keyword || '').replace(/^\s+|\s+$/g, '');
+  var sum = el('sunoSummary');
+  if (sum){
+    var items = [];
+    items.push('<span class="pill hot">' + esc(t('suno.g.' + g.id)) + '</span>');
+    for (i=0;i<SUNO.moods.length;i++){
+      for (j=0;j<SUNO_MOODS.length;j++){ if (SUNO_MOODS[j].id === SUNO.moods[i]) items.push('<span class="pill">' + esc(t('suno.m.' + SUNO_MOODS[j].id)) + '</span>'); }
+    }
+    items.push('<span class="pill">' + esc(t('suno.v.' + SUNO.vocal)) + '</span>');
+    items.push('<span class="pill">' + esc(t('suno.t.' + SUNO.tempo, { n: sunoBpm(SUNO.tempo) })) + '</span>');
+    items.push('<span class="pill">' + esc(t('suno.sec.clean')) + ' ' + (SUNO.clean ? 'ON' : 'OFF') + '</span>');
+    if (kw) items.push('<span class="pill hot">' + esc(t('suno.theme')) + ': ' + esc(kw) + '</span>');
+    sum.innerHTML = '<b>' + esc(t('suno.summary')) + '</b><div class="suno-sum-pills">' + items.join('') + '</div>';
+  }
+  var th = el('sunoThemeHint');
+  if (th){
+    if (kw){ th.hidden = false; th.textContent = t('suno.themeHint', { kw: kw }); }
+    else { th.hidden = true; th.textContent = ''; }
+  }
+}
+function openSuno(){
+  var m = el('sunoModal');
+  if (m){ try { m.scrollTop = 0; } catch(e){} }
+  renderSuno();
+  openModal('sunoModal');
+}
+function sunoCopyFail(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch(e){}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    toast(t(ok ? 'suno.copied' : 'suno.copyFail'));
+  } catch(e){ toast(t('suno.copyFail')); }
+}
+function sunoCopyText(text){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    try {
+      navigator.clipboard.writeText(text).then(function(){ toast(t('suno.copied')); }, function(){ sunoCopyFail(text); });
+      return;
+    } catch(e){}
+  }
+  sunoCopyFail(text);
+}
+
 /* ---------- 모달 ---------- */
-var MODAL_IDS = ['pricingModal','legalModal','historyModal','authModal','acctModal','payModal','surveyModal','readjustModal','csBoardModal'];
+var MODAL_IDS = ['pricingModal','legalModal','historyModal','authModal','acctModal','payModal','surveyModal','readjustModal','csBoardModal','sunoModal'];
 function syncModalLock(){
   var any = false;
   for (var i = 0; i < MODAL_IDS.length; i++){
@@ -13326,6 +14070,52 @@ function bindEvents(){
   if (csbRefreshBtn) csbRefreshBtn.addEventListener('click', function(){ CSB.msg = ''; CSB.err = ''; loadCsbTickets(); });
   var csbLoginBtn = el('csbLoginBtn');
   if (csbLoginBtn) csbLoginBtn.addEventListener('click', function(){ closeModal('csBoardModal'); if (typeof openAuth === 'function') openAuth('login'); });
+  /* 🎹 Suno 프롬프트 도우미 */
+  var sunoOpenBtn = el('sunoBtn');
+  if (sunoOpenBtn) sunoOpenBtn.addEventListener('click', openSuno);
+  var sunoSrcBtn = el('sunoSrcBtn');
+  if (sunoSrcBtn) sunoSrcBtn.addEventListener('click', openSuno);
+  var sunoGoMix = el('sunoGoMix');
+  if (sunoGoMix) sunoGoMix.addEventListener('click', function(){ closeModal('sunoModal'); goTab('mix', { top: true }); });
+  var sunoKw = el('sunoKeyword');
+  if (sunoKw) sunoKw.addEventListener('input', function(){ SUNO.keyword = sunoKw.value; renderSuno(); });
+  document.addEventListener('click', function(ev){
+    var tgt = ev.target;
+    if (!tgt || !tgt.closest) return;
+    var sg = tgt.closest('[data-suno-genre]');
+    if (sg){
+      var gid = sg.getAttribute('data-suno-genre');
+      if (gid && gid !== SUNO.genre){
+        SUNO.genre = gid;
+        var gg = sunoGenre();
+        if (gg.vocal) SUNO.vocal = gg.vocal;
+        renderSuno();
+      }
+      return;
+    }
+    var sm = tgt.closest('[data-suno-mood]');
+    if (sm){
+      var mid = sm.getAttribute('data-suno-mood');
+      var idx = SUNO.moods.indexOf(mid);
+      if (idx >= 0){ if (SUNO.moods.length > 1) SUNO.moods.splice(idx, 1); }
+      else { SUNO.moods.push(mid); }
+      renderSuno();
+      return;
+    }
+    var sv = tgt.closest('[data-suno-vocal]');
+    if (sv){ SUNO.vocal = sv.getAttribute('data-suno-vocal'); renderSuno(); return; }
+    var stp = tgt.closest('[data-suno-tempo]');
+    if (stp){ SUNO.tempo = stp.getAttribute('data-suno-tempo'); renderSuno(); return; }
+    if (tgt.closest('#sunoClean')){ SUNO.clean = !SUNO.clean; renderSuno(); return; }
+    var sc = tgt.closest('[data-suno-copy]');
+    if (sc){
+      var kind = sc.getAttribute('data-suno-copy');
+      if (kind === 'style') sunoCopyText(sunoBuildStyle());
+      else if (kind === 'exclude') sunoCopyText(sunoBuildExclude());
+      else if (kind === 'struct') sunoCopyText(sunoBuildStruct());
+      return;
+    }
+  });
   var tabBtns = document.querySelectorAll('.tabbtn');
   for (i = 0; i < tabBtns.length; i++){
     (function(b){
