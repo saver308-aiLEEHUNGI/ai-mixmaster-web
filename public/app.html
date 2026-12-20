@@ -1394,6 +1394,15 @@
   }
   .render-snap .rs-stale[hidden]{ display:none !important; }
   .render-snap.is-stale{ border-color:rgba(255,186,64,.7); }
+  .render-snap .pv-switch{ margin-top:8px; padding-top:8px; border-top:1px dashed var(--line-2); }
+  .render-snap .pv-switch[hidden]{ display:none !important; }
+  .render-snap .pv-btns{ display:flex; gap:6px; flex-wrap:wrap; }
+  .render-snap .pv-btn{
+    flex:1; min-width:140px; padding:8px 10px; border-radius:9px; border:1px solid var(--line-2);
+    background:var(--panel-3); color:var(--muted); font-size:.72rem; font-weight:800; cursor:pointer; min-height:40px;
+  }
+  .render-snap .pv-btn.on{ color:#1a1204; border-color:#7c5a17; background:linear-gradient(180deg,#ffe6a2,#dcae54); }
+  .render-snap .pv-note{ margin:7px 0 0; font-size:.7rem; line-height:1.5; color:var(--muted); }
   .gpu-audio-wrap{ margin-top:8px; padding:9px 10px; border:1px solid var(--line-2); border-radius:11px; background:var(--panel-2); }
   .gpu-audio-lb{ font-size:.7rem; font-weight:800; color:var(--gold-2); margin-bottom:6px; letter-spacing:.02em; }
   .gpu-audio{ display:block; width:100%; height:40px; border-radius:9px; }
@@ -2184,6 +2193,13 @@
       </div>
       <div class="rs-chips" id="renderSnapChips"></div>
       <p class="rs-stale" id="renderStaleNote" hidden></p>
+      <div class="pv-switch" id="previewSwitch" hidden>
+        <div class="pv-btns" role="group" aria-label="Preview mode">
+          <button type="button" class="pv-btn" id="pvEditBtn" data-i18n="pv.edit">🎧 편집 미리듣기 (변경된 설정)</button>
+          <button type="button" class="pv-btn" id="pvFinalBtn" data-i18n="pv.final">💾 이전 완성본 듣기</button>
+        </div>
+        <p class="pv-note" id="previewModeNote"></p>
+      </div>
     </div>
     <p class="next-note" style="text-align:left;margin-top:6px;" data-i18n="save.hint">저장을 누르면 폰의 저장·공유 화면이 열립니다. PC에서는 다운로드 폴더에 저장됩니다.</p>
     <details class="exp" id="plainTerms" style="margin-top:9px;text-align:left;">
@@ -2699,6 +2715,10 @@ if (!AC && warnEl){ warnEl.style.display = 'block'; }
    ========================================================= */
 var PREFIX = 'aimx_';
 var CEIL_DB = -1.0;
+/* 트루피크 안전 마진: 4x 보간 피크가 독립 측정기(FFmpeg ebur128 등)보다 고역에서 낮게 보이는
+   오차를 보정해 최종 저장 파일이 -1.0 dBTP 를 넘지 않게 상한을 조인다. */
+var TP_SAFE_MARGIN_DB = 0.15;   /* 기본 상한 -1.15 dBTP */
+var TP_HF_GUARD_DB = 0.85;      /* 고역이 지배적인 신호에 추가하는 최대 안전 마진 (≈ -2.0 dBTP) */
 
 /* =========================================================
    1b. 다국어(i18n) · 요금제 · 작업 기록 · 약관
@@ -2970,7 +2990,7 @@ var I18N = {
     "src.ch": "채널",
     "up.sub": "MP3 등도 추가 음질 손실 없이 WAV로 변환해 처리합니다 (최고 음질은 원본 WAV 권장)",
     "src.hint": "음원을 올리면 <b>실제 파형을 디코딩</b>해 피크·다이내믹·저/중/고역 밸런스와 템포·키를 분석합니다. 웹 오디오 분석·렌더는 기기 안에서만 돌고, 2단계의 <b>GPU 서버 믹싱·마스터링</b>을 쓸 때만 R2·GPU 서버로 전송됩니다.",
-    "src.hint.done": "✅ <b>{name}</b> · {dur}초 · {sr}Hz · {ch} 분석 완료",
+    "src.hint.done": "✅ <b>{name}</b> · {dur}초 · {sr} · {ch} 분석 완료",
     "src.hint.pitching": "🎚 키 {semi}반음 처리 중…",
     "src.reading": "읽는 중…",
     "src.decodeFail": "디코딩에 실패했습니다 — 다른 파일로 시도해 주세요",
@@ -3025,6 +3045,15 @@ var I18N = {
     "rn.snap.title": "완성본에 적용된 설정",
     "rn.snap.deess": "디에서 ON",
     "rn.snap.staleNote": "설정이 변경됨 · 다시 렌더하면 반영됩니다 (완성본 파일은 그대로 유지)",
+    "pv.edit": "🎧 편집 미리듣기 (변경된 설정)",
+    "pv.final": "💾 이전 완성본 듣기",
+    "pv.note.edit": "지금 듣는 소리는 바꾼 설정을 바로 반영한 미리듣기입니다. 저장 버튼은 이전에 만든 완성본 파일을 내려받습니다.",
+    "pv.note.final": "지금 듣는 소리는 렌더 시작 시점 설정으로 만든 이전 완성본입니다. 바꾼 설정을 반영하려면 [마스터 렌더링]을 다시 누르세요.",
+    "rn.save.doneStale": "이전 완성본 저장 · {bits}bit",
+    "rn.save.mp3Stale": "이전 완성본 저장 · MP3 320kbps",
+    "toast.bypassClip": "원본에 0 dBFS를 넘는 디지털 클리핑이 있어 최대치로 제한해 저장했습니다.",
+    "src.sr.unknown": "원본 헤더 판별 불가 → 기기 기본 {sr}Hz로 디코딩",
+    "src.sr.inOut": "입력 원본 {in}Hz → 처리·저장 {out}Hz",
     "rn.msg.doneStale": "렌더 시작 시점 설정으로 완성 · {lufs} LUFS / {peak} dBTP · 바뀐 설정은 다시 렌더하면 반영됩니다.",
     "sc.title": "스펙트럼 · 피크 미터",
     "sc.note": "32밴드 FFT · L/R 피크",
@@ -3956,7 +3985,7 @@ var I18N = {
     "src.ch": "Channels",
     "up.sub": "MP3 and other formats are also converted to WAV without any further quality loss before processing (for the best quality, an original WAV is recommended).",
     "src.hint": "Drop a track and it <b>decodes the real waveform</b> to analyse peak, dynamics, low/mid/high balance, tempo and key. Web-audio analysis and rendering stay on this device; audio goes to R2 and the GPU only when you use the <b>GPU server mixing and mastering</b> in step 2.",
-    "src.hint.done": "✅ <b>{name}</b> · {dur}s · {sr}Hz · {ch} analysed",
+    "src.hint.done": "✅ <b>{name}</b> · {dur}s · {sr} · {ch} analysed",
     "src.hint.pitching": "🎚 Shifting pitch by {semi} semitones…",
     "src.reading": "Reading…",
     "src.decodeFail": "Decoding failed — try another file",
@@ -4011,6 +4040,15 @@ var I18N = {
     "rn.snap.title": "Settings baked into this render",
     "rn.snap.deess": "De-esser ON",
     "rn.snap.staleNote": "Settings changed · render again to apply (your finished file stays available)",
+    "pv.edit": "🎧 Edit preview (new settings)",
+    "pv.final": "💾 Hear previous render",
+    "pv.note.edit": "You are hearing a live preview of your edited settings. The save button downloads the previous finished file.",
+    "pv.note.final": "You are hearing the previous finished render made with the settings from render start. Press [Render master] again to apply your changes.",
+    "rn.save.doneStale": "Save previous render · {bits}bit",
+    "rn.save.mp3Stale": "Save previous render · MP3 320kbps",
+    "toast.bypassClip": "The original has digital clipping above 0 dBFS, so it was clamped at full scale when saved.",
+    "src.sr.unknown": "Original header unknown → decoded at device default {sr}Hz",
+    "src.sr.inOut": "Input original {in}Hz → processed/saved {out}Hz",
     "rn.msg.doneStale": "Done with the settings from render start · {lufs} LUFS / {peak} dBTP · render again to apply your changes.",
     "sc.title": "Spectrum & peak meters",
     "sc.note": "32-band FFT · L/R peak",
@@ -4942,7 +4980,7 @@ var I18N = {
     "src.ch": "チャンネル",
     "up.sub": "MP3なども追加の音質劣化なしにWAVへ変換して処理します（最高音質には元のWAVファイルを推奨）。",
     "src.hint": "音源を読み込むと<b>実際の波形をデコード</b>し、ピーク・ダイナミクス・低域/中域/高域のバランス・テンポ・キーを分析します。ウェブ音声の分析・レンダーは端末内で行い、ステップ2の<b>GPU サーバーのミックス・マスタリング</b>を使うときだけ R2・GPU サーバーへ送信されます。",
-    "src.hint.done": "✅ <b>{name}</b> · {dur}秒 · {sr}Hz · {ch} 分析完了",
+    "src.hint.done": "✅ <b>{name}</b> · {dur}秒 · {sr} · {ch} 分析完了",
     "src.hint.pitching": "🎚 キーを {semi} 半音シフト中…",
     "src.reading": "読み込み中…",
     "src.decodeFail": "デコードに失敗しました — 別のファイルをお試しください",
@@ -4997,6 +5035,15 @@ var I18N = {
     "rn.snap.title": "この結果に適用された設定",
     "rn.snap.deess": "デエッサー ON",
     "rn.snap.staleNote": "設定が変更されました · 再レンダリングで反映されます（完成ファイルはそのまま保持）",
+    "pv.edit": "🎧 編集プレビュー（変更した設定）",
+    "pv.final": "💾 前回の完成版を聴く",
+    "pv.note.edit": "今聴いている音は変更した設定をすぐに反映したプレビューです。保存ボタンは前に作成した完成版ファイルをダウンロードします。",
+    "pv.note.final": "今聴いている音はレンダー開始時の設定で作った前回の完成版です。変更した設定を反映するには［マスターをレンダリング］をもう一度押してください。",
+    "rn.save.doneStale": "前回の完成版を保存 · {bits}bit",
+    "rn.save.mp3Stale": "前回の完成版を保存 · MP3 320kbps",
+    "toast.bypassClip": "元音源に 0 dBFS を超えるデジタルクリッピングがあるため、最大値で制限して保存しました。",
+    "src.sr.unknown": "元ヘッダー判別不可 → 端末既定 {sr}Hzでデコード",
+    "src.sr.inOut": "入力元 {in}Hz → 処理・保存 {out}Hz",
     "rn.msg.doneStale": "レンダー開始時の設定で完成 · {lufs} LUFS / {peak} dBTP · 変更した設定は再レンダーで反映されます。",
     "sc.title": "スペクトラム・ピークメーター",
     "sc.note": "32バンド FFT · L/R ピーク",
@@ -5928,7 +5975,7 @@ var I18N = {
     "src.ch": "声道",
     "up.sub": "MP3 等格式也会在不增加额外音质损失的情况下转换为 WAV 进行处理（为获得最佳音质，建议使用原始 WAV 文件）。",
     "src.hint": "载入音频后会<b>解码真实波形</b>，分析峰值、动态、低/中/高频平衡以及速度和调性。网页音频的分析与渲染都在本机完成，只有使用第2步的<b>GPU 服务器混音 · 母带处理</b>时，才会传送到 R2 和 GPU 服务器。",
-    "src.hint.done": "✅ <b>{name}</b> · {dur} 秒 · {sr}Hz · {ch} 分析完成",
+    "src.hint.done": "✅ <b>{name}</b> · {dur} 秒 · {sr} · {ch} 分析完成",
     "src.hint.pitching": "🎚 正在移调 {semi} 个半音…",
     "src.reading": "读取中…",
     "src.decodeFail": "解码失败 — 请换一个文件",
@@ -5983,6 +6030,15 @@ var I18N = {
     "rn.snap.title": "应用于此渲染的设置",
     "rn.snap.deess": "去齿音 ON",
     "rn.snap.staleNote": "设置已更改 · 重新渲染即可应用（已完成文件保持不变）",
+    "pv.edit": "🎧 编辑预览（修改后的设置）",
+    "pv.final": "💾 试听之前的成品",
+    "pv.note.edit": "现在听到的是立即应用了修改设置的预览。保存按钮下载的是之前生成的成品文件。",
+    "pv.note.final": "现在听到的是按渲染开始时的设置生成的之前成品。要应用修改后的设置，请再次点击［渲染母带］。",
+    "rn.save.doneStale": "保存之前的成品 · {bits}bit",
+    "rn.save.mp3Stale": "保存之前的成品 · MP3 320kbps",
+    "toast.bypassClip": "原文件存在超过 0 dBFS 的数字削波，保存时已限制在满刻度。",
+    "src.sr.unknown": "无法识别原始文件头 → 按设备默认 {sr}Hz 解码",
+    "src.sr.inOut": "输入原始 {in}Hz → 处理·保存 {out}Hz",
     "rn.msg.doneStale": "已按渲染开始时的设置完成 · {lufs} LUFS / {peak} dBTP · 更改的设置将在重新渲染时生效。",
     "sc.title": "频谱 · 峰值表",
     "sc.note": "32 段 FFT · L/R 峰值",
@@ -6914,7 +6970,7 @@ var I18N = {
     "src.ch": "Canales",
     "up.sub": "MP3 y otros formatos también se convierten a WAV sin pérdida adicional de calidad antes de procesarse (para la mejor calidad, se recomienda un archivo WAV original).",
     "src.hint": "Al cargar una pista se <b>decodifica la forma de onda real</b> y se analizan pico, dinámica, balance de graves/medios/agudos, tempo y tonalidad. El análisis y el renderizado de audio web se hacen en el dispositivo; solo al usar la <b>mezcla y masterización en el servidor GPU</b> del paso 2 se envía a R2 y al servidor GPU.",
-    "src.hint.done": "✅ <b>{name}</b> · {dur} s · {sr}Hz · {ch} analizado",
+    "src.hint.done": "✅ <b>{name}</b> · {dur} s · {sr} · {ch} analizado",
     "src.hint.pitching": "🎚 Transponiendo {semi} semitonos…",
     "src.reading": "Leyendo…",
     "src.decodeFail": "No se pudo decodificar: prueba con otro archivo",
@@ -6969,6 +7025,15 @@ var I18N = {
     "rn.snap.title": "Ajustes aplicados a este render",
     "rn.snap.deess": "Des-ess ON",
     "rn.snap.staleNote": "Configuración cambiada · vuelve a renderizar para aplicarla (el archivo terminado se mantiene)",
+    "pv.edit": "🎧 Vista previa editada (ajustes nuevos)",
+    "pv.final": "💾 Escuchar el render anterior",
+    "pv.note.edit": "Estás escuchando una vista previa en vivo con tus ajustes nuevos. El botón guardar descarga el archivo terminado anterior.",
+    "pv.note.final": "Estás escuchando el render terminado anterior, hecho con los ajustes del inicio del render. Pulsa [Renderizar master] otra vez para aplicar los cambios.",
+    "rn.save.doneStale": "Guardar render anterior · {bits}bit",
+    "rn.save.mp3Stale": "Guardar render anterior · MP3 320kbps",
+    "toast.bypassClip": "El original tiene clipping digital por encima de 0 dBFS, así que se limitó a fondo de escala al guardar.",
+    "src.sr.unknown": "Cabecera original no reconocida → decodificado a {sr}Hz predeterminados del dispositivo",
+    "src.sr.inOut": "Entrada original {in}Hz → procesado/guardado {out}Hz",
     "rn.msg.doneStale": "Hecho con los ajustes del inicio del render · {lufs} LUFS / {peak} dBTP · vuelve a renderizar para aplicar los cambios.",
     "sc.title": "Espectro y medidores de pico",
     "sc.note": "FFT de 32 bandas · pico L/R",
@@ -10277,12 +10342,34 @@ function makeSession(kind, bpm, rootHz, sr){
    gain을 곱한 신호의 4x 오버샘플 트루피크(샘플 n + 0.25/0.5/0.75)를 모두 계산해 요구 게인을 구하고,
    커널이 보는 ±6 샘플로 요구 게인을 넓힌 뒤, [n, n+4ms] 미래 최소값 + 룩어헤드 평균 + 릴리스(120ms)
    평활로 부드럽게 감쇠한다. 하드클리핑이 없어 -9~-11 LUFS에서도 찌그러짐이 생기지 않는다. */
+/* 신호의 고역 성분 비율(샘플 간 차분 RMS / 원신호 RMS — 사인파에서 ≈ 2·sin(πf/fs))이
+   높은 신호일수록 4x 보간 피크가 독립 측정기(FFmpeg ebur128 등)의 트루피크를 낮게 볼 수 있어
+   고역 안전 마진을 추가한다. 일반적인 음악은 0에 가깝고, 고역 순음일수록 최대 TP_HF_GUARD_DB. */
+function hfGuardDb(buf){
+  var nCh = Math.min(2, buf.numberOfChannels || 1);
+  var sx = 0, sd = 0;
+  for (var c = 0; c < nCh; c++){
+    var x = buf.getChannelData(c), prev = 0;
+    for (var i = 0; i < x.length; i++){
+      var v = x[i], d = v - prev;
+      sx += v * v; sd += d * d; prev = v;
+    }
+  }
+  if (!(sx > 1e-20)) return 0;
+  var r = Math.sqrt(sd / sx);
+  return clamp((r - 0.35) / 0.9, 0, 1) * TP_HF_GUARD_DB;
+}
+/* 리미터와 렌더 후 안전 트림이 함께 지켜야 할 트루피크 상한(dBTP):
+   기본 CEIL_DB(-1.0) - TP_SAFE_MARGIN_DB(0.15) = -1.15 dBTP, 고역 신호는 추가 여유 */
+function truePeakCeilingDb(buf){
+  return CEIL_DB - TP_SAFE_MARGIN_DB - (buf ? hfGuardDb(buf) : 0);
+}
 function limiterSamples(buf, gain){
   var nCh = buf.numberOfChannels, sr = buf.sampleRate, len = buf.length;
   var ch = [], c, i;
   for (c = 0; c < nCh; c++){ ch.push(buf.getChannelData(c)); }
   if (!len) return buf;
-  var ceil = dbToGain(CEIL_DB - 0.02);        /* -1 dBTP 상한에 0.02dB 여유 */
+  var ceil = dbToGain(truePeakCeilingDb(buf));  /* 기본 -1.15 dBTP + 고역 안전 마진 */
   var coefs = truePeakCoefs();
   var KSUM = 0.05;                            /* 보간 커널 L1 상한: 보간 피크 ≤ KSUM × ±6 샘플 최대 */
   for (var kp = 1; kp < 4; kp++){
@@ -10610,7 +10697,7 @@ function buildListenEnv(ac, input, dest, env, refLufs){
 }
 /* stream 안내 문구에 쓸 기준 음압: 완성본이 있으면 실측 LUFS, 아니면 목표 음압 */
 function envRefLufs(){
-  if (renderState === 'done' && lastRender && lastRender.buf && isFinite(lastRender.lufs)) return lastRender.lufs;
+  if (renderState === 'done' && lastRender && lastRender.buf && isFinite(lastRender.lufs) && !lastRender.settingsChanged) return lastRender.lufs;
   return S.target;
 }
 function envStatusText(){
@@ -10650,8 +10737,9 @@ function buildGraph(ac, dest, offset, offline, snap){
   var workBuf = snap ? snap.work : audio.work;
   if (!workBuf) return null;
   var obuf0 = snap ? (snap.orig || snap.work) : (audio.orig || audio.work);
-  /* 렌더 완료 후에는 B가 실제 저장될 최종 버퍼를 재생 (미리듣기 = 저장본) */
-  if (!offline && renderState === 'done' && lastRender && lastRender.buf){
+  /* 렌더 완료 후(설정 변경 없음) 또는 '이전 완성본 듣기' 모드일 때만 B가 실제 저장될 최종 버퍼를 재생.
+     설정이 바뀐 뒤 '편집 미리듣기'(previewMode='edit')에서는 현재 편집된 실시간 그래프를 재생한다. */
+  if (!offline && isFinalGraphMode()){
     offset = Math.max(0, Number(offset) || 0);
     /* finalLufs: 이 그래프가 들려주는 완성본(B)의 음압 — A/B 음량 매칭 기준 */
     var fn = { srcs: [], eq: [], stems: [], comp: [], final: true, finalLufs: lastRender.lufs };
@@ -10714,7 +10802,8 @@ function buildGraph(ac, dest, offset, offline, snap){
 
   /* SMART BYPASS '원본 유지': EQ·컴프·새츄레이션·폭·리미터를 모두 건너뛰고 원음을 그대로 통과 */
   if (v.bypass){
-    var bSrc = mkSrc(wbuf); bSrc.connect(mastBus); start(bSrc); n.srcs.push(bSrc);
+    /* ‘원본 유지’: 피치·디에서 등 가공을 거치지 않은 원본 버퍼를 그대로 통과시킨다 */
+    var bSrc = mkSrc(obuf0); bSrc.connect(mastBus); start(bSrc); n.srcs.push(bSrc);
     n.bypass = true; n.eq = []; n.comp = null; n.makeup = null; n.ms = null; n.satWet = null; n.satPre = null;
     return n;
   }
@@ -10845,7 +10934,7 @@ function getAC(){
 /* 지금 재생 중인 그래프가 완성본(final)이면 그 완성본의 음압을, 아니면 null */
 function abFinalLufs(){
   if (player.nodes && player.nodes.final && isFinite(player.nodes.finalLufs)) return player.nodes.finalLufs;
-  if (renderState === 'done' && lastRender && lastRender.buf && isFinite(lastRender.lufs)) return lastRender.lufs;
+  if (renderState === 'done' && lastRender && lastRender.buf && isFinite(lastRender.lufs) && !lastRender.settingsChanged) return lastRender.lufs;
   return null;
 }
 function abTargets(mode){
@@ -10890,7 +10979,7 @@ function updateLmNote(){
   var txt;
   if (!S.loudMatch) txt = t('tp.lm.off');
   else if (!audio.an) txt = t('tp.lm.on');
-  else if (renderState === 'done' && lastRender && lastRender.buf && isFinite(lastRender.lufs)){
+  else if (renderState === 'done' && lastRender && lastRender.buf && isFinite(lastRender.lufs) && !lastRender.settingsChanged){
     var d = lastRender.lufs - audio.an.lufs;
     txt = t('tp.lm.final', { g: (d >= 0 ? '+' : '') + d.toFixed(1) });
   } else {
@@ -11553,25 +11642,34 @@ function genreObj(){
   for (var i = 0; i < GENRES.length; i++){ if (GENRES[i].id === S.genre) return GENRES[i]; }
   return GENRES[0];
 }
-function selectGenre(id, apply){
+/* 2단계(마스터링) 장르 프리셋 적용 — 마스터링 파라미터만 바꾸고,
+   1단계에서 사용자가 조절한 믹싱 값(스템 게인·뮤트·솔로·세션·스템 모드)은 절대 덮어쓰지 않는다.
+   includeMix === true 로 명시적으로 요청할 때만 장르 스템 밸런스도 함께 적용한다. */
+function applyMasteringGenre(g, includeMix){
+  if (!g) return;
+  S.character = g.char; lsSet('char', g.char);
+  S.intensity = g.intensity; lsSet('intensity', S.intensity);
+  S.target = g.target; lsSet('target', S.target);
+  S.eq = g.eq.slice();
+  for (var i = 0; i < 6; i++){ lsSet('eq' + i, S.eq[i]); }
+  S.drive = g.drive; lsSet('drive', S.drive);
+  S.comp = g.comp.slice();
+  for (i = 0; i < 3; i++){ lsSet('comp' + i, S.comp[i]); }
+  S.width = g.width; lsSet('width', S.width);
+  if (includeMix === true){
+    S.stems = g.stems.slice();
+    for (i = 0; i < STEMS.length; i++){ lsSet('st' + i, S.stems[i]); }
+  }
+  invalidateRender();
+  buildGenres(); buildTargets(); syncAll();
+  updateLiveParams(); reliveIfPlaying();
+  toast(t('toast.genreApplied', { name: t('genre.' + g.id) }));
+}
+function selectGenre(id, apply, includeMix){
   S.genre = id; lsSet('genre', id);
   var g = genreObj();
   if (apply){
-    S.character = g.char; lsSet('char', g.char);
-    S.intensity = g.intensity; lsSet('intensity', g.intensity);
-    S.target = g.target; lsSet('target', g.target);
-    S.eq = g.eq.slice();
-    for (var i = 0; i < 6; i++){ lsSet('eq' + i, S.eq[i]); }
-    S.drive = g.drive; lsSet('drive', S.drive);
-    S.comp = g.comp.slice();
-    for (i = 0; i < 3; i++){ lsSet('comp' + i, S.comp[i]); }
-    S.width = g.width; lsSet('width', S.width);
-    S.stems = g.stems.slice();
-    for (i = 0; i < STEMS.length; i++){ lsSet('st' + i, S.stems[i]); }
-    invalidateRender();
-    buildGenres(); buildTargets(); syncAll();
-    updateLiveParams(); reliveIfPlaying();
-    toast(t('toast.genreApplied', { name: t('genre.' + g.id) }));
+    applyMasteringGenre(g, includeMix === true);
   } else {
     buildGenres();
   }
@@ -11984,12 +12082,16 @@ function scanDoctor(buf){
       share.push(sh);
       delta.push(active[i] ? (docShareDb(sh) - medDb) : -99);
     }
-    var runs = [], cur = null;
+    var runs = [], cur = null, hitArr = new Uint8Array(nF);
     for (j = 0; j < nF; j++){
       var hit = active[j] && delta[j] >= thr.delta && share[j] >= thr.share;
+      hitArr[j] = hit ? 1 : 0;
       if (hit){
         if (!cur){ cur = { a: j, b: j }; runs.push(cur); }
         else cur.b = j;
+      } else if (cur){
+        /* 조건이 거짓인 프레임에서 구간을 닫는다 — 떨어진 문제 구간이 하나로 합쳐지지 않게 */
+        cur = null;
       }
     }
     var merged = [], m;
@@ -12001,7 +12103,10 @@ function scanDoctor(buf){
       var run = merged[m];
       if ((run.b - run.a + 1) * DOC_FRAME < 1.0) continue;
       var sumD = 0, sumS = 0, cnt = 0, peakD = -99;
-      for (var qq = run.a; qq <= run.b; qq++){ sumD += delta[qq]; sumS += share[qq]; cnt++; if (delta[qq] > peakD) peakD = delta[qq]; }
+      for (var qq = run.a; qq <= run.b; qq++){
+        if (!hitArr[qq]) continue;   /* 병합된 짧은 간격의 정상 프레임은 평균·점수에서 제외 */
+        sumD += delta[qq]; sumS += share[qq]; cnt++; if (delta[qq] > peakD) peakD = delta[qq];
+      }
       var meanD = cnt ? sumD / cnt : 0, meanS = cnt ? sumS / cnt : 0;
       issues.push({
         type: type,
@@ -12026,6 +12131,9 @@ function scanDoctor(buf){
     if (pkDb > -0.3){
       if (!ccur){ ccur = { a: f, b: f }; clipRuns.push(ccur); }
       else ccur.b = f;
+    } else if (ccur){
+      /* 클리핑이 끝난 프레임에서 구간을 닫는다 */
+      ccur = null;
     }
   }
   for (var cr = 0; cr < clipRuns.length; cr++){
@@ -12445,6 +12553,8 @@ function applySmartBypass(mode){
     toast(t('toast.sb.keep'));
   }
   updateSbUI();
+  /* 스마트 바이패스로 설정이 바뀌었으니 완성본 대비 변경 여부와 미리듣기 모드를 다시 계산한다 */
+  if (typeof refreshRenderStaleState === 'function') refreshRenderStaleState();
 }
 
 /* 렌더 1회 고유 키 — 재시도·중복 호출에도 서버가 한 번만 차감하도록 /api/run/local 에 보낸다 */
@@ -12518,11 +12628,11 @@ function enableControls(on){
    13-a. 파일 헤더 기반 원본 샘플레이트 판별 · 원본 레이트 보존 디코딩
    ========================================================= */
 function detectAudioSampleRate(ab){
-  var DEF = 44100;
-  if (!ab || !ab.byteLength) return DEF;
+  /* 반환: 헤더에서 판별한 입력 샘플레이트(Hz). 판별 불가면 0 — 44.1kHz 원본이라고 단정하지 않는다. */
+  if (!ab || !ab.byteLength) return 0;
   var u8, dv;
   try { u8 = new Uint8Array(ab); dv = new DataView(ab); }
-  catch(e){ return DEF; }
+  catch(e){ return 0; }
   var n = u8.length;
   function is(p, s){
     if (p < 0 || p + s.length > n) return false;
@@ -12534,6 +12644,45 @@ function detectAudioSampleRate(ab){
   function ok(sr){ return (typeof sr === 'number') && isFinite(sr) && sr >= 8000 && sr <= 192000 && Math.round(sr) === sr; }
   var sr = 0;
 
+  /* 0) ID3v2 태그가 앞에 붙은 파일은 태그 끝 위치부터 검사 */
+  var start = 0;
+  if (is(0, 'ID3') && n >= 10){
+    var tagSz = ((u8[6] & 0x7f) << 21) | ((u8[7] & 0x7f) << 14) | ((u8[8] & 0x7f) << 7) | (u8[9] & 0x7f);
+    start = 10 + tagSz + ((u8[5] & 0x10) ? 10 : 0);
+    if (!(start >= 0 && start < n - 4)) start = 0;
+  }
+
+  /* 0-b) ADTS AAC — 12비트 싱크워드(0xFFF) + layer 00 확인 후 4비트 sampling_frequency_index
+     0:96k 1:88.2k 2:64k 3:48k 4:44.1k 5:32k 6:24k 7:22.05k 8:16k 9:12k 10:11.025k 11:8k 12:7.35k,
+     15(escape)는 헤더 뒤 24비트 explicit sampling_frequency. */
+  var ADTS_SR = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
+  function adtsInfo(pos){
+    if (pos + 7 > n) return null;
+    if (u8[pos] !== 0xff || (u8[pos + 1] & 0xf6) !== 0xf0) return null; /* sync 12bit + layer 00 */
+    var flen = ((u8[pos + 3] & 0x03) << 11) | (u8[pos + 4] << 3) | (u8[pos + 5] >> 5);
+    if (flen < 7) return null;
+    var idx = (u8[pos + 2] >> 2) & 0x0f;
+    var s = 0;
+    if (idx === 15){
+      if (pos + 10 > n) return null;
+      s = (u8[pos + 7] << 16) | (u8[pos + 8] << 8) | u8[pos + 9];
+    } else if (idx < ADTS_SR.length){
+      s = ADTS_SR[idx];
+    }
+    if (!ok(s)) return null;
+    return { sr: s, len: flen };
+  }
+  function adtsAt(pos){
+    var a = adtsInfo(pos);
+    if (!a) return 0;
+    /* 다음 프레임이 존재하면 그 싱크도 ADTS여야 한다 (1프레임짜리 파일은 통과) */
+    if (a.len >= 7 && pos + a.len + 7 <= n && !adtsInfo(pos + a.len)) return 0;
+    return a.sr;
+  }
+  var adtsSr = adtsAt(0);
+  if (!adtsSr && start > 0) adtsSr = adtsAt(start);
+  if (adtsSr) return adtsSr;
+
   /* 1) WAV (RIFF/WAVE) — fmt 청크의 sampleRate(uint32 LE) */
   if (is(0, 'RIFF') && is(8, 'WAVE')){
     var p = 12;
@@ -12543,7 +12692,7 @@ function detectAudioSampleRate(ab){
       if (csz < 0) break;
       p += 8 + csz + (csz & 1);
     }
-    return ok(sr) ? sr : DEF;
+    return ok(sr) ? sr : 0;
   }
 
   /* 2) FLAC (fLaC) — STREAMINFO 블록(메타데이터 블록 0)의 20비트 sampleRate */
@@ -12556,7 +12705,7 @@ function detectAudioSampleRate(ab){
         sr = ((u8[s0 + 10] & 0xff) << 12) | ((u8[s0 + 11] & 0xff) << 4) | (u8[s0 + 12] >> 4);
       }
     }
-    return ok(sr) ? sr : DEF;
+    return ok(sr) ? sr : 0;
   }
 
   /* 3) OGG (OggS) — Vorbis identification header(0x01vorbis) 또는 Opus(OpusHead, 48000Hz) */
@@ -12568,103 +12717,97 @@ function detectAudioSampleRate(ab){
         else if (is(pay, 'OpusHead')) sr = 48000;
       }
     }
-    return ok(sr) ? sr : DEF;
+    return ok(sr) ? sr : 0;
   }
 
   /* 4) M4A / MP4 (ftyp) — 오디오 트랙의 mdhd timescale 또는 mp4a / esds(AudioSpecificConfig) */
   if (is(4, 'ftyp')){
     var ASC_FREQ = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
     var boxSr = 0;
-    function parseAsc(start, end){
-      if (start + 2 > end) return 0;
-      var b0 = u8[start], b1 = u8[start + 1];
+    function parseAsc(start2, end){
+      if (start2 + 2 > end) return 0;
+      var b0 = u8[start2], b1 = u8[start2 + 1];
       var idx = ((b0 & 0x07) << 1) | (b1 >> 7);
       if (idx === 15){
-        if (start + 5 > end) return 0;
-        return ((b1 & 0x7f) << 17) | (u8[start + 2] << 9) | (u8[start + 3] << 1) | (u8[start + 4] >> 7);
+        if (start2 + 5 > end) return 0;
+        return ((b1 & 0x7f) << 17) | (u8[start2 + 2] << 9) | (u8[start2 + 3] << 1) | (u8[start2 + 4] >> 7);
       }
       return (idx < ASC_FREQ.length) ? ASC_FREQ[idx] : 0;
     }
-    function parseEsds(start, end){
-      var p = start + 4; /* version/flags */
+    function parseEsds(start2, end){
+      var p2 = start2 + 4; /* version/flags */
       var guard = 0;
-      while (p < end && guard++ < 24){
-        var tag = u8[p++];
+      while (p2 < end && guard++ < 24){
+        var tag = u8[p2++];
         var len = 0, cnt = 0;
-        while (p < end && cnt < 4){
-          var b = u8[p++]; len = (len << 7) | (b & 0x7f); cnt++;
+        while (p2 < end && cnt < 4){
+          var b = u8[p2++]; len = (len << 7) | (b & 0x7f); cnt++;
           if (!(b & 0x80)) break;
         }
-        var e = Math.min(end, p + len);
+        var e = Math.min(end, p2 + len);
         if (tag === 0x03){
-          if (p + 3 > e) break;
-          var flags = u8[p + 2];
-          var q = p + 3;
-          if (flags & 0x80) q += 2;
-          if ((flags & 0x40) && q < e) q += 1 + u8[q];
-          if (flags & 0x20) q += 2;
-          p = Math.min(q, e);
+          if (p2 + 3 > e) break;
+          var flags = u8[p2 + 2];
+          var q2 = p2 + 3;
+          if (flags & 0x80) q2 += 2;
+          if ((flags & 0x40) && q2 < e) q2 += 1 + u8[q2];
+          if (flags & 0x20) q2 += 2;
+          p2 = Math.min(q2, e);
           end = e;
           continue;
         }
-        if (tag === 0x04){ p = Math.min(p + 13, e); end = e; continue; }
-        if (tag === 0x05) return parseAsc(p, e);
-        p = e;
+        if (tag === 0x04){ p2 = Math.min(p2 + 13, e); end = e; continue; }
+        if (tag === 0x05) return parseAsc(p2, e);
+        p2 = e;
       }
       return 0;
     }
-    function hasSoun(start, end){
-      for (var q = start; q + 16 <= end; q++){
+    function hasSoun(start2, end){
+      for (var q = start2; q + 16 <= end; q++){
         if (u8[q] === 0x68 && u8[q+1] === 0x64 && u8[q+2] === 0x6c && u8[q+3] === 0x72){
           if (u8[q+12] === 0x73 && u8[q+13] === 0x6f && u8[q+14] === 0x75 && u8[q+15] === 0x6e) return true;
         }
       }
       return false;
     }
-    function walk(start, end, depth){
+    function walk(start2, end, depth){
       if (boxSr || depth > 8) return;
-      var p = start;
-      while (p + 8 <= end){
-        var sz = u32be(p), hdr = 8;
+      var p2 = start2;
+      while (p2 + 8 <= end){
+        var sz = u32be(p2), hdr = 8;
         if (sz === 1){
-          if (p + 16 > end) break;
-          sz = u32be(p + 8) * 4294967296 + u32be(p + 12); hdr = 16;
-        } else if (sz === 0){ sz = end - p; }
-        if (sz < hdr || p + sz > end) break;
-        var tp = p + 4;
+          if (p2 + 16 > end) break;
+          sz = u32be(p2 + 8) * 4294967296 + u32be(p2 + 12); hdr = 16;
+        } else if (sz === 0){ sz = end - p2; }
+        if (sz < hdr || p2 + sz > end) break;
+        var tp = p2 + 4;
         if (is(tp, 'mdhd')){
-          var v = u8[p + hdr];
-          var ts = u32be(p + hdr + (v === 1 ? 20 : 12));
+          var v = u8[p2 + hdr];
+          var ts = u32be(p2 + hdr + (v === 1 ? 20 : 12));
           if (ok(ts)){ boxSr = ts; return; }
         } else if (is(tp, 'mp4a')){
-          var d = p + hdr;
-          if (d + 28 <= p + sz){
+          var d = p2 + hdr;
+          if (d + 28 <= p2 + sz){
             var asr = u32be(d + 24) >>> 16;
             if (ok(asr)){ boxSr = asr; return; }
           }
-          walk(d + 28, p + sz, depth + 1);
+          walk(d + 28, p2 + sz, depth + 1);
         } else if (is(tp, 'esds')){
-          var esr = parseEsds(p + hdr, p + sz);
+          var esr = parseEsds(p2 + hdr, p2 + sz);
           if (ok(esr)){ boxSr = esr; return; }
         } else if (is(tp, 'moov') || is(tp, 'trak') || is(tp, 'mdia') || is(tp, 'minf') || is(tp, 'stbl') || is(tp, 'wave')){
-          if (!is(tp, 'trak') || hasSoun(p + hdr, p + sz)) walk(p + hdr, p + sz, depth + 1);
+          if (!is(tp, 'trak') || hasSoun(p2 + hdr, p2 + sz)) walk(p2 + hdr, p2 + sz, depth + 1);
         } else if (is(tp, 'stsd')){
-          walk(p + hdr + 8, p + sz, depth + 1);
+          walk(p2 + hdr + 8, p2 + sz, depth + 1);
         }
-        p += sz;
+        p2 += sz;
       }
     }
     walk(0, n, 0);
-    return ok(boxSr) ? boxSr : DEF;
+    return ok(boxSr) ? boxSr : 0;
   }
 
   /* 5) MP3 — ID3v2 스킵 후 MPEG Audio 프레임 동기(0xFFE0)를 찾고 연속 2프레임으로 확인 */
-  var start = 0;
-  if (is(0, 'ID3') && n >= 10){
-    var tagSz = ((u8[6] & 0x7f) << 21) | ((u8[7] & 0x7f) << 14) | ((u8[8] & 0x7f) << 7) | (u8[9] & 0x7f);
-    start = 10 + tagSz + ((u8[5] & 0x10) ? 10 : 0);
-    if (!(start >= 0 && start < n - 4)) start = 0;
-  }
   var BR1_L1 = [0,32,64,96,128,160,192,224,256,288,320,352,384,416,448];
   var BR1_L2 = [0,32,48,56,64,80,96,112,128,160,192,224,256,320,384];
   var BR1_L3 = [0,32,40,48,56,64,80,96,112,128,160,192,224,256,320];
@@ -12704,16 +12847,21 @@ function detectAudioSampleRate(ab){
     if (f2 && f2.sr === f1.sr && f2.ver === f1.ver && f2.layer === f1.layer) return f1.sr;
     if (!single) single = f1.sr;
   }
-  return ok(single) ? single : DEF;
+  return ok(single) ? single : 0;
 }
 
 /* 원본 샘플레이트를 그대로 쓰는 임시 AudioContext 로 디코딩한다.
    (48kHz PC 장치에서도 44.1kHz 원본이 44.1kHz AudioBuffer 로 보존됨) */
+/* 원본 샘플레이트를 그대로 쓰는 임시 AudioContext 로 디코딩한다.
+   (48kHz PC 장치에서도 44.1kHz 원본이 44.1kHz AudioBuffer 로 보존됨)
+   헤더 판별에 실패하면(0) 기기 기본 AudioContext로 디코딩하고, 입력(헤더 판별)과 출력(디코딩된 버퍼)
+   샘플레이트를 구분해 기록한다 — 44.1kHz 원본이라고 단정하지 않는다. */
 function decodeWithOriginalRate(ab){
   return new Promise(function(resolve, reject){
     var ACtor = window.AudioContext || window.webkitAudioContext;
-    var sr = 44100;
-    try { sr = detectAudioSampleRate(ab); } catch(e){ sr = 44100; }
+    var detected = 0;
+    try { detected = detectAudioSampleRate(ab) || 0; } catch(e){ detected = 0; }
+    var useSr = detected;
     var tmp = null;
     function cleanup(){
       if (tmp){
@@ -12721,14 +12869,20 @@ function decodeWithOriginalRate(ab){
         try { if (c.close){ var r = c.close(); if (r && r.catch) r.catch(function(){}); } } catch(e){}
       }
     }
-    if (ACtor){
-      try { tmp = new ACtor({ sampleRate: sr }); } catch(e){ tmp = null; }
-      if (tmp && Math.round(tmp.sampleRate) !== Math.round(sr)){ cleanup(); tmp = null; }
+    if (ACtor && useSr){
+      try { tmp = new ACtor({ sampleRate: useSr }); } catch(e){ tmp = null; }
+      if (tmp && Math.round(tmp.sampleRate) !== Math.round(useSr)){ cleanup(); tmp = null; }
+      if (!tmp) useSr = 0;   /* 원본 레이트 컨텍스트를 못 열면 기기 기본 레이트로 디코딩 */
     }
     var ctx = tmp || getAC();
     if (!ctx){ cleanup(); reject(new Error('no AudioContext')); return; }
     var done = false;
-    function okCb(buf){ if (done) return; done = true; cleanup(); resolve(buf); }
+    function okCb(buf){
+      if (done) return; done = true;
+      /* 입력(헤더에서 판별한 원본 레이트, 0=판별 불가) / 출력(디코딩된 AudioBuffer 레이트) 구분 기록 */
+      try { buf.aimxSrcSr = detected; buf.aimxSrDetected = detected > 0; buf.aimxDecodeSr = buf.sampleRate || ctx.sampleRate || 0; } catch(e){}
+      cleanup(); resolve(buf);
+    }
     function errCb(err){ if (done) return; done = true; cleanup(); reject(err || new Error('decode failed')); }
     try {
       var p = ctx.decodeAudioData(ab.slice(0), okCb, errCb);
@@ -12759,7 +12913,7 @@ function loadTrack(file, restored){
       audio.orig = buf; audio.work = buf; audio.name = file.name;
       audio.sessKey = '';
       audio.state = 'ready';
-      audio.info = { dur: buf.duration, sr: buf.sampleRate, ch: buf.numberOfChannels };
+      audio.info = { dur: buf.duration, sr: buf.sampleRate, ch: buf.numberOfChannels, srcSr: (typeof buf.aimxSrcSr === 'number') ? buf.aimxSrcSr : 0 };
       audio.trackHash = quickAudioHash(buf);
       /* 곡 지문(순수 오디오: 길이·샘플레이트·채널 + 앞/중간/뒤 구간 체크섬) 계산 + IndexedDB 임시 보관(로그인/새로고침 후 복원)
          · decodeAudioData 가 FileReader 결과 ArrayBuffer 를 detach 하므로 보관용은 파일에서 다시 읽는다 */
@@ -13104,6 +13258,47 @@ function applyMatch(){
    15. 렌더링 · 저장
    ========================================================= */
 var renderBusy = false, lastUrl = null, lastFileBlob = null, lastFileFmt = 'wav', renderState = 'idle', lastRender = { lufs: 0, peak: 0, err: '', buf: null, bits: 0 };
+/* 재생 모드: 'final' = 완성본 버퍼 그대로 재생, 'edit' = 현재 편집 설정의 실시간 미리듣기.
+   렌더 후 설정이 바뀌면 기본은 'edit'(편집 미리듣기)이며, 이전 완성본을 골라 들을 수 있다. */
+var previewMode = 'final';
+function isFinalGraphMode(){
+  if (!(renderState === 'done' && lastRender && lastRender.buf)) return false;
+  /* 설정이 바뀐 완성본만 '편집 미리듣기'(실시간 그래프)로 재생한다. '이전 완성본 듣기'면 최종 버퍼 재생 */
+  if (lastRender.settingsChanged) return previewMode === 'final';
+  return true;
+}
+function hasStaleRender(){
+  return !!(renderState === 'done' && lastRender && lastRender.buf && lastRender.settingsChanged);
+}
+function refreshRenderStaleState(){
+  if (renderState !== 'done' || !lastRender) return;
+  lastRender.settingsChanged = lastRender.snapshot ? renderSnapshotChanged(lastRender.snapshot) : true;
+  previewMode = lastRender.settingsChanged ? 'edit' : 'final';
+  updateRenderLabels();
+  updateLmNote();
+  var wantFinal = isFinalGraphMode();
+  if (player.playing && player.nodes && (!!player.nodes.final !== wantFinal)) reliveIfPlaying();
+}
+function paintPreviewSwitch(){
+  var box = el('previewSwitch');
+  if (!box) return;
+  var stale = hasStaleRender();
+  box.hidden = !stale;
+  if (!stale) return;
+  var be = el('pvEditBtn'), bf = el('pvFinalBtn');
+  if (be) be.className = 'pv-btn' + (previewMode === 'edit' ? ' on' : '');
+  if (bf) bf.className = 'pv-btn' + (previewMode === 'final' ? ' on' : '');
+  var note = el('previewModeNote');
+  if (note) note.textContent = previewMode === 'final' ? t('pv.note.final') : t('pv.note.edit');
+}
+function setPreviewMode(mode){
+  if (mode !== 'edit' && mode !== 'final') return;
+  previewMode = mode;
+  if (player.playing) reliveIfPlaying();
+  updateRenderLabels();
+  updateLmNote();
+}
+
 var SAVE_FMT = (lsGet('fmt', 'wav') === 'mp3') ? 'mp3' : 'wav';
 var mp3Busy = false;
 /* 다운로드 링크 연결/해제 — 비로그인 게스트에게는 blob: URL을 절대 노출하지 않는다.
@@ -13161,15 +13356,18 @@ function invalidateRender(){
   if (lastRender){
     lastRender.settingsChanged = lastRender.snapshot ? renderSnapshotChanged(lastRender.snapshot) : true;
   }
+  /* 설정이 바뀌면 기본을 '편집 미리듣기'(현재 편집 설정의 실시간 그래프)로 두고,
+     이전 완성본은 선택해서 들을 수 있게 한다 (완성본 파일·다운로드 버튼은 그대로 유지). */
+  previewMode = (lastRender && lastRender.settingsChanged) ? 'edit' : 'final';
   updateRenderLabels();
   updateLmNote();
-  /* 완성본(final) 그래프를 듣는 중에 설정이 바뀌면, 이전 완성본 소리가 남지 않도록
-     곧바로 실시간 그래프(새 설정 반영)로 다시 시작한다.
+  /* 지금 재생 중인 그래프가 바뀐 재생 모드와 다르면(완성본↔실시간) 곧바로 다시 시작한다.
      호출한 설정 핸들러가 곧 reliveIfPlaying() 을 부르면 이 예약은 아무 일도 하지 않는다. */
-  if (player.playing && player.nodes && player.nodes.final){
+  var wantFinal = isFinalGraphMode();
+  if (player.playing && player.nodes && (!!player.nodes.final !== wantFinal)){
     clearTimeout(window.__aimxReliveT);
     window.__aimxReliveT = setTimeout(function(){
-      if (player.playing && player.nodes && player.nodes.final) reliveIfPlaying();
+      if (player.playing && player.nodes && (!!player.nodes.final !== isFinalGraphMode())) reliveIfPlaying();
     }, 0);
   }
 }
@@ -13177,6 +13375,7 @@ function clearRender(){
   clearTimeout(window.__aimxReliveT);
   if (player.playing && player.nodes && player.nodes.final) stopPlay(true);
   renderState = 'idle';
+  previewMode = 'final';
   if (lastUrl){ try { URL.revokeObjectURL(lastUrl); } catch(e){} lastUrl = null; }
   lastFileBlob = null; lastFileFmt = 'wav';
   lastRender = { lufs: 0, peak: 0, err: '', buf: null, bits: 0 };
@@ -13269,10 +13468,13 @@ function updateDecodeHint(){
   if (!e) return;
   if (!audio.orig){ e.innerHTML = t('src.hint'); return; }
   if (!audio.info){ e.innerHTML = t('src.hint'); return; }
+  var srTxt = audio.info.sr + 'Hz';
+  if (audio.info.srcSr && audio.info.srcSr !== audio.info.sr) srTxt = t('src.sr.inOut', { in: audio.info.srcSr, out: audio.info.sr });
+  else if (!audio.info.srcSr) srTxt = t('src.sr.unknown', { sr: audio.info.sr });
   e.innerHTML = t('src.hint.done', {
     name: esc(audio.name || '-'),
     dur: audio.info.dur.toFixed(1),
-    sr: audio.info.sr,
+    sr: srTxt,
     ch: audio.info.ch > 1 ? t('src.stereo') : t('src.mono')
   });
   updateStepper();
@@ -13302,8 +13504,11 @@ function updateRenderLabels(){
   if (dl){
     var lbl = el('dlBtnLabel');
     var saveTxt;
+    var staleDone = !!(renderState === 'done' && lastRender && lastRender.settingsChanged);
     if (mp3Busy) saveTxt = t('mp3.encoding');
     else if (renderState === 'stale') saveTxt = t('rn.save.stale');
+    else if (staleDone && SAVE_FMT === 'mp3') saveTxt = t('rn.save.mp3Stale');
+    else if (staleDone) saveTxt = t('rn.save.doneStale', { bits: (lastRender && lastRender.bits) ? lastRender.bits : S.bit });
     else if (renderState === 'done' && SAVE_FMT === 'mp3') saveTxt = t('rn.save.mp3');
     else if (renderState === 'done') saveTxt = t('rn.save.done', { bits: (lastRender && lastRender.bits) ? lastRender.bits : S.bit });
     else saveTxt = t('rn.save.pending');
@@ -13317,6 +13522,7 @@ function updateRenderLabels(){
   var ca = el('cmpAfter');
   if (ca) ca.textContent = (renderState === 'done' && lastRender) ? lastRender.lufs.toFixed(1) + ' LUFS' : '-- LUFS';
   paintRenderSnapshot();
+  paintPreviewSwitch();
   updateStepper();
   if (typeof syncEnvUI === 'function') syncEnvUI();
 }
@@ -13472,6 +13678,33 @@ function doRender(){
   if (!OAC || !getAC()){ toast(t('toast.noRender')); resetProcState(); return; }
   ensureCanRun(doRenderCore);
 }
+/* 렌더 후처리(목표 음량 정규화 + 룩어헤드 트루피크 리미터).
+   ‘원본 유지’(snap.bypass)는 정규화·리미터를 전혀 하지 않는다 — 원본 그대로 저장. */
+function shapeRenderedBuffer(rendered, snap){
+  if (snap && snap.bypass) return false;
+  var preL = measureLufs(rendered);
+  var gainDb = clamp(snap.target - preL, -24, 24);
+  limiterSamples(rendered, dbToGain(gainDb));
+  var postL = measureLufs(rendered);
+  for (var it = 0; it < 2 && Math.abs(snap.target - postL) > 0.4; it++){
+    var prevL = postL;
+    var g2 = clamp(snap.target - postL, -3, 3);
+    limiterSamples(rendered, dbToGain(g2));
+    postL = measureLufs(rendered);
+    /* 리미터 상한에 걸려 음량이 더 오르지 않으면 반복 중단 (과도한 게인 리덕션 방지) */
+    if (prevL < snap.target && postL - prevL < 0.05) break;
+  }
+  return true;
+}
+/* 원본 버퍼의 샘플 피크(리니어). 1.0 초과면 0 dBFS 디지털 클리핑이 있는 것 */
+function originSamplePeak(buf){
+  var m = 0;
+  for (var c = 0; c < buf.numberOfChannels; c++){
+    var d = buf.getChannelData(c);
+    for (var i = 0; i < d.length; i++){ var v = d[i] < 0 ? -d[i] : d[i]; if (v > m) m = v; }
+  }
+  return m;
+}
 function doRenderCore(){
   if (!audio.work || renderBusy) return;
   if (!OAC || !getAC()){ toast(t('toast.noRender')); resetProcState(); return; }
@@ -13504,35 +13737,36 @@ function doRenderCore(){
 
   new Promise(function(res){ setTimeout(res, 80); })
     .then(function(){
+      if (snap.bypass){
+        /* ‘원본 유지’: 오프라인 그래프·정규화·리미터·피치·길이 변경 없이 원본 AudioBuffer를 그대로 쓴다 */
+        el('renderBar').style.width = '70%';
+        return snap.orig || snap.work;
+      }
       var sr = snap.work.sampleRate;
       var dur = snap.work.duration + 0.2;
       var off = new OAC(2, Math.ceil(dur * sr), sr);
       buildGraph(off, off.destination, 0, true, snap);
       el('renderBar').style.width = '42%';
       el('renderMsg').textContent = t('rn.msg.busy');
-      return off.startRendering();
+      return off.startRendering().then(function(r){ shapeRenderedBuffer(r, snap); return r; });
     })
     .then(function(rendered){
       el('renderBar').style.width = '70%';
-      var preL = measureLufs(rendered);
-      var gainDb = clamp(snap.target - preL, -24, 24);
-      limiterSamples(rendered, dbToGain(gainDb));
-      var postL = measureLufs(rendered);
-      for (var it = 0; it < 2 && Math.abs(snap.target - postL) > 0.4; it++){
-        var prevL = postL;
-        var g2 = clamp(snap.target - postL, -3, 3);
-        limiterSamples(rendered, dbToGain(g2));
-        postL = measureLufs(rendered);
-        /* 리미터 상한에 걸려 음량이 더 오르지 않으면 반복 중단 (과도한 게인 리덕션 방지) */
-        if (prevL < snap.target && postL - prevL < 0.05) break;
+      if (snap.bypass){
+        /* 원본 유지: 0 dBFS를 넘는 디지털 클리핑이 실제 있을 때만 안내(인코딩에서 풀스케일 클램프) */
+        if (originSamplePeak(rendered) > 1.0001) toast(t('toast.bypassClip'));
       }
       var post = analyze(rendered);
-      /* 트루피크(4x 오버샘플) 상한 -1.0 dBTP 안전 트림: 넘으면 전체를 미세 감쇠 */
-      if (post.peakDb > CEIL_DB + 0.02){
-        var trimDb = CEIL_DB - post.peakDb;
-        applyGain(rendered, dbToGain(trimDb));
-        post.lufs += trimDb; post.rmsDb += trimDb;
-        post.peakDb = CEIL_DB; post.crest = post.peakDb - post.rmsDb;
+      /* 트루피크 상한(기본 -1.15 dBTP + 고역 안전 마진) 안전 트림: 넘으면 전체를 미세 감쇠.
+         ‘원본 유지’(snap.bypass)는 아무 것도 바꾸지 않는다. */
+      if (!snap.bypass){
+        var tpCeil = truePeakCeilingDb(rendered);
+        if (post.peakDb > tpCeil){
+          var trimDb = tpCeil - post.peakDb;
+          applyGain(rendered, dbToGain(trimDb));
+          post.lufs += trimDb; post.rmsDb += trimDb;
+          post.peakDb = tpCeil; post.crest = post.peakDb - post.rmsDb;
+        }
       }
       var blob = encodeWav(rendered, snap.bit);
       lastFileBlob = blob; lastFileFmt = 'wav';
@@ -13550,6 +13784,7 @@ function doRenderCore(){
       renderState = 'done';
       mp3Busy = false;
       lastRender = { lufs: post.lufs, peak: post.peakDb, err: '', buf: rendered, bits: snap.bit, snapshot: snap, settingsChanged: renderSnapshotChanged(snap) };
+      previewMode = 'final';
       updateRenderLabels();
       updateLmNote();
       if (player.playing) reliveIfPlaying();
@@ -13603,6 +13838,8 @@ function doRenderCore(){
 
 function runAuto(){
   if (!audio.an){ toast(t('toast.needTrack')); return; }
+  /* 스탠다드 마스터링: 장르의 마스터링 프리셋(EQ·컴프·타깃·캐릭터 등)만 적용 —
+     1단계에서 사용자가 조절한 믹싱 값(스템 게인·뮤트·솔로·세션·스템 모드)은 보존된다. */
   selectGenre(S.genre, true);
   el('stateText').textContent = 'PROCESSING';
   setTimeout(function(){
@@ -14293,6 +14530,8 @@ function bindEvents(){
   }
   var discardBtn = el('discardRenderBtn');
   if (discardBtn) discardBtn.addEventListener('click', discardRender);
+  var pvE = el('pvEditBtn'); if (pvE) pvE.addEventListener('click', function(){ setPreviewMode('edit'); });
+  var pvF = el('pvFinalBtn'); if (pvF) pvF.addEventListener('click', function(){ setPreviewMode('final'); });
   var dsw = el('deessSw');
   if (dsw) dsw.addEventListener('click', function(){
     S.deess = !S.deess; lsSet('deess', S.deess ? 1 : 0);
