@@ -1765,7 +1765,7 @@
   </div>
   <p class="hintbox" style="margin-top:0;" data-i18n="demo.sub">내 곡을 올리기 전에, 준비된 샘플 곡으로 원음과 믹싱 후를 먼저 비교해 보세요.</p>
   <div class="demo-grid" id="demoGrid"></div>
-  <p class="demo-note" data-i18n="demo.note"></p>
+  <p class="demo-note" data-i18n="demo.note">MUZITONG 실제 AI 곡 하이라이트 · 실제 마스터링과 같은 기준(-14 LUFS · -1 dBTP)으로 처리</p>
 </section>
 <div class="glossary" data-i18n-html="terms.mix.body"></div>
 
@@ -4020,7 +4020,7 @@ var I18N = {
     "demo.title": "Before / After 샘플 듣기",
     "demo.sub": "내 곡을 올리기 전에, 준비된 샘플 곡으로 원음과 믹싱 후를 먼저 비교해 보세요.",
     "demo.loadFail": "샘플 음원을 불러오지 못했습니다. 네트워크를 확인해 주세요.",
-    "demo.note": "직접 합성한 샘플 음원 · 실제 마스터링과 같은 기준(−14 LUFS · −1 dBTP)으로 처리",
+    "demo.note": "MUZITONG 실제 AI 곡 하이라이트 · 실제 마스터링과 같은 기준(-14 LUFS · -1 dBTP)으로 처리",
     "demo.kpop.t": "K-POP · 댄스 팝",
     "demo.ballad.t": "발라드 · 보컬 감성",
     "demo.pophiphop.t": "팝 · 힙합 · 기타",
@@ -5136,7 +5136,7 @@ var I18N = {
     "demo.title": "Hear Before / After samples",
     "demo.sub": "Before uploading your own track, compare the raw and mixed sound using our sample tracks.",
     "demo.loadFail": "Couldn't load the sample audio. Please check your network connection.",
-    "demo.note": "Original synthesized samples · processed to the same standard as real mastering (−14 LUFS · −1 dBTP)",
+    "demo.note": "MUZITONG real AI track highlights · processed to the same standard as real mastering (-14 LUFS · -1 dBTP)",
     "demo.kpop.t": "K-POP · Dance Pop",
     "demo.ballad.t": "Ballad · Vocal",
     "demo.pophiphop.t": "Pop · Hip-Hop · Others",
@@ -6252,7 +6252,7 @@ var I18N = {
     "demo.title": "Before / After サンプルを聴く",
     "demo.sub": "ご自身の曲をアップロードする前に、用意されたサンプル曲で原音とミックス後を比較してみてください。",
     "demo.loadFail": "サンプル音源を読み込めませんでした。ネットワークを確認してください。",
-    "demo.note": "自前で合成したサンプル音源 · 実際のマスタリングと同じ基準（−14 LUFS · −1 dBTP）で処理",
+    "demo.note": "MUZITONGの実際のAI楽曲ハイライト · 実際のマスタリングと同じ基準（-14 LUFS · -1 dBTP）で処理",
     "demo.kpop.t": "K-POP · ダンスポップ",
     "demo.ballad.t": "バラード · ボーカル",
     "demo.pophiphop.t": "ポップ・ヒップホップ・その他",
@@ -7368,7 +7368,7 @@ var I18N = {
     "demo.title": "试听 Before / After 示例",
     "demo.sub": "在上传自己的歌曲之前，先用准备好的示例曲目对比原音和混音后的效果吧。",
     "demo.loadFail": "无法加载示例音频。请检查网络连接。",
-    "demo.note": "自行合成的示例音频 · 按与实际母带处理相同的标准（−14 LUFS · −1 dBTP）处理",
+    "demo.note": "MUZITONG 真实 AI 曲目精彩片段 · 按与实际母带处理相同的标准（-14 LUFS · -1 dBTP）处理",
     "demo.kpop.t": "K-POP · 舞曲流行",
     "demo.ballad.t": "抒情 · 人声",
     "demo.pophiphop.t": "流行 · 说唱 · 其他",
@@ -8484,7 +8484,7 @@ var I18N = {
     "demo.title": "Escucha muestras Before / After",
     "demo.sub": "Antes de subir tu canción, compara el sonido original y el mezclado con nuestras pistas de muestra.",
     "demo.loadFail": "No se pudo cargar el audio de muestra. Comprueba tu conexión de red.",
-    "demo.note": "Muestras sintetizadas propias · procesadas con el mismo estándar que el máster real (−14 LUFS · −1 dBTP)",
+    "demo.note": "Fragmentos destacados de canciones AI reales de MUZITONG · procesados con el mismo estándar que el máster real (-14 LUFS · -1 dBTP)",
     "demo.kpop.t": "K-POP · Dance Pop",
     "demo.ballad.t": "Balada · Voz",
     "demo.pophiphop.t": "Pop · Hip-Hop · Otros",
@@ -8670,9 +8670,9 @@ function encodeMp3(buf, kbps){
 }
 /* Before/After 샘플 데모 3곡 (public/demos/*.mp3, ffmpeg ebur128 실측값) */
 var DEMOS = [
-  { id: 'kpop', before: '/demos/kpop_before.mp3', after: '/demos/kpop_after.mp3', lb: -18.4, la: -14.0 },
-  { id: 'ballad', before: '/demos/ballad_before.mp3', after: '/demos/ballad_after.mp3', lb: -19.1, la: -14.0 },
-  { id: 'pophiphop', before: '/demos/pophiphop_before.mp3', after: '/demos/pophiphop_after.mp3', lb: -18.2, la: -14.0 }
+  { id: 'kpop', before: '/demos/kpop_before.mp3', after: '/demos/kpop_after.mp3', lb: -14.8, la: -14.0 },
+  { id: 'ballad', before: '/demos/ballad_before.mp3', after: '/demos/ballad_after.mp3', lb: -15.3, la: -14.0 },
+  { id: 'pophiphop', before: '/demos/pophiphop_before.mp3', after: '/demos/pophiphop_after.mp3', lb: -14.9, la: -14.0 }
 ];
 /* 샘플 음원 경로: 정식 웹 호스트에서는 상대경로 '/demos/...', 로컬 HTML·인앱 뷰어(file:·content: 등)에서는 절대 URL 폴백 */
 var DEMO_BASE = (location.protocol === 'http:' || location.protocol === 'https:') && /vercel\.app$|aimixmastering\.com$/i.test(location.hostname) ? '' : 'https://ai-mixmaster-web.vercel.app';
