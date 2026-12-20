@@ -19035,8 +19035,9 @@ function paintSoundDirecting(){
   if (!box) return;
   var snap = (lastRender && lastRender.snapshot) ? lastRender.snapshot : null;
   if (renderState !== 'done' || !snap){ box.hidden = true; return; }
-  if (!snap.sd) snap.sd = collectSoundDirecting(snap);
-  var sd = snap.sd;
+  /* 언어를 바꿔도 카드 요약이 그 언어로 다시 그려지도록 현재 언어로 매번 다시 수집한다 */
+  var sd = collectSoundDirecting(snap);
+  snap.sd = sd;
   box.hidden = false;
   var cls = sd.bypass ? 'bypass' : (sd.manual_count > 0 ? 'direct' : 'auto');
   var badge = el('sdBadge');
