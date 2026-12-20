@@ -18,6 +18,7 @@ interface NoteRow {
   genre: string | null;
   mood: string | null;
   source: "ai" | "template";
+  edit_ratio: number | null;
   created_at: string;
 }
 
@@ -30,6 +31,7 @@ interface LyricsNote {
   genre: string | null;
   mood: string | null;
   source: "ai" | "template";
+  editRatio: number;
   createdAt: string;
 }
 
@@ -43,6 +45,7 @@ function mapNote(row: NoteRow): LyricsNote {
     genre: row.genre,
     mood: row.mood,
     source: row.source === "ai" ? "ai" : "template",
+    editRatio: typeof row.edit_ratio === "number" ? row.edit_ratio : 0,
     createdAt: row.created_at,
   };
 }
@@ -55,6 +58,7 @@ const postSchema = z.object({
   genre: z.string().trim().max(80).optional().default(""),
   mood: z.string().trim().max(120).optional().default(""),
   source: z.enum(["ai", "template"]).optional().default("template"),
+  editRatio: z.coerce.number().int().min(0).max(100).optional().default(0),
 });
 
 /** GET /api/lyrics-notes — 본인 내 방 보관함 목록 (K-AI MUSIC 과 공용 lyrics_notes) */
@@ -65,7 +69,7 @@ export async function GET(req: Request) {
     const db = getServiceClient();
     const { data, error } = await db
       .from(TABLE)
-      .select("id,user_id,title,lyrics,style_prompt,exclude_styles,genre,mood,source,created_at")
+      .select("id,user_id,title,lyrics,style_prompt,exclude_styles,genre,mood,source,edit_ratio,created_at")
       .eq("user_id", auth.user.id)
       .order("created_at", { ascending: false })
       .limit(100);
@@ -107,8 +111,9 @@ export async function POST(req: Request) {
         genre: body.genre || null,
         mood: body.mood || null,
         source: body.source,
+        edit_ratio: body.editRatio,
       })
-      .select("id,user_id,title,lyrics,style_prompt,exclude_styles,genre,mood,source,created_at")
+      .select("id,user_id,title,lyrics,style_prompt,exclude_styles,genre,mood,source,edit_ratio,created_at")
       .single();
     if (error) return err("notes_insert_failed", error.message, 500);
     return json({ ok: true, note: mapNote(data as NoteRow) }, { status: 201 });

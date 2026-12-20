@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
 const MODEL = "gpt-4o-mini";
-const MONTHLY_LIMITS = { free: 2, starter: 30, pro: 80 } as const;
+const MONTHLY_LIMITS = { free: 5, starter: 50, pro: 150 } as const;
 type PlanId = keyof typeof MONTHLY_LIMITS;
 
 const LANGS = ["ko", "en", "ja", "zh", "es"] as const;
@@ -69,7 +69,7 @@ type PlanInfo = {
  * 실제 공유 Supabase 프로젝트에는 별도 profiles 테이블이 없고,
  * auth.users 생성 트리거가 public.users(id, email, display_name, plan, role)를 만든다.
  *  · role === 'admin' 또는 saver308@gmail.com → 무제한
- *  · plan: pro(80) / starter(30) / free(2)
+ *  · plan: pro(150) / starter(50) / free(5)
  * 공유 users.plan 은 K-AI MUSIC 요금제 enum(free/general/silver/gold/...)도 함께 쓰므로
  * pro/starter 값과 silver/gold/general 도 같은 등급으로 받아 준다.
  */
