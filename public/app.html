@@ -867,6 +867,22 @@
     border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); color:#c8d1e1;
     white-space:nowrap;
   }
+  .hero-tags .hero-suno-cta{
+    cursor:pointer; display:inline-flex; align-items:center; gap:5px; max-width:100%;
+    font-size:.7rem; font-weight:900; line-height:1.35; text-align:left; white-space:normal;
+    padding:7px 13px; border-radius:999px; color:#1a1204;
+    border:1px solid rgba(226,183,106,.8);
+    background:linear-gradient(180deg,#ffe6a2,#dcae54);
+    box-shadow:0 8px 20px -10px rgba(226,183,106,.85);
+    transition:transform .1s, filter .15s;
+  }
+  .hero-tags .hero-suno-cta span{
+    font-size:inherit; padding:0; border:0; border-radius:0; background:transparent; color:inherit;
+    white-space:inherit;
+  }
+  .hero-tags .hero-suno-cta:hover{ filter:brightness(1.05); }
+  .hero-tags .hero-suno-cta:active{ transform:translateY(1px); }
+  @media (max-width:400px){ .hero-tags .hero-suno-cta{ font-size:.66rem; padding:7px 11px; } }
   @media (min-width:700px){
     .hero{ padding:38px 34px 32px; }
     .hero-sub{ font-size:.95rem; }
@@ -1596,6 +1612,26 @@
   .suno-srow span{ font-size:.68rem; line-height:1.45; color:var(--muted); }
   @media (max-width:420px){ .suno-srow{ flex-direction:column; gap:1px; } .suno-srow code{ min-width:0; } }
   .suno-theme-hint{ margin:8px 0 0; padding:8px 10px; border-radius:10px; border:1px dashed rgba(226,183,106,.45); background:rgba(226,183,106,.08); font-size:.72rem; line-height:1.5; color:var(--gold-2); }
+  .suno-out-head{ flex-wrap:wrap; }
+  .suno-copy-row{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  .suno-charcount{ font-size:.64rem; font-weight:800; color:var(--dim); letter-spacing:0; white-space:nowrap; font-family:'JetBrains Mono', ui-monospace, monospace; }
+  .suno-charcount.ok{ color:var(--emerald); }
+  .suno-charcount.warn{ color:var(--amber); }
+  .suno-stories .suno-chip{ font-size:.7rem; padding:7px 10px; }
+  .suno-sec .suno-kw-lbl{ margin-top:10px; }
+  .suno-lyrics-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:2px 0 8px; font-size:.7rem; color:var(--muted); }
+  .suno-lyrics{
+    display:block; width:100%; box-sizing:border-box; height:320px; min-height:180px; max-height:620px; resize:vertical;
+    margin:0; padding:11px 12px; border-radius:11px; border:1px solid var(--line);
+    background:var(--panel-3); color:var(--txt);
+    font-family:'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+    font-size:.82rem; line-height:1.72; white-space:pre-wrap; word-break:break-word;
+    user-select:text; -webkit-user-select:text;
+  }
+  .suno-lyrics:focus{ outline:none; border-color:var(--gold); }
+  .suno-lyric-actions{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .suno-rewrite{ justify-content:center; }
+  .suno-version{ font-size:.66rem; font-weight:800; color:var(--dim); margin-left:auto; font-family:'JetBrains Mono', ui-monospace, monospace; }
   .suno-foot{ display:flex; flex-direction:column; gap:9px; margin-top:2px; }
   .suno-tip{ margin:0; font-size:.74rem; }
   .suno-go{ justify-content:center; }
@@ -1626,8 +1662,10 @@
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-eyebrow" data-i18n="hero.eyebrow">AI MIX MASTERING STUDIO</div>
   <h2 class="hero-title" data-i18n="hero.title">당신의 곡을, 스튜디오 사운드로</h2>
-  <p class="hero-sub" data-i18n="hero.sub">곡을 올려 보컬·악기 밸런스를 잡는 믹싱부터, 원클릭 AI 마스터링·레퍼런스 매칭까지 — 브라우저에서 바로.</p>
+  <p class="hero-sub" data-i18n="hero.sub">곡을 만들기 전 고품질 시적 가사·장르별 Suno 프롬프트부터 완성해, 스튜디오 믹싱·마스터링까지 한 번에 — Suno 한국어 발음·보컬 명료도 최적화, 무료.</p>
   <div class="hero-tags">
+    <button type="button" class="hero-suno-cta" id="heroSunoBtn" aria-haspopup="dialog" aria-controls="sunoModal">🎹 <span data-i18n="hero.sunoCta">고퀄리티 시적 가사 · Suno 프롬프트 무료 생성</span></button>
+    <span data-i18n="hero.tag4">Suno 한국어 발음·보컬 명료도 최적화</span>
     <span data-i18n="hero.tag1">실제 파형 분석</span>
     <span data-i18n="hero.tag2">BS.1770 음량 측정</span>
     <span data-i18n="hero.tag3">웹 분석·렌더는 기기 안 · GPU 베타는 서버</span>
@@ -2615,7 +2653,9 @@
     </div>
 
     <div class="suno-sec">
-      <label class="suno-kw-lbl" for="sunoKeyword" data-i18n="suno.sec.keyword">가사 줄거리 · 키워드 (선택)</label>
+      <div class="suno-sec-t"><span class="suno-step">5</span><span data-i18n="suno.sec.story">주제 · 줄거리 예시</span><span class="suno-tag" data-i18n="suno.story.tag">누르면 줄거리가 채워집니다 · 직접 입력도 가능</span></div>
+      <div class="suno-chips suno-stories" id="sunoStories" role="group"></div>
+      <label class="suno-kw-lbl" for="sunoKeyword" data-i18n="suno.sec.keyword">가사 줄거리 · 키워드 (직접 입력)</label>
       <input id="sunoKeyword" class="suno-kw" type="text" maxlength="90" autocomplete="off" placeholder="예: 비 오는 밤, 헤어진 연인을 그리워하는 마음">
     </div>
 
@@ -2624,7 +2664,10 @@
     <div class="suno-out-card">
       <div class="suno-out-head">
         <b data-i18n="suno.out.style">① Suno Style Prompt (영문)</b>
-        <button class="btn btn-gold btn-sm suno-copy" type="button" data-suno-copy="style">📋 <span data-i18n="suno.copy">복사</span></button>
+        <div class="suno-copy-row">
+          <span class="suno-charcount" id="sunoStyleCount">0 / 1000</span>
+          <button class="btn btn-gold btn-sm suno-copy" type="button" data-suno-copy="style">📋 <span data-i18n="suno.copy">복사</span></button>
+        </div>
       </div>
       <pre class="suno-out" id="sunoStyleOut"></pre>
     </div>
@@ -2639,10 +2682,19 @@
 
     <div class="suno-out-card">
       <div class="suno-out-head">
-        <b data-i18n="suno.out.struct">③ 가사 구조 가이드</b>
-        <button class="btn btn-sm suno-copy" type="button" data-suno-copy="struct">📋 <span data-i18n="suno.copy.struct">구조 복사</span></button>
+        <b data-i18n="suno.out.struct">③ 가사 · 구조 생성</b>
+        <div class="suno-copy-row">
+          <span class="suno-charcount" id="sunoLyricsCount">0 / 3000</span>
+          <button class="btn btn-sm suno-copy" type="button" data-suno-copy="struct">📋 <span data-i18n="suno.copy.struct">구조 태그만 복사</span></button>
+          <button class="btn btn-gold btn-sm suno-copy" type="button" data-suno-copy="lyrics">📋 <span data-i18n="suno.copy.lyrics">가사 전체 복사</span></button>
+        </div>
       </div>
-      <div class="suno-struct" id="sunoStructOut"></div>
+      <div class="suno-lyrics-meta" id="sunoLyricsMeta"></div>
+      <textarea class="suno-lyrics" id="sunoLyricsOut" spellcheck="false" autocomplete="off" aria-label="Lyrics"></textarea>
+      <div class="suno-lyric-actions">
+        <button class="btn btn-emerald btn-sm suno-rewrite" id="sunoRewriteBtn" type="button">🎲 <span data-i18n="suno.rewrite">다른 표현으로 다시 쓰기</span></button>
+        <span class="suno-version" id="sunoVersion"></span>
+      </div>
       <p class="suno-theme-hint" id="sunoThemeHint" hidden></p>
     </div>
 
@@ -2922,7 +2974,7 @@ var I18N = {
     "src.title": "소스 트랙",
     "suno.open": "Suno 프롬프트 도우미",
     "suno.title": "Suno 프롬프트 도우미",
-    "suno.sub": "장르별 히트형 표준 뼈대에 내 가사의 분위기·보컬·템포를 얹어 Suno에 바로 붙여넣을 영문 프롬프트를 만듭니다.",
+    "suno.sub": "장르·분위기·줄거리를 고르면 시적 가사와 Suno v6 프롬프트(한국어 발음 최적화)를 함께 만들어 드립니다.",
     "suno.cta": "Suno 프롬프트 도우미 — 장르별 표준 프롬프트 만들기",
     "suno.sec.genre": "장르별 표준 프롬프트 (뼈대)",
     "suno.sec.mood": "가사 분위기 · 감정",
@@ -2931,20 +2983,20 @@ var I18N = {
     "suno.sec.tempo": "템포",
     "suno.sec.clean": "마스터링 친화 클린 믹스",
     "suno.clean.note": "깨끗한 스튜디오 믹스 · 선명한 보컬 분리 · 균형 잡힌 저역 · 최소한의 룸 리버브",
-    "suno.sec.keyword": "가사 줄거리 · 키워드 (선택)",
+    "suno.sec.keyword": "가사 줄거리 · 키워드 (직접 입력)",
     "suno.kw.ph": "예: 비 오는 밤, 헤어진 연인을 그리워하는 마음",
     "suno.summary": "현재 조합",
     "suno.theme": "주제",
     "suno.out.style": "① Suno Style Prompt (영문)",
     "suno.out.exclude": "② Exclude Styles (제외 태그)",
-    "suno.out.struct": "③ 가사 구조 가이드",
+    "suno.out.struct": "③ 가사 · 구조 생성",
     "suno.copy": "복사",
-    "suno.copy.struct": "구조 복사",
+    "suno.copy.struct": "구조 태그만 복사",
     "suno.copied": "복사했습니다 ✓",
     "suno.copyFail": "복사에 실패했습니다. 텍스트를 길게 눌러 직접 복사해 주세요.",
     "suno.tip": "Suno에서 곡을 생성한 뒤 WAV(또는 MP3)로 받아 여기 1단계·믹싱에 올리면 스튜디오 사운드로 완성됩니다.",
     "suno.goMix": "1단계 · 믹싱에 올리기",
-    "suno.themeHint": "🎯 주제 \"{kw}\"를 [Verse 1]에는 상황으로, [Chorus]에는 핵심 문장으로 넣어 보세요.",
+    "suno.themeHint": "🎯 \"{kw}\" 주제로 시적 가사를 만들었습니다. [🎲 다른 표현으로 다시 쓰기]로 새 표현을 보고, 가사는 직접 고쳐도 됩니다.",
     "suno.part.intro": "4~8마디 — 허밍·악기로 분위기를 열기",
     "suno.part.verse1": "상황·이야기 전개 — 담백하게 시작",
     "suno.part.prechorus": "감정 고조 — 코러스를 향한 빌드업",
@@ -2982,6 +3034,18 @@ var I18N = {
     "suno.t.slow": "느리게 · {n} BPM",
     "suno.t.normal": "보통 · {n} BPM",
     "suno.t.fast": "빠르게 · {n} BPM",
+    "suno.themeAuto": "🎯 분위기에 맞춰 \"{theme}\" 주제로 시적 가사를 만들었습니다. 위의 예시 칩을 누르면 주제가 바뀝니다.",
+    "suno.instr.note": "🎼 기악곡 모드 — 가사 대신 연주 섹션 구성 가이드를 만듭니다. 보컬을 고르면 시적 가사가 나옵니다.",
+    "suno.instr.outro": "여운을 남기고 서서히 잦아드는 마무리",
+    "suno.instr.climax": "감정과 음량의 정점 — 가장 화려한 편곡",
+    "suno.instr.bridge": "편성과 화성을 바꿔 분위기를 전환",
+    "suno.instr.main": "{genre}의 질감으로 중심 주제 선율을 제시",
+    "suno.instr.intro": "잔향과 앰비언스로 여는 도입 (4~8마디)",
+    "suno.char.lyrics": "{n} / 3000자",
+    "suno.char.style": "{n} / 1000자 · 권장 250~450자",
+    "suno.version": "버전 {n}",
+    "suno.rewrite": "다른 표현으로 다시 쓰기",
+    "suno.copy.lyrics": "가사 전체 복사",
     "src.input": "내 음원 (Before)",
     "src.choose": "파일을 선택해 주세요",
     "src.pick": "선택",
@@ -3380,10 +3444,12 @@ var I18N = {
     "toast.phaseWarn": "위상 상관이 낮은 곡입니다 — 스테레오 확장을 멈추고 모노 합산을 확인하세요",
     "hero.eyebrow": "AI MIX MASTERING STUDIO",
     "hero.title": "당신의 곡을, 스튜디오 사운드로",
-    "hero.sub": "곡을 올려 보컬·악기 밸런스를 잡는 믹싱부터, 원클릭 AI 마스터링·레퍼런스 매칭까지 — 브라우저에서 바로.",
+    "hero.sub": "곡을 만들기 전 고품질 시적 가사·장르별 Suno 프롬프트부터 완성해, 스튜디오 믹싱·마스터링까지 한 번에 — Suno 한국어 발음·보컬 명료도 최적화, 무료.",
     "hero.tag1": "실제 파형 분석",
     "hero.tag2": "유튜브·스포티파이 기준 음량에 맞춤",
     "hero.tag3": "웹 분석·렌더는 기기 안 · GPU 베타는 서버",
+    "hero.sunoCta": "고퀄리티 시적 가사 · Suno 프롬프트 무료 생성",
+    "hero.tag4": "Suno 한국어 발음·보컬 명료도 최적화",
     "price.save": "유명 AI 마스터링 사이트(월 $15~$25)의 약 40% 수준 요금",
     "auth.fast": "이메일·비밀번호만 넣으면 10초면 끝 · 카드 등록 없이 무료로 시작",
     "settle.open": "정산 보고",
@@ -3917,7 +3983,7 @@ var I18N = {
     "src.title": "Source track",
     "suno.open": "Suno Prompt Helper",
     "suno.title": "Suno Prompt Helper",
-    "suno.sub": "Layer your lyric's mood, vocal and tempo over a hit-style genre foundation and get an English prompt ready to paste into Suno.",
+    "suno.sub": "Pick a genre, mood and story — get poetic full lyrics plus a Suno v6 prompt (Korean pronunciation optimized) together.",
     "suno.cta": "Suno Prompt Helper — build a genre-based prompt",
     "suno.sec.genre": "Genre standard prompt (foundation)",
     "suno.sec.mood": "Lyric mood · emotion",
@@ -3926,20 +3992,20 @@ var I18N = {
     "suno.sec.tempo": "Tempo",
     "suno.sec.clean": "Mastering-friendly clean mix",
     "suno.clean.note": "Clean studio mix · Crisp vocal separation · Balanced low-end · Minimal room reverb",
-    "suno.sec.keyword": "Lyric story · keyword (optional)",
+    "suno.sec.keyword": "Lyric story · keyword (type your own)",
     "suno.kw.ph": "e.g. A rainy night, missing a lost love",
     "suno.summary": "Current combination",
     "suno.theme": "Theme",
     "suno.out.style": "① Suno Style Prompt (English)",
     "suno.out.exclude": "② Exclude Styles (exclude tags)",
-    "suno.out.struct": "③ Lyric structure guide",
+    "suno.out.struct": "③ Lyrics · structure generator",
     "suno.copy": "Copy",
-    "suno.copy.struct": "Copy structure",
+    "suno.copy.struct": "Copy tags only",
     "suno.copied": "Copied ✓",
     "suno.copyFail": "Copy failed. Press and hold the text to copy it manually.",
     "suno.tip": "After generating a song in Suno, download it as WAV (or MP3) and upload it here in Step 1 · Mixing to finish it with studio sound.",
     "suno.goMix": "Go to Step 1 · Mixing",
-    "suno.themeHint": "🎯 Use \"{kw}\" as the scene in [Verse 1] and as the key line in [Chorus].",
+    "suno.themeHint": "🎯 Poetic lyrics written for \"{kw}\". Try [🎲 Rewrite with a different expression] for a new take — or edit the lyrics yourself.",
     "suno.part.intro": "4–8 bars — set the mood with hums or instruments",
     "suno.part.verse1": "Set the scene — start plain and honest",
     "suno.part.prechorus": "Rising emotion — build into the chorus",
@@ -3977,6 +4043,18 @@ var I18N = {
     "suno.t.slow": "Slow · {n} BPM",
     "suno.t.normal": "Medium · {n} BPM",
     "suno.t.fast": "Fast · {n} BPM",
+    "suno.themeAuto": "🎯 Poetic lyrics written on the \"{theme}\" theme to match your mood. Tap an example chip above to change the theme.",
+    "suno.instr.note": "🎼 Instrumental mode — shows an instrumental section guide instead of lyrics. Pick a vocal to get poetic lyrics.",
+    "suno.instr.outro": "Linger, then fade gently to a close",
+    "suno.instr.climax": "Peak of emotion and volume — the fullest arrangement",
+    "suno.instr.bridge": "Shift arrangement and harmony for a change of color",
+    "suno.instr.main": "State the main theme melody with the {genre} texture",
+    "suno.instr.intro": "Ambient, reverberant opening (4–8 bars)",
+    "suno.char.lyrics": "{n} / 3000 chars",
+    "suno.char.style": "{n} / 1000 chars · sweet spot 250–450",
+    "suno.version": "Version {n}",
+    "suno.rewrite": "Rewrite with a different expression",
+    "suno.copy.lyrics": "Copy all lyrics",
     "src.input": "My track (Before)",
     "src.choose": "Choose a file",
     "src.pick": "Select",
@@ -4375,10 +4453,12 @@ var I18N = {
     "toast.phaseWarn": "Low stereo correlation — widening is disabled; check the mono mix",
     "hero.eyebrow": "AI MIX MASTERING STUDIO",
     "hero.title": "Studio sound for your track",
-    "hero.sub": "Start by balancing vocals and instruments, then one-click AI mastering and reference matching — right in your browser.",
+    "hero.sub": "Before you make the song, craft high-quality poetic lyrics and genre-specific Suno prompts, then go all the way to studio mixing and mastering — Korean pronunciation and vocal clarity optimized for Suno, free.",
     "hero.tag1": "Real waveform analysis",
     "hero.tag2": "Matched to YouTube & Spotify loudness",
     "hero.tag3": "Web audio on this device · GPU beta on the server",
+    "hero.sunoCta": "High-quality poetic lyrics · genre-specific Suno prompts, free",
+    "hero.tag4": "Korean pronunciation · vocal clarity optimized for Suno",
     "price.save": "About 40% of major AI mastering services ($15–$25/month)",
     "auth.fast": "Email and password only, 10 seconds · start free with no card",
     "settle.open": "Settlement report",
@@ -4912,7 +4992,7 @@ var I18N = {
     "src.title": "ソーストラック",
     "suno.open": "Sunoプロンプトヘルパー",
     "suno.title": "Sunoプロンプトヘルパー",
-    "suno.sub": "ジャンル別のヒット型標準骨組みに、歌詞に合う雰囲気・ボーカル・テンポを重ねて、Sunoにそのまま貼れる英語プロンプトを作ります。",
+    "suno.sub": "ジャンル・雰囲気・あらすじを選ぶと、詩的な歌詞と Suno v6 プロンプト（韓国語発音最適化）を一緒に作ります。",
     "suno.cta": "Sunoプロンプトヘルパー — ジャンル別標準プロンプトを作る",
     "suno.sec.genre": "ジャンル別標準プロンプト（骨組み）",
     "suno.sec.mood": "歌詞の雰囲気・感情",
@@ -4921,20 +5001,20 @@ var I18N = {
     "suno.sec.tempo": "テンポ",
     "suno.sec.clean": "マスタリング向けクリーンミックス",
     "suno.clean.note": "クリーンなスタジオミックス・明瞭なボーカル分離・バランスの良い低域・最小限のルームリバーブ",
-    "suno.sec.keyword": "歌詞のあらすじ・キーワード（任意）",
+    "suno.sec.keyword": "歌詞のあらすじ・キーワード（直接入力）",
     "suno.kw.ph": "例：雨の夜、別れた恋人を想う気持ち",
     "suno.summary": "現在の組み合わせ",
     "suno.theme": "テーマ",
     "suno.out.style": "① Suno Style Prompt（英語）",
     "suno.out.exclude": "② Exclude Styles（除外タグ）",
-    "suno.out.struct": "③ 歌詞構成ガイド",
+    "suno.out.struct": "③ 歌詞・構成生成",
     "suno.copy": "コピー",
-    "suno.copy.struct": "構成をコピー",
+    "suno.copy.struct": "構成タグのみコピー",
     "suno.copied": "コピーしました ✓",
     "suno.copyFail": "コピーに失敗しました。テキストを長押しして手動でコピーしてください。",
     "suno.tip": "Sunoで曲を生成したらWAV（またはMP3）でダウンロードし、ここ 1ステージ・ミキシングにアップロードするとスタジオサウンドに仕上がります。",
     "suno.goMix": "1ステージ・ミキシングへ",
-    "suno.themeHint": "🎯 テーマ「{kw}」を [Verse 1] では状況として、[Chorus] では核心の一文として入れてみてください。",
+    "suno.themeHint": "🎯「{kw}」をテーマに詩的な歌詞を作りました。[🎲 別の表現で書き直す] で新しい表現を試せます。歌詞は直接編集もできます。",
     "suno.part.intro": "4〜8小節 — ハミングや楽器で雰囲気を開く",
     "suno.part.verse1": "状況・物語の展開 — 素直に始める",
     "suno.part.prechorus": "感情の高まり — サビへのビルドアップ",
@@ -4972,6 +5052,18 @@ var I18N = {
     "suno.t.slow": "遅め · {n} BPM",
     "suno.t.normal": "普通 · {n} BPM",
     "suno.t.fast": "速め · {n} BPM",
+    "suno.themeAuto": "🎯 雰囲気に合わせて「{theme}」をテーマに詩的な歌詞を作りました。上の例を押すとテーマが変わります。",
+    "suno.instr.note": "🎼 インストゥルメンタルモード — 歌詞の代わりに演奏セクション構成ガイドを表示します。ボーカルを選ぶと詩的な歌詞が出ます。",
+    "suno.instr.outro": "余韻を残して静かに閉じる",
+    "suno.instr.climax": "感情と音量の頂点 — 最も華やかな編曲",
+    "suno.instr.bridge": "編成と和声を変えて雰囲気を転換",
+    "suno.instr.main": "{genre} の質感で中心主題の旋律を提示",
+    "suno.instr.intro": "残響とアンビエンスで開く導入（4〜8小節）",
+    "suno.char.lyrics": "{n} / 3000文字",
+    "suno.char.style": "{n} / 1000文字 · 推奨 250〜450文字",
+    "suno.version": "バージョン {n}",
+    "suno.rewrite": "別の表現で書き直す",
+    "suno.copy.lyrics": "歌詞全体をコピー",
     "src.input": "マイ音源 (Before)",
     "src.choose": "ファイルを選択してください",
     "src.pick": "選択",
@@ -5370,10 +5462,12 @@ var I18N = {
     "toast.phaseWarn": "位相相関が低い曲です — ステレオ拡張を止め、モノラルでの確認をしてください",
     "hero.eyebrow": "AI MIX MASTERING STUDIO",
     "hero.title": "あなたの曲を、スタジオの音へ",
-    "hero.sub": "曲を上げてボーカル・楽器のバランスを整えるミックスから、ワンクリック AI マスタリング・Match EQ まで — ブラウザですぐに。",
+    "hero.sub": "曲を作る前に、高品質な詩的な歌詞とジャンル別 Suno プロンプトから仕上げ、スタジオのミックス・マスタリングまで一気に — Suno の韓国語発音・ボーカル明瞭度を最適化、無料。",
     "hero.tag1": "実波形分析",
     "hero.tag2": "YouTube・Spotify 基準の音量に合わせる",
     "hero.tag3": "ウェブ処理は端末内 · GPU ベータはサーバー",
+    "hero.sunoCta": "高品質な詩的歌詞・ジャンル別 Suno プロンプトを無料生成",
+    "hero.tag4": "Suno 韓国語の発音・ボーカル明瞭度を最適化",
     "price.save": "有名 AI マスタリングサービス（月 $15〜$25）の約 40% の料金",
     "auth.fast": "メールとパスワードだけで10秒 · カード不要で無料開始",
     "settle.open": "精算レポート",
@@ -5907,7 +6001,7 @@ var I18N = {
     "src.title": "源音频",
     "suno.open": "Suno 提示词助手",
     "suno.title": "Suno 提示词助手",
-    "suno.sub": "先选各曲风的热门标准骨架，再叠加与歌词相配的氛围、人声和速度，生成可直接粘贴到 Suno 的英文提示词。",
+    "suno.sub": "选好流派、氛围和故事，即可同时生成诗意完整歌词与 Suno v6 提示词（韩语发音优化）。",
     "suno.cta": "Suno 提示词助手 — 生成各曲风标准提示词",
     "suno.sec.genre": "各曲风标准提示词（骨架）",
     "suno.sec.mood": "歌词氛围 · 情感",
@@ -5916,20 +6010,20 @@ var I18N = {
     "suno.sec.tempo": "速度",
     "suno.sec.clean": "利于母带的干净混音",
     "suno.clean.note": "干净录音室混音 · 清晰人声分离 · 均衡低频 · 极少房间混响",
-    "suno.sec.keyword": "歌词故事 · 关键词（可选）",
+    "suno.sec.keyword": "歌词故事 · 关键词（直接输入）",
     "suno.kw.ph": "例：雨夜，思念分手的恋人",
     "suno.summary": "当前组合",
     "suno.theme": "主题",
     "suno.out.style": "① Suno Style Prompt（英文）",
     "suno.out.exclude": "② Exclude Styles（排除标签）",
-    "suno.out.struct": "③ 歌词结构指南",
+    "suno.out.struct": "③ 歌词 · 结构生成",
     "suno.copy": "复制",
-    "suno.copy.struct": "复制结构",
+    "suno.copy.struct": "只复制结构标签",
     "suno.copied": "已复制 ✓",
     "suno.copyFail": "复制失败，请长按文本手动复制。",
     "suno.tip": "在 Suno 生成歌曲后，下载为 WAV（或 MP3）并上传到这里的第 1 步 · 混音，即可完成录音室级音质。",
     "suno.goMix": "前往第 1 步 · 混音",
-    "suno.themeHint": "🎯 把主题“{kw}”写进 [Verse 1] 的情境和 [Chorus] 的核心句。",
+    "suno.themeHint": "🎯 已围绕“{kw}”写出诗意歌词。点 [🎲 换一种表达重写] 可看新版本，也可以直接修改歌词。",
     "suno.part.intro": "4~8小节 — 用哼唱或乐器铺开氛围",
     "suno.part.verse1": "铺陈情境 · 故事展开 — 平实起笔",
     "suno.part.prechorus": "情绪升温 — 为副歌蓄力",
@@ -5967,6 +6061,18 @@ var I18N = {
     "suno.t.slow": "慢速 · {n} BPM",
     "suno.t.normal": "中速 · {n} BPM",
     "suno.t.fast": "快速 · {n} BPM",
+    "suno.themeAuto": "🎯 已按氛围以“{theme}”为主题写出诗意歌词。点击上方的示例可切换主题。",
+    "suno.instr.note": "🎼 纯音乐模式 — 用演奏段落构成指南代替歌词。选择人声即可生成诗意歌词。",
+    "suno.instr.outro": "留下余韵，渐渐收尾",
+    "suno.instr.climax": "情绪与音量的顶点 — 最华丽的编曲",
+    "suno.instr.bridge": "改变编配与和声，转换氛围",
+    "suno.instr.main": "以 {genre} 的质感呈现中心主题旋律",
+    "suno.instr.intro": "以残响与环境声开启的引子（4~8 小节）",
+    "suno.char.lyrics": "{n} / 3000 字",
+    "suno.char.style": "{n} / 1000 字 · 建议 250~450 字",
+    "suno.version": "版本 {n}",
+    "suno.rewrite": "换一种表达重写",
+    "suno.copy.lyrics": "复制全部歌词",
     "src.input": "我的音频 (Before)",
     "src.choose": "请选择文件",
     "src.pick": "选择",
@@ -6365,10 +6471,12 @@ var I18N = {
     "toast.phaseWarn": "相位相关性偏低 — 已停止加宽立体声，请检查单声道合并",
     "hero.eyebrow": "AI MIX MASTERING STUDIO",
     "hero.title": "让您的歌曲拥有录音室级音质",
-    "hero.sub": "从调整人声与乐器平衡的混音，到一键 AI 母带与参考匹配 — 在浏览器中直接使用。",
+    "hero.sub": "在制作歌曲之前，先用高品质的诗意歌词与按流派定制的 Suno 提示词起稿，再一路完成录音室级混音与母带 — 针对 Suno 优化韩语发音与主唱清晰度，免费。",
     "hero.tag1": "真实波形分析",
     "hero.tag2": "匹配 YouTube · Spotify 标准响度",
     "hero.tag3": "网页处理在本机 · GPU 公测在服务器",
+    "hero.sunoCta": "高品质诗意歌词 · 按流派生成 Suno 提示词，免费",
+    "hero.tag4": "针对 Suno 优化韩语发音 · 主唱清晰度",
     "price.save": "约为主流 AI 母带服务（月 $15~$25）的 40% 价格",
     "auth.fast": "只需邮箱和密码，10 秒完成 · 无需绑卡即可免费开始",
     "settle.open": "结算报告",
@@ -6902,7 +7010,7 @@ var I18N = {
     "src.title": "Pista original",
     "suno.open": "Asistente de prompts de Suno",
     "suno.title": "Asistente de prompts de Suno",
-    "suno.sub": "Elige una base estándar de género, añade el ambiente, la voz y el tempo de tu letra y obtén un prompt en inglés listo para pegar en Suno.",
+    "suno.sub": "Elige género, ambiente e historia y obtén juntos una letra poética completa y un prompt de Suno v6 (pronunciación coreana optimizada).",
     "suno.cta": "Asistente de prompts de Suno — crea un prompt por género",
     "suno.sec.genre": "Prompt estándar por género (base)",
     "suno.sec.mood": "Ambiente · emoción de la letra",
@@ -6911,20 +7019,20 @@ var I18N = {
     "suno.sec.tempo": "Tempo",
     "suno.sec.clean": "Mezcla limpia apta para masterizar",
     "suno.clean.note": "Mezcla limpia de estudio · Separación vocal nítida · Graves equilibrados · Mínima reverberación de sala",
-    "suno.sec.keyword": "Historia de la letra · palabra clave (opcional)",
+    "suno.sec.keyword": "Historia · palabra clave (escribe la tuya)",
     "suno.kw.ph": "Ej.: Noche de lluvia, extrañar a un amor perdido",
     "suno.summary": "Combinación actual",
     "suno.theme": "Tema",
     "suno.out.style": "① Suno Style Prompt (inglés)",
     "suno.out.exclude": "② Exclude Styles (etiquetas a excluir)",
-    "suno.out.struct": "③ Guía de estructura de la letra",
+    "suno.out.struct": "③ Letra · generador de estructura",
     "suno.copy": "Copiar",
-    "suno.copy.struct": "Copiar estructura",
+    "suno.copy.struct": "Copiar solo las etiquetas",
     "suno.copied": "Copiado ✓",
     "suno.copyFail": "No se pudo copiar. Mantén pulsado el texto para copiarlo manualmente.",
     "suno.tip": "Tras crear la canción en Suno, descárgala en WAV (o MP3) y súbela aquí en el Paso 1 · Mezcla para terminarla con sonido de estudio.",
     "suno.goMix": "Ir al Paso 1 · Mezcla",
-    "suno.themeHint": "🎯 Usa \"{kw}\" como escena en [Verse 1] y como frase clave en [Chorus].",
+    "suno.themeHint": "🎯 Letra poética escrita sobre «{kw}». Prueba [🎲 Reescribir con otra expresión] para una nueva versión, o edita la letra.",
     "suno.part.intro": "4–8 compases — abre el ambiente con tarareo o instrumentos",
     "suno.part.verse1": "Plantea la historia — empieza con sencillez",
     "suno.part.prechorus": "Sube la emoción — prepara el estribillo",
@@ -6962,6 +7070,18 @@ var I18N = {
     "suno.t.slow": "Lento · {n} BPM",
     "suno.t.normal": "Medio · {n} BPM",
     "suno.t.fast": "Rápido · {n} BPM",
+    "suno.themeAuto": "🎯 Letra poética escrita con el tema «{theme}» según tu ambiente. Toca un ejemplo de arriba para cambiar el tema.",
+    "suno.instr.note": "🎼 Modo instrumental — muestra una guía de secciones instrumentales en vez de letra. Elige una voz para obtener letra poética.",
+    "suno.instr.outro": "Deja que resuene y se apague despacio",
+    "suno.instr.climax": "Cumbre de emoción y volumen: el arreglo más pleno",
+    "suno.instr.bridge": "Cambia arreglo y armonía para girar la atmósfera",
+    "suno.instr.main": "Presenta la melodía principal con la textura de {genre}",
+    "suno.instr.intro": "Apertura con reverberación y ambiente (4–8 compases)",
+    "suno.char.lyrics": "{n} / 3000 caracteres",
+    "suno.char.style": "{n} / 1000 caracteres · ideal 250–450",
+    "suno.version": "Versión {n}",
+    "suno.rewrite": "Reescribir con otra expresión",
+    "suno.copy.lyrics": "Copiar toda la letra",
     "src.input": "Mi pista (Antes)",
     "src.choose": "Elige un archivo",
     "src.pick": "Elegir",
@@ -7360,10 +7480,12 @@ var I18N = {
     "toast.phaseWarn": "Correlación estéreo baja: se desactiva la ampliación; revisa la mezcla mono.",
     "hero.eyebrow": "AI MIX MASTERING STUDIO",
     "hero.title": "Sonido de estudio para tu canción",
-    "hero.sub": "Empieza equilibrando voces e instrumentos y sigue con el mastering IA en un clic y el Match EQ, directo en tu navegador.",
+    "hero.sub": "Antes de crear la canción, parte de letras poéticas de alta calidad y prompts de Suno por género, y sigue hasta la mezcla y el mastering de estudio — pronunciación coreana y claridad vocal optimizadas para Suno, gratis.",
     "hero.tag1": "Análisis real de onda",
     "hero.tag2": "Ajustado a la sonoridad de YouTube y Spotify",
     "hero.tag3": "Proceso web en tu dispositivo · GPU beta en el servidor",
+    "hero.sunoCta": "Letras poéticas de alta calidad · prompts de Suno por género, gratis",
+    "hero.tag4": "Pronunciación coreana · claridad vocal optimizadas para Suno",
     "price.save": "Cerca del 40 % de los servicios de mastering IA habituales ($15–$25/mes)",
     "auth.fast": "Solo correo y contraseña, 10 segundos · empieza gratis sin tarjeta",
     "settle.open": "Informe de liquidación",
@@ -9261,7 +9383,3764 @@ var SUNO_STRUCT = [
   { tag:'[Final Chorus]', hint:'suno.part.chorus' },
   { tag:'[Outro]', hint:'suno.part.outro' }
 ];
-var SUNO = { genre:'kpop', moods:['breakup'], vocal:'female', tempo:'default', clean:true, keyword:'' };
+var LYR_THEME_ORDER = ["rain", "comfort", "youth", "homesick", "firstlove", "drive", "light", "sea"];
+var LYR_THEMES = {
+ "rain": {
+  "id": "rain",
+  "tag": "rainy-night breakup atmosphere, bittersweet longing",
+  "keys": [
+   "비 오는",
+   "비오는",
+   "이별",
+   "헤어진",
+   "헤어",
+   "그리워",
+   "눈물",
+   "rain",
+   "breakup",
+   "break up",
+   "missing someone",
+   "tears",
+   "雨",
+   "別れ",
+   "涙",
+   "泪",
+   "lluvia",
+   "despedida",
+   "extrañ",
+   "adiós",
+   "triste"
+  ],
+  "ko": {
+   "label": "비 오는 밤 이별",
+   "story": "비 오는 밤, 헤어진 연인을 그리워하는 마음",
+   "title": "비 오는 밤, 네 이름을 접어",
+   "intro": [
+    "빗소리가 창을 조용히 두드려",
+    "젖은 골목 불빛이 길게 흔들려"
+   ],
+   "v1": [
+    [
+     "너와 걷던 길에 또 비가 내려",
+     "우산 접어 들고 나 홀로 걸어",
+     "발끝 고인 물에 네 얼굴 번져",
+     "웃던 기억만 먼저 젖어 와"
+    ],
+    [
+     "가로등 빗줄기 실처럼 가늘어",
+     "네가 남긴 말이 목에 걸려와",
+     "택시 불빛 지나고 고요가 내려",
+     "네 향기 같은 빗내음이 맴돌아"
+    ]
+   ],
+   "pre": [
+    [
+     "가지 마란 말 끝내 못 하고",
+     "접은 우산처럼 마음만 구겨져"
+    ],
+    [
+     "돌아서는 너를 몇 번 불렀나",
+     "빗소리에 묻힌 내 목소리만"
+    ]
+   ],
+   "ch": [
+    [
+     "비 오는 밤 너의 이름 접어",
+     "젖은 글씨처럼 번져 안 지워져",
+     "사랑했다는 말 빗속에 두고",
+     "오늘도 맨몸으로 너를 맞아"
+    ],
+    [
+     "비 오는 밤 켜 둔 불빛 아래",
+     "네 온기 한 조각 손끝에 쥐어",
+     "잊으라고 빗소리가 날 달래도",
+     "가슴 한켠 네 자리 아직 비어"
+    ]
+   ],
+   "v2": [
+    [
+     "약속했던 카페 불 꺼진 간판",
+     "유리창에 비친 내가 낯설어",
+     "식은 커피에 네 이름 띄우고",
+     "삼킨 그 말이 또 목에 차올라"
+    ],
+    [
+     "네 우산은 아직 내 방에 있고",
+     "주인 잃은 빗방울만 밤새 울어",
+     "다음 생엔 더 일찍 너를 잡자고",
+     "빗속에 서서 웃던 그날 밤"
+    ]
+   ],
+   "br": [
+    [
+     "빗소리 멈춘 자리 네 숨소리",
+     "그 밤의 온도를 아직 기억해"
+    ],
+    [
+     "비 그치면 잘될 거라 믿었어",
+     "해가 떠도 내 창엔 비가 내려"
+    ]
+   ],
+   "out": [
+    [
+     "비 오는 밤 네 이름 접어",
+     "빗소리만 남은 방에 불을 켜"
+    ],
+    [
+     "잊지 못할 사람아 비 맞지 마",
+     "따뜻한 우산 아래 행복하길"
+    ]
+   ]
+  },
+  "en": {
+   "label": "Rainy Night Breakup",
+   "story": "A rainy night, missing someone I had to let go",
+   "title": "Closing Your Name on a Rainy Night",
+   "intro": [
+    "The rain arrives first, a quiet knock on the window",
+    "Wet streetlight smears across the pavement and sways"
+   ],
+   "v1": [
+    [
+     "The street we walked together wears the rain again",
+     "I fold my one umbrella and walk the road alone",
+     "When your face spreads across the puddle at my feet",
+     "the memory of your laugh gets soaked before the rest"
+    ],
+    [
+     "Under the streetlamp the rain threads thin as spun silk",
+     "One word you left behind sticks in my throat and stops",
+     "A taxi light passes and the hush pulls over me",
+     "The scent of rain still smells the way you did"
+    ]
+   ],
+   "pre": [
+    [
+     "I never managed to say the words 'please don't go'",
+     "My heart creases like an umbrella folded shut"
+    ],
+    [
+     "How many times did I call your retreating back?",
+     "Only my voice is left, buried under the rain"
+    ]
+   ],
+   "ch": [
+    [
+     "Rainy night, I quietly fold away your name",
+     "Like wet ink it blots and will not erase",
+     "I loved you — I left those words out in the rain",
+     "And still tonight I meet you with no umbrella"
+    ],
+    [
+     "Rainy night, standing under one lit window",
+     "I clutch a single scrap of warmth you left on my fingertips",
+     "Even as the rain hums 'forget, forget, just forget'",
+     "The corner of my heart still isn't empty of you"
+    ]
+   ],
+   "v2": [
+    [
+     "The promised café keeps only a sign with its lights off",
+     "The me reflected in the glass looks stranger than anyone",
+     "I float your name on a cup of coffee gone cold",
+     "The line I swallowed without a sound catches in my throat again"
+    ],
+    [
+     "Your umbrella is still on one side of my room",
+     "Raindrops without their owner sob all night long",
+     "If there's another life, I'll catch you a little earlier",
+     "That night I laughed at myself, standing alone in the rain"
+    ]
+   ],
+   "br": [
+    [
+     "Where the rain fell silent, I heard only your breath",
+     "I still remember the warmth of that night"
+    ],
+    [
+     "I believed we'd be fine once the rain stopped",
+     "But the sun comes up and my window still rains"
+    ]
+   ],
+   "out": [
+    [
+     "Rainy night… I fold away your name",
+     "I turn on one light in a room of rain-sound"
+    ],
+    [
+     "Person I couldn't forget, don't get caught in the rain",
+     "I hope you're happy under a warm umbrella"
+    ]
+   ]
+  },
+  "ja": {
+   "label": "雨の夜の別れ",
+   "story": "雨の夜、別れた恋人を想う気持ち",
+   "title": "雨の夜、君の名前を畳む",
+   "intro": [
+    "まず雨音が来て、窓を静かにノックする",
+    "濡れた路地の灯りが長く伸びて揺れる"
+   ],
+   "v1": [
+    [
+     "君と歩いたあの道にまた秋の雨が降る",
+     "一本の傘を畳んでひとり歩いてみる",
+     "足もとに溜まった水に君の顔が滲むと",
+     "笑った記憶だけが先に濡れていく"
+    ],
+    [
+     "街灯の下、雨の筋は糸のように細くなって",
+     "君が残したひとことが喉に引っかかって止まる",
+     "タクシーの灯りが通り過ぎ、静けさが覆った後",
+     "まだ君の匂いのような雨の匂いが漂う"
+    ]
+   ],
+   "pre": [
+    [
+     "行かないで、という言葉は最後まで言えずに",
+     "畳んだ傘のように心だけくしゃくしゃ"
+    ],
+    [
+     "背を向けて去る君を何度呼んだだろう",
+     "雨音にかき消された僕の声だけが残る"
+    ]
+   ],
+   "ch": [
+    [
+     "雨の夜、君の名前を静かに畳む",
+     "濡れた文字のように滲んで消えてくれない",
+     "愛してた、そのひとことを雨の中に置いてきて",
+     "今日も僕は傘もなく君を迎えに行く"
+    ],
+    [
+     "雨の夜、灯りを灯した窓の下に立って",
+     "君が残した温もりの欠片を指先で握ってみる",
+     "忘れろと、忘れろと雨音がなだめても",
+     "胸の片隅、君の場所はまだ空いていない"
+    ]
+   ],
+   "v2": [
+    [
+     "約束したカフェも消灯した看板だけ残って",
+     "ガラスに映った僕は誰よりも見知らぬ顔",
+     "冷めたコーヒーに君の名前を浮かべてみて",
+     "音もなく飲み込んだ言葉がまた喉に詰まる"
+    ],
+    [
+     "君の傘はまだ部屋の隅に置いてあるのに",
+     "持ち主をなくした雨粒だけが夜通し泣いてる",
+     "生まれ変わるならもっと早く君を捕まえると",
+     "雨の中ひとり立って笑ったあの夜"
+    ]
+   ],
+   "br": [
+    [
+     "雨音が止んだ場所、君の息だけが聞こえた",
+     "あの夜の温度を僕はまだ覚えている"
+    ],
+    [
+     "雨が止まれば大丈夫だと信じていたのに",
+     "日が昇っても僕の窓にはまだ雨が降る"
+    ]
+   ],
+   "out": [
+    [
+     "雨の夜…君の名前を畳む",
+     "雨音だけの部屋に灯りをひとつ灯す"
+    ],
+    [
+     "忘れられない人よ、どうか雨に濡れないで",
+     "温かい傘の下で幸せでいてほしい"
+    ]
+   ]
+  },
+  "zh": {
+   "label": "雨夜离别",
+   "story": "雨夜，思念分开的恋人",
+   "title": "雨夜，把名字轻轻折起",
+   "intro": [
+    "先是雨声来了，轻轻敲着窗子",
+    "湿透的巷口灯光拉长，微微摇晃"
+   ],
+   "v1": [
+    [
+     "和你走过的那条街又落下秋雨",
+     "收起唯一一把伞，一个人走一走",
+     "脚尖积水中晕开你的脸",
+     "笑着的记忆先被雨水浸湿"
+    ],
+    [
+     "路灯下雨丝细得像棉线",
+     "你留下的一句话卡在喉咙里停住",
+     "出租车灯驶过，安静盖了下来",
+     "雨的香气还像你身上的味道"
+    ]
+   ],
+   "pre": [
+    [
+     "别走，这句话终究没说出口",
+     "像收起的伞，心被揉皱"
+    ],
+    [
+     "转身离去的背影，我唤了几次",
+     "只有被雨声掩埋的我的声音留下"
+    ]
+   ],
+   "ch": [
+    [
+     "雨夜，我把你的名字轻轻折起",
+     "像被雨晕开的字迹，怎么也擦不掉",
+     "爱过你——这句话留在雨中没带走",
+     "今夜我仍不带伞去迎你"
+    ],
+    [
+     "雨夜，站在亮着灯的窗下",
+     "把指尖握住的你留下的一点余温",
+     "就算雨声哄我说忘记、忘记吧",
+     "心的一角你的位置还空着念着"
+    ]
+   ],
+   "v2": [
+    [
+     "约好的咖啡店只剩熄灭的招牌",
+     "映在玻璃上的我，比谁都陌生",
+     "在冷掉的咖啡里浮起你的名字",
+     "无声咽下的那句话又哽住喉咙"
+    ],
+    [
+     "你的伞还在我房间的一角",
+     "失去主人的雨滴整夜哭泣",
+     "若有来生，我会早一点抓住你",
+     "独自站在雨里笑着的那个夜"
+    ]
+   ],
+   "br": [
+    [
+     "雨声停下的地方，只听见你的呼吸",
+     "那夜的温度我还记得"
+    ],
+    [
+     "以为雨停了就会好起来",
+     "太阳升起了，我的窗外还在下雨"
+    ]
+   ],
+   "out": [
+    [
+     "雨夜…我把你的名字轻轻折起",
+     "只在雨声的房间里点起一盏灯"
+    ],
+    [
+     "忘不了的人啊，愿你别淋雨",
+     "愿你走在温暖的伞下幸福"
+    ]
+   ]
+  },
+  "es": {
+   "label": "Despedida en noche de lluvia",
+   "story": "Una noche de lluvia, extrañando a quien dejé ir",
+   "title": "Noche de lluvia, guardo tu nombre",
+   "intro": [
+    "La lluvia llega primero y llama suave a la ventana",
+    "La luz húmeda de la calle se alarga y tiembla"
+   ],
+   "v1": [
+    [
+     "En la calle donde caminamos vuelve a caer lluvia de otoño",
+     "Cierro mi único paraguas y camino solo",
+     "Cuando tu cara se deshace en el charco a mis pies",
+     "el recuerdo de tu risa se moja antes que nada"
+    ],
+    [
+     "Bajo la farola el hilo de lluvia se vuelve seda",
+     "Una palabra tuya se atasca en mi garganta y calla",
+     "Pasa la luz de un taxi y el silencio se tiende",
+     "Aún flota el olor de la lluvia, que sabe a ti"
+    ]
+   ],
+   "pre": [
+    [
+     "No logré decir al fin la palabra «no te vayas»",
+     "Mi corazón se arruga como un paraguas cerrado"
+    ],
+    [
+     "¿Cuántas veces llamé a tu espalda que se alejaba?",
+     "Solo queda mi voz, ahogada bajo la lluvia"
+    ]
+   ],
+   "ch": [
+    [
+     "Noche de lluvia, guardo tu nombre en silencio",
+     "Como tinta mojada se corre y no se borra",
+     "Te quise — dejé esa frase tirada en la lluvia",
+     "Y aún hoy salgo a tu encuentro sin paraguas"
+    ],
+    [
+     "Noche de lluvia, de pie bajo la ventana encendida",
+     "Aprieto en la punta de los dedos un resto de tu calor",
+     "Aunque la lluvia me arrulla «olvida, olvida ya»",
+     "La esquina de mi pecho todavía no está vacía"
+    ]
+   ],
+   "v2": [
+    [
+     "La cafetería prometida solo guarda un cartel sin luz",
+     "Yo, reflejado en el cristal, me veo más extraño que nadie",
+     "Pongo tu nombre a flotar en un café ya frío",
+     "La frase que tragué sin ruido se atasca otra vez"
+    ],
+    [
+     "Tu paraguas sigue en un rincón de mi cuarto",
+     "Gotas sin dueño lloran toda la noche",
+     "Si hay otra vida, te atraparé un poco antes",
+     "Aquella noche riéndome de mí, solo bajo la lluvia"
+    ]
+   ],
+   "br": [
+    [
+     "Donde calló la lluvia, solo oí tu respiración",
+     "Aún recuerdo la temperatura de aquella noche"
+    ],
+    [
+     "Creí que estaríamos bien cuando parara la lluvia",
+     "Sale el sol y en mi ventana todavía llueve"
+    ]
+   ],
+   "out": [
+    [
+     "Noche de lluvia… guardo tu nombre",
+     "Enciendo una luz en la habitación donde solo suena la lluvia"
+    ],
+    [
+     "Persona que no pude olvidar, no te mojes por favor",
+     "Ojalá seas feliz bajo un paraguas tibio"
+    ]
+   ]
+  }
+ },
+ "comfort": {
+  "id": "comfort",
+  "tag": "warm comforting atmosphere, healing embrace",
+  "keys": [
+   "지친",
+   "위로",
+   "힘들",
+   "피곤",
+   "쉬어",
+   "weary",
+   "tired",
+   "comfort",
+   "rest",
+   "heal",
+   "疲れ",
+   "癒",
+   "慰め",
+   "疲惫",
+   "安慰",
+   "治愈",
+   "cansad",
+   "consuelo",
+   "descans"
+  ],
+  "ko": {
+   "label": "지친 하루 위로",
+   "story": "지친 하루 끝, 따뜻한 위로가 필요한 마음",
+   "title": "수고했어, 오늘의 너",
+   "intro": [
+    "저녁 무렵에 하루가 기대어",
+    "네온 불빛 하나둘 길을 달래"
+   ],
+   "v1": [
+    [
+     "무거운 어깨 위로 바람이 와서",
+     "꺼진 화면에 지친 네 얼굴 떠",
+     "웃으며 보낸 하루 또 삼킨 너",
+     "아무도 몰라도 나는 보고 있어"
+    ],
+    [
+     "버스 맨 뒤 창에 기댄 이마에",
+     "하루 무게가 가득 쌓여 내려",
+     "꿈 대신 챙긴 지각과 찬 도시락",
+     "그래도 오늘 하루 잘 버텨냈어"
+    ]
+   ],
+   "pre": [
+    [
+     "잘하고 있어 다 말해 줄게",
+     "세상 등 돌려도 네 편은 나야"
+    ],
+    [
+     "울고 싶은 밤엔 그냥 울어도 돼",
+     "눈물도 콩나물처럼 다시 자라"
+    ]
+   ],
+   "ch": [
+    [
+     "수고했어 오늘의 너에게",
+     "누구보다 치열했던 너의 하루",
+     "한숨 쉬는 작은 어깨를 안을게",
+     "내일 햇살은 오늘보다 따뜻해"
+    ],
+    [
+     "다 잘될 거야 천천히 걸어도 돼",
+     "흘린 한 방울도 꽃이 될 테니까",
+     "어두운 밤 끝에 네가 설 자리를",
+     "한 점 등불처럼 여기서 비출게"
+    ]
+   ],
+   "v2": [
+    [
+     "쌓인 설거지도 빨래도 미루고",
+     "따뜻한 물에 발 담근 그 순간",
+     "세상 걱정은 잠시 꺼 둬도 돼",
+     "오늘 너는 사랑받아 마땅해"
+    ],
+    [
+     "아이처럼 웃어 봐 내가 웃을게",
+     "접어 둔 마음을 같이 접어 주고",
+     "라면 한 그릇 김 불어 마시면",
+     "나쁜 일은 내일의 나에게 줘"
+    ]
+   ],
+   "br": [
+    [
+     "사실 나도 가끔 길 잃고 울어",
+     "그럴 때면 네 사진을 꺼내 봐"
+    ],
+    [
+     "잘될 거란 말이 거짓이 아니길",
+     "내가 먼저 네 손을 꼭 잡을게"
+    ]
+   ],
+   "out": [
+    [
+     "수고했어 오늘의 너에게",
+     "따뜻한 불 하나 켜 두고 잘 자"
+    ],
+    [
+     "내일은 더 웃는 날이 될 거야",
+     "웃으며 자렴 수고했어"
+    ]
+   ]
+  },
+  "en": {
+   "label": "Comfort After a Weary Day",
+   "story": "At the end of a long, tiring day — a heart that needs warm comfort",
+   "title": "Good Job, You of Today",
+   "intro": [
+    "Eight in the evening, the day settles down quietly",
+    "Neon lights come on, one by one, hushing the street"
+   ],
+   "v1": [
+    [
+     "The evening breeze stitches up your heavy shoulders",
+     "On the dark phone screen your tired face floats up",
+     "You swallowed 'I'm fine' again today",
+     "Even if no one noticed, I saw everything"
+    ],
+    [
+     "At the back of the bus, your forehead against the glass",
+     "The whole day's weight piles up and settles there",
+     "You traded dreams for making it on time and a cold lunch",
+     "And still, this life of yours, you held on beautifully"
+    ]
+   ],
+   "pre": [
+    [
+     "I'll say it out loud for you: 'You're doing well'",
+     "Even if the world turns its back, I'm on your side"
+    ],
+    [
+     "On a night you want to cry, you don't have to hold it",
+     "Tears always grow back like bean sprouts anyway"
+    ]
+   ],
+   "ch": [
+    [
+     "Good job — applause for the you of today",
+     "A day more fierce than anyone's, with no excuses",
+     "That small, sighing shoulder — I'll hold it for you",
+     "Tomorrow's sun will be a little warmer than today"
+    ],
+    [
+     "It's all right, it'll be all right, walk as slowly as you need",
+     "Even one drop you shed today will bloom into a flower",
+     "The place where you'll stand at the end of a dark night",
+     "Like a single lamplight, I'll keep shining it from here"
+    ]
+   ],
+   "v2": [
+    [
+     "Leave the dishes piled up and the laundry for later",
+     "Just that moment soaking your feet in warm water",
+     "You're allowed to turn off every worry in the world",
+     "You have earned the right to be loved today"
+    ],
+    [
+     "Smile like a child — if you can't, I'll smile for you",
+     "Let me fold up the heart you put away today",
+     "Blow on the steam of one bowl of late-night noodles",
+     "It's okay to hand the bad things to tomorrow's you"
+    ]
+   ],
+   "br": [
+    [
+     "Honestly, sometimes I too want to get lost and cry",
+     "When I do, I take out one photo of you"
+    ],
+    [
+     "Hoping that 'it's all right' wasn't a lie",
+     "I'm the first to take your hand tightly"
+    ]
+   ],
+   "out": [
+    [
+     "Good job… you of today",
+     "I'll leave one warm light on — sleep well"
+    ],
+    [
+     "Tomorrow will be a day with a little more laughter",
+     "Sleep smiling — good job"
+    ]
+   ]
+  },
+  "ja": {
+   "label": "疲れた一日の癒やし",
+   "story": "長く疲れた一日の終わり、温かな慰めが欲しい心",
+   "title": "お疲れさま、今日の君へ",
+   "intro": [
+    "夕方八時、一日が静かに降りてくる",
+    "ネオンの灯りがひとつ、ふたつ、街をなだめている"
+   ],
+   "v1": [
+    [
+     "重い肩の上を夕風がそっと縫っていく",
+     "消えたスマホの画面に疲れた君の顔が浮かぶ",
+     "「大丈夫」という嘘を今日も飲み込んだ君に",
+     "誰も知らなくても僕は全部見ている"
+    ],
+    [
+     "バスの最後列、窓に預けた額に",
+     "一日の重さがずっしり積もって沈んでいる",
+     "夢の代わりに時間と冷めた弁当を抱えて",
+     "それでもこの人生、立派に耐えてきた"
+    ]
+   ],
+   "pre": [
+    [
+     "よくやってるよ、と声に出して言ってあげる",
+     "世界が背を向けても君の味方はここにいる"
+    ],
+    [
+     "泣きたい夜は我慢せず泣いてもいい",
+     "涙はどうせもやしみたいにまた伸びるから"
+    ]
+   ],
+   "ch": [
+    [
+     "お疲れさま、今日の君に拍手を送る",
+     "誰よりも懸命だった言い訳のない君の一日",
+     "ため息をつくその小さな肩を僕が抱きしめる",
+     "明日の太陽は今日より少しだけ温かいよ"
+    ],
+    [
+     "大丈夫、きっとよくなる、ゆっくり歩いてもいい",
+     "今日こぼした一滴も花になるから知ってる",
+     "暗い夜の果てに君が立つその場所を",
+     "ひと粒の灯火のようにここから照らすよ"
+    ]
+   ],
+   "v2": [
+    [
+     "積んだ食器も洗濯も全部後に回して",
+     "温かいお湯に足を浸したその瞬間だけは",
+     "世界中の心配を少し休ませていいんだよ",
+     "君は今日、十分に愛される資格がある"
+    ],
+    [
+     "子どものように笑ってごらん、無理なら僕が笑う",
+     "今日しまい込んだ君の心をそっと畳んであげる",
+     "何気なく作ったラーメン一杯の湯気を吹いて飲めば",
+     "悪いことは明日の君に渡しても大丈夫"
+    ]
+   ],
+   "br": [
+    [
+     "実は僕も時々道に迷って泣きたくなる",
+     "そんな時君の写真を一枚取り出してみる"
+    ],
+    [
+     "大丈夫という言葉が嘘でないことを祈りながら",
+     "僕が先に君の手をぎゅっと握る"
+    ]
+   ],
+   "out": [
+    [
+     "お疲れさま…今日の君へ",
+     "温かい灯りをひとつ灯して、おやすみ"
+    ],
+    [
+     "明日はもう少し笑える日になるよ",
+     "笑って眠って、お疲れさま"
+    ]
+   ]
+  },
+  "zh": {
+   "label": "疲惫一天的慰藉",
+   "story": "漫长疲惫的一天结束，需要温暖安慰的心",
+   "title": "辛苦了，今天的你",
+   "intro": [
+    "晚上八点，一天静静地落了下来",
+    "霓虹灯一盏盏亮起，安慰着街道"
+   ],
+   "v1": [
+    [
+     "晚风轻轻为沉重的肩头缝补",
+     "熄灭的手机屏幕上浮出你疲惫的脸",
+     "今天也把「我没事」咽回心里的你",
+     "就算没人知道，我全都看在眼里"
+    ],
+    [
+     "公交车最后一排，额头靠在窗上",
+     "一天的重量全都堆压下来沉甸甸",
+     "用梦想换来准点和一份冷便当",
+     "可这一生，你依然好好地扛过来了"
+    ]
+   ],
+   "pre": [
+    [
+     "我大声对你说：做得很好",
+     "就算世界背过身，我也站在你这边"
+    ],
+    [
+     "想哭的夜晚，不用忍着哭出来",
+     "眼泪本来就会像豆芽一样再长出来"
+    ]
+   ],
+   "ch": [
+    [
+     "辛苦了，为今天的你鼓掌",
+     "比谁都拼命、没有借口的一天",
+     "那叹气的小小肩膀，我来抱住",
+     "明天的太阳会比今天暖一点"
+    ],
+    [
+     "没事的，都会好的，慢慢走也可以",
+     "今天流下的一滴也会开出花",
+     "黑暗尽头你将要站的位置",
+     "像一点灯火，我在这里为你点亮"
+    ]
+   ],
+   "v2": [
+    [
+     "堆着的碗碟和衣服都先放到一边",
+     "把脚泡进热水的那一瞬间",
+     "可以把世界上所有担心都暂时关掉",
+     "今天的你，有资格被好好爱着"
+    ],
+    [
+     "像孩子一样笑一笑吧，不行的话我先笑",
+     "把你今天收起来的心轻轻叠好",
+     "吹一吹亲手煮的一碗面升起的雾",
+     "不开心的事交给明天的你也没关系"
+    ]
+   ],
+   "br": [
+    [
+     "其实我有时也会迷路、想哭",
+     "那时就翻出一张你的照片"
+    ],
+    [
+     "愿那句「没事的」不是谎言",
+     "我会先紧紧握住你的手"
+    ]
+   ],
+   "out": [
+    [
+     "辛苦了…今天的你",
+     "留一盏温暖的灯，好好睡吧"
+    ],
+    [
+     "明天会是多笑一点的一天",
+     "笑着睡吧，辛苦了"
+    ]
+   ]
+  },
+  "es": {
+   "label": "Consuelo tras un día agotador",
+   "story": "Al final de un día largo y cansado, un corazón que necesita consuelo",
+   "title": "Buen trabajo, tú de hoy",
+   "intro": [
+    "A las ocho de la tarde, el día se posa en silencio",
+    "Las luces de neón se encienden una a una y calman la calle"
+   ],
+   "v1": [
+    [
+     "La brisa de la tarde cose tus hombros cansados",
+     "En la pantalla apagada del teléfono flota tu cara agotada",
+     "A ti, que hoy también te tragaste el «estoy bien»",
+     "Aunque nadie lo sepa, yo lo veo todo"
+    ],
+    [
+     "En el último asiento del bus, la frente sobre el cristal",
+     "El peso del día se apila y se hunde entero",
+     "Cambiaste los sueños por llegar a tiempo y una lonchera fría",
+     "Y aun así, esta vida tuya la sostuviste con brío"
+    ]
+   ],
+   "pre": [
+    [
+     "Te lo digo en voz alta: lo estás haciendo bien",
+     "Aunque el mundo te dé la espalda, yo estoy de tu lado"
+    ],
+    [
+     "La noche en que quieras llorar, no te aguantes",
+     "Las lágrimas siempre vuelven a brotar como brotes"
+    ]
+   ],
+   "ch": [
+    [
+     "Buen trabajo, aplausos para el tú de hoy",
+     "Un día más feroz que el de cualquiera, sin excusas",
+     "Ese hombro pequeño que suspira, yo lo abrazo",
+     "El sol de mañana será un poco más tibio que hoy"
+    ],
+    [
+     "Tranquilo, todo saldrá bien, camina despacio si quieres",
+     "Hasta la gota que derramaste hoy florecerá",
+     "El lugar donde estarás al final de la noche oscura",
+     "Como una lamparita, desde aquí yo te ilumino"
+    ]
+   ],
+   "v2": [
+    [
+     "Deja los platos y la ropa sin lavar para después",
+     "Solo ese instante con los pies en agua caliente",
+     "Puedes apagar un rato todas las preocupaciones del mundo",
+     "Hoy mereces ser amado por completo"
+    ],
+    [
+     "Sonríe como un niño; si no puedes, sonrío yo",
+     "Déjame doblar con cuidado el corazón que guardaste hoy",
+     "Sopla el vapor de un plato de fideos de medianoche",
+     "Está bien pasarle lo malo al tú de mañana"
+    ]
+   ],
+   "br": [
+    [
+     "La verdad, yo también a veces me pierdo y quiero llorar",
+     "Entonces saco una foto tuya"
+    ],
+    [
+     "Esperando que «todo estará bien» no sea mentira",
+     "Yo soy el primero en tomar tu mano fuerte"
+    ]
+   ],
+   "out": [
+    [
+     "Buen trabajo… tú de hoy",
+     "Dejo una luz cálida encendida, duerme bien"
+    ],
+    [
+     "Mañana será un día con más risas",
+     "Duerme sonriendo, buen trabajo"
+    ]
+   ]
+  }
+ },
+ "youth": {
+  "id": "youth",
+  "tag": "youthful new-beginning energy, sparkling ambition",
+  "keys": [
+   "청춘",
+   "새로운 시작",
+   "새로운",
+   "시작",
+   "꿈",
+   "youth",
+   "new beginning",
+   "new start",
+   "dream",
+   "fresh start",
+   "青春",
+   "始まり",
+   "新しい",
+   "开始",
+   "梦想",
+   "juventud",
+   "comienzo",
+   "nuevo",
+   "sueño"
+  ],
+  "ko": {
+   "label": "청춘과 새로운 시작",
+   "story": "청춘의 문턱에서 새로운 시작을 꿈꾸는 설렘",
+   "title": "문을 열면 청춘이 온다",
+   "intro": [
+    "교복 소매처럼 바람이 불어와",
+    "알람이 울리면 세상이 새로워"
+   ],
+   "v1": [
+    [
+     "낡은 교실 낙서 위에 펼친 내일",
+     "지각한 아침마다 대담함 커져",
+     "답을 모르는 시험지 같은 하루",
+     "모르는 길에 무거운 가방을 메"
+    ],
+    [
+     "체육 시간 달리던 햇빛 속에서",
+     "될 수 있는 것들이 뛰어놀았어",
+     "어른이란 말이 아직 낯설어서",
+     "서툰 초보라서 다 좋은 나이"
+    ]
+   ],
+   "pre": [
+    [
+     "지는 게 아냐 넘어져도 일어나",
+     "가 보지 못한 바다도 내일이야"
+    ],
+    [
+     "지도보다 심장이 먼저 알아",
+     "뛰어내리면 별이 길을 비춰"
+    ]
+   ],
+   "ch": [
+    [
+     "문을 열면 청춘이 부른다",
+     "두려움만큼 크던 세상 물러서",
+     "아직 이름 붙일 내일도 달려",
+     "땀으로 그린 길이 우리 지도야"
+    ],
+    [
+     "새로운 시작은 늘 무모해",
+     "떨리는 목소리도 노래가 돼",
+     "못 가 본 하늘 끝까지 달려",
+     "오늘 우리 청춘으로 달려"
+    ]
+   ],
+   "v2": [
+    [
+     "막차 기다리며 나눈 미래들",
+     "편의점 라면 김에 꿈이 피어",
+     "누군가 먼저 어른이 돼도",
+     "우리 속도는 우리가 정해"
+    ],
+    [
+     "찢어진 청바지 무릎엔 기억들",
+     "훈장처럼 빛나 서로 자랑해",
+     "실패란 단어를 다시 써 내려가",
+     "성공보다 큰 이야기 태어나"
+    ]
+   ],
+   "br": [
+    [
+     "스무 살 문턱 두 발로 선 자리",
+     "걱정은 뒤로 두고 가방을 메"
+    ],
+    [
+     "빈손으로 시작해도 돼",
+     "가진 건 젊음과 이 목소리뿐"
+    ]
+   ],
+   "out": [
+    [
+     "청춘이여 멈추지 마라",
+     "문을 활짝 열고 달려가"
+    ],
+    [
+     "내일은 오늘부터 시작돼",
+     "씩씩하게 청춘아 안녕"
+    ]
+   ]
+  },
+  "en": {
+   "label": "Youth and a New Beginning",
+   "story": "At the threshold of youth, dreaming of a brand-new start",
+   "title": "Open the Door and Youth Walks In",
+   "intro": [
+    "Wind lifts the sky like the sleeve of a school uniform",
+    "I open my eyes to the alarm and the world feels new"
+   ],
+   "v1": [
+    [
+     "In that old classroom seat, on a desk of scribbles, my tomorrow",
+     "Every morning I ran late, a reckless nerve swelled in me",
+     "Like sitting an exam with no answer key",
+     "We strapped on heavy bags and took the unknown road"
+    ],
+    [
+     "In the straight sunlight of the field where we ran",
+     "The things I could become ran and played, one by one",
+     "The word 'grown-up' still feels strange, so I laugh",
+     "We're clumsy beginners — it's fine at this age"
+    ]
+   ],
+   "pre": [
+    [
+     "I haven't lost yet — even if I fall, I get up again",
+     "A sea I've never seen is still my tomorrow"
+    ],
+    [
+     "My heart knows first, before the map in my hand",
+     "Jump down — the stars will show the way back"
+    ]
+   ],
+   "ch": [
+    [
+     "Open the door — youth is calling our names",
+     "The world that looked big as fear steps back one pace",
+     "Tomorrow has no name yet, but let's run",
+     "The road we paint with sweat becomes our map"
+    ],
+    [
+     "Every new beginning is recklessly beautiful",
+     "Even a trembling voice becomes a song",
+     "All the way to the edge of that sky we've never reached",
+     "Today, we run as youth"
+    ]
+   ],
+   "v2": [
+    [
+     "Waiting for the last subway, we traded clumsy futures",
+     "Dreams rose on the steam of convenience-store ramen",
+     "Even if someone else became an adult first",
+     "We decide our own pace"
+    ],
+    [
+     "On the knees of torn jeans, memories of falling",
+     "Shining like medals, bragging rights for each other",
+     "If we rewrite the word 'failure' line by line",
+     "A story bigger than success begins to grow"
+    ]
+   ],
+   "br": [
+    [
+     "At the threshold of twenty, standing firm on two feet",
+     "I leave my worries behind and pick the bag up again"
+    ],
+    [
+     "I know it's okay to start empty-handed",
+     "All I have is youth and this voice"
+    ]
+   ],
+   "out": [
+    [
+     "Youth, oh don't stop now",
+     "Throw the door wide and run"
+    ],
+    [
+     "Our tomorrow begins today",
+     "Bravely — hello, youth"
+    ]
+   ]
+  },
+  "ja": {
+   "label": "青春と新しい始まり",
+   "story": "青春の扉の前で、新しい出発を夢見るときめき",
+   "title": "扉を開ければ青春が来る",
+   "intro": [
+    "風が制服の袖のように空を押し上げる",
+    "目覚ましで目を開けると世界が少し新しい"
+   ],
+   "v1": [
+    [
+     "古い教室の席、落書きの上に広げた明日",
+     "遅刻した朝のたび、根拠のない度胸が膨らんだ",
+     "答えのない試験用紙を解くような気持ちで",
+     "僕らは知らない道に重い鞄をかけた"
+    ],
+    [
+     "体育の時間に走ったあの直線の陽射しの中で",
+     "なれるかもしれないものが次々と跳ね回った",
+     "大人という言葉がまだ馴染まず、笑みがこぼれる",
+     "不器用な初心者だからまだ全部が許される年頃"
+    ]
+   ],
+   "pre": [
+    [
+     "負けてない、転んでもまた立ち上がる",
+     "一度も行ったことのない海も明日なんだ"
+    ],
+    [
+     "手にした地図より心臓が先に教えてくれる",
+     "飛び降りれば星が帰る方向を照らす"
+    ]
+   ],
+   "ch": [
+    [
+     "扉を開ければ、青春が僕らを呼んでいる",
+     "恐れのように大きく見えた世界が一歩下がる",
+     "まだ名前のない明日だけど走り出そう",
+     "汗で描いた道が僕らの地図になる"
+    ],
+    [
+     "新しい始まりは、いつだって無謀に美しい",
+     "震える声もやがて歌になる",
+     "一度も行けなかったあの空の果てまで",
+     "今日の僕ら、青春で走り出す"
+    ]
+   ],
+   "v2": [
+    [
+     "終電を待ちながら交わした不器用な未来",
+     "コンビニのラーメンの湯気の上に夢が咲いた",
+     "誰かが先に大人になっていたとしても",
+     "僕らの速度は僕らが決めていいんだ"
+    ],
+    [
+     "破れたジーンズの膝には転んだ記憶たち",
+     "勲章のように光り、お互いの自慢話",
+     "「失敗」という言葉を書き直してみれば",
+     "成功より大きな物語が生まれてくる"
+    ]
+   ],
+   "br": [
+    [
+     "二十歳の扉の前、両足でしっかり立つ",
+     "心配は後ろに置いて鞄をまた背負う"
+    ],
+    [
+     "空っぽで始めても大丈夫だと知った",
+     "持っているのは若さとこの声だけ"
+    ]
+   ],
+   "out": [
+    [
+     "青春よ、止まるな",
+     "扉を大きく開けて走れ"
+    ],
+    [
+     "僕らの明日は今日から始まる",
+     "元気よく、青春よこんにちは"
+    ]
+   ]
+  },
+  "zh": {
+   "label": "青春与新的开始",
+   "story": "站在青春的门槛，憧憬崭新的开始",
+   "title": "推开门，青春就来了",
+   "intro": [
+    "风像校服的袖子，把天空推高",
+    "闹钟一响睁开眼，世界又新了一点"
+   ],
+   "v1": [
+    [
+     "旧教室的座位，涂鸦上铺开的明天",
+     "每个迟到的早晨，莫名的胆量鼓起来",
+     "像在解一张没有标准答案的试卷",
+     "我们背着重重的书包上了未知的路"
+    ],
+    [
+     "体育课上奔跑的那条直线阳光里",
+     "我能成为的模样一个个跳了出来",
+     "「大人」这个词还很陌生，忍不住笑",
+     "笨拙的初学者，这个年纪一切都没关系"
+    ]
+   ],
+   "pre": [
+    [
+     "还没输，就算摔倒也再站起来",
+     "从未见过的大海也是明天"
+    ],
+    [
+     "心里的声音比手里的地图先知道",
+     "跳下去，星星会照亮回来的方向"
+    ]
+   ],
+   "ch": [
+    [
+     "推开门，青春在叫我们的名字",
+     "像恐惧一样高大的世界，后退一步",
+     "明天还没有名字，跑过去吧",
+     "用汗水画出的路会成为我们的地图"
+    ],
+    [
+     "新的开始，总是鲁莽又美丽",
+     "发抖的声音也会变成歌",
+     "一直到从未到过的天空尽头",
+     "今天的我们，以青春奔跑"
+    ]
+   ],
+   "v2": [
+    [
+     "等末班地铁时交换的笨拙的未来",
+     "便利店的拉面热气上升，梦想开了花",
+     "就算有人先一步成为大人",
+     "我们的速度由我们自己决定"
+    ],
+    [
+     "破洞牛仔裤的膝盖上，是摔倒的记忆",
+     "像勋章一样闪光，互相炫耀",
+     "把「失败」这个词重新写一遍",
+     "就会长出比成功更大的故事"
+    ]
+   ],
+   "br": [
+    [
+     "二十岁的门槛，双脚稳稳地站着",
+     "把担心放到身后，重新背起包"
+    ],
+    [
+     "我明白空着手开始也没关系",
+     "拥有的只有青春和这把声音"
+    ]
+   ],
+   "out": [
+    [
+     "青春啊，别停下",
+     "把门大大推开，奔跑吧"
+    ],
+    [
+     "我们的明天从今天开始",
+     "元气满满，青春啊你好"
+    ]
+   ]
+  },
+  "es": {
+   "label": "Juventud y un nuevo comienzo",
+   "story": "En el umbral de la juventud, soñando con empezar de nuevo",
+   "title": "Abres la puerta y llega la juventud",
+   "intro": [
+    "El viento empuja el cielo como la manga de un uniforme",
+    "Abro los ojos con la alarma y el mundo es un poco nuevo"
+   ],
+   "v1": [
+    [
+     "En el viejo pupitre, sobre grafitis, mi mañana extendida",
+     "Cada mañana tarde, una audacia sin razón se hinchaba",
+     "Como resolver un examen sin hoja de respuestas",
+     "Cargamos mochilas pesadas y tomamos caminos que no conocíamos"
+    ],
+    [
+     "En la luz recta de la pista donde corríamos en gimnasia",
+     "Las cosas que podría llegar a ser saltaban una tras otra",
+     "La palabra «adulto» aún suena rara y me da risa",
+     "Aprendices torpes: a esta edad todo está bien"
+    ]
+   ],
+   "pre": [
+    [
+     "No he perdido: si caigo, me levanto otra vez",
+     "El mar que nunca vi también es mi mañana"
+    ],
+    [
+     "El corazón lo sabe antes que el mapa en mis manos",
+     "Salta: las estrellas marcarán el camino de vuelta"
+    ]
+   ],
+   "ch": [
+    [
+     "Abres la puerta y la juventud nos llama por el nombre",
+     "El mundo que parecía grande como el miedo da un paso atrás",
+     "El mañana aún no tiene nombre, pero corramos",
+     "El camino pintado con sudor será nuestro mapa"
+    ],
+    [
+     "Todo comienzo nuevo es locamente hermoso",
+     "Hasta una voz temblorosa se vuelve canción",
+     "Hasta el borde del cielo que nunca alcanzamos",
+     "Nosotros, hoy, corremos como juventud"
+    ]
+   ],
+   "v2": [
+    [
+     "Esperando el último metro cambiamos futuros torpes",
+     "Los sueños florecieron sobre el vapor de los fideos de tienda",
+     "Aunque alguien ya se haya hecho adulto antes",
+     "Nuestro paso lo decidimos nosotros"
+    ],
+    [
+     "En las rodillas de los vaqueros rotos, recuerdos de caídas",
+     "Brillan como medallas, orgullo compartido",
+     "Si volvemos a escribir la palabra «fracaso»",
+     "Nace una historia más grande que el éxito"
+    ]
+   ],
+   "br": [
+    [
+     "En el umbral de los veinte, de pie con firmeza",
+     "Dejo atrás las preocupaciones y cargo otra vez la mochila"
+    ],
+    [
+     "Sé que está bien empezar con las manos vacías",
+     "Solo tengo juventud y esta voz"
+    ]
+   ],
+   "out": [
+    [
+     "Juventud, no te detengas",
+     "Abre la puerta de par en par y corre"
+    ],
+    [
+     "Nuestro mañana empieza hoy",
+     "Con ánimo: hola, juventud"
+    ]
+   ]
+  }
+ },
+ "homesick": {
+  "id": "homesick",
+  "tag": "hometown nostalgia, longing for mother and home",
+  "keys": [
+   "어머니",
+   "엄마",
+   "고향",
+   "그리움",
+   "mother",
+   "mom",
+   "hometown",
+   "longing for home",
+   "母",
+   "故郷",
+   "母亲",
+   "妈妈",
+   "故乡",
+   "思念",
+   "madre",
+   "mamá",
+   "pueblo",
+   "tierra",
+   "nostalgia"
+  ],
+  "ko": {
+   "label": "어머니·고향 그리움",
+   "story": "어머니의 손길과 고향 골목이 그리운 밤",
+   "title": "엄마의 밥상, 고향으로 가는 길",
+   "intro": [
+    "기차 창 밖에 밀과 저녁이 흘러",
+    "오래된 골목 끝 국밥 냄새가 나"
+   ],
+   "v1": [
+    [
+     "마트 불빛 아래 혼밥 앞에서",
+     "어머니 장독대가 문득 떠올라",
+     "여문 파 한 단 넉넉한 그 손이",
+     "거칠었던 손등이 오늘 그리워"
+    ],
+    [
+     "고향 가는 길에 밭두렁이 흘러",
+     "시골 버스 소리도 가슴에 와",
+     "엄마가 담근 간장 항아리처럼",
+     "시간은 깊을수록 그리워져"
+    ]
+   ],
+   "pre": [
+    [
+     "세상에서 가장 따뜻한 말",
+     "밥 먹었냐는 말 귓가에 걸려"
+    ],
+    [
+     "가방 한쪽에 고향 흙 한 줌 묻고",
+     "타지 하늘 아래 엄마를 불러"
+    ]
+   ],
+   "ch": [
+    [
+     "엄마 고향 가는 길이 아직 멀어",
+     "오늘도 타지 바람에 이름 불러",
+     "밥 잘 먹고 다녀와 가슴에 새겨",
+     "이 도시를 엄마 밥상으로 살아"
+    ],
+    [
+     "그리움이 먼 길 따라 흘러가",
+     "마을 가운데 소나무가 서 있지",
+     "거친 손 한 번 밥 한 숟갈 그 맘",
+     "오늘도 나를 세우는 고향이야"
+    ]
+   ],
+   "v2": [
+    [
+     "가득 담긴 반찬통 냉장고 한 칸",
+     "혼자 먹어도 엄마 손맛이 나",
+     "전화 속 작은 대화 목이 메어와",
+     "난 지금 밥 잘 먹고 잘 산다고"
+    ],
+    [
+     "눈 내린 담벼락 소꿉놀이 하던",
+     "마음은 벌써 고향 방에 누워",
+     "안부도 못 묻고 덮어 버린 전화",
+     "엄마 그냥 목소리가 듣고 싶어"
+    ]
+   ],
+   "br": [
+    [
+     "고향은 가는 곳 아니라 기다림",
+     "문 앞에 웃는 엄마 손이 떠올라"
+    ],
+    [
+     "효도는 먼 곳에 보내는 안부",
+     "오늘에야 진짜로 알게 됐어"
+    ]
+   ],
+   "out": [
+    [
+     "엄마의 밥상… 고향으로 가는 길",
+     "별 뜬 밤 그 목소리 듣고 싶어"
+    ],
+    [
+     "밥 잘 먹고 다녀와 날 키운 말",
+     "이번 명절 기차표를 미리 챙겨"
+    ]
+   ]
+  },
+  "en": {
+   "label": "Mother and Hometown Longing",
+   "story": "A night missing my mother's hands and the alleys of home",
+   "title": "Mother's Table, the Road Home",
+   "intro": [
+    "Wheat fields and evening flow past the train window",
+    "At the end of an old alley, the smell of soup rises"
+   ],
+   "v1": [
+    [
+     "Eating alone under the supermarket lights, I suddenly see",
+     "my mother's earthen jars rising up in a fog",
+     "A bundle of spring onions, one generous hand",
+     "The back of that rough hand is what I miss tonight"
+    ],
+    [
+     "On the highway home, fields sweep past the window",
+     "Even the small village bus engine climbs into my chest",
+     "Like the soy jar my mother buried in the yard",
+     "Time grows deeper and becomes the thing we miss"
+    ]
+   ],
+   "pre": [
+    [
+     "The warmest sound in the whole world: 'Have you eaten?'",
+     "That one line hangs in my ear again tonight"
+    ],
+    [
+     "I tuck a fistful of home soil in a corner of my bag",
+     "Under a foreign sky I call my mother's name"
+    ]
+   ],
+   "ch": [
+    [
+     "Mother, the road home is still far away",
+     "Today too I call your name into the foreign wind",
+     "'Eat well and come back' — I carve it in my chest",
+     "And live this whole city as my mother's table"
+    ],
+    [
+     "Longing winds along the far road, bend after bend",
+     "The pine tree in the middle of the village still stands",
+     "One rough hand, one spoonful of rice, that heart",
+     "That is the hometown lifting me up today"
+    ]
+   ],
+   "v2": [
+    [
+     "Side-dish boxes stacked high take up a shelf in my fridge",
+     "Even eating alone tastes like my mother's hands",
+     "A short call, and my throat swells for no reason",
+     "I tell her I'm eating well and living well now"
+    ],
+    [
+     "On the snow-covered wall, the alley where we played house",
+     "My heart is already lying down in my old room at home",
+     "The call I ended before even asking how she was",
+     "Mom, I just wanted to hear your voice"
+    ]
+   ],
+   "br": [
+    [
+     "Home isn't a place you go, it's a place that waits",
+     "I see my mother's smile at the door"
+    ],
+    [
+     "That filial love is a check-in sent from afar",
+     "I finally understand it for real today"
+    ]
+   ],
+   "out": [
+    [
+     "Mother's table… the road home",
+     "On a starry night I miss that voice"
+    ],
+    [
+     "'Eat well and come back' — that line raised me",
+     "This holiday, I'll hold my train ticket in advance"
+    ]
+   ]
+  },
+  "ja": {
+   "label": "母と故郷への想い",
+   "story": "母の手と故郷の路地が恋しい夜",
+   "title": "母の食卓、故郷へ続く道",
+   "intro": [
+    "列車の窓の外を麦と夕暮れが流れていく",
+    "古い路地の奥でスープの匂いが立ちのぼる"
+   ],
+   "v1": [
+    [
+     "スーパーの灯りの下、ひとりご飯の前でふと",
+     "母の味噌壺がぼんやり浮かんでくる",
+     "茹でていない葱の束、ゆったりしたあの手",
+     "荒れた手の甲が今日はやけに恋しい"
+    ],
+    [
+     "故郷へ向かう高速道路、窓をかすめる畑のあぜ",
+     "田舎バスのエンジン音まで胸に入ってくる",
+     "母が仕込んだ醤油の壺のように",
+     "時間は深くなるほど恋しくなるもの"
+    ]
+   ],
+   "pre": [
+    [
+     "世界でいちばん温かい音、ご飯食べたか",
+     "そのひとことが今日も耳に引っかかっている"
+    ],
+    [
+     "鞄の隅に故郷の土をひとつまみ忍ばせて",
+     "異郷の空の下、母の名を呼んでみる"
+    ]
+   ],
+   "ch": [
+    [
+     "母よ、故郷へ続く道はまだ遠くて",
+     "今日も異郷の風に向かって君の名を呼ぶ",
+     "ご飯をちゃんと食べておいで、その言葉を胸に刻んで",
+     "この街をまるごと母の食卓にして生きる"
+    ],
+    [
+     "恋しさが遠い道を曲がりくねって流れる",
+     "村の真ん中の松の木がそのまま立っているだろう",
+     "荒れた手のひとつ、ご飯ひと匙、その心が",
+     "今日も僕を立ち上がらせる故郷なんだ"
+    ]
+   ],
+   "v2": [
+    [
+     "山盛りに詰めてくれたおかず箱、冷蔵庫の一段を占めて",
+     "ひとりで食べても母の手の味がする",
+     "電話の中の短い会話、なぜか喉が詰まって",
+     "今はちゃんと食べて元気にやってると言う"
+    ],
+    [
+     "雪の積もった塀際、ままごとしていたあの道へ",
+     "心はもう故郷の部屋に横になっている",
+     "安否を尋ねる言葉も出し切れず切った電話",
+     "母さん、ただ声が聞きたかった、そのひとこと"
+    ]
+   ],
+   "br": [
+    [
+     "故郷は行く場所ではなく待っていてくれる場所",
+     "玄関で笑う母の手が浮かんでくる"
+    ],
+    [
+     "親孝行は遠くから送る安否なのだと",
+     "今日やっと本当に分かった"
+    ]
+   ],
+   "out": [
+    [
+     "母の食卓…故郷へ続く道",
+     "星の多い夜、あの声が恋しくなる"
+    ],
+    [
+     "ご飯をちゃんと食べておいで、その言葉が僕を育てた",
+     "今度の帰省は早めに切符を握っておく"
+    ]
+   ]
+  },
+  "zh": {
+   "label": "母亲与故乡的思念",
+   "story": "想念母亲的手和故乡小巷的夜晚",
+   "title": "母亲的饭桌，回家的路",
+   "intro": [
+    "火车窗外，麦田和黄昏一起流过",
+    "老巷尽头，飘起汤的香气"
+   ],
+   "v1": [
+    [
+     "在超市灯光下一个人吃饭，忽然想起",
+     "母亲院里的酱缸模糊地浮上来",
+     "一把没捞起的葱，一双宽厚的手",
+     "那双粗糙的手背，今晚格外想念"
+    ],
+    [
+     "回家的高速公路上，田埂掠过车窗",
+     "连乡下小巴的引擎声也钻进心里",
+     "像母亲埋在院里的酱油缸",
+     "时间越久越沉，就成了思念"
+    ]
+   ],
+   "pre": [
+    [
+     "世上最温暖的一句话：吃饭了吗",
+     "这句话今夜又挂在耳边"
+    ],
+    [
+     "在包的角落藏起一把故乡的土",
+     "在异乡的天空下呼唤母亲的名字"
+    ]
+   ],
+   "ch": [
+    [
+     "妈妈，回家的路还很远",
+     "今夜也对着异乡的风喊你的名字",
+     "「好好吃饭再回来」——把这句话刻进心里",
+     "把这座城市整个过成妈妈的饭桌"
+    ],
+    [
+     "思念沿着长路弯弯曲曲地流",
+     "村中央那棵松树应该还立在那里吧",
+     "一双粗糙的手，一勺米饭，那颗心",
+     "就是今天也把我扶起的故乡"
+    ]
+   ],
+   "v2": [
+    [
+     "塞得满满的小菜盒占着冰箱一层",
+     "就算一个人吃，也有妈妈的手艺",
+     "电话里短短的几句，不知为何喉咙发紧",
+     "我说：现在好好吃饭，过得很好"
+    ],
+    [
+     "积雪的墙边，过家家的那条小巷",
+     "心早已躺在故乡的房间里",
+     "连问候都没说完就挂断的电话",
+     "妈妈，我只是想听听你的声音"
+    ]
+   ],
+   "br": [
+    [
+     "故乡不是去的地方，是等你的地方",
+     "门口母亲的笑脸浮上来"
+    ],
+    [
+     "孝顺是从远方寄去的问候",
+     "今天才真正明白"
+    ]
+   ],
+   "out": [
+    [
+     "母亲的饭桌…回家的路",
+     "星多的夜晚，想听那个声音"
+    ],
+    [
+     "「好好吃饭再回来」，这句话养大了我",
+     "这次过年早点把车票攥在手里"
+    ]
+   ]
+  },
+  "es": {
+   "label": "Nostalgia de mamá y mi pueblo",
+   "story": "Una noche extrañando las manos de mi madre y las calles de mi tierra",
+   "title": "La mesa de mamá, el camino a casa",
+   "intro": [
+    "Por la ventana del tren fluyen el trigo y la tarde",
+    "Al final del callejón viejo sube olor a sopa"
+   ],
+   "v1": [
+    [
+     "Comiendo solo bajo las luces del súper, de pronto veo",
+     "los tarros de barro de mi madre flotar en la neblina",
+     "Un manojo de cebolletas, una mano generosa",
+     "El dorso de esa mano áspera es lo que extraño hoy"
+    ],
+    [
+     "En la autopista a casa, los sembrados pasan por la ventana",
+     "Hasta el motor del bus rural se me mete en el pecho",
+     "Como el tarro de salsa de soja que mamá enterró en el patio",
+     "El tiempo se hace más hondo y se vuelve nostalgia"
+    ]
+   ],
+   "pre": [
+    [
+     "El sonido más tibio del mundo: «¿ya comiste?»",
+     "Esa frase se me queda colgada en el oído otra vez"
+    ],
+    [
+     "Guardo un puñado de tierra de mi pueblo en la mochila",
+     "Bajo un cielo ajeno llamo el nombre de mi madre"
+    ]
+   ],
+   "ch": [
+    [
+     "Madre, el camino a casa aún está lejos",
+     "Hoy también llamo tu nombre contra el viento ajeno",
+     "«Come bien y vuelve» — lo grabo en el pecho",
+     "Y vivo toda esta ciudad como la mesa de mi madre"
+    ],
+    [
+     "La nostalgia serpentea por el camino largo",
+     "El pino del centro del pueblo seguirá en su sitio",
+     "Una mano áspera, una cucharada de arroz, ese corazón",
+     "Es el pueblo que hoy también me levanta"
+    ]
+   ],
+   "v2": [
+    [
+     "Los táperes llenos ocupan un estante de mi nevera",
+     "Aunque coma solo, sabe a las manos de mi madre",
+     "Una llamada corta, y sin razón se me cierra la garganta",
+     "Le digo que como bien y vivo bien ahora"
+    ],
+    [
+     "En el muro nevado, el callejón donde jugué a la casita",
+     "Mi corazón ya está acostado en mi cuarto del pueblo",
+     "La llamada que colgué sin ni preguntar cómo estaba",
+     "Mamá, solo quería oír tu voz"
+    ]
+   ],
+   "br": [
+    [
+     "El pueblo no es adonde vas, es donde te esperan",
+     "Veo las manos de mi madre sonriendo en el umbral"
+    ],
+    [
+     "Cuidar a los padres es un saludo enviado de lejos",
+     "Hoy por fin lo entiendo de verdad"
+    ]
+   ],
+   "out": [
+    [
+     "La mesa de mamá… el camino a casa",
+     "En noche de estrellas extraño esa voz"
+    ],
+    [
+     "«Come bien y vuelve» — esa frase me crió",
+     "Para las próximas fiestas guardo ya mi billete"
+    ]
+   ]
+  }
+ },
+ "firstlove": {
+  "id": "firstlove",
+  "tag": "first-love butterflies, sweet shy affection",
+  "keys": [
+   "첫사랑",
+   "설렘",
+   "두근",
+   "first love",
+   "first-love",
+   "fluttering",
+   "crush",
+   "初恋",
+   "ときめき",
+   "心动",
+   "primer amor",
+   "enamor",
+   "mariposa"
+  ],
+  "ko": {
+   "label": "첫사랑의 설렘",
+   "story": "첫사랑 앞에서 가슴이 두근거리는 설렘",
+   "title": "네 앞에 서면 계절이 앞당겨져",
+   "intro": [
+    "교실 창가에 봄볕이 내려와",
+    "오늘따라 내 걸음이 조금 빨라"
+   ],
+   "v1": [
+    [
+     "도서관 카드함에 네 이름 찾아",
+     "괜히 책장 넘기며 너를 훔쳐 봐",
+     "연필 끝을 꼬며 흔적을 남기고",
+     "오늘 일기 어떻게 쓸지 고민해"
+    ],
+    [
+     "운동장 붉은 트랙에 해가 번져",
+     "네 웃음소리가 내 머리 위로 와",
+     "용기 내 건넨 말은 한 마디뿐",
+     "하늘까지 분홍빛으로 물들어"
+    ]
+   ],
+   "pre": [
+    [
+     "우연을 가장한 내 작은 계획에",
+     "심장 소리 네게 들릴 것 같아"
+    ],
+    [
+     "떨리는 손끝으로 넘긴 노트",
+     "접어 둔 마음을 너에게 열게"
+    ]
+   ],
+   "ch": [
+    [
+     "네 앞에 서면 계절이 앞당겨져",
+     "시린 겨울도 봄꽃처럼 피어나",
+     "첫사랑이란 말조차 부끄러워",
+     "가만히 네 이름만 불러 보는 밤"
+    ],
+    [
+     "좋아한다는 말 참 무거운 걸까",
+     "한 걸음 떼면 세상이 흔들려",
+     "어설픈 고백 한 줄 접은 편지",
+     "네가 펼친 순간 계절이 와"
+    ]
+   ],
+   "v2": [
+    [
+     "함께 듣던 노래 오늘 달리 들려",
+     "가사 한 줄이 우리 이야기 같아",
+     "비 오는 날 우산 반만 빌려준단",
+     "서툰 거짓말도 다 알고 있었어"
+    ],
+    [
+     "수줍은 얼굴로 오른편 걷던 너",
+     "손등과 손등 사이 좋은 거리",
+     "새벽 세 시에도 쓰고 또 쓰잖아",
+     "이 마음은 아직 어린 날로 남아"
+    ]
+   ],
+   "br": [
+    [
+     "그때 마음이 아직 내 안에 있어",
+     "서툰 순간들도 반짝이던 계절"
+    ],
+    [
+     "첫사랑은 끝나도 계절로 남아",
+     "이름 한 번 부르면 봄이 오듯이"
+    ]
+   ],
+   "out": [
+    [
+     "첫사랑아 나의 그대여",
+     "서툰 마음조차 빛나던 그날"
+    ],
+    [
+     "좋아한다는 그 말 못 전해도",
+     "내 계절은 영원히 너로 남아"
+    ]
+   ]
+  },
+  "en": {
+   "label": "First-Love Flutter",
+   "story": "The racing heart of a first love",
+   "title": "When I Stand Before You, the Season Comes Early",
+   "intro": [
+    "Spring sunlight sits a moment on the classroom windowsill",
+    "Today, for no reason, my steps are a little faster"
+   ],
+   "v1": [
+    [
+     "Looking for your name in the library card box",
+     "Pretending to turn pages, I steal a look at you",
+     "Twisting the tip of my pencil into a mark",
+     "Wondering how to begin today's diary"
+    ],
+    [
+     "The sun spreads across the red track of the field",
+     "Your laughter falls onto the top of my head",
+     "The courage I gathered became only one word",
+     "And the sky turned pink as if it were mine"
+    ]
+   ],
+   "pre": [
+    [
+     "In my tiny plan disguised as coincidence",
+     "My heartbeat sounds loud enough for you to hear"
+    ],
+    [
+     "One notebook page turned by trembling fingertips",
+     "Shall I open the folded heart I kept for you?"
+    ]
+   ],
+   "ch": [
+    [
+     "When I stand before you, the season comes early",
+     "Even a freezing winter blooms like spring",
+     "The word 'first love' itself makes me shy",
+     "So I just whisper your name into the night"
+    ],
+    [
+     "Is 'I like you' this heavy a sentence?",
+     "One step forward and the whole world trembles",
+     "A clumsy one-line confession, a folded letter",
+     "The moment you read it, my season begins"
+    ]
+   ],
+   "v2": [
+    [
+     "The song we listened to together sounds different today",
+     "Every line of the lyrics sounds like our story",
+     "That clumsy lie — 'we can share one umbrella'",
+     "I knew the truth all along"
+    ],
+    [
+     "You walked on my right with a shy face",
+     "The nice little distance between the backs of our hands",
+     "Even at three in the morning, I'm reading and writing",
+     "This heart still stays as one young day"
+    ]
+   ],
+   "br": [
+    [
+     "That feeling from back then is still in me",
+     "Even the clumsy moments glittered"
+    ],
+    [
+     "First love ends but stays like a season",
+     "Call your name once and spring arrives"
+    ]
+   ],
+   "out": [
+    [
+     "Oh my first love… my dear",
+     "Those clumsy days that still shone"
+    ],
+    [
+     "Even if 'I like you' never got spoken",
+     "My season is remembered as you forever"
+    ]
+   ]
+  },
+  "ja": {
+   "label": "初恋のときめき",
+   "story": "初恋を前に胸が高鳴るときめき",
+   "title": "君の前では季節が早まる",
+   "intro": [
+    "教室の窓辺に春の日差しがそっと座っている",
+    "今日はなぜか足取りが少しだけ速くなる"
+   ],
+   "v1": [
+    [
+     "図書室のカード箱で君の名前を探してみる",
+     "何でもないふりでページをめくり、君を盗み見る",
+     "鉛筆の先をくるくる回して跡を残しながら",
+     "今日の日記をどう始めようかと考えている"
+    ],
+    [
+     "校庭の赤いトラックに陽がにじんで",
+     "君の笑い声が僕の頭の上に落ちてくる",
+     "勇気を出してかけた言葉はひと言だけなのに",
+     "空まで桃色に染まった気分だよ"
+    ]
+   ],
+   "pre": [
+    [
+     "偶然を装った僕の小さな計画の中で",
+     "心臓の音が君に聞こえてしまいそうだ"
+    ],
+    [
+     "震える指先でめくったノートの隅",
+     "畳んでいた心を君に開いてあげようか"
+    ]
+   ],
+   "ch": [
+    [
+     "君の前では、季節が早まる",
+     "冷たい冬も春の花のように咲いてく",
+     "初恋という言葉さえ恥ずかしくて",
+     "そっと君の名前だけ呼んでみる夜"
+    ],
+    [
+     "好きだという言葉はこんなに重いのかな",
+     "一歩踏み出せば世界が揺れる",
+     "不器用な告白の一行、折った手紙一枚",
+     "君が読んでくれる瞬間、僕の季節が始まる"
+    ]
+   ],
+   "v2": [
+    [
+     "一緒に聴いた歌も今日は違って聴こえる",
+     "歌詞の一行一行が僕らの物語みたいで",
+     "雨の日は傘を半分貸してやるという",
+     "下手な嘘も、僕は全部知っていたよ"
+    ],
+    [
+     "照れた顔で僕の右側を歩いた君",
+     "手の甲と手の甲の間、仲良しの距離",
+     "夜中三時にも読み書きしているじゃないか",
+     "この気持ちはまだ幼い一日のままで"
+    ]
+   ],
+   "br": [
+    [
+     "あの時の気持ちがまだ僕の中にある",
+     "不器用な瞬間たちもきらめいていた季節"
+    ],
+    [
+     "初恋は終わっても季節のように残る",
+     "名前を一度呼べば春が来るように"
+    ]
+   ],
+   "out": [
+    [
+     "初恋よ…君よ",
+     "不器用な心さえ光っていたあの日"
+    ],
+    [
+     "好きだという言葉、最後まで伝えられなくても",
+     "僕の季節は永遠に君で覚えている"
+    ]
+   ]
+  },
+  "zh": {
+   "label": "初恋的心动",
+   "story": "面对初恋时怦然心动的感觉",
+   "title": "站在你面前，季节就提前了",
+   "intro": [
+    "教室窗边，春光悄悄坐下来",
+    "今天不知为何，脚步快了一点"
+   ],
+   "v1": [
+    [
+     "在图书馆的借书卡里寻找你的名字",
+     "假装翻着书页，偷偷看你",
+     "铅笔尖转啊转，留下痕迹",
+     "今天的日记该怎么开头"
+    ],
+    [
+     "操场红色的跑道上阳光晕开",
+     "你的笑声落在我头顶",
+     "鼓起勇气说出的话只有一句",
+     "天空却像是为我染成了粉色"
+    ]
+   ],
+   "pre": [
+    [
+     "在假装偶然的小小计划里",
+     "心跳声好像会被你听见"
+    ],
+    [
+     "用发抖的指尖翻开的一页笔记",
+     "把叠好的心打开给你看吗"
+    ]
+   ],
+   "ch": [
+    [
+     "站在你面前，季节就提前了",
+     "冰冷的冬天也像春花一样盛开",
+     "连「初恋」这个词都让人害羞",
+     "只好轻轻呼唤你的名字过夜"
+    ],
+    [
+     "「我喜欢你」这句话有这么重吗",
+     "向前一步，整个世界都在摇晃",
+     "笨拙的一行告白，一封折起的信",
+     "你读到的那瞬间，我的季节开始了"
+    ]
+   ],
+   "v2": [
+    [
+     "一起听的那首歌，今天听起来也不同",
+     "歌词一行行都像我们的故事",
+     "下雨天要把伞分你一半的谎言",
+     "笨拙的谎话，我其实全都知道"
+    ],
+    [
+     "害羞地走在我右边的你",
+     "手背和手背之间，美好的距离",
+     "凌晨三点也在读啊写啊",
+     "这份心还停在那年轻的一天"
+    ]
+   ],
+   "br": [
+    [
+     "那时的心意，还在我心里",
+     "笨拙的瞬间也闪闪发光的季节"
+    ],
+    [
+     "初恋结束了，也像季节一样留下",
+     "喊一声名字，春天就来"
+    ]
+   ],
+   "out": [
+    [
+     "初恋啊…你啊",
+     "连笨拙的心都发亮的那些日子"
+    ],
+    [
+     "就算「我喜欢你」最终没能说出口",
+     "我的季节永远以你为记"
+    ]
+   ]
+  },
+  "es": {
+   "label": "El aleteo del primer amor",
+   "story": "El corazón acelerado frente al primer amor",
+   "title": "Si estoy frente a ti, la estación se adelanta",
+   "intro": [
+    "La luz de primavera se sienta junto a la ventana del aula",
+    "Hoy, sin motivo, mis pasos van un poco más rápido"
+   ],
+   "v1": [
+    [
+     "Busco tu nombre en la caja de fichas de la biblioteca",
+     "Fingiendo pasar páginas, te robo una mirada",
+     "Girando la punta del lápiz dejo una marca",
+     "Pensando cómo empezar el diario de hoy"
+    ],
+    [
+     "El sol se derrama sobre la pista roja del campo",
+     "Tu risa cae justo encima de mi cabeza",
+     "El valor que junté fue una sola palabra",
+     "Y hasta el cielo se tiñó de rosa, como mío"
+    ]
+   ],
+   "pre": [
+    [
+     "En mi pequeño plan disfrazado de casualidad",
+     "Siento que mi latido lo oirás tú"
+    ],
+    [
+     "Una página de cuaderno pasada con dedos temblorosos",
+     "¿Te abro el corazón que tenía doblado?"
+    ]
+   ],
+   "ch": [
+    [
+     "Si estoy frente a ti, la estación se adelanta",
+     "Hasta el invierno frío florece como primavera",
+     "Hasta la palabra «primer amor» me da vergüenza",
+     "Solo susurro tu nombre a la noche"
+    ],
+    [
+     "¿Es tan pesada la frase «me gustas»?",
+     "Un paso adelante y el mundo entero tiembla",
+     "Una confesión torpe, una carta doblada",
+     "El instante en que la leas, empieza mi estación"
+    ]
+   ],
+   "v2": [
+    [
+     "La canción que oímos juntos hoy suena distinta",
+     "Cada verso parece nuestra historia",
+     "Esa mentira torpe de compartir el paraguas",
+     "Yo ya la sabía toda"
+    ],
+    [
+     "Caminabas a mi derecha con cara tímida",
+     "El tierno espacio entre el dorso de nuestras manos",
+     "Hasta a las tres de la mañana leo y escribo",
+     "Este sentir aún queda como un día joven"
+    ]
+   ],
+   "br": [
+    [
+     "Ese sentimiento de entonces sigue en mí",
+     "Incluso los momentos torpes brillaban"
+    ],
+    [
+     "El primer amor termina pero queda como estación",
+     "Llamas tu nombre una vez y llega la primavera"
+    ]
+   ],
+   "out": [
+    [
+     "Primer amor… querido mío",
+     "Aquellos días torpes que brillaban"
+    ],
+    [
+     "Aunque «me gustas» nunca se dijera",
+     "Mi estación te recuerda para siempre"
+    ]
+   ]
+  }
+ },
+ "drive": {
+  "id": "drive",
+  "tag": "dawn-drive freedom, open-road energy, neon horizon glow",
+  "keys": [
+   "새벽",
+   "드라이브",
+   "자유",
+   "바람",
+   "도로",
+   "dawn",
+   "drive",
+   "freedom",
+   "highway",
+   "夜明け",
+   "ドライブ",
+   "自由",
+   "黎明",
+   "兜风",
+   "amanecer",
+   "libertad",
+   "viento",
+   "carretera"
+  ],
+  "ko": {
+   "label": "새벽 드라이브·자유",
+   "story": "새벽 도로 위, 바람을 가르며 달리는 자유",
+   "title": "새벽 도로, 바람의 속도",
+   "intro": [
+    "시동을 걸면 계기판이 깨어나",
+    "텅 빈 도로 위로 안개가 비켜 서"
+   ],
+   "v1": [
+    [
+     "창문을 열면 바람이 옆에 와",
+     "도시 불빛은 뒷거울 속으로 가",
+     "목적지를 두지 말고 핸들 잡아",
+     "하루 무게가 속도처럼 가벼워"
+    ],
+    [
+     "라디오 디제이 그 노래를 틀고",
+     "그 노래에 기대 하늘을 넘어",
+     "졸음보다 선명한 가로등 아래",
+     "나만 아는 길이 새로 열려"
+    ]
+   ],
+   "pre": [
+    [
+     "정한 답은 잠시 두고 떠나자",
+     "틀에 안 맞아도 잘 달리고 있어"
+    ],
+    [
+     "별이 하나둘 사라지고 새벽이",
+     "원하는 방향으로 길을 꺾어"
+    ]
+   ],
+   "ch": [
+    [
+     "새벽 도로 바람 속도로 달려",
+     "거친 궤적도 나의 노래야",
+     "누구 길도 내 길이 아니어도 돼",
+     "이 순간 나는 내가 원하는 나"
+    ],
+    [
+     "자유여 오늘 밤 내 곁에 올라",
+     "끝까지 이어진 고속도로 위로",
+     "두려움도 바람에게 맡겨 버려",
+     "새벽 하늘 날개처럼 펼쳐 달려"
+    ]
+   ],
+   "v2": [
+    [
+     "고민들은 안개 속으로 흘러가",
+     "시속 백 킬로 심장은 더 빨라",
+     "기록이 오를수록 마음 가벼워",
+     "잃은 것보다 가진 게 더 커졌어"
+    ],
+    [
+     "스터디 카페 불 끄고 밤을 꺼내",
+     "아무에게도 못 한 말을 노래해",
+     "새벽 두 시 편의점 불빛 아래서",
+     "이 길을 오래 달려왔다고 말해"
+    ]
+   ],
+   "br": [
+    [
+     "어디로 가도 좋다는 건",
+     "이 너른 길이 날 믿어 준다는 것"
+    ],
+    [
+     "스물다섯 새벽을 지나 달리면",
+     "어느새 해가 떠 눈부셔 웃는다"
+    ]
+   ],
+   "out": [
+    [
+     "새벽 도로… 바람의 속도",
+     "뒷거울 속 어제에게 손 흔들어"
+    ],
+    [
+     "해가 뜰 때까지 이 길을 달려",
+     "자유는 늘 운전석 옆에 있어"
+    ]
+   ]
+  },
+  "en": {
+   "label": "Dawn Drive and Freedom",
+   "story": "Cutting through the wind on an empty dawn road — pure freedom",
+   "title": "Dawn Road, Speed of the Wind",
+   "intro": [
+    "Turn the key and the dashboard lights wake quietly",
+    "On the empty road, the fog steps aside for me"
+   ],
+   "v1": [
+    [
+     "Open the window and the wind sits down beside me",
+     "City lights fall away in the rear-view mirror",
+     "No destination set — just grip the wheel and",
+     "the day's weight lightens like the speed climbs"
+    ],
+    [
+     "The radio DJ plays that song again tonight",
+     "I lean on that one song and leap over the sky",
+     "Under streetlights sharper than any sleepiness",
+     "A road that nobody knows but me opens up"
+    ]
+   ],
+   "pre": [
+    [
+     "Set the ready-made answers down and leave for a while",
+     "You can run fine without fitting in a frame"
+    ],
+    [
+     "Stars vanish one by one and the dawn breaks",
+     "I turn the road the way I want to go"
+    ]
+   ],
+   "ch": [
+    [
+     "Dawn road, running at the speed of the wind",
+     "Even a rough-drawn track is my own song",
+     "No one else's road has to become mine",
+     "In this moment, I am the me I want to be"
+    ],
+    [
+     "Freedom, climb in beside me tonight",
+     "All the way to the end of the endless highway",
+     "Hand fear over to the wind and let it go",
+     "Spread the dawn sky like wings and run"
+    ]
+   ],
+   "v2": [
+    [
+     "Worries run down and fade into the fog",
+     "A hundred an hour, and a heart beating faster",
+     "The meter climbs and my heart gets lighter",
+     "I have more than I lost"
+    ],
+    [
+     "Turn off the study café light and take the night out",
+     "Sing the words I never told anyone",
+     "At the lights of a convenience store at two in the morning",
+     "I want to say I've run this road a long way"
+    ]
+   ],
+   "br": [
+    [
+     "That it's okay to have no destination",
+     "means this wide road believes in me"
+    ],
+    [
+     "Driving past the dawn of twenty-five",
+     "The sun rises and I laugh, eyes bright"
+    ]
+   ],
+   "out": [
+    [
+     "Dawn road… the speed of the wind",
+     "Wave to yesterday in the rear-view mirror"
+    ],
+    [
+     "Let's run this road till the sun comes up",
+     "Freedom is always sitting in the passenger seat"
+    ]
+   ]
+  },
+  "ja": {
+   "label": "夜明けのドライブ・自由",
+   "story": "夜明けの道を風を切って走る自由",
+   "title": "夜明けの道、風の速度",
+   "intro": [
+    "エンジンをかけるとメーターの灯りが静かに目を覚ます",
+    "誰もいない道で霧が道を譲ってくれる"
+   ],
+   "v1": [
+    [
+     "窓を開けると風が隣の席に座ってくる",
+     "街の灯りはバックミラーの中で遠ざかっていく",
+     "行き先も決めずにハンドルを握れば",
+     "一日の重さが速度のように軽くなる"
+    ],
+    [
+     "ラジオのDJは今日もあの歌を流して",
+     "その一曲に寄りかかって僕は空を越えていく",
+     "眠気よりずっと鮮明な街灯の下",
+     "僕のほか誰も知らない道が開いていく"
+    ]
+   ],
+   "pre": [
+    [
+     "決まった答えは少し置いて出かけよう",
+     "型に合わなくてもちゃんと走れてるじゃないか"
+    ],
+    [
+     "星がひとつ消えて夜明けが明ければ",
+     "僕の行きたい方向へ道を曲げる"
+    ]
+   ],
+   "ch": [
+    [
+     "夜明けの道、風の速度で走れ",
+     "荒く描いた軌跡も僕の歌",
+     "誰かの道が僕の道になる必要はない",
+     "この瞬間僕は、僕が望む僕"
+    ],
+    [
+     "自由よ、今夜僕の隣に乗り込んで",
+     "果てしなく続く高速道路の果てまで",
+     "恐れも風に預けてしまって",
+     "夜明けの空を翼のように広げて走る"
+    ]
+   ],
+   "v2": [
+    [
+     "悩みは霧の中へと転がり降りていく",
+     "時速百キロ、それ以上に跳ねる心臓",
+     "メーターが上がるほど心が軽くなる",
+     "失ったものより、持っているものが増えた"
+    ],
+    [
+     "スタディカフェの灯りを消して夜を持ち出し",
+     "誰にも言えなかった言葉を歌う",
+     "深夜二時のコンビニの灯りの下で",
+     "この道を長く走ってきたと話してやりたい"
+    ]
+   ],
+   "br": [
+    [
+     "行き先がなくても大丈夫だということは",
+     "この広い道が僕を信じてくれるということ"
+    ],
+    [
+     "二十五歳の夜明けを越えて走っていけば",
+     "いつの間にか日が昇り、眩しくて笑う"
+    ]
+   ],
+   "out": [
+    [
+     "夜明けの道…風の速度",
+     "バックミラーの中の昨日に手を振る"
+    ],
+    [
+     "日が昇るまでこの道を走ろう",
+     "自由はいつも助手席に座っている"
+    ]
+   ]
+  },
+  "zh": {
+   "label": "黎明兜风与自由",
+   "story": "黎明公路上迎风飞驰的自由",
+   "title": "黎明公路，风的速度",
+   "intro": [
+    "一拧钥匙，仪表盘的灯静静醒来",
+    "空荡的路上，雾让开了道"
+   ],
+   "v1": [
+    [
+     "打开车窗，风在我旁边坐下",
+     "城市的灯火在后视镜里远去",
+     "没有目的地，只要握住方向盘",
+     "一天的重量像速度一样轻了"
+    ],
+    [
+     "电台DJ今晚又放起那首歌",
+     "靠着那一首歌，我越过了天空",
+     "在比困意更清醒的路灯下",
+     "只有我知道的路打开了"
+    ]
+   ],
+   "pre": [
+    [
+     "把现成的答案放一边，出发吧",
+     "不入框也能好好奔跑"
+    ],
+    [
+     "星星一颗颗消失，黎明到来",
+     "我朝自己想去的方向转弯"
+    ]
+   ],
+   "ch": [
+    [
+     "黎明公路，以风的速度奔跑",
+     "粗糙画下的轨迹也是我的歌",
+     "不必把别人的路走成我的路",
+     "这一刻，我是我想要的我"
+    ],
+    [
+     "自由啊，今夜坐到我身旁",
+     "直到无尽的高速公路尽头",
+     "把恐惧也交给风吧",
+     "像翅膀一样展开黎明的天空奔跑"
+    ]
+   ],
+   "v2": [
+    [
+     "烦恼滚落进雾里远去",
+     "时速一百，心却跳得更快",
+     "里程表往上涨，心就越轻",
+     "比起失去的，得到的更多"
+    ],
+    [
+     "关掉自习室的灯，把夜色带出来",
+     "唱出从没对任何人说过的话",
+     "凌晨两点便利店的灯光下",
+     "想说我沿着这条路跑了很远"
+    ]
+   ],
+   "br": [
+    [
+     "没有目的地也没关系",
+     "意味着这条宽路相信我"
+    ],
+    [
+     "越过二十五岁的黎明一路向前",
+     "不知不觉太阳升起，晃眼得笑了"
+    ]
+   ],
+   "out": [
+    [
+     "黎明公路…风的速度",
+     "向后视镜里的昨天挥手"
+    ],
+    [
+     "开到太阳升起吧",
+     "自由永远坐在副驾驶"
+    ]
+   ]
+  },
+  "es": {
+   "label": "Viaje al amanecer y libertad",
+   "story": "Correr cortando el viento en una carretera vacía al amanecer",
+   "title": "Carretera del amanecer, velocidad del viento",
+   "intro": [
+    "Al dar la llave, las luces del tablero despiertan en silencio",
+    "En la carretera vacía, la niebla me cede el paso"
+   ],
+   "v1": [
+    [
+     "Abro la ventana y el viento se sienta a mi lado",
+     "Las luces de la ciudad se alejan en el retrovisor",
+     "Sin destino fijado, solo agarrar el volante",
+     "y el peso del día se aliviana como la velocidad"
+    ],
+    [
+     "El DJ de la radio pone otra vez esa canción",
+     "Apoyado en esa única canción, salto el cielo",
+     "Bajo farolas más nítidas que cualquier sueño",
+     "Se abre un camino que nadie conoce salvo yo"
+    ]
+   ],
+   "pre": [
+    [
+     "Dejemos las respuestas hechas y salgamos un rato",
+     "También se corre bien sin encajar en un molde"
+    ],
+    [
+     "Las estrellas se apagan una a una y aclara el alba",
+     "Giro el camino hacia donde quiero ir"
+    ]
+   ],
+   "ch": [
+    [
+     "Carretera del amanecer, corre a la velocidad del viento",
+     "Aunque el trazo sea áspero, es mi canción",
+     "El camino de nadie tiene que volverse mío",
+     "En este instante soy el yo que quiero"
+    ],
+    [
+     "Libertad, súbete hoy a mi lado",
+     "Hasta el final de la autopista sin fin",
+     "Entrégale también el miedo al viento",
+     "Extiende el cielo del alba como alas y corre"
+    ]
+   ],
+   "v2": [
+    [
+     "Las preocupaciones ruedan y se pierden en la niebla",
+     "A ciento por hora, y un corazón que late más",
+     "Sube el cuentakilómetros y mi pecho se aligera",
+     "Tengo más de lo que perdí"
+    ],
+    [
+     "Apago la luz de la sala de estudio y saco la noche a pasear",
+     "Canto las palabras que a nadie dije",
+     "Bajo las luces de una tienda a las dos de la mañana",
+     "Quiero decir que he recorrido mucho este camino"
+    ]
+   ],
+   "br": [
+    [
+     "Que no haya destino está bien",
+     "porque esta carretera ancha cree en mí"
+    ],
+    [
+     "Cruzando el amanecer de los veinticinco, corriendo",
+     "Sale el sol y me río deslumbrado"
+    ]
+   ],
+   "out": [
+    [
+     "Carretera del amanecer… velocidad del viento",
+     "Saludo al ayer en el retrovisor"
+    ],
+    [
+     "Corramos hasta que salga el sol",
+     "La libertad siempre va en el asiento del copiloto"
+    ]
+   ]
+  }
+ },
+ "light": {
+  "id": "light",
+  "tag": "uplifting spiritual hope, light in the darkness",
+  "keys": [
+   "빛",
+   "기도",
+   "희망",
+   "어둠",
+   "prayer",
+   "hope",
+   "light",
+   "faith",
+   "光",
+   "祈り",
+   "希望",
+   "祈祷",
+   "luz",
+   "oración",
+   "esperanza"
+  ],
+  "ko": {
+   "label": "빛을 향한 기도·희망",
+   "story": "어둠 속에서도 빛을 향해 기도하는 희망",
+   "title": "빛을 향해 부르는 노래",
+   "intro": [
+    "열린 창틈으로 빛 한 줄기 와",
+    "시든 마음에도 새벽은 와"
+   ],
+   "v1": [
+    [
+     "긴 밤의 밧줄을 붙잡고 걸었어",
+     "떨어진 기도는 낮게 숨 쉬었어",
+     "아무것도 못 지켰다 느낀 그날",
+     "작은 등불 하나가 날 어루만져"
+    ],
+    [
+     "가만히도 기도는 이어져",
+     "못 한 말도 마음이 먼저 알아",
+     "어둠이 짙어도 빛 한 점 앞에서",
+     "그림자도 길을 비켜 물러서"
+    ]
+   ],
+   "pre": [
+    [
+     "내가 멈춰 선 그 자리에서도",
+     "빛은 날 찾아와 이름 불러"
+    ],
+    [
+     "지치고 넘어진 자리에도 씨앗",
+     "빛 한 알 되어 다시 일어나"
+    ]
+   ],
+   "ch": [
+    [
+     "빛이여 오늘도 나를 인도해",
+     "어두운 골짜기 지나도 빛이 나",
+     "한 걸음씩 내딛는 그 발끝마다",
+     "기적보다 큰 사랑이 내려와"
+    ],
+    [
+     "빛을 향한 이 노래를 들어",
+     "구름 뒤 별처럼 희망은 남아",
+     "작은 두 손을 높이 들어 올려",
+     "하늘 전체가 따뜻하게 답해"
+    ]
+   ],
+   "v2": [
+    [
+     "숱한 밤을 눈물로 보내고도",
+     "빛은 늘 한 걸음 뒤에 있었어",
+     "다시 못 일어날 것 같던 자리서",
+     "다시 날 일으킨 손을 보았어"
+    ],
+    [
+     "작은 등불 하나 방을 밝히듯",
+     "내 작은 소망 하나도 빛나",
+     "기적은 구름 뒤 조용히 기다려",
+     "우리 손 내밀길 오래 기다려"
+    ]
+   ],
+   "br": [
+    [
+     "가장 어두운 새벽 직전 하늘이",
+     "가장 별처럼 빛난다고 기억해"
+    ],
+    [
+     "긴 밤도 결국엔 지나가",
+     "빛을 향한 마음은 이미 답이야"
+    ]
+   ],
+   "out": [
+    [
+     "빛이여… 우리를 인도해",
+     "이 노래 어딘가에 닿기를"
+    ],
+    [
+     "다시 일어나 다시 빛을 향해",
+     "우리 기도는 별처럼 빛나"
+    ]
+   ]
+  },
+  "en": {
+   "label": "Prayer and Hope Toward the Light",
+   "story": "A hope that prays toward the light even in the dark",
+   "title": "A Song Toward the Light",
+   "intro": [
+    "One ray of light comes down through the open window",
+    "Even a withered heart finds its dawn quietly"
+   ],
+   "v1": [
+    [
+     "I clung to the rope of a long night and barely walked on",
+     "The prayer from my lips breathed low, so low",
+     "On the days I felt I had kept nothing at all",
+     "One small lamp stroked my face"
+    ],
+    [
+     "Even when I never folded my hands, prayer went on",
+     "Words fell short, but my heart understood first",
+     "However thick the dark, in front of one fleck of light",
+     "Even shadows step back and give way"
+    ]
+   ],
+   "pre": [
+    [
+     "Even where I stopped mid-step",
+     "the light came looking and called my name"
+    ],
+    [
+     "Even where I fell, exhausted, a seed remains",
+     "Become one grain of light and rise again"
+    ]
+   ],
+   "ch": [
+    [
+     "Light, guide me again today",
+     "Through the darkest valley I will not fear",
+     "In every small step I take",
+     "A love larger than miracles settles in"
+    ],
+    [
+     "This song toward the light, please hear it",
+     "Like stars scattered behind clouds, hope remains",
+     "When I lift my two small hands high",
+     "The whole sky answers me warmly"
+    ]
+   ],
+   "v2": [
+    [
+     "Even after countless nights spent in tears",
+     "the light had only been standing one step behind",
+     "In the place it felt like I could never rise again",
+     "I saw the hand that raised me back up"
+    ],
+    [
+     "As one small lamp lights a whole room",
+     "one small hope of mine shines too",
+     "A miracle waits quietly behind the clouds",
+     "It has waited long for us to reach out"
+    ]
+   ],
+   "br": [
+    [
+     "Just before the darkest dawn, don't forget",
+     "the sky shines brightest with stars"
+    ],
+    [
+     "No night goes on forever",
+     "Our hearts toward the light are already the answer"
+    ]
+   ],
+   "out": [
+    [
+     "Light… guide us on",
+     "May this song reach someone, everywhere"
+    ],
+    [
+     "Rise again, toward the light again",
+     "Our prayer still shines like stars"
+    ]
+   ]
+  },
+  "ja": {
+   "label": "光へ向かう祈りと希望",
+   "story": "暗闇の中でも光へ祈りを向ける希望",
+   "title": "光へ向かう歌",
+   "intro": [
+    "開けた窓のすき間から一筋の光が降りてくる",
+    "枯れた心にも夜明けは静かに訪れる"
+   ],
+   "v1": [
+    [
+     "長い夜の綱を握りしめてやっと歩いてきた",
+     "こぼれ落ちた祈りは低く低く息をしていた",
+     "何も守れなかったと感じたあの日",
+     "小さな灯火がひとつ、僕を撫でた"
+    ],
+    [
+     "一度も手を合わせたことがなくても祈りは続いていた",
+     "言葉にできない分、心が先に分かっていた",
+     "闇がどんなに濃くても、光のひと粒の前では",
+     "影さえも道をあけて退いていった"
+    ]
+   ],
+   "pre": [
+    [
+     "歩いていて立ち止まった場所でも",
+     "光は僕を探しに来て名前を呼ぶ"
+    ],
+    [
+     "疲れて倒れた場所にも種はある",
+     "光のひと粒になってまた立ち上がれ"
+    ]
+   ],
+   "ch": [
+    [
+     "光よ、今日も僕を導いてください",
+     "暗い谷を通っても恐れはしない",
+     "一歩ずつ踏み出す小さな足取りごとに",
+     "奇跡より大きな愛が宿っている"
+    ],
+    [
+     "光へ向かうこの歌を、どうか聞いてください",
+     "雲の後ろに散った星のように希望は残る",
+     "小さな両手を高く掲げれば",
+     "空全体が僕に向かって温かく答えてくれる"
+    ]
+   ],
+   "v2": [
+    [
+     "数え切れない夜を涙で過ごした後でも",
+     "光はいつも一歩後ろに立っていただけ",
+     "もう二度と立ち上がれないと思った場所で",
+     "僕を再び起こしてくれる手を見た"
+    ],
+    [
+     "小さな灯火ひとつが部屋中を照らすように",
+     "僕の持つ小さな望みひとつも照らす",
+     "奇跡は雲の後ろで静かに待ちながら",
+     "僕らが手を差し出すのを長く待っていた"
+    ]
+   ],
+   "br": [
+    [
+     "いちばん暗い夜明けの直前の空が",
+     "いちばん星のように輝くと忘れないで"
+    ],
+    [
+     "終わらない夜はないのだから",
+     "光へ向かう僕らの心はもう答えだ"
+    ]
+   ],
+   "out": [
+    [
+     "光よ…僕らを導いてください",
+     "この歌がどこかの誰かに届きますように"
+    ],
+    [
+     "もう一度立ち上がれ、もう一度光へ",
+     "僕らの祈りは今も星のように輝く"
+    ]
+   ]
+  },
+  "zh": {
+   "label": "向光的祈祷与希望",
+   "story": "即使在黑暗中，也向着光祈祷的希望",
+   "title": "向着光的歌",
+   "intro": [
+    "敞开的窗缝里，一束光落下来",
+    "连枯萎的心，黎明也悄悄来访"
+   ],
+   "v1": [
+    [
+     "抓着长夜的绳索，好不容易走到这里",
+     "掉落的祈祷低低地、低低地呼吸",
+     "觉得自己什么都没守住的那天",
+     "一盏小小的灯火轻轻抚摸了我"
+    ],
+    [
+     "就算从未合过双手，祈祷也仍在继续",
+     "话说不尽，心先懂了",
+     "无论黑暗多浓，在一点光面前",
+     "连影子也让开路退下"
+    ]
+   ],
+   "pre": [
+    [
+     "就算在我停下来站住的地方",
+     "光也来找我，叫我的名字"
+    ],
+    [
+     "就算在累倒的地方也有种子",
+     "化成一粒光，再站起来"
+    ]
+   ],
+   "ch": [
+    [
+     "光啊，今天也请引导我",
+     "走过黑暗的谷也不害怕",
+     "一步一步迈出的小小脚步",
+     "都住着比奇迹更大的爱"
+    ],
+    [
+     "这首歌向着光，请听见",
+     "像散在云后的星，希望还在",
+     "高举我的双手",
+     "整片天空都温暖地回应我"
+    ]
+   ],
+   "v2": [
+    [
+     "就算无数个夜晚在泪水中度过",
+     "光也一直只是站在身后一步",
+     "在以为再也站不起来的地方",
+     "我看见了重新扶起我的手"
+    ],
+    [
+     "像一盏小灯照亮整个房间",
+     "我这一份小小的愿望也发光",
+     "奇迹在云后静静等待",
+     "等了很久，等我们伸出手"
+    ]
+   ],
+   "br": [
+    [
+     "最黑黎明前的天空",
+     "星星最亮，别忘了"
+    ],
+    [
+     "没有永远不结束的夜",
+     "向往光的心早就已是答案"
+    ]
+   ],
+   "out": [
+    [
+     "光啊…请引导我们",
+     "愿这首歌抵达某处的某个人"
+    ],
+    [
+     "再站起来，再一次向着光",
+     "我们的祈祷仍像星星一样闪亮"
+    ]
+   ]
+  },
+  "es": {
+   "label": "Oración y esperanza hacia la luz",
+   "story": "Una esperanza que reza hacia la luz incluso en la oscuridad",
+   "title": "Una canción hacia la luz",
+   "intro": [
+    "Por la ventana abierta baja un rayo de luz",
+    "Hasta el corazón marchito recibe su alba en silencio"
+   ],
+   "v1": [
+    [
+     "Me agarré a la cuerda de una noche larga y apenas caminé",
+     "La oración caída respiraba bajo, muy bajo",
+     "El día en que sentí que no había guardado nada",
+     "Una pequeña lámpara me acarició"
+    ],
+    [
+     "Aunque nunca junté las manos, la oración seguía",
+     "Faltaron palabras, pero el corazón entendió primero",
+     "Por más densa que sea la oscuridad, ante una chispa de luz",
+     "Hasta las sombras ceden el paso y se retiran"
+    ]
+   ],
+   "pre": [
+    [
+     "Hasta en el lugar donde me detuve a mitad de camino",
+     "la luz vino a buscarme y llamó mi nombre"
+    ],
+    [
+     "Hasta donde caí agotado queda una semilla",
+     "Vuélvete un grano de luz y levántate otra vez"
+    ]
+   ],
+   "ch": [
+    [
+     "Luz, guíame también hoy",
+     "Aunque cruce el valle oscuro, no temeré",
+     "En cada pequeño paso que doy",
+     "Habita un amor más grande que el milagro"
+    ],
+    [
+     "Esta canción hacia la luz, escúchala por favor",
+     "Como estrellas dispersas tras las nubes, la esperanza queda",
+     "Cuando levanto mis dos manos pequeñas",
+     "El cielo entero me responde con tibieza"
+    ]
+   ],
+   "v2": [
+    [
+     "Después de pasar tantas noches entre lágrimas",
+     "la luz solo había estado un paso atrás",
+     "En el lugar donde parecía que jamás me levantaría",
+     "vi la mano que me alzó de nuevo"
+    ],
+    [
+     "Como una lamparita ilumina toda la habitación",
+     "También brilla mi pequeño deseo",
+     "El milagro espera en silencio tras las nubes",
+     "Mucho tiempo aguardó a que extendiéramos la mano"
+    ]
+   ],
+   "br": [
+    [
+     "Justo antes del alba más oscura, no olvides",
+     "que el cielo brilla más, como estrellas"
+    ],
+    [
+     "Ninguna noche es eterna",
+     "Nuestro corazón hacia la luz ya es la respuesta"
+    ]
+   ],
+   "out": [
+    [
+     "Luz… guíanos",
+     "Que esta canción llegue a alguien en algún lugar"
+    ],
+    [
+     "Levántate otra vez, otra vez hacia la luz",
+     "Nuestra oración sigue brillando como estrellas"
+    ]
+   ]
+  }
+ },
+ "sea": {
+  "id": "sea",
+  "tag": "starry ocean eternity, sweeping romantic wonder",
+  "keys": [
+   "별",
+   "바다",
+   "약속",
+   "영원",
+   "star",
+   "sea",
+   "ocean",
+   "promise",
+   "etern",
+   "星",
+   "海",
+   "約束",
+   "永恒",
+   "星星",
+   "大海",
+   "约定",
+   "estrella",
+   "mar",
+   "promesa",
+   "etern"
+  ],
+  "ko": {
+   "label": "별과 바다의 약속",
+   "story": "별이 쏟아지는 바다에서 나눈 영원한 약속",
+   "title": "별이 쏟아지는 바다에서",
+   "intro": [
+    "수평선 끝에 별이 하나씩 켜져",
+    "파도 소리 발밑에 와서 노래해"
+   ],
+   "v1": [
+    [
+     "너와 떠난 그 밤 모래 위의 이름",
+     "파도 한 번에 지워져도 웃었어",
+     "별 하나 세다가 숨은 별 또 찾아",
+     "우주 아이처럼 해맑게 걸었어"
+    ],
+    [
+     "수평선 닿은 달이 바다를 은빛",
+     "철썩이는 파도 그 고요한 약속",
+     "영원이란 말은 너무 커서 못 해",
+     "손바닥만 한 모래에 별을 그려"
+    ]
+   ],
+   "pre": [
+    [
+     "바람이 우리 사이를 스쳐 가",
+     "못 나눈 말은 별에게 대신해"
+    ],
+    [
+     "이 순간이 영원처럼 조용했어",
+     "파도도 우리 노래를 배워 갔어"
+    ]
+   ],
+   "ch": [
+    [
+     "별 쏟아지는 바다에서 맹세해",
+     "어떤 밤이 와도 우리 서로 빛나",
+     "거센 파도가 다 덮어 버려도",
+     "우리 약속은 모래처럼 남아"
+    ],
+    [
+     "별과 바다가 우릴 위해 노래해",
+     "수평선만큼 멀리 팔을 뻗어 봐",
+     "영원 대신 우리 이렇게 말해",
+     "내일 밤도 함께 보자고 말해"
+    ]
+   ],
+   "v2": [
+    [
+     "새벽이 스며 바다가 잠이 들어",
+     "네 어깨가 내게 조금씩 기대와",
+     "오늘 밤 별은 아무도 안 세도",
+     "그대로 빛나고 있어 우리처럼"
+    ],
+    [
+     "썰물 빠진 자리 작은 조약돌",
+     "주머니 속에 네 온기를 담아",
+     "다시 못 올 밤이라 해도 좋아",
+     "이 별 이 바다가 우리 있을 곳"
+    ]
+   ],
+   "br": [
+    [
+     "나눈 말들이 파도 위에 내려",
+     "오늘도 누군가의 별로 반짝여"
+    ],
+    [
+     "영원은 바로 여기 이 밤 같아",
+     "네 손을 잡은 지금이 영원이야"
+    ]
+   ],
+   "out": [
+    [
+     "별이 쏟아지는… 그 바다에서",
+     "우리는 다시 만나기로 약속해"
+    ],
+    [
+     "내일 밤도 함께 보자던 그 말",
+     "별과 바다가 우리 약속 지켜"
+    ]
+   ]
+  },
+  "en": {
+   "label": "Promise Under Stars and Sea",
+   "story": "An eternal promise made beneath a sky of stars and the sea",
+   "title": "Where the Stars Spill Into the Sea",
+   "intro": [
+    "One by one, the stars switch on at the edge of the horizon",
+    "The sound of waves sits at our feet and starts to sing"
+   ],
+   "v1": [
+    [
+     "That night we left together, our names written in the sand",
+     "One wave erased them, but only the laughter stayed",
+     "Counting stars, finding one more that hid away",
+     "We walked bright as children of the universe"
+    ],
+    [
+     "The moon touching the horizon turns the sea to silver",
+     "The lapping waves, that quiet promise",
+     "The word 'forever' was too big to hold",
+     "So we drew a star shape in a handful of sand"
+    ]
+   ],
+   "pre": [
+    [
+     "The wind passes lightly between the two of us",
+     "Whisper the unsaid words to the stars instead"
+    ],
+    [
+     "This moment was quiet like forever",
+     "Even the waves must have learned our song"
+    ]
+   ],
+   "ch": [
+    [
+     "Where the stars spill into the sea, we made our vow",
+     "Whatever night comes, we'll light each other's way",
+     "Even if fierce waves cover everything",
+     "Our promise will remain like the sand"
+    ],
+    [
+     "The stars and the sea are singing for us",
+     "Reach out as far as the horizon",
+     "Instead of 'forever,' we said it like this:",
+     "'Let's watch tomorrow's night together too'"
+    ]
+   ],
+   "v2": [
+    [
+     "Dawn soaks in and the sea falls asleep",
+     "Your shoulder leans in toward me, a little at a time",
+     "Even with no one to count them tonight",
+     "The stars just kept shining — like us"
+    ],
+    [
+     "In the place the tide pulled back, one small pebble",
+     "Your warmth inside the pocket where I tucked it",
+     "Even if it's a night we can never return to",
+     "These stars and this sea are where we belong"
+    ]
+   ],
+   "br": [
+    [
+     "The words we shared settle down on the waves",
+     "Tonight too they glitter as someone's star"
+    ],
+    [
+     "Forever isn't far away — like tonight",
+     "This moment holding your hand is forever"
+    ]
+   ],
+   "out": [
+    [
+     "Where the stars spill… into the sea",
+     "We promised we'd meet again"
+    ],
+    [
+     "'Let's watch tomorrow's night together too'",
+     "The stars and sea keep our promise"
+    ]
+   ]
+  },
+  "ja": {
+   "label": "星と海の約束",
+   "story": "星降る海で交わした永遠の約束",
+   "title": "星が降りそそぐ海で",
+   "intro": [
+    "水平線の果てで星がひとつずつ灯っていく",
+    "波の音が足もとに座って歌を歌いだす"
+   ],
+   "v1": [
+    [
+     "君と出かけたあの夜、砂に書いた名前",
+     "波が一度さらっても笑顔だけ残った",
+     "星をひとつ数えて、隠れた星をまた見つけ",
+     "僕らは宇宙の子どもたちのようにまぶしく歩いた"
+    ],
+    [
+     "水平線に触れた月が海を銀色に変え",
+     "打ち寄せる波の音、静かなあの約束",
+     "永遠という言葉は大きすぎて抱えきれず",
+     "手のひらほどの砂に星の形を描いた"
+    ]
+   ],
+   "pre": [
+    [
+     "風が僕らの間をそっと通り過ぎて",
+     "言えなかった言葉は星に代わりに告げて"
+    ],
+    [
+     "この瞬間は永遠のように静かだった",
+     "波も僕らの歌を覚えていったにちがいない"
+    ]
+   ],
+   "ch": [
+    [
+     "星が降りそそぐ海で誓ったんだ",
+     "どんな夜が来ても、僕らは互いを照らすと",
+     "激しい波がすべてを覆っても",
+     "約束だけは砂のように残っているよ"
+    ],
+    [
+     "星と海が僕らのために歌っている",
+     "水平線の分だけ遠くへ腕を伸ばしてみる",
+     "forever の代わりに僕らはこう言った",
+     "明日の夜も一緒に見ようね、と"
+    ]
+   ],
+   "v2": [
+    [
+     "夜明けが滲んで海が眠りにつき",
+     "君の肩が少しずつ僕にもたれかかる",
+     "今夜の星は数える人がいなくても",
+     "そのまま輝いていた、僕らのように"
+    ],
+    [
+     "潮が引いた場所、小さな小石ひとつ",
+     "拾って入れたポケットの中に君の温もり",
+     "もう二度と戻れない夜だって構わない",
+     "この星とこの海が僕らの居場所"
+    ]
+   ],
+   "br": [
+    [
+     "交わした言葉が波の上に降りて",
+     "今日も誰かの星になってきらめく"
+    ],
+    [
+     "永遠は遠くない、この夜のように",
+     "君の手を握った今が永遠だ"
+    ]
+   ],
+   "out": [
+    [
+     "星が降りそそぐ…あの海で",
+     "僕らはまた会うと約束した"
+    ],
+    [
+     "明日の夜も一緒に見ようね、そのひとこと",
+     "星と海が僕らの約束を守っている"
+    ]
+   ]
+  },
+  "zh": {
+   "label": "星辰与大海的约定",
+   "story": "在繁星倾泻的海边许下的永恒约定",
+   "title": "在繁星倾泻的海边",
+   "intro": [
+    "地平线尽头，星星一颗颗亮起",
+    "浪声在脚边坐下，唱起歌来"
+   ],
+   "v1": [
+    [
+     "和你一起出发的那夜，写在沙上的名字",
+     "浪一来被冲掉，却只留下了笑声",
+     "数着星星，又找到一颗藏起来的",
+     "我们像宇宙的孩子一样明亮地走着"
+    ],
+    [
+     "月亮碰到地平线，把海染成银色",
+     "拍岸的浪声，那份安静的约定",
+     "「永远」这个词太大，抱不住",
+     "就用一把沙子画出星星的形状"
+    ]
+   ],
+   "pre": [
+    [
+     "风从我们之间轻轻穿过",
+     "没说出口的话，托星星转告吧"
+    ],
+    [
+     "这一刻安静得像永远",
+     "连浪花也一定学会了我们的歌"
+    ]
+   ],
+   "ch": [
+    [
+     "在繁星倾泻的海边，我们许下誓言",
+     "无论怎样的夜来临，我们彼此照亮",
+     "就算大浪盖过一切",
+     "约好也一定会像沙子一样留下"
+    ],
+    [
+     "星辰和大海在为我们唱歌",
+     "向地平线那么远伸出手",
+     "代替「永远」，我们这样说",
+     "明天的夜也要一起看"
+    ]
+   ],
+   "v2": [
+    [
+     "黎明渗进来，海睡着了",
+     "你的肩一点点靠向我",
+     "就算今晚的星星没人来数",
+     "它们也一直亮着，像我们一样"
+    ],
+    [
+     "潮水退去的地方，一颗小石子",
+     "捡进袋里的口袋中，有你的温度",
+     "就算是再也回不去的夜也没关系",
+     "这片星和这片海就是我们的归处"
+    ]
+   ],
+   "br": [
+    [
+     "说过的话落在浪上",
+     "今天也变成谁的星星闪光"
+    ],
+    [
+     "永远并不遥远，就像这夜",
+     "握着你的手的此刻就是永远"
+    ]
+   ],
+   "out": [
+    [
+     "繁星倾泻的…那片海",
+     "我们约好再见"
+    ],
+    [
+     "「明天的夜也要一起看」这一句",
+     "星辰和大海守着我们的约定"
+    ]
+   ]
+  },
+  "es": {
+   "label": "Promesa entre estrellas y mar",
+   "story": "Una promesa eterna bajo un cielo de estrellas y el mar",
+   "title": "Donde las estrellas caen al mar",
+   "intro": [
+    "En el borde del horizonte, las estrellas se encienden una a una",
+    "El sonido de las olas se sienta a nuestros pies y canta"
+   ],
+   "v1": [
+    [
+     "Aquella noche que salimos juntos, nombres escritos en la arena",
+     "Una ola los borró, pero solo quedó la risa",
+     "Contando una estrella, encontrando otra escondida",
+     "Caminamos brillantes como hijos del universo"
+    ],
+    [
+     "La luna que toca el horizonte vuelve plateado el mar",
+     "El vaivén de las olas, esa promesa callada",
+     "La palabra «para siempre» era demasiado grande",
+     "Así que dibujé una estrella en un puñado de arena"
+    ]
+   ],
+   "pre": [
+    [
+     "El viento pasa suave entre los dos",
+     "Dile a las estrellas lo que no dijimos"
+    ],
+    [
+     "Este instante fue callado como la eternidad",
+     "Hasta las olas habrán aprendido nuestra canción"
+    ]
+   ],
+   "ch": [
+    [
+     "Donde las estrellas caen al mar, lo juramos",
+     "Venga la noche que venga, nos iluminaremos",
+     "Aunque olas feroces lo cubran todo",
+     "Nuestra promesa quedará como la arena"
+    ],
+    [
+     "Las estrellas y el mar cantan para nosotros",
+     "Extiendo los brazos tan lejos como el horizonte",
+     "En vez de «para siempre», dijimos así:",
+     "«Mañana también miraremos la noche juntos»"
+    ]
+   ],
+   "v2": [
+    [
+     "El alba se filtra y el mar se duerme",
+     "Tu hombro se inclina hacia mí, poco a poco",
+     "Aunque nadie cuente las estrellas esta noche",
+     "Siguieron brillando igual, como nosotros"
+    ],
+    [
+     "Donde bajó la marea, una piedrita",
+     "tu calor en el bolsillo donde la guardé",
+     "Aunque sea una noche a la que jamás volvamos",
+     "Estas estrellas y este mar son nuestro lugar"
+    ]
+   ],
+   "br": [
+    [
+     "Las palabras que cambiamos se posan sobre las olas",
+     "Hoy también brillan como estrella de alguien"
+    ],
+    [
+     "La eternidad no está lejos, como esta noche",
+     "Este instante con tu mano es la eternidad"
+    ]
+   ],
+   "out": [
+    [
+     "Donde las estrellas caen… al mar",
+     "Quedamos en encontrarnos otra vez"
+    ],
+    [
+     "«Mañana también miraremos la noche juntos»",
+     "Las estrellas y el mar cumplen nuestra promesa"
+    ]
+   ]
+  }
+ }
+};
+var LYR_MOOD_THEME = {"breakup": "rain", "romance": "firstlove", "hope": "light", "party": "youth", "dreamy": "drive", "epic": "sea"};
+var LYR_MOOD_LINES = {
+ "breakup": {
+  "ko": "눈물 참아도 밤은 내 편이 돼",
+  "en": "I bite my lip to hold the tears, but the night quietly takes my side and weeps",
+  "ja": "泣くまいと唇を噛んでも、夜は静かに私の味方をして流れる",
+  "zh": "咬着嘴唇忍住眼泪，夜色却悄悄站在我这边流淌",
+  "es": "Me muerdo el labio para no llorar, pero la noche se pone de mi lado y fluye en silencio"
+ },
+ "romance": {
+  "ko": "네 이름 한 번에 목소리 떨려",
+  "en": "My voice trembles at the sound of your name, and even the stars outside skip a beat",
+  "ja": "君の名前を呼ぶだけで声が震えて、窓の外の星までときめいている",
+  "zh": "只要念起你的名字声音就发颤，连窗外的星星也跟着心动",
+  "es": "Me tiembla la voz al decir tu nombre, y hasta las estrellas de afuera se aceleran"
+ },
+ "hope": {
+  "ko": "넘어져도 일어설 내일이 와",
+  "en": "It's okay if we fall — tomorrow will come again and lift us to our feet",
+  "ja": "転んでも大丈夫、また立ち上がる明日がきっと来るから",
+  "zh": "跌倒也没关系，让我们重新站起来的明天一定会到来",
+  "es": "No pasa nada si caemos: mañana vendrá de nuevo a levantarnos"
+ },
+ "party": {
+  "ko": "이 밤 주인공은 우리 둘이야",
+  "en": "Tonight the night is ours — laugh louder until our hearts stop racing",
+  "ja": "今夜の主役は私たち、心臓が止まるまでもっと大きく笑おう",
+  "zh": "今晚的主角是我们，笑到心跳停止为止",
+  "es": "Esta noche somos los protagonistas: riámonos más fuerte hasta quedarnos sin aliento"
+ },
+ "dreamy": {
+  "ko": "자정 공기에 네 목소리가 내려",
+  "en": "In the midnight air your voice scatters and falls like stardust",
+  "ja": "真夜中の空気に、君の声が星屑のように舞い降りる",
+  "zh": "午夜空气中，你的声音像星屑一样飘落",
+  "es": "En el aire de medianoche tu voz se deshace y cae como polvo de estrellas"
+ },
+ "epic": {
+  "ko": "온 우주가 숨을 멈춘 이 순간",
+  "en": "As if the whole universe held its breath, our story rises higher in this moment",
+  "ja": "宇宙が息を止めたように、私たちの物語はこの瞬間いちばん高く舞い上がる",
+  "zh": "仿佛整个宇宙屏住呼吸，我们的故事在这瞬间飞得最高",
+  "es": "Como si el universo contuviera el aliento, nuestra historia se eleva al máximo en este instante"
+ }
+};
+var LYR_GENRE_LINES = {
+ "kpop": {
+  "ko": "손 높이 들어 오늘 밤 우리 빛나",
+  "en": "Hands up high — tonight is the moment we shine",
+  "ja": "手を高く上げて、今夜は私たちが輝く時間",
+  "zh": "举起双手，今晚是我们闪耀的时刻",
+  "es": "Manos arriba: esta noche brillamos nosotros"
+ },
+ "ballad": {
+  "ko": "숨 한 번 고르듯 네 이름 불러",
+  "en": "As softly as drawing a breath, I call your name once more",
+  "ja": "息をひとつ整えるように、もう一度君の名を呼んでみる",
+  "zh": "像轻轻换一口气，我再一次呼唤你的名字",
+  "es": "Como quien toma aire, vuelvo a llamar tu nombre una vez más"
+ },
+ "rockballad": {
+  "ko": "목이 터져도 이 마음은 뜨거워",
+  "en": "Even if I scream until my voice tears, this heart still burns on",
+  "ja": "喉が裂けるまで叫んでも、この心はまだ熱く燃えている",
+  "zh": "即使喊到声音撕裂，这颗心依然炽热地燃着",
+  "es": "Aunque grite hasta quebrar la voz, este corazón sigue ardiendo"
+ },
+ "indie": {
+  "ko": "낡은 기타 한 줄에 오늘을 걸어",
+  "en": "On one worn guitar string I quietly hang the weight of today",
+  "ja": "古いギターの一本の弦に、今日という一日をそっとかけてみる",
+  "zh": "在一根旧吉他的弦上，轻轻挂起今天这一整天",
+  "es": "En una sola cuerda de guitarra vieja cuelgo con calma todo mi hoy"
+ },
+ "trot": {
+  "ko": "얼씨구 좋다 이 마음 어디 두나",
+  "en": "Ayi-yah, what a feeling — where will I leave this aching heart tonight",
+  "ja": "よいしょ、いい気持ちだ、この心をどこに置いて行こうか",
+  "zh": "哎嗨哟真好，这颗心要搁在哪里才好呢",
+  "es": "¡Ay, qué lindo es esto! ¿dónde dejaré este corazón al partir?"
+ },
+ "hiphop": {
+  "ko": "어둠을 비틀어 쓴 내 이야기",
+  "en": "I wring my story out of the dark and lay it down on this beat",
+  "ja": "闇をひねり出して書いた俺の話を、このビートの上に乗せる",
+  "zh": "把从黑暗里拧出来的故事，放上这个节拍",
+  "es": "Retuerzo mi historia sacándola de la oscuridad y la pongo sobre este beat"
+ },
+ "bandrock": {
+  "ko": "앰프를 켜면 심장이 먼저 뛰어",
+  "en": "The second the amps switch on, my heart leaps first",
+  "ja": "アンプを入れた瞬間、心臓が先に跳ねる",
+  "zh": "接通音箱的那一瞬间，心脏先跳了起来",
+  "es": "En cuanto se encienden los amplificadores, el corazón salta primero"
+ },
+ "citypop": {
+  "ko": "네온 아래 새벽 두 시 멜로디",
+  "en": "A melody drifting under neon lights — us at two in the morning",
+  "ja": "ネオンの下を流れるメロディ、午前二時の私たち",
+  "zh": "霓虹下流淌的旋律，凌晨两点的我们",
+  "es": "Una melodía que fluye bajo el neón: nosotros a las dos de la mañana"
+ },
+ "edm": {
+  "ko": "손을 높이 이 밤은 계속돼",
+  "en": "With our hands high in this moment, the night never ends",
+  "ja": "手を高く掲げたこの瞬間、夜は終わらない",
+  "zh": "高举双手的这一刻，夜晚不会结束",
+  "es": "Con las manos en alto en este instante, la noche no termina jamás"
+ },
+ "folk": {
+  "ko": "나무 한 그루처럼 곁에 설게",
+  "en": "Like a single tree, I will stand quietly by your side",
+  "ja": "一本の木のように、静かに君のそばに立っていよう",
+  "zh": "像一棵树一样，安静地站在你身旁",
+  "es": "Como un árbol solitario, me quedaré en silencio a tu lado"
+ },
+ "ccm": {
+  "ko": "빛을 향한 노래 은혜로 채워",
+  "en": "This song toward the light — fill every heart with grace",
+  "ja": "光へ向かうこの歌、恵みでこの心を満たしてください",
+  "zh": "这首向着光的歌，愿恩典充满每颗心",
+  "es": "Esta canción hacia la luz: llena cada corazón de gracia"
+ },
+ "jazzost": {
+  "ko": "멀리 흐르는 영화처럼 머물게",
+  "en": "Like a film drifting far away, I will linger by your side tonight",
+  "ja": "遠く流れる映画のように、今夜は君のそばに留まろう",
+  "zh": "像一部缓缓放映的电影，今夜留在你身旁",
+  "es": "Como una película que fluye a lo lejos, esta noche me quedo a tu lado"
+ },
+ "lofi": {
+  "ko": "빗소리 섞인 비트 오늘을 적셔",
+  "en": "This beat mixed with rain, slowly soaking through today",
+  "ja": "雨音混じりのこのビートが、今日をゆっくり濡らしていく",
+  "zh": "混着雨声的这个节拍，慢慢浸湿今天",
+  "es": "Este beat mezclado con lluvia empapa despacio el día de hoy"
+ }
+};
+var LYR_KW_TMPL = {
+ "ko": {
+  "v1": "\"{kw}\" 그 말이 가슴에 남아",
+  "ch": "내 노래 끝엔 \"{kw}\" 남아"
+ },
+ "en": {
+  "v1": "\"{kw}\" — those words still hang in the air",
+  "ch": "My song ends where \"{kw}\" begins"
+ },
+ "ja": {
+  "v1": "「{kw}」その言葉が胸に残る",
+  "ch": "この歌の終わりに「{kw}」が咲く"
+ },
+ "zh": {
+  "v1": "“{kw}”——这句话还留在心里",
+  "ch": "我的歌最后停在“{kw}”"
+ },
+ "es": {
+  "v1": "«{kw}» — esas palabras quedan en el pecho",
+  "ch": "Mi canción termina donde empieza «{kw}»"
+ }
+};
+var SUNO_V6 = {
+ "kpop": {
+  "g": "K-pop dance pop, glossy modern production",
+  "inst": "punchy drums, bright synth hooks, tight vocal harmonies",
+  "build": "sparse synth intro building into a wide final chorus",
+  "introCue": "soft synth pad",
+  "chorusVocal": "soaring vocal",
+  "finalCue": "choir harmonies",
+  "excl": [
+   "heavy metal",
+   "country twang"
+  ]
+ },
+ "ballad": {
+  "g": "Korean emotional ballad",
+  "inst": "warm piano, lush strings, subtle live band",
+  "build": "sparse piano intro building into a soaring final chorus",
+  "introCue": "soft piano",
+  "chorusVocal": "soaring vocal",
+  "finalCue": "choir harmonies",
+  "excl": [
+   "heavy distortion",
+   "EDM drop"
+  ]
+ },
+ "rockballad": {
+  "g": "Korean rock ballad",
+  "inst": "gentle piano, clean crunch guitars, live band drums",
+  "build": "sparse piano intro building into a huge anthemic final chorus",
+  "introCue": "soft piano",
+  "chorusVocal": "powerful belting vocal",
+  "finalCue": "choir harmonies",
+  "excl": [
+   "heavy metal scream",
+   "EDM drop"
+  ]
+ },
+ "indie": {
+  "g": "Korean indie rock",
+  "inst": "clean reverb electric guitar, lively live drums, warm bass",
+  "build": "single guitar intro building into a bright live-band final chorus",
+  "introCue": "clean electric guitar",
+  "chorusVocal": "bright natural vocal",
+  "finalCue": "choir harmonies",
+  "excl": [
+   "heavy metal scream",
+   "overprocessed autotune"
+  ]
+ },
+ "trot": {
+  "g": "Korean trot, semi-trot",
+  "inst": "accordion, brass hooks, bright guitar riff",
+  "build": "bouncy shuffle intro building into a festive final chorus",
+  "introCue": "bouncy accordion",
+  "chorusVocal": "vibrato trot vocal",
+  "finalCue": "choir harmonies",
+  "excl": [
+   "heavy metal",
+   "EDM drop"
+  ]
+ },
+ "hiphop": {
+  "g": "Hip-hop R&B",
+  "inst": "smooth 808 bass, crisp hi-hats, warm Rhodes chords",
+  "build": "sparse Rhodes intro building into a full-groove final chorus",
+  "introCue": "warm Rhodes",
+  "chorusVocal": "soulful vocal",
+  "finalCue": "layered ad-libs",
+  "excl": [
+   "country twang",
+   "harsh noise"
+  ]
+ },
+ "bandrock": {
+  "g": "Modern rock band",
+  "inst": "driving electric guitars, punchy live drums, solid bass",
+  "build": "clean guitar intro building into an anthemic live final chorus",
+  "introCue": "clean electric guitar",
+  "chorusVocal": "anthemic vocal",
+  "finalCue": "choir harmonies",
+  "excl": [
+   "EDM drop",
+   "death metal growl"
+  ]
+ },
+ "citypop": {
+  "g": "City pop synthwave",
+  "inst": "funky slap bass, chorused electric guitar, lush analog synths, tight disco drums",
+  "build": "dreamy synth intro building into a shimmering final chorus",
+  "introCue": "dreamy synth pad",
+  "chorusVocal": "smooth vocal",
+  "finalCue": "choir harmonies",
+  "excl": [
+   "heavy metal",
+   "country twang"
+  ]
+ },
+ "edm": {
+  "g": "EDM house",
+  "inst": "four-on-the-floor kick, groovy bassline, bright piano stabs, euphoric synth lead",
+  "build": "minimal beat intro building into a festival drop final chorus",
+  "introCue": "minimal beat",
+  "chorusVocal": "euphoric vocal",
+  "finalCue": "choir harmonies",
+  "excl": [
+   "heavy metal",
+   "country twang"
+  ]
+ },
+ "folk": {
+  "g": "Acoustic folk",
+  "inst": "fingerpicked acoustic guitar, warm upright bass, gentle shaker",
+  "build": "bare guitar intro building into a warm full-band final chorus",
+  "introCue": "fingerpicked guitar",
+  "chorusVocal": "intimate vocal",
+  "finalCue": "choir harmonies",
+  "excl": [
+   "heavy distortion",
+   "aggressive rap"
+  ]
+ },
+ "ccm": {
+  "g": "CCM worship",
+  "inst": "uplifting acoustic guitars, warm piano and pads, gentle strings",
+  "build": "soft piano intro building into a swelling worship final chorus",
+  "introCue": "soft piano",
+  "chorusVocal": "worship vocal",
+  "finalCue": "choir harmonies",
+  "excl": [
+   "heavy distortion",
+   "aggressive rap"
+  ]
+ },
+ "jazzost": {
+  "g": "Jazz drama OST",
+  "inst": "warm grand piano, upright double bass, brushed drums, lush strings",
+  "build": "solo piano intro building into a cinematic orchestral final chorus",
+  "introCue": "solo piano",
+  "chorusVocal": "warm smoky vocal",
+  "finalCue": "choir harmonies",
+  "excl": [
+   "heavy metal",
+   "harsh distortion"
+  ]
+ },
+ "lofi": {
+  "g": "lo-fi chillhop",
+  "inst": "warm Rhodes electric piano, mellow boom-bap beat, soft vinyl warmth",
+  "build": "dusty vinyl intro building into a relaxed warm final chorus",
+  "introCue": "vinyl crackle",
+  "chorusVocal": "mellow vocal",
+  "finalCue": "soft harmonies",
+  "excl": [
+   "harsh clipping",
+   "distorted bass"
+  ]
+ }
+};
+
+var SUNO = { genre:'kpop', moods:['breakup'], vocal:'female', tempo:'default', clean:true, keyword:'', theme:'', seed:0 };
+var SUNO_LANG_TAG = { ko:'sung in Korean', en:'sung in English', ja:'sung in Japanese', zh:'sung in Mandarin Chinese', es:'sung in Spanish' };
+var SUNO_CLEAN_V6 = 'dry close-mic vocal, crisp vocal separation, balanced low-end';
+var SUNO_CLEAN_INSTR_V6 = 'clean studio mix, crisp separation, balanced low-end';
 
 function sunoGenre(){
   for (var i=0;i<SUNO_GENRES.length;i++){ if (SUNO_GENRES[i].id === SUNO.genre) return SUNO_GENRES[i]; }
@@ -9274,46 +13153,212 @@ function sunoBpm(mode){
   return g.bpm;
 }
 function sunoTempoTag(mode){
-  var g = sunoGenre(), n = sunoBpm(mode);
-  if (mode === 'slow') return 'slow tempo, ' + n + ' BPM, relaxed spacious feel';
-  if (mode === 'normal') return 'mid-tempo, ' + n + ' BPM, steady groove';
-  if (mode === 'fast') return 'fast tempo, ' + n + ' BPM, driving energetic feel';
-  return g.tempo;
+  var n = sunoBpm(mode);
+  if (mode === 'slow') return 'slow tempo, ' + n + ' BPM';
+  if (mode === 'normal') return 'mid-tempo, ' + n + ' BPM';
+  if (mode === 'fast') return 'fast tempo, ' + n + ' BPM';
+  return 'tempo ' + n + ' BPM';
 }
 function sunoBuildStyle(){
-  var g = sunoGenre();
+  var g = sunoGenre(), v6 = SUNO_V6[g.id] || SUNO_V6.kpop;
   var instr = SUNO.vocal === 'instr';
   var parts = [];
-  parts.push(instr ? g.instr : g.base);
+  if (!instr){ parts.push(SUNO_LANG_TAG[LANG] || SUNO_LANG_TAG.en); }
+  parts.push(v6.g);
   for (var i=0;i<SUNO.moods.length;i++){
     for (var j=0;j<SUNO_MOODS.length;j++){ if (SUNO_MOODS[j].id === SUNO.moods[i]) parts.push(SUNO_MOODS[j].tag); }
   }
-  for (i=0;i<SUNO_VOCALS.length;i++){ if (SUNO_VOCALS[i].id === SUNO.vocal) parts.push(SUNO_VOCALS[i].tag); }
+  var thId = sunoPickTheme();
+  if (thId && LYR_THEMES[thId] && LYR_THEMES[thId].tag) parts.push(LYR_THEMES[thId].tag);
   parts.push(sunoTempoTag(SUNO.tempo));
-  if (SUNO.clean) parts.push(instr ? SUNO_CLEAN_INSTR : SUNO_CLEAN);
+  if (!instr){
+    for (i=0;i<SUNO_VOCALS.length;i++){ if (SUNO_VOCALS[i].id === SUNO.vocal) parts.push(SUNO_VOCALS[i].tag); }
+    parts.push('front-and-center vocal, clear diction, close-mic');
+  } else {
+    parts.push('instrumental, no vocals');
+  }
+  parts.push(v6.inst);
+  parts.push(v6.build);
+  if (SUNO.clean) parts.push(instr ? SUNO_CLEAN_INSTR_V6 : SUNO_CLEAN_V6);
   return parts.join(', ');
 }
 function sunoBuildExclude(){
-  var g = sunoGenre();
-  var instr = SUNO.vocal === 'instr';
-  var list = [];
-  if (g.exclBase){
-    for (var i=0;i<g.exclBase.length;i++) list.push(g.exclBase[i]);
-  } else {
-    for (i=0;i<SUNO_EXCL_BASE.length;i++){
-      var item = SUNO_EXCL_BASE[i];
-      if (instr && (item === 'off-key vocals' || item === 'harsh sibilance')) continue;
-      list.push(item);
-    }
-    for (i=0;i<g.excl.length;i++) list.push(g.excl[i]);
+  var g = sunoGenre(), instr = SUNO.vocal === 'instr';
+  var v6 = SUNO_V6[g.id] || SUNO_V6.kpop;
+  var list = ['muddy mix','clipping','excessive reverb','auto-tune','fade out'];
+  if (instr) list.push('vocals');
+  var extra = v6.excl || [];
+  for (var i=0;i<extra.length && list.length < 7;i++){
+    if (list.indexOf(extra[i]) < 0) list.push(extra[i]);
   }
-  if (instr) list.push('vocals, singing');
   return list.join(', ');
 }
+function sunoLyricLang(){
+  return (LYR_THEMES.rain && LYR_THEMES.rain[LANG]) ? LANG : 'ko';
+}
+function sunoThemeLabel(id){
+  var th = LYR_THEMES[id], lg = sunoLyricLang();
+  if (!th) return '';
+  return (th[lg] && th[lg].label) || th.ko.label;
+}
+function sunoDetectTheme(kw){
+  var s = String(kw || '').toLowerCase();
+  if (!s) return '';
+  for (var i=0;i<LYR_THEME_ORDER.length;i++){
+    var id = LYR_THEME_ORDER[i], keys = LYR_THEMES[id].keys || [];
+    for (var j=0;j<keys.length;j++){
+      var kk = String(keys[j] || '').toLowerCase();
+      if (kk && s.indexOf(kk) >= 0) return id;
+    }
+  }
+  return '';
+}
+function sunoPickTheme(){
+  if (SUNO.theme && LYR_THEMES[SUNO.theme]) return SUNO.theme;
+  if (SUNO.keyword){
+    var d = sunoDetectTheme(SUNO.keyword);
+    if (d) return d;
+  }
+  var m = (SUNO.moods && SUNO.moods[0]) || 'breakup';
+  return LYR_MOOD_THEME[m] || 'rain';
+}
+function sunoHasCustomKw(){
+  var kw = String(SUNO.keyword || '').replace(/^\s+|\s+$/g, '');
+  if (!kw) return false;
+  if (sunoDetectTheme(kw)) return false;
+  return true;
+}
+function sunoKwCore(raw, lang){
+  var s = String(raw || '').replace(/^\s+|\s+$/g, '');
+  if (!s) return '';
+  var split = s.split(/[,\n\/·。、\.!?！？;:'"“”‘’()\[\]{}<>«»]+/).join(' ').split(/\s+/);
+  var stopEn = ['the','and','with','for','that','this','from','about','into','over','my','your','our','his','her','its','are','was','were','is','of','in','on','at','to','by','a','an','missing','feel','feeling','story'];
+  var stopKo = ['그리고','그래서','그런데','하지만','오늘도','이런','그런','저런','어떤','마음','생각','느낌','이야기'];
+  var stopJa = ['する','した','いる','ある','気持ち','思い','もの','こと'];
+  var stopZh = ['的','了','和','与','在','是','我','你','他','她','它','这','那','一个','一种','里','中','心情','感觉'];
+  var stopEs = ['el','la','los','las','un','una','unos','unas','de','del','y','en','con','por','para','que','al','mi','mis','tu','tus','su','sus','lo','se','es','son','como','más','pero','entre'];
+  var stop = lang === 'ko' ? stopKo : (lang === 'ja' ? stopJa : (lang === 'zh' ? stopZh : (lang === 'es' ? stopEs : stopEn)));
+  var cand = [];
+  for (var i=0;i<split.length;i++){
+    var w = String(split[i] || '').replace(/^\s+|\s+$/g, '');
+    if (!w) continue;
+    if (lang === 'ko'){
+      w = w.replace(/(에서|에게|으로|처럼|같이|보다|부터|까지|은|는|이|가|을|를|의|에|와|과|도|로|만)$/, '');
+    }
+    if (!w) continue;
+    var low = w.toLowerCase();
+    if (stop.indexOf(low) >= 0) continue;
+    if (lang === 'ja' || lang === 'zh'){ if (w.length < 2) continue; }
+    else if (lang === 'ko'){ if (w.length < 2) continue; }
+    else { if (w.length < 3) continue; }
+    cand.push({ w: w, i: i });
+  }
+  if (!cand.length) return s.replace(/\s+/g, ' ').slice(0, 18);
+  cand.sort(function(a, b){ return b.w.length - a.w.length || a.i - b.i; });
+  var top = cand.slice(0, 2);
+  top.sort(function(a, b){ return a.i - b.i; });
+  var out = [];
+  for (var t=0;t<top.length;t++) out.push(top[t].w);
+  var joined = out.join(lang === 'zh' ? '' : ' ');
+  if (joined.length > 20) joined = joined.slice(0, 20).replace(/\s+$/, '');
+  return joined;
+}
+function sunoSectionTags(genreId, isInstr){
+  var v6 = SUNO_V6[genreId] || SUNO_V6.kpop;
+  if (isInstr){
+    return {
+      intro: '[Intro: ' + v6.introCue + ']',
+      main: '[Main Theme: lead melody]',
+      bridge: '[Bridge: stripped down]',
+      climax: '[Climax: full intensity]',
+      outro: '[Outro: clean ending]'
+    };
+  }
+  return {
+    intro: '[Intro: ' + v6.introCue + ']',
+    verse1: '[Verse 1: intimate close-mic vocal]',
+    pre: '[Pre-Chorus: rising tension]',
+    chorus: '[Chorus: layered harmonies, ' + v6.chorusVocal + ']',
+    verse2: '[Verse 2: intimate close-mic vocal]',
+    bridge: '[Bridge: stripped down]',
+    final: '[Final Chorus: full intensity, ' + v6.finalCue + ']',
+    outro: '[Outro: clean ending]'
+  };
+}
+function sunoBuildLyrics(){
+  var g = sunoGenre();
+  var isInstr = SUNO.vocal === 'instr';
+  var lg = sunoLyricLang();
+  var tags = sunoSectionTags(g.id, isInstr);
+  if (isInstr){
+    var gLabel = t('suno.g.' + g.id);
+    var il = [];
+    il.push(tags.intro); il.push('(' + t('suno.instr.intro') + ')'); il.push('');
+    il.push(tags.main); il.push('(' + t('suno.instr.main', { genre: gLabel }) + ')'); il.push('');
+    il.push(tags.bridge); il.push('(' + t('suno.instr.bridge') + ')'); il.push('');
+    il.push(tags.climax); il.push('(' + t('suno.instr.climax') + ')'); il.push('');
+    il.push(tags.outro); il.push('(' + t('suno.instr.outro') + ')');
+    return il.join('\n');
+  }
+  var tid = sunoPickTheme();
+  var th = LYR_THEMES[tid] || LYR_THEMES.rain;
+  var b = th[lg] || th.ko;
+  var seed = SUNO.seed >>> 0;
+  var pick = function(arr, bit){ return arr[((bit >>> 0) % arr.length)]; };
+  var intro = pick(b.intro, seed & 1);
+  var v1 = (pick(b.v1, (seed >> 1) & 1) || []).slice();
+  var pre = (pick(b.pre, (seed >> 2) & 1) || []).slice();
+  var ch = (pick(b.ch, (seed >> 3) & 1) || []).slice();
+  var v2 = (pick(b.v2, (seed >> 4) & 1) || []).slice();
+  var br = (pick(b.br, (seed >> 5) & 1) || []).slice();
+  var out = (pick(b.out, (seed >> 6) & 1) || []).slice();
+  if (sunoHasCustomKw()){
+    var core = sunoKwCore(SUNO.keyword, lg);
+    var tmpl = LYR_KW_TMPL[lg] || LYR_KW_TMPL.en;
+    if (core && tmpl){
+      if (v1.length > 1) v1[1] = tmpl.v1.replace(/\{kw\}/g, core);
+      if (ch.length > 1) ch[1] = tmpl.ch.replace(/\{kw\}/g, core);
+    }
+  }
+  var moodId = (SUNO.moods && SUNO.moods[0]) || '';
+  var moodLine = (LYR_MOOD_LINES[moodId] && (LYR_MOOD_LINES[moodId][lg] || LYR_MOOD_LINES[moodId].en)) || '';
+  if (moodLine) br.push(moodLine);
+  var gline = (LYR_GENRE_LINES[g.id] && (LYR_GENRE_LINES[g.id][lg] || LYR_GENRE_LINES[g.id].en)) || '';
+  var finalLines = ch.slice();
+  if (gline) finalLines.push(gline);
+  var secs = [];
+  var add = function(tag, arr){ secs.push(tag + '\n' + arr.join('\n')); };
+  add(tags.intro, [intro]);
+  add(tags.verse1, v1);
+  add(tags.pre, pre);
+  add(tags.chorus, ch);
+  add(tags.verse2, v2);
+  add(tags.pre, pre);
+  add(tags.chorus, ch);
+  add(tags.bridge, br);
+  add(tags.final, finalLines);
+  add(tags.outro, out);
+  return secs.join('\n\n');
+}
 function sunoBuildStruct(){
-  var a = [];
-  for (var i=0;i<SUNO_STRUCT.length;i++) a.push(SUNO_STRUCT[i].tag);
-  return a.join('\n');
+  var g = sunoGenre(), isInstr = SUNO.vocal === 'instr';
+  var tags = sunoSectionTags(g.id, isInstr);
+  if (isInstr) return [tags.intro, tags.main, tags.bridge, tags.climax, tags.outro].join('\n');
+  return [tags.intro, tags.verse1, tags.pre, tags.chorus, tags.verse2, tags.pre, tags.chorus, tags.bridge, tags.final, tags.outro].join('\n');
+}
+function sunoUpdateCounts(){
+  var st = el('sunoStyleOut'), sc = el('sunoStyleCount');
+  if (st && sc){
+    var sl = String(st.textContent || '').length;
+    sc.textContent = t('suno.char.style', { n: sl });
+    sc.className = 'suno-charcount' + ((sl >= 250 && sl <= 450) ? ' ok' : ((sl > 450 && sl <= 1000) ? ' warn' : ''));
+  }
+  var ly = el('sunoLyricsOut'), lc = el('sunoLyricsCount');
+  if (ly && lc){
+    var ll = String(ly.value || '').length;
+    lc.textContent = t('suno.char.lyrics', { n: ll });
+    lc.className = 'suno-charcount' + (ll > 3000 ? ' warn' : (ll > 0 ? ' ok' : ''));
+  }
 }
 function sunoRenderChips(){
   var h = el('sunoGenres');
@@ -9353,6 +13398,18 @@ function sunoRenderChips(){
     }
     h.innerHTML = s;
   }
+  h = el('sunoStories');
+  if (h){
+    s = '';
+    var lgS = sunoLyricLang();
+    for (i=0;i<LYR_THEME_ORDER.length;i++){
+      var sid = LYR_THEME_ORDER[i], st = LYR_THEMES[sid];
+      var son = (SUNO.theme === sid);
+      var slab = (st[lgS] && st[lgS].label) || st.ko.label;
+      s += '<button type="button" class="suno-chip suno-story' + (son ? ' on' : '') + '" data-suno-story="' + sid + '" aria-pressed="' + (son ? 'true' : 'false') + '">' + esc(slab) + '</button>';
+    }
+    h.innerHTML = s;
+  }
 }
 function renderSuno(){
   if (!el('sunoModal')) return;
@@ -9362,14 +13419,28 @@ function renderSuno(){
   if (styleEl) styleEl.textContent = sunoBuildStyle();
   var exEl = el('sunoExclOut');
   if (exEl) exEl.textContent = sunoBuildExclude();
-  var stEl = el('sunoStructOut');
-  if (stEl){
-    var sh = '';
-    for (i=0;i<SUNO_STRUCT.length;i++){
-      sh += '<div class="suno-srow"><code>' + esc(SUNO_STRUCT[i].tag) + '</code><span>' + esc(t(SUNO_STRUCT[i].hint)) + '</span></div>';
+  var lg = sunoLyricLang();
+  var instr = SUNO.vocal === 'instr';
+  var tid = sunoPickTheme();
+  var th = LYR_THEMES[tid] || LYR_THEMES.rain;
+  var tb = th[lg] || th.ko;
+  var lyEl = el('sunoLyricsOut');
+  if (lyEl){ lyEl.value = sunoBuildLyrics(); }
+  var meta = el('sunoLyricsMeta');
+  if (meta){
+    var mp = [];
+    if (instr){
+      mp.push('<span class="pill hot">🎼 ' + esc(t('suno.v.instr')) + '</span>');
+      mp.push('<span class="pill">' + esc(t('suno.g.' + g.id)) + '</span>');
+    } else {
+      mp.push('<span class="pill hot">🎵 ' + esc(tb.title || '') + '</span>');
+      mp.push('<span class="pill">' + esc(t('suno.theme')) + ': ' + esc(sunoThemeLabel(tid)) + '</span>');
+      if (sunoHasCustomKw()) mp.push('<span class="pill hot">✦ ' + esc(sunoKwCore(SUNO.keyword, lg)) + '</span>');
     }
-    stEl.innerHTML = sh;
+    meta.innerHTML = mp.join('');
   }
+  var ver = el('sunoVersion');
+  if (ver) ver.textContent = t('suno.version', { n: (SUNO.seed % 128) + 1 });
   var kwIn = el('sunoKeyword');
   if (kwIn){
     try { kwIn.placeholder = t('suno.kw.ph'); } catch(e){}
@@ -9391,13 +13462,17 @@ function renderSuno(){
     items.push('<span class="pill">' + esc(t('suno.v.' + SUNO.vocal)) + '</span>');
     items.push('<span class="pill">' + esc(t('suno.t.' + SUNO.tempo, { n: sunoBpm(SUNO.tempo) })) + '</span>');
     items.push('<span class="pill">' + esc(t('suno.sec.clean')) + ' ' + (SUNO.clean ? 'ON' : 'OFF') + '</span>');
-    if (kw) items.push('<span class="pill hot">' + esc(t('suno.theme')) + ': ' + esc(kw) + '</span>');
+    if (!instr) items.push('<span class="pill">' + esc(t('suno.theme')) + ': ' + esc(sunoThemeLabel(tid)) + '</span>');
+    if (kw) items.push('<span class="pill hot">' + esc(kw) + '</span>');
     sum.innerHTML = '<b>' + esc(t('suno.summary')) + '</b><div class="suno-sum-pills">' + items.join('') + '</div>';
   }
-  var th = el('sunoThemeHint');
-  if (th){
-    if (kw){ th.hidden = false; th.textContent = t('suno.themeHint', { kw: kw }); }
-    else { th.hidden = true; th.textContent = ''; }
+  sunoUpdateCounts();
+  var thEl = el('sunoThemeHint');
+  if (thEl){
+    thEl.hidden = false;
+    if (instr) thEl.textContent = t('suno.instr.note');
+    else if (kw) thEl.textContent = t('suno.themeHint', { kw: kw });
+    else thEl.textContent = t('suno.themeAuto', { theme: sunoThemeLabel(tid) });
   }
 }
 function openSuno(){
@@ -14315,10 +18390,28 @@ function bindEvents(){
   var sunoGoMix = el('sunoGoMix');
   if (sunoGoMix) sunoGoMix.addEventListener('click', function(){ closeModal('sunoModal'); goTab('mix', { top: true }); });
   var sunoKw = el('sunoKeyword');
-  if (sunoKw) sunoKw.addEventListener('input', function(){ SUNO.keyword = sunoKw.value; renderSuno(); });
+  if (sunoKw) sunoKw.addEventListener('input', function(){ SUNO.keyword = sunoKw.value; SUNO.theme = sunoDetectTheme(SUNO.keyword); SUNO.seed = 0; renderSuno(); });
+  var sunoRw = el('sunoRewriteBtn');
+  if (sunoRw) sunoRw.addEventListener('click', function(){ SUNO.seed = (SUNO.seed + 1) % 128; renderSuno(); });
+  var sunoLy = el('sunoLyricsOut');
+  if (sunoLy) sunoLy.addEventListener('input', function(){ sunoUpdateCounts(); });
+  var heroSunoBtn = el('heroSunoBtn');
+  if (heroSunoBtn) heroSunoBtn.addEventListener('click', openSuno);
   document.addEventListener('click', function(ev){
     var tgt = ev.target;
     if (!tgt || !tgt.closest) return;
+    var sst = tgt.closest('[data-suno-story]');
+    if (sst){
+      var sid2 = sst.getAttribute('data-suno-story');
+      if (sid2 && LYR_THEMES[sid2]){
+        var slg = sunoLyricLang();
+        SUNO.theme = sid2;
+        SUNO.keyword = (LYR_THEMES[sid2][slg] && LYR_THEMES[sid2][slg].story) || LYR_THEMES[sid2].ko.story;
+        SUNO.seed = 0;
+        renderSuno();
+      }
+      return;
+    }
     var sg = tgt.closest('[data-suno-genre]');
     if (sg){
       var gid = sg.getAttribute('data-suno-genre');
@@ -14350,6 +18443,7 @@ function bindEvents(){
       if (kind === 'style') sunoCopyText(sunoBuildStyle());
       else if (kind === 'exclude') sunoCopyText(sunoBuildExclude());
       else if (kind === 'struct') sunoCopyText(sunoBuildStruct());
+      else if (kind === 'lyrics') sunoCopyText(el('sunoLyricsOut') ? el('sunoLyricsOut').value : sunoBuildLyrics());
       return;
     }
   });
