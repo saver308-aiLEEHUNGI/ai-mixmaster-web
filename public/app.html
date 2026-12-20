@@ -2360,7 +2360,7 @@
         </div>
         <div class="dg-sec">
           <div class="dg-h" data-i18n="dg.ai.title">🤖 AI 사용 · 크레딧 표기 안내</div>
-          <p class="dg-sub" data-i18n="dg.ai.sub">DistroKid · Spotify · TuneCore 정책에 맞춰 AI 사용 표기를 확인하세요.</p>
+          <p class="dg-sub" data-i18n="dg.ai.sub">DistroKid · Spotify 등 유통사별 최신 AI 정책을 확인하세요 (TuneCore 등 일부 유통사는 완전 AI 생성 곡을 제한할 수 있음).</p>
           <div class="dg-tags" id="dgAiTags"></div>
           <p class="dg-reason" id="dgAiReason"></p>
           <div class="dg-origin" id="dgOriginBox">
@@ -3366,23 +3366,26 @@ var I18N = {
     "dg.spec.actual": "완성본: {bits}-bit WAV · {sr} · {dur}",
     "dg.spec.loud": "실측 음량: {lufs} LUFS · 트루피크 {peak} dBTP (-14 LUFS / -1.0 dBTP 기준)",
     "dg.ai.title": "🤖 AI 사용 · 크레딧 표기 안내",
-    "dg.ai.sub": "DistroKid · Spotify · TuneCore 정책에 맞춰 AI 사용 표기를 확인하세요.",
+    "dg.ai.sub": "DistroKid · Spotify 등 유통사별 최신 AI 정책을 확인하세요 (TuneCore 등 일부 유통사는 완전 AI 생성 곡을 제한할 수 있음).",
     "dg.ai.tag.assisted": "AI-assisted",
     "dg.ai.tag.generated": "AI-generated",
     "dg.ai.tag.none": "해당 없음 (AI 미사용)",
     "dg.ai.reason.assisted": "AI 사용이 확인되었거나 원곡에 AI가 일부 포함된 곡입니다 — AI-assisted 표기 권장",
     "dg.ai.reason.generated": "AI로 생성한 원곡 또는 수정 없이 그대로 쓴 AI 초안 가사가 확인되었습니다 — AI-generated 표기 권장",
     "dg.ai.reason.none": "사람이 직접 제작한 원곡 확인 + 앱 AI 가사 미사용 — 생성형 AI 표기 불필요 (이 앱의 AI 마스터링 후처리는 별도 기재)",
-    "dg.ai.lyrics.lb": "작사",
+    "dg.item.lyrics": "가사",
+    "dg.item.music": "음악·보컬",
+    "dg.item.mix": "믹싱·마스터링 (참고)",
+    "dg.item.mixval": "AI 도구·사운드 디렉팅 ({summary}) — 일반적으로 신고 대상 아님 (참고용)",
+    "dg.fp.localTag": "(로컬 기록)",
     "dg.ai.lyrics.aiEdited": "AI 초안 직접 수정 ({ratio}%)",
-    "dg.ai.lyrics.aiRaw": "AI 초안 그대로 (수정 0%)",
-    "dg.ai.lyrics.direct": "직접 작성·수정 ({ratio}%)",
+    "dg.ai.lyrics.aiRaw": "AI 생성 그대로 (수정 0%)",
+    "dg.ai.lyrics.direct": "직접 작성 ({ratio}%)",
     "dg.ai.lyrics.instr": "연주곡 (가사 없음)",
     "dg.ai.lyrics.example": "예시 가사 그대로 (미수정)",
     "dg.ai.lyrics.nolog": "작성 기록 없음 (Suno 도우미 미사용)",
     "dg.ai.sunoTitle": "Suno 제목",
-    "dg.ai.sound": "사운드",
-    "dg.ai.creditLine": "{tag} · 작사: {lyrics} · 사운드: {sound} · 지문: {fp}",
+    "dg.ai.creditLine": "{tag} · 가사: {lyrics} · 음악·보컬: {music} · {mix} · 지문: {fp}",
     "dg.copy": "📋 복사",
     "dg.copyLine": "📋 한 줄 요약 복사",
     "dg.copyBtn": "📋 유통 등록 메모 복사",
@@ -3394,7 +3397,6 @@ var I18N = {
     "dg.memo.sunoTitle": "Suno 제목: {v}",
     "dg.memo.spec": "음원 규격: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (권장 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
     "dg.memo.lyrics": "가사: {v}",
-    "dg.memo.sound": "사운드: {v}",
     "dg.memo.advice": "권장 표기: {v}",
     "dg.memo.date": "기록 시각: {v}",
     "dg.ai.tag.unknown": "원곡 생성 이력 미확인",
@@ -3425,14 +3427,16 @@ var I18N = {
     "dg.spec.actual.mp3": "완성본: MP3 320kbps · {sr} · {dur}",
     "dg.memo.specWav": "음원 규격: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (권장 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
     "dg.memo.specMp3": "음원 규격: MP3 320kbps · {sr} · {lufs} LUFS · {peak} dBTP (권장 WAV 24-bit / 16-bit · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
-    "dg.memo.origin": "원곡 출처: {v}",
+    "dg.memo.itemsTitle": "항목별 구분:",
+    "dg.memo.music": "음악·보컬: {v}",
+    "dg.memo.mix": "믹싱·마스터링 (참고): {v}",
     "dg.memo.confirmed": "확인된 사실: {v}",
     "dg.memo.unconfirmed": "미확인 항목: {v}",
     "dg.memo.unconf.origin": "원곡(보컬·작곡·반주) 생성 이력 — 카드에서 원곡 출처를 선택하면 반영됩니다",
     "dg.memo.unconf.lyrics": "가사 작성 출처 — 이 곡에 가사를 연결하면 반영됩니다",
-    "dg.conf.origin": "원곡 출처 {v}",
+    "dg.conf.origin": "음악·보컬 {v}",
     "dg.conf.lyrics": "가사 {v}",
-    "dg.conf.sound": "사운드 {v}",
+    "dg.conf.sound": "믹싱·마스터링 (참고) {v}",
     "rn.snap.deess": "디에서 ON",
     "rn.snap.staleNote": "설정이 변경됨 · 다시 렌더하면 반영됩니다 (완성본 파일은 그대로 유지)",
     "pv.edit": "🎧 편집 미리듣기 (변경된 설정)",
@@ -4524,23 +4528,26 @@ var I18N = {
     "dg.spec.actual": "Final file: {bits}-bit WAV · {sr} · {dur}",
     "dg.spec.loud": "Measured loudness: {lufs} LUFS · true peak {peak} dBTP (-14 LUFS / -1.0 dBTP reference)",
     "dg.ai.title": "🤖 AI Use · Credit Label Guide",
-    "dg.ai.sub": "Check your AI disclosure against DistroKid · Spotify · TuneCore policies.",
+    "dg.ai.sub": "Check the latest AI policy of each distributor (DistroKid · Spotify, etc.) — some distributors, such as TuneCore, may restrict fully AI-generated tracks.",
     "dg.ai.tag.assisted": "AI-assisted",
     "dg.ai.tag.generated": "AI-generated",
     "dg.ai.tag.none": "Not applicable (no AI)",
     "dg.ai.reason.assisted": "AI use is confirmed or the original includes partial AI — AI-assisted label recommended",
     "dg.ai.reason.generated": "An AI-generated original or an unedited AI draft lyric is confirmed — AI-generated label recommended",
     "dg.ai.reason.none": "Original confirmed as human-made and no app AI lyrics — no generative-AI label needed (this app's AI mastering post-processing is listed separately)",
-    "dg.ai.lyrics.lb": "Lyrics",
+    "dg.item.lyrics": "Lyrics",
+    "dg.item.music": "Music/vocals",
+    "dg.item.mix": "Mixing/mastering (reference)",
+    "dg.item.mixval": "AI tool · sound directing ({summary}) — generally not reportable (for reference)",
+    "dg.fp.localTag": "(local record)",
     "dg.ai.lyrics.aiEdited": "AI draft edited by hand ({ratio}%)",
-    "dg.ai.lyrics.aiRaw": "AI draft used as-is (0% edited)",
-    "dg.ai.lyrics.direct": "Written · edited directly ({ratio}%)",
+    "dg.ai.lyrics.aiRaw": "AI-generated as-is (0% edited)",
+    "dg.ai.lyrics.direct": "Written directly ({ratio}%)",
     "dg.ai.lyrics.instr": "Instrumental (no lyrics)",
     "dg.ai.lyrics.example": "Example lyrics as-is (unedited)",
     "dg.ai.lyrics.nolog": "No writing record (Suno helper not used)",
     "dg.ai.sunoTitle": "Suno title",
-    "dg.ai.sound": "Sound",
-    "dg.ai.creditLine": "{tag} · Lyrics: {lyrics} · Sound: {sound} · Digest: {fp}",
+    "dg.ai.creditLine": "{tag} · Lyrics: {lyrics} · Music/vocals: {music} · {mix} · Digest: {fp}",
     "dg.copy": "📋 Copy",
     "dg.copyLine": "📋 Copy one-line summary",
     "dg.copyBtn": "📋 Copy distribution note",
@@ -4552,7 +4559,6 @@ var I18N = {
     "dg.memo.sunoTitle": "Suno title: {v}",
     "dg.memo.spec": "Audio spec: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (recommended 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
     "dg.memo.lyrics": "Lyrics: {v}",
-    "dg.memo.sound": "Sound: {v}",
     "dg.memo.advice": "Suggested label: {v}",
     "dg.memo.date": "Recorded at: {v}",
     "dg.ai.tag.unknown": "Original track origin unknown",
@@ -4583,14 +4589,16 @@ var I18N = {
     "dg.spec.actual.mp3": "Final file: MP3 320kbps · {sr} · {dur}",
     "dg.memo.specWav": "Audio spec: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (recommended 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
     "dg.memo.specMp3": "Audio spec: MP3 320kbps · {sr} · {lufs} LUFS · {peak} dBTP (recommended WAV 24-bit / 16-bit · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
-    "dg.memo.origin": "Original origin: {v}",
+    "dg.memo.itemsTitle": "Itemized breakdown:",
+    "dg.memo.music": "Music/vocals: {v}",
+    "dg.memo.mix": "Mixing/mastering (reference): {v}",
     "dg.memo.confirmed": "Confirmed facts: {v}",
     "dg.memo.unconfirmed": "Unconfirmed: {v}",
     "dg.memo.unconf.origin": "Original (vocals, composition, instruments) origin — choose the origin in the card to include it",
     "dg.memo.unconf.lyrics": "Lyrics authorship — link lyrics to this track to include it",
-    "dg.conf.origin": "Original origin {v}",
+    "dg.conf.origin": "Music/vocals {v}",
     "dg.conf.lyrics": "Lyrics {v}",
-    "dg.conf.sound": "Sound {v}",
+    "dg.conf.sound": "Mixing/mastering (reference) {v}",
     "rn.snap.deess": "De-esser ON",
     "rn.snap.staleNote": "Settings changed · render again to apply (your finished file stays available)",
     "pv.edit": "🎧 Edit preview (new settings)",
@@ -5682,23 +5690,26 @@ var I18N = {
     "dg.spec.actual": "完成ファイル: {bits}-bit WAV · {sr} · {dur}",
     "dg.spec.loud": "実測音量: {lufs} LUFS · トゥルーピーク {peak} dBTP (-14 LUFS / -1.0 dBTP 基準)",
     "dg.ai.title": "🤖 AI使用 · クレジット表記ガイド",
-    "dg.ai.sub": "DistroKid · Spotify · TuneCore のポリシーに合わせてAI使用表記を確認してください。",
+    "dg.ai.sub": "DistroKid · Spotify など配信サービス各社の最新AIポリシーを確認してください（TuneCore など一部の配信サービスは完全なAI生成曲を制限する場合があります）。",
     "dg.ai.tag.assisted": "AI-assisted",
     "dg.ai.tag.generated": "AI-generated",
     "dg.ai.tag.none": "該当なし (AI未使用)",
     "dg.ai.reason.assisted": "AI使用が確認されたか、原曲にAIが一部含まれています — AI-assisted 表記を推奨",
     "dg.ai.reason.generated": "AIで生成した原曲、または無修正のAI草案歌詞が確認されました — AI-generated 表記を推奨",
     "dg.ai.reason.none": "原曲は人が制作したと確認済み・アプリのAI歌詞は未使用 — 生成AI表記は不要（このアプリのAIマスタリング後処理は別途記載）",
-    "dg.ai.lyrics.lb": "作詞",
+    "dg.item.lyrics": "歌詞",
+    "dg.item.music": "音楽・ボーカル",
+    "dg.item.mix": "ミキシング・マスタリング (参考)",
+    "dg.item.mixval": "AIツール・サウンドディレクティング ({summary}) — 通常は申告対象外 (参考)",
+    "dg.fp.localTag": "(ローカル記録)",
     "dg.ai.lyrics.aiEdited": "AI草案を直接修正 ({ratio}%)",
-    "dg.ai.lyrics.aiRaw": "AI草案そのまま (修正 0%)",
-    "dg.ai.lyrics.direct": "直接作成・修正 ({ratio}%)",
+    "dg.ai.lyrics.aiRaw": "AI生成そのまま (修正 0%)",
+    "dg.ai.lyrics.direct": "直接作成 ({ratio}%)",
     "dg.ai.lyrics.instr": "インスト曲 (歌詞なし)",
     "dg.ai.lyrics.example": "サンプル歌詞そのまま (未修正)",
     "dg.ai.lyrics.nolog": "作成記録なし (Sunoヘルパー未使用)",
     "dg.ai.sunoTitle": "Suno タイトル",
-    "dg.ai.sound": "サウンド",
-    "dg.ai.creditLine": "{tag} · 作詞: {lyrics} · サウンド: {sound} · 指紋: {fp}",
+    "dg.ai.creditLine": "{tag} · 歌詞: {lyrics} · 音楽・ボーカル: {music} · {mix} · 指紋: {fp}",
     "dg.copy": "📋 コピー",
     "dg.copyLine": "📋 1行要約をコピー",
     "dg.copyBtn": "📋 配信登録メモをコピー",
@@ -5710,7 +5721,6 @@ var I18N = {
     "dg.memo.sunoTitle": "Suno タイトル: {v}",
     "dg.memo.spec": "音源規格: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (推奨 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
     "dg.memo.lyrics": "歌詞: {v}",
-    "dg.memo.sound": "サウンド: {v}",
     "dg.memo.advice": "推奨表記: {v}",
     "dg.memo.date": "記録日時: {v}",
     "dg.ai.tag.unknown": "原曲の生成履歴 未確認",
@@ -5741,14 +5751,16 @@ var I18N = {
     "dg.spec.actual.mp3": "完成ファイル: MP3 320kbps · {sr} · {dur}",
     "dg.memo.specWav": "音源規格: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (推奨 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
     "dg.memo.specMp3": "音源規格: MP3 320kbps · {sr} · {lufs} LUFS · {peak} dBTP (推奨 WAV 24-bit / 16-bit · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
-    "dg.memo.origin": "原曲の出所: {v}",
+    "dg.memo.itemsTitle": "項目別区分:",
+    "dg.memo.music": "音楽・ボーカル: {v}",
+    "dg.memo.mix": "ミキシング・マスタリング (参考): {v}",
     "dg.memo.confirmed": "確認済みの事実: {v}",
     "dg.memo.unconfirmed": "未確認項目: {v}",
     "dg.memo.unconf.origin": "原曲（ボーカル・作曲・伴奏）の生成履歴 — カードで原曲の出所を選ぶと反映されます",
     "dg.memo.unconf.lyrics": "歌詞の作成出所 — この曲に歌詞を紐づけると反映されます",
-    "dg.conf.origin": "原曲の出所 {v}",
+    "dg.conf.origin": "音楽・ボーカル {v}",
     "dg.conf.lyrics": "歌詞 {v}",
-    "dg.conf.sound": "サウンド {v}",
+    "dg.conf.sound": "ミキシング・マスタリング (参考) {v}",
     "rn.snap.deess": "デエッサー ON",
     "rn.snap.staleNote": "設定が変更されました · 再レンダリングで反映されます（完成ファイルはそのまま保持）",
     "pv.edit": "🎧 編集プレビュー（変更した設定）",
@@ -6840,23 +6852,26 @@ var I18N = {
     "dg.spec.actual": "成品文件: {bits}-bit WAV · {sr} · {dur}",
     "dg.spec.loud": "实测响度: {lufs} LUFS · 真峰值 {peak} dBTP (-14 LUFS / -1.0 dBTP 基准)",
     "dg.ai.title": "🤖 AI使用 · 署名标注指南",
-    "dg.ai.sub": "请对照 DistroKid · Spotify · TuneCore 政策确认 AI 使用标注。",
+    "dg.ai.sub": "请查看 DistroKid · Spotify 等各发行平台的最新 AI 政策（TuneCore 等部分发行平台可能限制完全由 AI 生成的歌曲）。",
     "dg.ai.tag.assisted": "AI-assisted",
     "dg.ai.tag.generated": "AI-generated",
     "dg.ai.tag.none": "不适用 (未使用 AI)",
     "dg.ai.reason.assisted": "已确认使用 AI，或原曲部分使用 AI — 建议标注 AI-assisted",
     "dg.ai.reason.generated": "已确认原曲由 AI 生成或使用了未经修改的 AI 初稿歌词 — 建议标注 AI-generated",
     "dg.ai.reason.none": "已确认原曲由人工制作，且未使用应用 AI 歌词 — 无需生成式 AI 标注（本应用的 AI 母带后处理另行记录）",
-    "dg.ai.lyrics.lb": "作词",
+    "dg.item.lyrics": "歌词",
+    "dg.item.music": "音乐·人声",
+    "dg.item.mix": "混音·母带 (参考)",
+    "dg.item.mixval": "AI 工具·声音指导 ({summary}) — 通常无需申报 (仅供参考)",
+    "dg.fp.localTag": "(本地记录)",
     "dg.ai.lyrics.aiEdited": "AI 初稿手工修改 ({ratio}%)",
-    "dg.ai.lyrics.aiRaw": "AI 初稿原样使用 (修改 0%)",
-    "dg.ai.lyrics.direct": "直接创作·修改 ({ratio}%)",
+    "dg.ai.lyrics.aiRaw": "AI 生成原样 (修改 0%)",
+    "dg.ai.lyrics.direct": "直接创作 ({ratio}%)",
     "dg.ai.lyrics.instr": "纯音乐 (无歌词)",
     "dg.ai.lyrics.example": "示例歌词原样 (未修改)",
     "dg.ai.lyrics.nolog": "无创作记录 (未使用 Suno 助手)",
     "dg.ai.sunoTitle": "Suno 标题",
-    "dg.ai.sound": "声音",
-    "dg.ai.creditLine": "{tag} · 作词: {lyrics} · 声音: {sound} · 指纹: {fp}",
+    "dg.ai.creditLine": "{tag} · 歌词: {lyrics} · 音乐·人声: {music} · {mix} · 指纹: {fp}",
     "dg.copy": "📋 复制",
     "dg.copyLine": "📋 复制一行摘要",
     "dg.copyBtn": "📋 复制发行登记备注",
@@ -6868,7 +6883,6 @@ var I18N = {
     "dg.memo.sunoTitle": "Suno 标题: {v}",
     "dg.memo.spec": "音源规格: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (推荐 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
     "dg.memo.lyrics": "歌词: {v}",
-    "dg.memo.sound": "声音: {v}",
     "dg.memo.advice": "建议标注: {v}",
     "dg.memo.date": "记录时间: {v}",
     "dg.ai.tag.unknown": "原曲生成来源未确认",
@@ -6899,14 +6913,16 @@ var I18N = {
     "dg.spec.actual.mp3": "成品文件: MP3 320kbps · {sr} · {dur}",
     "dg.memo.specWav": "音源规格: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (推荐 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
     "dg.memo.specMp3": "音源规格: MP3 320kbps · {sr} · {lufs} LUFS · {peak} dBTP (推荐 WAV 24-bit / 16-bit · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
-    "dg.memo.origin": "原曲来源: {v}",
+    "dg.memo.itemsTitle": "分项区分:",
+    "dg.memo.music": "音乐·人声: {v}",
+    "dg.memo.mix": "混音·母带 (参考): {v}",
     "dg.memo.confirmed": "已确认事实: {v}",
     "dg.memo.unconfirmed": "未确认事项: {v}",
     "dg.memo.unconf.origin": "原曲（人声·作曲·伴奏）生成来源 — 在卡片中选择原曲来源后更新",
     "dg.memo.unconf.lyrics": "歌词创作来源 — 将歌词关联到此曲后更新",
-    "dg.conf.origin": "原曲来源 {v}",
+    "dg.conf.origin": "音乐·人声 {v}",
     "dg.conf.lyrics": "歌词 {v}",
-    "dg.conf.sound": "声音 {v}",
+    "dg.conf.sound": "混音·母带 (参考) {v}",
     "rn.snap.deess": "去齿音 ON",
     "rn.snap.staleNote": "设置已更改 · 重新渲染即可应用（已完成文件保持不变）",
     "pv.edit": "🎧 编辑预览（修改后的设置）",
@@ -7998,23 +8014,26 @@ var I18N = {
     "dg.spec.actual": "Archivo final: {bits}-bit WAV · {sr} · {dur}",
     "dg.spec.loud": "Sonoridad medida: {lufs} LUFS · pico real {peak} dBTP (referencia -14 LUFS / -1.0 dBTP)",
     "dg.ai.title": "🤖 Guía de uso de IA · créditos",
-    "dg.ai.sub": "Revisa el aviso de uso de IA según las políticas de DistroKid · Spotify · TuneCore.",
+    "dg.ai.sub": "Consulta la política de IA más reciente de cada distribuidora (DistroKid · Spotify, etc.); algunas, como TuneCore, pueden restringir las canciones totalmente generadas por IA.",
     "dg.ai.tag.assisted": "AI-assisted",
     "dg.ai.tag.generated": "AI-generated",
     "dg.ai.tag.none": "No aplica (sin IA)",
     "dg.ai.reason.assisted": "Se confirma uso de IA o la pista original incluye IA parcial — se recomienda la etiqueta AI-assisted",
     "dg.ai.reason.generated": "Se confirma una pista original generada por IA o una letra borrador de IA sin editar — se recomienda la etiqueta AI-generated",
     "dg.ai.reason.none": "Original confirmada como hecha por una persona y sin letras de IA de la app — no requiere etiqueta de IA generativa (el posprocesado de masterización con IA de esta app se indica aparte)",
-    "dg.ai.lyrics.lb": "Letra",
+    "dg.item.lyrics": "Letra",
+    "dg.item.music": "Música/voz",
+    "dg.item.mix": "Mezcla/masterización (referencia)",
+    "dg.item.mixval": "Herramienta de IA · dirección de sonido ({summary}) — por lo general no se declara (solo referencia)",
+    "dg.fp.localTag": "(registro local)",
     "dg.ai.lyrics.aiEdited": "Borrador de IA editado a mano ({ratio}%)",
-    "dg.ai.lyrics.aiRaw": "Borrador de IA tal cual (0% editado)",
-    "dg.ai.lyrics.direct": "Escrita y editada directamente ({ratio}%)",
+    "dg.ai.lyrics.aiRaw": "Generada por IA tal cual (0% editado)",
+    "dg.ai.lyrics.direct": "Escrita directamente ({ratio}%)",
     "dg.ai.lyrics.instr": "Instrumental (sin letra)",
     "dg.ai.lyrics.example": "Letra de ejemplo tal cual (sin editar)",
     "dg.ai.lyrics.nolog": "Sin registro de escritura (Suno no usado)",
     "dg.ai.sunoTitle": "Título de Suno",
-    "dg.ai.sound": "Sonido",
-    "dg.ai.creditLine": "{tag} · Letra: {lyrics} · Sonido: {sound} · Huella: {fp}",
+    "dg.ai.creditLine": "{tag} · Letra: {lyrics} · Música/voz: {music} · {mix} · Huella: {fp}",
     "dg.copy": "📋 Copiar",
     "dg.copyLine": "📋 Copiar resumen en una línea",
     "dg.copyBtn": "📋 Copiar nota de registro de distribución",
@@ -8026,7 +8045,6 @@ var I18N = {
     "dg.memo.sunoTitle": "Título de Suno: {v}",
     "dg.memo.spec": "Especificación: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (recomendado 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
     "dg.memo.lyrics": "Letra: {v}",
-    "dg.memo.sound": "Sonido: {v}",
     "dg.memo.advice": "Marca sugerida: {v}",
     "dg.memo.date": "Registrado: {v}",
     "dg.ai.tag.unknown": "Origen de la pista original desconocido",
@@ -8057,14 +8075,16 @@ var I18N = {
     "dg.spec.actual.mp3": "Archivo final: MP3 320kbps · {sr} · {dur}",
     "dg.memo.specWav": "Especificación: {bits}-bit WAV · {sr} · {lufs} LUFS · {peak} dBTP (recomendado 24-bit / 16-bit WAV · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
     "dg.memo.specMp3": "Especificación: MP3 320kbps · {sr} · {lufs} LUFS · {peak} dBTP (recomendado WAV 24-bit / 16-bit · 44.1kHz / 48kHz · -14 LUFS / -1.0 dBTP)",
-    "dg.memo.origin": "Origen de la pista original: {v}",
+    "dg.memo.itemsTitle": "Desglose por elementos:",
+    "dg.memo.music": "Música/voz: {v}",
+    "dg.memo.mix": "Mezcla/masterización (referencia): {v}",
     "dg.memo.confirmed": "Hechos confirmados: {v}",
     "dg.memo.unconfirmed": "Sin confirmar: {v}",
     "dg.memo.unconf.origin": "Origen de la pista original (voz, composición, instrumentos) — elige el origen en la tarjeta para incluirlo",
     "dg.memo.unconf.lyrics": "Autoría de la letra — vincula la letra a esta pista para incluirla",
-    "dg.conf.origin": "Origen original {v}",
+    "dg.conf.origin": "Música/voz {v}",
     "dg.conf.lyrics": "Letra {v}",
-    "dg.conf.sound": "Sonido {v}",
+    "dg.conf.sound": "Mezcla/masterización (referencia) {v}",
     "rn.snap.deess": "Des-ess ON",
     "rn.snap.staleNote": "Configuración cambiada · vuelve a renderizar para aplicarla (el archivo terminado se mantiene)",
     "pv.edit": "🎧 Vista previa editada (ajustes nuevos)",
@@ -19935,21 +19955,21 @@ function distroSrLabel(sr){
    원곡의 생성 이력은 앱이 자동으로 알 수 없으므로 origin='unknown'이면 AI 미사용으로 단정하지 않는다. */
 function distroAdvice(sd, suno, origin){
   origin = origin || (suno && suno.origin) || DISTRO_STATE.origin || 'unknown';
-  var manual = sd.manual_count || 0;
   var linked = !!(suno && suno.linked);
   var aiLyr = !!(linked && suno.ai);
   var edited = !!(linked && (suno.edited || (suno.ai && (suno.editRatio || 0) > 0)));
   if (origin === 'human'){
     if (!aiLyr) return 'none';
-    return (!edited && manual === 0) ? 'generated' : 'assisted';
+    /* 사운드 디렉팅(믹싱·마스터링) 항목 수는 AI 표기에 영향을 주지 않는다 — 가사 직접 수정 여부만 본다 */
+    return edited ? 'assisted' : 'generated';
   }
   if (origin === 'ai_generated'){
     /* 원곡(보컬·작곡·반주) 자체가 AI 생성이면 사람이 EQ·가사를 다듬어도 AI 생성 이력은 남는다 */
     return 'generated';
   }
   if (origin === 'ai_partial') return 'assisted';
-  /* 원곡 출처 미확인 — 확인된 AI 가사 기록이 있을 때만 해당 표기를 권장한다 */
-  if (aiLyr) return (!edited && manual === 0) ? 'generated' : 'assisted';
+  /* 원곡 출처 미확인 — 확인된 AI 가사 기록이 있을 때만 해당 표기를 권장한다 (사운드 디렉팅 항목 수는 무관) */
+  if (aiLyr) return edited ? 'assisted' : 'generated';
   return 'unknown';
 }
 function distroLyricsLabel(suno){
@@ -19965,6 +19985,15 @@ function distroLyricsLabel(suno){
 }
 function distroSdBadgeText(sd){
   return t(sd.bypass ? 'sd.badge.bypass' : (sd.manual_count >= 2 ? 'sd.badge.direct' : (sd.manual_count === 1 ? 'sd.badge.fine' : 'sd.badge.auto')));
+}
+/* 믹싱·마스터링 참고 표시 — 사운드 디렉팅 작업 도구는 그 자체로 신고 대상이 아니다 */
+function distroMixLabel(sd){
+  var summary = (sd && sd.contrib_summary) ? sd.contrib_summary : '—';
+  return t('dg.item.mixval', { summary: summary });
+}
+/* 게스트·미니앱은 서버 proof_hash가 없는 로컬 지문이므로 (로컬 기록) 라벨을 붙인다 */
+function distroProofLocalLabel(isLocal){
+  return isLocal ? (' ' + t('dg.fp.localTag')) : '';
 }
 function distroGuideData(){
   var lr = lastRender || {};
@@ -19987,7 +20016,8 @@ function distroGuideData(){
     lr: lr, snap: snap, sd: sd, suno: suno, sr: sr, bits: bits, lufs: lufs, peak: peak, dur: dur,
     trackName: trackName, origin: origin, fmt: fmt,
     advice: distroAdvice(sd, suno, origin),
-    proof: String(lr.proofHash || lr.proofLocal || '')
+    proof: String(lr.proofHash || lr.proofLocal || ''),
+    proofIsLocal: (!lr.proofHash && !!lr.proofLocal)
   };
 }
 /* 서버 proof_hash가 없는 경우(게스트·미니앱)를 위한 로컬 SHA-256 기록 지문 */
@@ -20047,14 +20077,15 @@ function buildDistroMemo(){
   if (d.suno && d.suno.linked && d.suno.title) lines.push(t('dg.memo.sunoTitle', { v: d.suno.title }));
   if (d.fmt === 'mp3') lines.push(t('dg.memo.specMp3', { sr: distroSrLabel(d.sr), lufs: lufsTxt, peak: peakTxt }));
   else lines.push(t('dg.memo.specWav', { bits: d.bits, sr: distroSrLabel(d.sr), lufs: lufsTxt, peak: peakTxt }));
-  lines.push(t('dg.memo.origin', { v: distroOriginLabel(d.origin) }));
-  lines.push(t('dg.memo.lyrics', { v: distroLyricsLabel(d.suno) }));
-  lines.push(t('dg.memo.sound', { v: d.sd.contrib_summary || '' }));
+  lines.push(t('dg.memo.itemsTitle'));
+  lines.push('· ' + t('dg.memo.lyrics', { v: distroLyricsLabel(d.suno) }));
+  lines.push('· ' + t('dg.memo.music', { v: distroOriginLabel(d.origin) }));
+  lines.push('· ' + t('dg.memo.mix', { v: distroMixLabel(d.sd) }));
   lines.push(t('dg.memo.confirmed', { v: distroConfirmedList(d).join(' · ') }));
   var unconf = distroUnconfirmedList(d);
   if (unconf.length) lines.push(t('dg.memo.unconfirmed', { v: unconf.join(' · ') }));
   lines.push(t('dg.memo.advice', { v: tag }));
-  lines.push(t('sd.proof') + ': ' + (d.proof || '—'));
+  lines.push(t('sd.proof') + ': ' + (d.proof || '—') + distroProofLocalLabel(d.proofIsLocal));
   lines.push(t('dg.memo.date', { v: d.lr.completedAt || '' }));
   lines.push(t('dg.warn'));
   return lines.join('\n');
@@ -20063,9 +20094,10 @@ function buildDistroLine(){
   var d = distroGuideData();
   if (!d) return '';
   var fp = d.proof ? (d.proof.slice(0, 16) + '…') : '—';
+  fp += distroProofLocalLabel(d.proofIsLocal);
   return t('dg.ai.creditLine', {
     tag: t('dg.ai.tag.' + d.advice), lyrics: distroLyricsLabel(d.suno),
-    sound: d.sd.contrib_summary || '', fp: fp
+    music: distroOriginLabel(d.origin), mix: distroMixLabel(d.sd), fp: fp
   });
 }
 function distroCopyOut(text, okMsg, btn){
@@ -20152,14 +20184,15 @@ function paintDistroGuide(){
   var ai = el('dgAi');
   if (ai){
     ai.innerHTML =
-      '<div class="dg-row"><span>' + esc(t('dg.ai.lyrics.lb')) + '</span> · <b>' + esc(distroLyricsLabel(d.suno)) + '</b></div>' +
-      '<div class="dg-row"><span>' + esc(t('dg.ai.sunoTitle')) + '</span> · <b>' + esc((d.suno && d.suno.linked && d.suno.title) || '—') + '</b></div>' +
-      '<div class="dg-row"><span>' + esc(t('dg.ai.sound')) + '</span> · <b>' + esc(d.sd.contrib_summary || '') + '</b> <span class="dg-tag">' + esc(distroSdBadgeText(d.sd)) + '</span></div>';
+      '<div class="dg-row"><span>' + esc(t('dg.item.lyrics')) + '</span> · <b>' + esc(distroLyricsLabel(d.suno)) + '</b></div>' +
+      '<div class="dg-row"><span>' + esc(t('dg.item.music')) + '</span> · <b>' + esc(distroOriginLabel(d.origin)) + '</b></div>' +
+      '<div class="dg-row"><span>' + esc(t('dg.item.mix')) + '</span> · <b>' + esc(distroMixLabel(d.sd)) + '</b> <span class="dg-tag">' + esc(distroSdBadgeText(d.sd)) + '</span></div>' +
+      '<div class="dg-row"><span>' + esc(t('dg.ai.sunoTitle')) + '</span> · <b>' + esc((d.suno && d.suno.linked && d.suno.title) || '—') + '</b></div>';
   }
   var line = el('dgCreditLine');
   if (line) line.textContent = buildDistroLine();
   var fpEl = el('dgFp');
-  if (fpEl) fpEl.textContent = d.proof ? (d.proof.slice(0, 16) + '…') : '—';
+  if (fpEl) fpEl.textContent = d.proof ? (d.proof.slice(0, 16) + '…' + distroProofLocalLabel(d.proofIsLocal)) : '—';
   var fpBtn = el('dgFpCopyBtn');
   if (fpBtn) fpBtn.disabled = !d.proof;
 }
@@ -20193,7 +20226,7 @@ document.addEventListener('click', function(ev){
   }
   if (tgt.closest('#dgUnlinkBtn')){ ev.preventDefault(); sunoUnlinkCurrentTrack(); return; }
   if (tgt.closest('#dgCopyBtn')){ ev.preventDefault(); distroCopyOut(buildDistroMemo(), 'dg.copied', el('dgCopyBtn')); return; }
-  if (tgt.closest('#dgFpCopyBtn')){ ev.preventDefault(); var dg = distroGuideData(); if (dg && dg.proof) distroCopyOut(t('sd.proof') + ': ' + dg.proof, 'suno.copied', null); return; }
+  if (tgt.closest('#dgFpCopyBtn')){ ev.preventDefault(); var dg = distroGuideData(); if (dg && dg.proof) distroCopyOut(t('sd.proof') + ': ' + dg.proof + distroProofLocalLabel(dg.proofIsLocal), 'suno.copied', null); return; }
   if (tgt.closest('#dgLineCopyBtn')){ ev.preventDefault(); distroCopyOut(buildDistroLine(), 'dg.copied', el('dgLineCopyBtn')); return; }
 });
 window.__aimxDistroAdvice = distroAdvice;
@@ -20205,7 +20238,7 @@ document.addEventListener('click', function(ev){
   var tgt = ev.target;
   if (!tgt || !tgt.closest) return;
   if (tgt.closest('#dgCopyBtn')){ ev.preventDefault(); distroCopyOut(buildDistroMemo(), 'dg.copied', el('dgCopyBtn')); return; }
-  if (tgt.closest('#dgFpCopyBtn')){ ev.preventDefault(); var dg = distroGuideData(); if (dg && dg.proof) distroCopyOut(t('sd.proof') + ': ' + dg.proof, 'suno.copied', null); return; }
+  if (tgt.closest('#dgFpCopyBtn')){ ev.preventDefault(); var dg = distroGuideData(); if (dg && dg.proof) distroCopyOut(t('sd.proof') + ': ' + dg.proof + distroProofLocalLabel(dg.proofIsLocal), 'suno.copied', null); return; }
   if (tgt.closest('#dgLineCopyBtn')){ ev.preventDefault(); distroCopyOut(buildDistroLine(), 'dg.copied', el('dgLineCopyBtn')); return; }
 });
 window.__aimxGpuSettings = function(){
