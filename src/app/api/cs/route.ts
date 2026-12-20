@@ -1,9 +1,11 @@
 import { resolveAuth, isAdminEmail } from "@/lib/auth";
 import { json, err, readBody } from "@/lib/http";
 import { getServiceClient } from "@/lib/supabase";
+import { CS_AI_ACK_PREFIX, CS_AI_AUTO_PREFIX, generateCsAiReply } from "@/lib/cs-ai";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 /**
  * 공용 CS · 정책의견 · 방향제시 접수/답변 API (AI MIX MASTERING)
@@ -11,6 +13,11 @@ export const dynamic = "force-dynamic";
  *
  *  GET   /api/cs   — 회원: 본인 티켓 목록 / 관리자: 전체 목록 + 필터(status·category·app_name)
  *  POST  /api/cs   — 로그인 회원이 문의·의견 등록 { category, title, content }
+ *                     → 접수 직후 5개국어 AI 응답을 붙인다 (lib/cs-ai.ts)
+ *                       · 일반 Q&A: admin_reply = '🤖 AI 자동응답\n\n' + 답변, status='answered', reported_to_owner=true
+ *                       · bug / policy / 결제·환불 Q&A: admin_reply = '🤖 AI 1차 접수 안내\n\n' + 안내,
+ *                         status='open', reported_to_owner=false 유지 (4시간 CS 감시가 대표 보고)
+ *                       · AI 실패·타임아웃 시에도 티켓 등록은 정상 성공(open 유지)
  *  PATCH /api/cs   — 관리자 전용 답변·상태 변경 { id, admin_reply, status, reported_to_owner }
  */
 
@@ -158,7 +165,55 @@ export async function POST(req: Request) {
       .select("*")
       .single();
     if (error) return err("cs_insert_failed", error.message, 500);
-    return json({ ok: true, ticket: data as TicketRow }, { status: 201 });
+
+    /* 접수 직후 AI 자동응답 — 어떤 실패에도 티켓 등록 자체는 성공으로 돌려준다. */
+    let ticket = data as TicketRow;
+    let aiMode: "answer" | "ack" | "none" = "none";
+    let aiProvider: string | null = null;
+    let aiModel: string | null = null;
+    try {
+      const ai = await generateCsAiReply({ category, title, content });
+      if (ai.ok) {
+        const nowIso = new Date().toISOString();
+        const updates =
+          ai.mode === "answer"
+            ? {
+                admin_reply: CS_AI_AUTO_PREFIX + ai.reply,
+                status: "answered",
+                replied_at: nowIso,
+                reported_to_owner: true,
+              }
+            : {
+                admin_reply: CS_AI_ACK_PREFIX + ai.reply,
+                status: "open",
+                replied_at: nowIso,
+                reported_to_owner: false,
+              };
+        const { data: updated, error: upErr } = await db
+          .from("cs_tickets")
+          .update(updates)
+          .eq("id", ticket.id)
+          .select("*")
+          .maybeSingle();
+        if (upErr) {
+          console.error("[api/cs] AI 응답 저장 실패:", upErr.message);
+        } else if (updated) {
+          ticket = updated as TicketRow;
+          aiMode = ai.mode;
+          aiProvider = ai.provider;
+          aiModel = ai.model;
+        }
+      } else {
+        console.error("[api/cs] AI 응답 생성 실패:", ai.reason);
+      }
+    } catch (e) {
+      console.error("[api/cs] AI 응답 처리 오류:", (e as Error).message);
+    }
+
+    return json(
+      { ok: true, ticket, ai: { mode: aiMode, provider: aiProvider, model: aiModel } },
+      { status: 201 },
+    );
   } catch (e) {
     return err("cs_insert_failed", (e as Error).message, 500);
   }

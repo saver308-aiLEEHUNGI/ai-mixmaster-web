@@ -10350,8 +10350,14 @@ function submitCsBoard(){
       if (catSel) catSel.value = 'qa';
       CSB.msg = t('csb.ok.submit');
       CSB.err = '';
+      /* POST 응답 티켓에 AI 자동응답·1차 접수 안내가 이미 담겨 있으므로 페이지 새로고침 없이 목록에 바로 반영한다 */
+      if (d.ticket && d.ticket.id){
+        var prevTickets = (CSB.tickets || []).filter(function(x){ return x && x.id !== d.ticket.id; });
+        CSB.tickets = [d.ticket].concat(prevTickets);
+        CSB.loaded = true;
+      }
       renderCsBoard();
-      loadCsbTickets();
+      if (d.ticket && d.ticket.id) loadCsbTickets();
       if (typeof toast === 'function') toast(t('csb.ok.submit'));
     } else {
       var code = d && d.code;
