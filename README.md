@@ -28,7 +28,8 @@ Next.js 15 (App Router) + Supabase Auth + Cloudflare R2 + Modal GPU(`kaim-audio-
 | GET/POST | `/api/status` | R2 결과 파일 확인 → Modal `/analyze` 리포트 → 6시간 다운로드 URL |
 | GET | `/api/songs` | 이번 달 사용량(quota) |
 | GET | `/api/engine` | Modal `/health` 프록시 |
-| POST | `/api/run/local` | 브라우저(기기 안) 렌더 1회 완료 기록 (한도·게이트 서버 강제) |
+| POST | `/api/run/local/authorize` | 브라우저 렌더 시작 전 서버 사전 허가 (설문 게이트·월 한도·같은 곡 무료 재렌더·bypass·플랜 기능 권한) |
+| POST | `/api/run/local` | 브라우저(기기 안) 렌더 1회 완료 기록 (한도·게이트 서버 강제) — 멱등 run_id·proof_hash·무료 재렌더 집계 |
 | POST | `/api/account/delete` | 본인 계정 삭제 (auth.users 삭제 → aimm_* cascade) |
 | GET | `/api/admin/survey-summary` | 관리자 전용 설문 집계 (일반 회원 403 `admin_only`) |
 

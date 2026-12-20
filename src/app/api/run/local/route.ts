@@ -1,4 +1,4 @@
-import { resolveAuth } from "@/lib/auth";
+import { resolveAuth, isAdminEmail } from "@/lib/auth";
 import { json, err, readBody } from "@/lib/http";
 import { getUsageSummary, getTrackRevisionState, FREE_RERENDERS_PER_TRACK } from "@/lib/usage";
 import { getServiceClient } from "@/lib/supabase";
@@ -165,7 +165,8 @@ export async function POST(req: Request) {
         { survey_required: true, usage: s.total, threshold: s.survey.threshold },
       );
     }
-    if (s.used >= s.limit) {
+    /* 관리자(ADMIN_EMAILS)는 월 한도 예외 — /api/run/local/authorize 와 같은 기준 */
+    if (!isAdminEmail(auth.user.email) && s.used >= s.limit) {
       const ex = await findExisting();
       if (ex) return await idempotentResponse(ex.proof_hash);
       /* 동시 요청으로 같은 곡이 방금 기록돼 무료 재렌더 상한 이내가 된 경우도 차감 없이 통과 */

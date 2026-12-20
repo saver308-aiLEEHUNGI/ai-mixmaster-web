@@ -1992,7 +1992,7 @@
     <span class="pane-num" aria-hidden="true">2</span>
     <div class="pane-txt">
       <b data-i18n="pane.master.t">2단계 · 마스터링</b>
-      <span data-i18n="pane.master.s">EQ·컴프·레퍼런스로 톤을 잡고 -14 LUFS로 음압을 올립니다.</span>
+      <span data-i18n="pane.master.s">EQ·컴프·레퍼런스로 톤을 잡고, 장르별 상업 음압(-9 ~ -14 LUFS)을 우선 목표로 마스터링합니다. (유튜브·스포티파이 등 스트리밍 정규화 기준은 -14 LUFS)</span>
     </div>
     <span class="pane-state" id="paneStateMaster" data-i18n="pane.state.wait">대기</span>
   </div>
@@ -2392,7 +2392,7 @@
     <details class="exp" id="plainTerms" style="margin-top:9px;text-align:left;">
       <summary data-i18n="save.termsSummary">📖 어려운 용어, 쉬운 말로 보기</summary>
       <div class="exp-inner">
-        <p class="hintbox" style="margin:0;" data-i18n-html="save.termsBody"><b>LUFS</b> = 유튜브·스포티파이가 맞추는 <b>표준 음량</b>이에요(보통 -14, 0에 가까울수록 큼).<br><b>트루피크(dBTP)</b> = 소리가 찢어지지 않게 지키는 <b>최대 한계선</b>이에요(-1.0 이하면 안전).<br><b>다이내믹</b> = 소리가 작게·크게 숨쉬는 폭, 곧 <b>생동감</b>이에요.</p>
+        <p class="hintbox" style="margin:0;" data-i18n-html="save.termsBody"><b>LUFS</b> = 음량의 단위예요(0에 가까울수록 큼). 마스터링은 <b>장르별 상업 음압(-9 ~ -14 LUFS)</b>을 우선 목표로 하고, 유튜브·스포티파이 등 스트리밍 플랫폼의 정규화 기준은 <b>-14 LUFS</b>예요.<br><b>트루피크(dBTP)</b> = 소리가 찢어지지 않게 지키는 <b>최대 한계선</b>이에요(-1.0 이하면 안전).<br><b>다이내믹</b> = 소리가 작게·크게 숨쉬는 폭, 곧 <b>생동감</b>이에요.</p>
       </div>
     </details>
   </section>
@@ -2966,7 +2966,7 @@ var I18N = {
     "pane.mix.t": "1단계 · 믹싱",
     "pane.mix.s": "곡을 올리고 보컬·악기(대역) 밸런스를 잡습니다.",
     "pane.master.t": "2단계 · 마스터링",
-    "pane.master.s": "EQ·컴프·레퍼런스로 톤을 잡고 -14 LUFS로 음압을 올립니다.",
+    "pane.master.s": "EQ·컴프·레퍼런스로 톤을 잡고, 장르별 상업 음압(-9 ~ -14 LUFS)을 우선 목표로 마스터링합니다. (유튜브·스포티파이 등 스트리밍 정규화 기준은 -14 LUFS)",
     "pane.save.t": "3단계 · 결과 · 저장",
     "pane.save.s": "전/후를 비교한 뒤 WAV 파일로 저장합니다.",
     "pane.plan.t": "요금제 · 문의 · 안내",
@@ -2974,7 +2974,7 @@ var I18N = {
     "pane.state.wait": "대기",
     "mix.firstHint": "처음이세요? <b>① 곡 올리기·믹싱 → ② 마스터링 → ③ WAV 저장</b> 순서로 아래 탭을 따라가면 돼요. 위에서 내 곡을 올리면 여기서 바로 보컬·반주 밸런스를 다듬고, <b>다음 단계 · 마스터링</b> 버튼으로 넘어갈 수 있습니다.",
     "save.termsSummary": "📖 어려운 용어, 쉬운 말로 보기",
-    "save.termsBody": "<b>LUFS</b> = 유튜브·스포티파이가 맞추는 <b>표준 음량</b>이에요(보통 -14, 0에 가까울수록 큼).<br><b>트루피크(dBTP)</b> = 소리가 찢어지지 않게 지키는 <b>최대 한계선</b>이에요(-1.0 이하면 안전).<br><b>다이내믹</b> = 소리가 작게·크게 숨쉬는 폭, 곧 <b>생동감</b>이에요.",
+    "save.termsBody": "<b>LUFS</b> = 음량의 단위예요(0에 가까울수록 큼). 마스터링은 <b>장르별 상업 음압(-9 ~ -14 LUFS)</b>을 우선 목표로 하고, 유튜브·스포티파이 등 스트리밍 플랫폼의 정규화 기준은 <b>-14 LUFS</b>예요.<br><b>트루피크(dBTP)</b> = 소리가 찢어지지 않게 지키는 <b>최대 한계선</b>이에요(-1.0 이하면 안전).<br><b>다이내믹</b> = 소리가 작게·크게 숨쉬는 폭, 곧 <b>생동감</b>이에요.",
     "pane.state.ready": "준비됨",
     "pane.state.done": "완료",
     "mm.default": "기본",
@@ -4093,7 +4093,7 @@ var I18N = {
     "toast.guestRenderDone": "무료 체험 1곡을 완성했습니다! 로그인하면 MP3·WAV로 저장할 수 있어요.",
     "toast.repeatFree": "같은 곡 재조정은 무료입니다. (추가 차감 없음)",
     "terms.mix.body": "🎚️ <b>EQ</b> = 밴드마다 소리를 키우거나 줄여 균형을 잡는 것 · <b>컴프(컴프레서)</b> = 큰 소리와 작은 소리의 차이를 줄여 소리를 고르게 · <b>스테레오 폭</b> = 소리가 좌우로 얼마나 넓게 퍼지는지 · <b>스템(대역)</b> = 보컬·드럼·베이스·기타처럼 나눈 소리 구역",
-    "terms.master.body": "🎚️ <b>LUFS</b> = 유튜브·스포티파이가 맞추는 표준 음량 · <b>트루피크(dBTP)</b> = 소리가 찢어지지 않는 최대 한계(-1.0 이하) · <b>리미터</b> = 큰 소리를 한계선 안으로 눌러주는 장치 · <b>새츄레이션</b> = 따뜻하고 두툼한 아날로그 느낌 · <b>Match EQ</b> = 좋아하는 곡의 톤을 따라 내 곡 톤을 맞춤",
+    "terms.master.body": "🎚️ <b>LUFS</b> = 음량 단위 · 마스터링은 장르별 상업 음압(-9 ~ -14 LUFS) 우선, 유튜브·스포티파이 등 스트리밍 정규화 기준은 -14 LUFS · <b>트루피크(dBTP)</b> = 소리가 찢어지지 않는 최대 한계(-1.0 이하) · <b>리미터</b> = 큰 소리를 한계선 안으로 눌러주는 장치 · <b>새츄레이션</b> = 따뜻하고 두툼한 아날로그 느낌 · <b>Match EQ</b> = 좋아하는 곡의 톤을 따라 내 곡 톤을 맞춤",
     "foot.operator": "이지코리아 주식회사 · 대표 이홍기 · 사업자등록번호 163-88-03418 · 경기도 평택시 세교산단로 37, 10층 1044호(세교동, 지제센트럴타워) · saver308@gmail.com",
     "demo.title": "Before / After 샘플 듣기",
     "demo.sub": "내 곡을 올리기 전에, 준비된 샘플 곡으로 원음과 믹싱 후를 먼저 비교해 보세요.",
@@ -4124,7 +4124,7 @@ var I18N = {
     "pane.mix.t": "Step 1 · Mixing",
     "pane.mix.s": "Load a track and balance vocals and instruments.",
     "pane.master.t": "Step 2 · Mastering",
-    "pane.master.s": "Shape the tone with EQ, compression and a reference, then lift it to -14 LUFS.",
+    "pane.master.s": "Shape the tone with EQ, compression and a reference, then master for the genre's commercial loudness (-9 to -14 LUFS). Streaming platforms such as YouTube and Spotify normalise to -14 LUFS.",
     "pane.save.t": "Step 3 · Result & Save",
     "pane.save.s": "Compare before and after, then save the WAV file.",
     "pane.plan.t": "Plans · Support · Help",
@@ -4132,7 +4132,7 @@ var I18N = {
     "pane.state.wait": "Waiting",
     "mix.firstHint": "First time? Follow the tabs below: <b>① Upload & Mix → ② Mastering → ③ Save WAV</b>. Once you upload your song, shape the vocal and instrument balance right here, then move on with the <b>Next · Mastering</b> button.",
     "save.termsSummary": "📖 Plain-language glossary",
-    "save.termsBody": "<b>LUFS</b> = the <b>standard loudness</b> streaming services normalise to (often −14; closer to 0 is louder).<br><b>True peak (dBTP)</b> = the <b>ceiling</b> that keeps the sound from clipping (safe at −1.0 or lower).<br><b>Dynamics</b> = how much the sound breathes between soft and loud — its <b>liveliness</b>.",
+    "save.termsBody": "<b>LUFS</b> = a loudness unit (closer to 0 is louder). Mastering targets the <b>genre's commercial loudness (-9 to -14 LUFS)</b> first, while streaming platforms such as YouTube and Spotify normalise to <b>-14 LUFS</b>.<br><b>True peak (dBTP)</b> = the <b>ceiling</b> that keeps the sound from clipping (safe at −1.0 or lower).<br><b>Dynamics</b> = how much the sound breathes between soft and loud — its <b>liveliness</b>.",
     "pane.state.ready": "Ready",
     "pane.state.done": "Done",
     "mm.default": "Default",
@@ -5251,7 +5251,7 @@ var I18N = {
     "toast.guestRenderDone": "Your 1 free trial track is ready! Sign in to save it as MP3 or WAV.",
     "toast.repeatFree": "Re-adjusting the same song is free (no extra charge).",
     "terms.mix.body": "🎚️ <b>EQ</b> = boosting or cutting each band to balance the sound · <b>Comp (compressor)</b> = even out loud and quiet parts · <b>Stereo width</b> = how wide the sound spreads left and right · <b>Stem (band)</b> = a sound zone split into vocals, drums, bass, guitar",
-    "terms.master.body": "🎚️ <b>LUFS</b> = standard loudness that YouTube and Spotify target · <b>True peak (dBTP)</b> = the ceiling that keeps sound from clipping (below -1.0) · <b>Limiter</b> = pushes loud peaks back under the ceiling · <b>Saturation</b> = warm, thick analog feel · <b>Match EQ</b> = matches your song's tone to a song you like",
+    "terms.master.body": "🎚️ <b>LUFS</b> = loudness unit · mastered with priority on the genre's commercial loudness (-9 to -14 LUFS); YouTube, Spotify and other streaming platforms normalise to -14 LUFS · <b>True peak (dBTP)</b> = the ceiling that keeps sound from clipping (below -1.0) · <b>Limiter</b> = pushes loud peaks back under the ceiling · <b>Saturation</b> = warm, thick analog feel · <b>Match EQ</b> = matches your song's tone to a song you like",
     "foot.operator": "EZ KOREA Co., Ltd. · CEO Lee Hong-gi · Business Reg. No. 163-88-03418 · 10F 1044, 37 Segyosan dan-ro, Pyeongtaek-si, Gyeonggi-do, Korea (Segyo-dong, Jije Central Tower) · saver308@gmail.com",
     "demo.title": "Hear Before / After samples",
     "demo.sub": "Before uploading your own track, compare the raw and mixed sound using our sample tracks.",
@@ -5282,7 +5282,7 @@ var I18N = {
     "pane.mix.t": "ステップ1 · ミックス",
     "pane.mix.s": "曲を読み込み、ボーカルと楽器のバランスを整えます。",
     "pane.master.t": "ステップ2 · マスタリング",
-    "pane.master.s": "EQ・コンプ・リファレンスで音色を整え、-14 LUFS まで音量を上げます。",
+    "pane.master.s": "EQ・コンプ・リファレンスで音色を整え、ジャンル別の商業音量（-9〜-14 LUFS）を優先目標にマスタリングします。YouTube・Spotify などストリーミングの正規化基準は -14 LUFS です。",
     "pane.save.t": "ステップ3 · 結果・保存",
     "pane.save.s": "前後を聴き比べてから WAV として保存します。",
     "pane.plan.t": "料金・お問い合わせ・案内",
@@ -5290,7 +5290,7 @@ var I18N = {
     "pane.state.wait": "待機",
     "mix.firstHint": "はじめてですか？下のタブを <b>① 曲をアップロード・ミックス → ② マスタリング → ③ WAV 保存</b> の順に進めてください。曲を上げたら、ここでボーカルと楽器のバランスを整え、<b>次のステップ · マスタリング</b> ボタンで先へ進めます。",
     "save.termsSummary": "📖 むずかしい用語をやさしく",
-    "save.termsBody": "<b>LUFS</b> = Spotify・YouTube などが合わせる<b>標準音量</b>（目安 −14、0 に近いほど大きい）。<br><b>トゥルーピーク(dBTP)</b> = 音が割れないように守る<b>上限ライン</b>（−1.0 以下なら安全）。<br><b>ダイナミクス</b> = 小さい音と大きい音の振れ幅、つまり<b>生きた感じ</b>。",
+    "save.termsBody": "<b>LUFS</b> = 音量の単位（0 に近いほど大きい）。マスタリングは<b>ジャンル別の商業音量（-9〜-14 LUFS）</b>を優先目標とし、YouTube・Spotify などストリーミングプラットフォームの正規化基準は <b>-14 LUFS</b> です。<br><b>トゥルーピーク(dBTP)</b> = 音が割れないように守る<b>上限ライン</b>（−1.0 以下なら安全）。<br><b>ダイナミクス</b> = 小さい音と大きい音の振れ幅、つまり<b>生きた感じ</b>。",
     "pane.state.ready": "準備完了",
     "pane.state.done": "完了",
     "mm.default": "基本",
@@ -6409,7 +6409,7 @@ var I18N = {
     "toast.guestRenderDone": "無料体験の1曲が完成しました！ログインすると MP3・WAV で保存できます。",
     "toast.repeatFree": "同じ曲の再調整は無料です（追加消費なし）。",
     "terms.mix.body": "🎚️ <b>EQ</b> = 帯域ごとに音を上げ下げしてバランスを取ること · <b>コンプ（コンプレッサー）</b> = 大きい音と小さい音の差を縮めて音を均一に · <b>ステレオ幅</b> = 音が左右にどれだけ広がるか · <b>ステム（帯域）</b> = ボーカル・ドラム・ベース・ギターのように分けた音の区域",
-    "terms.master.body": "🎚️ <b>LUFS</b> = YouTube・Spotify が合わせる標準音量 · <b>トゥルーピーク（dBTP）</b> = 音が割れない最大の限界線（-1.0 以下） · <b>リミッター</b> = 大きな音を限界線の内側に抑える装置 · <b>サチュレーション</b> = 暖かく厚みのあるアナログ感 · <b>Match EQ</b> = 好きな曲のトーンに自分の曲のトーンを合わせる",
+    "terms.master.body": "🎚️ <b>LUFS</b> = 音量の単位 · マスタリングはジャンル別の商業音量（-9〜-14 LUFS）を優先、YouTube・Spotify などストリーミングの正規化基準は -14 LUFS · <b>トゥルーピーク（dBTP）</b> = 音が割れない最大の限界線（-1.0 以下） · <b>リミッター</b> = 大きな音を限界線の内側に抑える装置 · <b>サチュレーション</b> = 暖かく厚みのあるアナログ感 · <b>Match EQ</b> = 好きな曲のトーンに自分の曲のトーンを合わせる",
     "foot.operator": "EZ KOREA Co., Ltd. · 代表 イ・ホンギ · 事業者登録番号 163-88-03418 · 京畿道平沢市セギョサン団路 37, 10階 1044号（セギョ洞、ジジェセントラルタワー） · saver308@gmail.com",
     "demo.title": "Before / After サンプルを聴く",
     "demo.sub": "ご自身の曲をアップロードする前に、用意されたサンプル曲で原音とミックス後を比較してみてください。",
@@ -6440,7 +6440,7 @@ var I18N = {
     "pane.mix.t": "第1步 · 混音",
     "pane.mix.s": "上传歌曲并调整人声与乐器的平衡。",
     "pane.master.t": "第2步 · 母带处理",
-    "pane.master.s": "用 EQ、压缩和参考曲调整音色，并提升到 -14 LUFS。",
+    "pane.master.s": "用 EQ、压缩和参考曲调整音色，并优先按流派商业响度（-9 ~ -14 LUFS）进行母带处理。YouTube、Spotify 等流媒体平台的标准化基准为 -14 LUFS。",
     "pane.save.t": "第3步 · 结果与保存",
     "pane.save.s": "对比前后效果，然后保存为 WAV 文件。",
     "pane.plan.t": "套餐 · 咨询 · 帮助",
@@ -6448,7 +6448,7 @@ var I18N = {
     "pane.state.wait": "待处理",
     "mix.firstHint": "第一次使用？按下面的标签依次操作：<b>① 上传歌曲 · 混音 → ② 母带处理 → ③ 保存 WAV</b>。上传歌曲后，可以在这里调整人声与乐器的平衡，再用<b>下一步 · 母带处理</b>按钮继续。",
     "save.termsSummary": "📖 术语用大白话看",
-    "save.termsBody": "<b>LUFS</b> = YouTube、Spotify 等平台统一的<b>标准响度</b>（通常 −14，越接近 0 越大声）。<br><b>真实峰值(dBTP)</b> = 防止声音破音的<b>上限线</b>（−1.0 以下安全）。<br><b>动态</b> = 声音起伏的大小，也就是<b>生动感</b>。",
+    "save.termsBody": "<b>LUFS</b> = 响度单位（越接近 0 越大声）。母带处理优先以<b>流派商业响度（-9 ~ -14 LUFS）</b>为目标，而 YouTube、Spotify 等流媒体平台的标准化基准是 <b>-14 LUFS</b>。<br><b>真实峰值(dBTP)</b> = 防止声音破音的<b>上限线</b>（−1.0 以下安全）。<br><b>动态</b> = 声音起伏的大小，也就是<b>生动感</b>。",
     "pane.state.ready": "已就绪",
     "pane.state.done": "完成",
     "mm.default": "默认",
@@ -7567,7 +7567,7 @@ var I18N = {
     "toast.guestRenderDone": "免费体验 1 首已完成！登录后即可保存为 MP3 · WAV。",
     "toast.repeatFree": "同一首歌重新调整免费（不额外扣次）。",
     "terms.mix.body": "🎚️ <b>EQ</b> = 提升或削减各频段来平衡声音 · <b>压缩（压缩器）</b> = 缩小大小声差距让声音更均匀 · <b>立体声宽度</b> = 声音向左右展开的宽度 · <b>分轨（频段）</b> = 按人声、鼓、贝斯、吉他划分的声音区域",
-    "terms.master.body": "🎚️ <b>LUFS</b> = YouTube · Spotify 对齐的标准响度 · <b>真峰值（dBTP）</b> = 防止破音的最大上限（-1.0 以下） · <b>限制器</b> = 把大音量压回上限以内的装置 · <b>饱和度</b> = 温暖厚实的模拟感 · <b>Match EQ</b> = 参照喜欢的歌曲音色来调整自己的歌",
+    "terms.master.body": "🎚️ <b>LUFS</b> = 响度单位 · 母带处理优先按流派商业响度（-9 ~ -14 LUFS），YouTube、Spotify 等流媒体标准化基准为 -14 LUFS · <b>真峰值（dBTP）</b> = 防止破音的最大上限（-1.0 以下） · <b>限制器</b> = 把大音量压回上限以内的装置 · <b>饱和度</b> = 温暖厚实的模拟感 · <b>Match EQ</b> = 参照喜欢的歌曲音色来调整自己的歌",
     "foot.operator": "EZ KOREA Co., Ltd. · 代表 李洪基 · 营业执照号 163-88-03418 · 京畿道平泽市世桥产团路 37, 10层 1044号（世桥洞，纸制中央塔） · saver308@gmail.com",
     "demo.title": "试听 Before / After 示例",
     "demo.sub": "在上传自己的歌曲之前，先用准备好的示例曲目对比原音和混音后的效果吧。",
@@ -7598,7 +7598,7 @@ var I18N = {
     "pane.mix.t": "Paso 1 · Mezcla",
     "pane.mix.s": "Sube una canción y equilibra voces e instrumentos.",
     "pane.master.t": "Paso 2 · Masterización",
-    "pane.master.s": "Ajusta el tono con EQ, compresión y referencia, y sube a -14 LUFS.",
+    "pane.master.s": "Ajusta el tono con EQ, compresión y referencia y masteriza priorizando la sonoridad comercial del género (-9 a -14 LUFS). Las plataformas de streaming como YouTube y Spotify normalizan a -14 LUFS.",
     "pane.save.t": "Paso 3 · Resultado y guardado",
     "pane.save.s": "Compara antes y después y guarda el archivo WAV.",
     "pane.plan.t": "Planes · Soporte · Ayuda",
@@ -7606,7 +7606,7 @@ var I18N = {
     "pane.state.wait": "En espera",
     "mix.firstHint": "¿Primera vez? Sigue las pestañas: <b>① Subir canción y mezclar → ② Masterizar → ③ Guardar WAV</b>. Al subir tu canción, equilibra aquí las voces y los instrumentos y pasa con el botón <b>Siguiente · Masterización</b>.",
     "save.termsSummary": "📖 Glosario en palabras sencillas",
-    "save.termsBody": "<b>LUFS</b> = la <b>sonoridad estándar</b> que igualan YouTube y Spotify (normalmente −14; más cerca de 0 = más fuerte).<br><b>Pico verdadero (dBTP)</b> = el <b>límite</b> que evita que el sonido se rompa (seguro en −1.0 o menos).<br><b>Dinámica</b> = cuánto respira el sonido entre suave y fuerte, su <b>vida</b>.",
+    "save.termsBody": "<b>LUFS</b> = unidad de sonoridad (más cerca de 0 = más fuerte). El máster prioriza la <b>sonoridad comercial del género (-9 a -14 LUFS)</b>, mientras que las plataformas de streaming como YouTube y Spotify normalizan a <b>-14 LUFS</b>.<br><b>Pico verdadero (dBTP)</b> = el <b>límite</b> que evita que el sonido se rompa (seguro en −1.0 o menos).<br><b>Dinámica</b> = cuánto respira el sonido entre suave y fuerte, su <b>vida</b>.",
     "pane.state.ready": "Listo",
     "pane.state.done": "Hecho",
     "mm.default": "Predeterminado",
@@ -8725,7 +8725,7 @@ var I18N = {
     "toast.guestRenderDone": "¡Tu pista de prueba gratis está lista! Inicia sesión para guardarla en MP3 o WAV.",
     "toast.repeatFree": "Reajustar la misma canción es gratis (sin cargo adicional).",
     "terms.mix.body": "🎚️ <b>EQ</b> = subir o bajar cada banda para equilibrar el sonido · <b>Comp (compresor)</b> = igualar las partes fuertes y suaves · <b>Ancho estéreo</b> = cuánto se abre el sonido a izquierda y derecha · <b>Stem (banda)</b> = zona de sonido separada en voz, batería, bajo y guitarra",
-    "terms.master.body": "🎚️ <b>LUFS</b> = sonoridad estándar a la que apuntan YouTube y Spotify · <b>Pico real (dBTP)</b> = el límite que evita que el sonido se rompa (por debajo de -1.0) · <b>Limitador</b> = empuja los picos fuertes por debajo del límite · <b>Saturación</b> = un toque analógico cálido y grueso · <b>Match EQ</b> = iguala el tono de tu canción al de una que te gusta",
+    "terms.master.body": "🎚️ <b>LUFS</b> = unidad de sonoridad · máster priorizando la sonoridad comercial del género (-9 a -14 LUFS); las plataformas de streaming como YouTube y Spotify normalizan a -14 LUFS · <b>Pico real (dBTP)</b> = el límite que evita que el sonido se rompa (por debajo de -1.0) · <b>Limitador</b> = empuja los picos fuertes por debajo del límite · <b>Saturación</b> = un toque analógico cálido y grueso · <b>Match EQ</b> = iguala el tono de tu canción al de una que te gusta",
     "foot.operator": "EZ KOREA Co., Ltd. · Director Lee Hong-gi · N.º de registro 163-88-03418 · 37 Segyosan dan-ro, 10F 1044, Pyeongtaek-si, Gyeonggi-do, Corea (Segyo-dong, Jije Central Tower) · saver308@gmail.com",
     "demo.title": "Escucha muestras Before / After",
     "demo.sub": "Antes de subir tu canción, compara el sonido original y el mezclado con nuestras pistas de muestra.",
@@ -9172,9 +9172,12 @@ var PLAN_ORDER = ['free','starter','pro'];
 /* 시제품(작성자 확인용): 플랜과 상관없이 모든 기능을 연다. 판매 시작 시 false로 바꾸면 잠금이 살아난다. */
 var PREVIEW_ALL = false;
 
-/* 무료 오픈 베타 (2026-12-16 ~ 2027-01-14): 월 5곡 · 전 기능 개방 */
+/* 무료 오픈 베타 (2026-12-16 ~ 2027-01-14): 월 5곡 · 전 기능 개방
+   베타 기간 판정은 서버(/api/me usage.beta)를 최우선으로 따른다 — PC 시계를 베타 종료 후로 돌려도 잠금이 풀리지 않는다. */
 var BETA = { on: true, songs: 5, from: '2026-12-16', to: '2027-01-14' };
+var serverBetaActive = null;
 function betaActive(){
+  if (serverBetaActive !== null) return !!serverBetaActive;
   if (!BETA.on) return false;
   var now = new Date();
   var a = new Date(BETA.from + 'T00:00:00');
@@ -9408,6 +9411,7 @@ function clearSession(){
   /* 로그아웃하면 저장 버튼의 blob: 링크를 즉시 제거한다 */
   if (typeof window.__aimxSyncDownload === 'function') window.__aimxSyncDownload();
   if (typeof loadSurvey === 'function') loadSurvey();
+  if (typeof loadServerBeta === 'function') loadServerBeta();
   if (typeof window.__aimmGpuRefresh === 'function') window.__aimmGpuRefresh();
   SUNO_AI_USAGE = null;
   if (typeof sunoUpdateAiUI === 'function' && el('sunoModal')) renderSuno();
@@ -9521,6 +9525,7 @@ function onSessionExpired(){
   updatePlanUI();
   if (typeof window.__aimxSyncDownload === 'function') window.__aimxSyncDownload();
   if (typeof loadSurvey === 'function') loadSurvey();
+  if (typeof loadServerBeta === 'function') loadServerBeta();
   if (typeof window.__aimmGpuRefresh === 'function') window.__aimmGpuRefresh();
   SUNO_AI_USAGE = null;
   if (typeof sunoUpdateAiUI === 'function' && el('sunoModal')) renderSuno();
@@ -9546,7 +9551,10 @@ function applyServerMe(d){
   SERVER_ME = d;
   /* 플랜 판정은 서버 /api/me 응답(plan)만 따른다 (PREVIEW_ALL=false 유지) */
   var srvPlan = (d && d.plan && PLANS[d.plan]) ? d.plan : 'free';
-  if (S.plan !== srvPlan){ S.plan = srvPlan; applyPlanGates(); }
+  /* 베타 기간도 서버 응답(usage.beta) 기준 — PC 시계와 무관하게 서버 판정을 따른다 */
+  var prevBeta = serverBetaActive;
+  if (d && d.usage && typeof d.usage.beta === 'boolean') serverBetaActive = !!d.usage.beta;
+  if (S.plan !== srvPlan || prevBeta !== serverBetaActive){ S.plan = srvPlan; applyPlanGates(); }
   updatePlanUI();
   updateAccountUI();
   /* GPU 패널의 "이번 달 남은 곡" 도 같은 서버 카운터로 즉시 동기화 (이중 표기·지연 제거) */
@@ -9558,6 +9566,18 @@ function refreshServerMe(){
     if (d && d.ok && d.authenticated){ applyServerMe(d); return d; }
     if (d && d.code === 'unauthorized'){
       if (account || getSession()) onSessionExpired();
+    }
+    return d;
+  }).catch(function(){ return null; });
+}
+/* 비로그인 게스트도 서버(/api/me) 기준 베타 기간을 받아 적용한다 — PC 시계 조작으로 베타 잠금이 풀리지 않게 */
+function loadServerBeta(){
+  return api('/api/me').then(function(d){
+    if (d && d.ok && d.usage && typeof d.usage.beta === 'boolean'){
+      var b = !!d.usage.beta;
+      var changed = (serverBetaActive !== b);
+      serverBetaActive = b;
+      if (changed){ applyPlanGates(); updatePlanUI(); }
     }
     return d;
   }).catch(function(){ return null; });
@@ -9689,8 +9709,22 @@ function doForgot(){
   });
 }
 
-/* ---------- 실행 전 서버 확인 (로그인 · 월 한도 · 설문 게이트) ----------
-   게스트는 로그인 없이 1곡 무료 체험(렌더·A/B 미리듣기)을 통과하고, 저장·GPU에서 로그인을 받는다. */
+/* 현재 렌더 설정에서 사용 중인 유료 기능 목록 — 서버 사전 허가(/api/run/local/authorize)에 보낸다 */
+function currentPlanFeatures(){
+  var f = [];
+  if (S.bit === 24) f.push('bit24');
+  if (S.mode === 'console') f.push('console');
+  if (S.mode === 'match' || (audio.refs && audio.refs.length > 0)) f.push('match');
+  if (S.stemMode) f.push('stems');
+  if (S.sess){
+    for (var i = 0; i < S.sess.length; i++){ if (S.sess[i] > -59){ f.push('sessions'); break; } }
+  }
+  return f;
+}
+/* ---------- 실행 전 서버 확인 (로그인 · 월 한도 · 설문 게이트 · 렌더 사전 허가) ----------
+   게스트는 로그인 없이 1곡 무료 체험(렌더·A/B 미리듣기)을 통과하고, 저장·GPU에서 로그인을 받는다.
+   로그인 회원은 오디오 렌더 루프를 돌리기 전에 /api/run/local/authorize 로 서버 사전 허가를 받고,
+   거절(설문 필요·한도 초과·플랜 제한) 시 렌더를 시작하지 않고 바로 해당 안내 모달을 띄운다. */
 function ensureCanRun(cb){
   if (!account){
     if (guestCanRender()){ cb(); return; }
@@ -9698,24 +9732,28 @@ function ensureCanRun(cb){
     openAuth('login', t('auth.guestTrialDone'));
     return;
   }
-  /* ‘원본 유지’(bypass)는 곡 수를 차감하지 않으므로 한도·설문 게이트 없이 기록 단계로 보낸다 */
-  if (S && S.bypass){ cb(); return; }
-  api('/api/me').then(function(d){
-    if (!d || !d.ok || !d.authenticated){
-      resetProcState();
-      if (d && d.code === 'unauthorized'){ onSessionExpired(); return; }
-      openAuth('login', t('auth.needLogin'));
+  api('/api/run/local/authorize', {
+    track_hash: (audio && audio.trackHash) || '',
+    bypass: !!(S && S.bypass),
+    plan_features: currentPlanFeatures()
+  }).then(function(d){
+    if (d && d.ok && d.authorized){ cb(d); return; }
+    resetProcState();
+    var code = (d && d.code) || '';
+    if (code === 'unauthorized'){ onSessionExpired(); return; }
+    if (code === 'survey_required'){ loadSurvey(); openSurvey(true, function(){ ensureCanRun(cb); }); return; }
+    if (code === 'plan_locked'){
+      var need = (d.required && PLANS[d.required]) ? d.required : 'starter';
+      toast(t('plan.lockedToast', { plan: t('plan.' + need) }));
+      openPricing();
       return;
     }
-    SERVER_ME = d; updatePlanUI(); updateAccountUI();
-    if (d.survey && d.survey.required && !d.survey.responded){ resetProcState(); openSurvey(true, cb); return; }
-    if (d.usage && d.usage.limit >= 0 && d.usage.used >= d.usage.limit){
-      resetProcState();
+    if (code === 'quota_exhausted' || (d && d.quota)){
       toast(t('plan.quotaToast', { plan: t('plan.' + planDef().id) }));
       openPricing();
       return;
     }
-    cb();
+    toast(t('err.network'));
   }).catch(function(){ resetProcState(); toast(t('err.network')); });
 }
 /* 브라우저 렌더 1회 기록 — 렌더 시작 시 만든 고유 run_id + 곡 지문(track_hash)을 보낸다.
@@ -19235,10 +19273,12 @@ function originSamplePeak(buf){
   }
   return m;
 }
-function doRenderCore(){
+function doRenderCore(auth){
   if (!audio.work || renderBusy) return;
   if (!OAC || !getAC()){ toast(t('toast.noRender')); resetProcState(); return; }
-  if (rendersLeft() <= 0 && !S.bypass){
+  /* 서버 사전 허가(/api/run/local/authorize)를 받은 렌더는 서버 판정을 따른다 —
+     같은 곡 무료 재렌더·관리자 예외처럼 used 가 한도를 잠깐 넘어 보여도 막지 않는다. */
+  if (!(auth && auth.authorized) && rendersLeft() <= 0 && !S.bypass){
     resetProcState();
     toast(t('plan.quotaToast', { plan: t('plan.' + planDef().id) }));
     openPricing();
@@ -20957,6 +20997,7 @@ function init(){
   syncFmtUI();
   buildDemos();
   loadSurvey();
+  if (!getSession()) loadServerBeta();
   handleAuthHash().then(function(handled){ if (!handled) validateSession(); });
   window.addEventListener('hashchange', function(){ handleAuthHash(); });
   restoreTmpTrack();
