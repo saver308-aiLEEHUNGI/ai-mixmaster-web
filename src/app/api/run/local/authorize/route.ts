@@ -1,91 +1,32 @@
 import { resolveAuth, isAdminEmail } from "@/lib/auth";
 import { json, err, readBody } from "@/lib/http";
 import { getUsageSummary, getTrackRevisionState, FREE_RERENDERS_PER_TRACK } from "@/lib/usage";
+import { getServiceClient } from "@/lib/supabase";
+import {
+  normalizeTrackHash,
+  normalizeFeatures,
+  disallowedFeatures,
+  requiredPlanFor,
+  makeRenderTicket,
+  RENDER_TICKET_TTL_MIN,
+  MAX_PENDING_RENDER_TICKETS,
+  PENDING_TICKET_WINDOW_MIN,
+} from "@/lib/plan-features";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-/** 곡 지문(track_hash) 정규화 — /api/run/local 과 동일 규칙 */
-function normalizeTrackHash(raw: unknown): string | null {
-  if (typeof raw !== "string") return null;
-  const v = raw.trim();
-  if (!/^[A-Za-z0-9_-]{8,80}$/.test(v)) return null;
-  return v;
-}
-
-/**
- * 유료 기능(플랜 권한) 정의 — 클라이언트 PLAN_REQ 와 동일한 기준.
- *   bit24·console·match(Match EQ) → Starter 이상
- *   stems·sessions → Pro
- * 베타 기간(betaActive)에는 Free 포함 모든 로그인 회원에게 전 기능이 열린다.
- */
-const FEATURE_REQ: Record<string, "starter" | "pro"> = {
-  bit24: "starter",
-  console: "starter",
-  match: "starter",
-  stems: "pro",
-  sessions: "pro",
-};
-const FEATURE_ALIASES: Record<string, string> = {
-  bit24: "bit24",
-  "24bit": "bit24",
-  "24-bit": "bit24",
-  bit_depth: "bit24",
-  console: "console",
-  console6: "console",
-  "6band": "console",
-  match: "match",
-  matcheq: "match",
-  "match-eq": "match",
-  "match_eq": "match",
-  refs: "match",
-  ref: "match",
-  stems: "stems",
-  stem: "stems",
-  stemmix: "stems",
-  sessions: "sessions",
-  session: "sessions",
-  instruments: "sessions",
-};
-
-/** 요청의 plan_features(문자열 배열 또는 객체)를 정규화된 기능 코드 집합으로 변환 */
-function normalizeFeatures(raw: unknown): string[] {
-  const out: string[] = [];
-  const push = (v: unknown) => {
-    const key = String(v ?? "").trim().toLowerCase().replace(/\s+/g, "");
-    const code = FEATURE_ALIASES[key];
-    if (code && !out.includes(code)) out.push(code);
-  };
-  if (Array.isArray(raw)) {
-    for (const v of raw) push(v);
-  } else if (raw && typeof raw === "object") {
-    for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
-      if (v === true || v === 1 || v === "true" || v === "1") push(k);
-    }
-  } else if (typeof raw === "string") {
-    for (const v of raw.split(/[,\s]+/)) push(v);
-  }
-  return out;
-}
-
-/** 서버 기준(betaActive + 플랜)으로 허용되지 않는 기능 코드 목록 */
-function disallowedFeatures(features: string[], beta: boolean, plan: string): string[] {
-  if (beta) return [];
-  /* 현재 유료 플랜(Starter·Pro)은 아직 판매 전 — 서버 /api/me 와 같이 로그인 회원은 Free 기준이다.
-     Starter: 24bit·console·Match EQ / Pro: 그 외 stems·sessions 포함 */
-  const planRank: Record<string, number> = { free: 0, starter: 1, pro: 2 };
-  const have = planRank[plan] ?? 0;
-  return features.filter((f) => (planRank[FEATURE_REQ[f]] ?? 2) > have);
-}
 
 /**
  * POST /api/run/local/authorize — 브라우저 렌더를 시작하기 전 서버 사전 허가.
  *   · 설문 게이트(survey.required) → 403 survey_required
  *   · 월 한도(used >= limit, 관리자 예외) → 402 quota_exhausted
+ *   · 요청한 유료 기능(plan_features)이 서버 기준 betaActive()·플랜 권한 밖이면 → 403 plan_locked
+ *   · 최근 1시간 안에 발급만 되고 기록되지 않은 티켓이 10개 이상이면 → 429 too_many_pending_renders (관리자 제외)
  *   · 같은 달 같은 곡(track_hash)의 무료 재렌더(곡당 월 10회 이내) → 통과(repeat:true, charged:false)
  *   · bypass:true(‘원본 유지’ 저장) → 한도·설문 게이트 없이 통과(charged:false)
- *   · 요청한 유료 기능(plan_features)이 서버 기준 betaActive()·플랜 권한 밖이면 → 403 plan_locked
- * 실제 차감·기록·proof_hash 생성은 완료 후 /api/run/local(recordLocalRun)이 그대로 담당한다.
+ *   · 통과 시 public.aimm_render_tickets 에 1회용 티켓 행을 만들고 응답에 ticket 을 돌려준다.
+ *       티켓에는 user_id·track_hash·bypass·plan_features 가 묶이며, 완료 후
+ *       /api/run/local(recordLocalRun)이 ticket 을 대조·소비한다.
  */
 export async function POST(req: Request) {
   const auth = await resolveAuth(req);
@@ -108,10 +49,7 @@ export async function POST(req: Request) {
     /* 유료 기능 권한 검사 — 베타 중에는 전 기능 허용, 베타 후에는 플랜 기준 */
     const blocked = disallowedFeatures(features, beta, plan);
     if (blocked.length) {
-      const need = blocked.reduce<"starter" | "pro">(
-        (acc, f) => (FEATURE_REQ[f] === "pro" ? "pro" : acc),
-        FEATURE_REQ[blocked[0]] ?? "starter",
-      );
+      const need = requiredPlanFor(blocked);
       return err(
         "plan_locked",
         `${need === "pro" ? "Pro" : "Starter"} 플랜에서 쓸 수 있는 기능입니다.`,
@@ -121,14 +59,58 @@ export async function POST(req: Request) {
       );
     }
 
+    const db = getServiceClient();
+
+    /* 남용 방지 — 최근 1시간 안에 발급만 되고 기록(used)되지 않은 미완료 티켓이 일정 횟수 이상이면 잠시 차단 */
+    if (!admin) {
+      const since = new Date(Date.now() - PENDING_TICKET_WINDOW_MIN * 60 * 1000).toISOString();
+      const { count: pending, error: pe } = await db
+        .from("aimm_render_tickets")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .eq("status", "issued")
+        .gte("created_at", since);
+      if (pe) throw new Error(`aimm_render_tickets 미완료 조회 실패: ${pe.message}`);
+      if ((pending ?? 0) >= MAX_PENDING_RENDER_TICKETS) {
+        return err(
+          "too_many_pending_renders",
+          "이전 작업 기록이 완료되지 않아 잠시 후 다시 시도해 주세요.",
+          429,
+          { limit: MAX_PENDING_RENDER_TICKETS },
+          { pending: pending ?? 0, limit: MAX_PENDING_RENDER_TICKETS, window_minutes: PENDING_TICKET_WINDOW_MIN },
+        );
+      }
+    }
+
+    /* 1회용 렌더 허가 티켓 발급 — 소유자·곡 지문·bypass·유료 기능 목록을 묶고 30분간 유효하다 */
+    const issueTicket = async (): Promise<string> => {
+      const ticket = makeRenderTicket();
+      const expiresAt = new Date(Date.now() + RENDER_TICKET_TTL_MIN * 60 * 1000).toISOString();
+      const { error } = await db.from("aimm_render_tickets").insert({
+        ticket,
+        user_id: user.id,
+        track_hash: trackHash,
+        bypass,
+        plan_features: features,
+        status: "issued",
+        expires_at: expiresAt,
+      });
+      if (error) throw new Error(`렌더 허가 티켓 발급 실패: ${error.message}`);
+      return ticket;
+    };
+    const ticketMeta = () => ({ ticket_expires_in: RENDER_TICKET_TTL_MIN * 60 });
+
     /* ‘원본 유지’(bypass) 저장: 곡 수 한도·설문 게이트 없이 통과(기록 단계에서도 차감 없음) */
     if (bypass) {
+      const ticket = await issueTicket();
       return json({
         ok: true,
         authorized: true,
         charged: false,
         bypass: true,
         repeat: false,
+        ticket,
+        ...ticketMeta(),
         beta,
         plan,
         isAdmin: admin,
@@ -140,12 +122,15 @@ export async function POST(req: Request) {
     /* 같은 달 같은 곡(track_hash)의 무료 재렌더(곡당 월 10회 이내) → 설문·한도와 무관하게 통과 */
     const rev = trackHash ? await getTrackRevisionState(user.id, month, trackHash) : null;
     if (rev && rev.repeatAllowed) {
+      const ticket = await issueTicket();
       return json({
         ok: true,
         authorized: true,
         charged: false,
         bypass: false,
         repeat: true,
+        ticket,
+        ...ticketMeta(),
         free_rerender_limit: FREE_RERENDERS_PER_TRACK,
         free_left: Math.max(0, rev.freeLeft - 1),
         beta,
@@ -184,12 +169,15 @@ export async function POST(req: Request) {
       );
     }
 
+    const ticket = await issueTicket();
     return json({
       ok: true,
       authorized: true,
       charged: true,
       bypass: false,
       repeat: false,
+      ticket,
+      ...ticketMeta(),
       free_rerender_limit: FREE_RERENDERS_PER_TRACK,
       free_left: null,
       beta,

@@ -28,8 +28,8 @@ Next.js 15 (App Router) + Supabase Auth + Cloudflare R2 + Modal GPU(`kaim-audio-
 | GET/POST | `/api/status` | R2 결과 파일 확인 → Modal `/analyze` 리포트 → 6시간 다운로드 URL |
 | GET | `/api/songs` | 이번 달 사용량(quota) |
 | GET | `/api/engine` | Modal `/health` 프록시 |
-| POST | `/api/run/local/authorize` | 브라우저 렌더 시작 전 서버 사전 허가 (설문 게이트·월 한도·같은 곡 무료 재렌더·bypass·플랜 기능 권한) |
-| POST | `/api/run/local` | 브라우저(기기 안) 렌더 1회 완료 기록 (한도·게이트 서버 강제) — 멱등 run_id·proof_hash·무료 재렌더 집계 |
+| POST | `/api/run/local/authorize` | 브라우저 렌더 시작 전 서버 사전 허가 (설문 게이트·월 한도·같은 곡 무료 재렌더·bypass·플랜 기능 권한) — 통과 시 1회용 렌더 허가 티켓(`aimm_render_tickets`, 30분) 발급, 최근 1시간 미완료 티켓 10개 이상이면 429 `too_many_pending_renders`(관리자 제외) |
+| POST | `/api/run/local` | 브라우저(기기 안) 렌더 1회 완료 기록 (한도·게이트 서버 강제) — `ticket` 대조·소비(403 `invalid_render_ticket`·409 `ticket_already_used`·400 `ticket_track_mismatch`·403 `plan_locked`), 멱등 run_id·proof_hash·무료 재렌더 집계 |
 | POST | `/api/account/delete` | 본인 계정 삭제 (auth.users 삭제 → aimm_* cascade) |
 | GET | `/api/admin/survey-summary` | 관리자 전용 설문 집계 (일반 회원 403 `admin_only`) |
 
@@ -47,6 +47,8 @@ Next.js 15 (App Router) + Supabase Auth + Cloudflare R2 + Modal GPU(`kaim-audio-
 - `aimm_jobs` — GPU 작업(R2 입력/결과 키, Modal 상태, `/analyze` JSONB)
 - `aimm_runs` — 실행 기록(`kind` gpu/local · `month` KST) → 월 5곡 한도·누적 2회 게이트
 - `aimm_surveys` — 유료 전환 의향 설문 (user_id unique)
+- `aimm_render_tickets` — 1회용 렌더 허가 티켓(authorize 발급 → run/local 소비, 30분 만료 · `2026-12-21_aimm_render_tickets.sql`)
+- 유료 기능·티켓 공통 규칙은 `src/lib/plan-features.ts`
 - 모두 RLS 활성(정책 없음 = 클라이언트 직접 접근 불가), 서버 `service_role` 만 접근
 
 ## 환경변수
