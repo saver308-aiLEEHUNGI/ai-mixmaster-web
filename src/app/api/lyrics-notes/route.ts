@@ -2,6 +2,7 @@ import { z } from "zod";
 import { resolveAuth } from "@/lib/auth";
 import { err, json, readBody } from "@/lib/http";
 import { getServiceClient } from "@/lib/supabase";
+import { lyricsNoteProofHash } from "@/lib/contrib";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,6 +20,7 @@ interface NoteRow {
   mood: string | null;
   source: "ai" | "template";
   edit_ratio: number | null;
+  proof_hash: string | null;
   created_at: string;
 }
 
@@ -32,6 +34,7 @@ interface LyricsNote {
   mood: string | null;
   source: "ai" | "template";
   editRatio: number;
+  proofHash: string | null;
   createdAt: string;
 }
 
@@ -46,6 +49,7 @@ function mapNote(row: NoteRow): LyricsNote {
     mood: row.mood,
     source: row.source === "ai" ? "ai" : "template",
     editRatio: typeof row.edit_ratio === "number" ? row.edit_ratio : 0,
+    proofHash: row.proof_hash || null,
     createdAt: row.created_at,
   };
 }
@@ -69,7 +73,7 @@ export async function GET(req: Request) {
     const db = getServiceClient();
     const { data, error } = await db
       .from(TABLE)
-      .select("id,user_id,title,lyrics,style_prompt,exclude_styles,genre,mood,source,edit_ratio,created_at")
+      .select("id,user_id,title,lyrics,style_prompt,exclude_styles,genre,mood,source,edit_ratio,proof_hash,created_at")
       .eq("user_id", auth.user.id)
       .order("created_at", { ascending: false })
       .limit(100);
@@ -100,6 +104,9 @@ export async function POST(req: Request) {
   const body = parsed.data;
   try {
     const db = getServiceClient();
+    /* 서버 시각(created_at)과 작업 내용(lyrics + edit_ratio + created_at)을 합친 SHA-256 위변조 방지 지문 */
+    const createdAt = new Date().toISOString();
+    const proof = lyricsNoteProofHash(body.lyrics, body.editRatio, createdAt);
     const { data, error } = await db
       .from(TABLE)
       .insert({
@@ -112,8 +119,10 @@ export async function POST(req: Request) {
         mood: body.mood || null,
         source: body.source,
         edit_ratio: body.editRatio,
+        created_at: createdAt,
+        proof_hash: proof,
       })
-      .select("id,user_id,title,lyrics,style_prompt,exclude_styles,genre,mood,source,edit_ratio,created_at")
+      .select("id,user_id,title,lyrics,style_prompt,exclude_styles,genre,mood,source,edit_ratio,proof_hash,created_at")
       .single();
     if (error) return err("notes_insert_failed", error.message, 500);
     return json({ ok: true, note: mapNote(data as NoteRow) }, { status: 201 });

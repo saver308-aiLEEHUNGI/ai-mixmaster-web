@@ -1419,6 +1419,40 @@
   }
   .render-snap .pv-btn.on{ color:#1a1204; border-color:#7c5a17; background:linear-gradient(180deg,#ffe6a2,#dcae54); }
   .render-snap .pv-note{ margin:7px 0 0; font-size:.7rem; line-height:1.5; color:var(--muted); }
+  .sd-card{
+    margin-top:10px; padding:11px 12px 10px; border-radius:13px; text-align:left;
+    border:1px solid rgba(125,211,252,.4);
+    background:linear-gradient(180deg,rgba(18,36,54,.62),rgba(13,22,36,.62));
+  }
+  .sd-card[hidden]{ display:none !important; }
+  .sd-card .sd-head{ display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; }
+  .sd-card .sd-t{ font-size:.72rem; font-weight:900; letter-spacing:.02em; color:#7dd3fc; }
+  .sd-card .sd-badge{
+    display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px;
+    font-size:.64rem; font-weight:800; line-height:1.5; border:1px solid rgba(125,211,252,.45);
+    background:rgba(125,211,252,.12); color:#bae6fd;
+  }
+  .sd-card .sd-badge.direct{ border-color:rgba(226,183,106,.65); background:rgba(226,183,106,.15); color:#ffe6a2; }
+  .sd-card .sd-badge.auto{ border-color:rgba(52,211,153,.55); background:rgba(52,211,153,.13); color:#a7f3d0; }
+  .sd-card .sd-badge.bypass{ border-color:rgba(148,163,184,.55); background:rgba(148,163,184,.13); color:#cbd5e1; }
+  .sd-card .sd-track{ margin-top:6px; font-size:.75rem; line-height:1.5; color:var(--muted); overflow-wrap:anywhere; }
+  .sd-card .sd-track b{ color:var(--txt); font-weight:800; }
+  .sd-card .sd-sum{ margin-top:4px; font-size:.82rem; font-weight:900; line-height:1.5; color:var(--txt); word-break:keep-all; overflow-wrap:anywhere; }
+  .sd-card .sd-chips{ display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+  .sd-card .sd-chips i{
+    font-style:normal; font-size:.64rem; font-weight:700; line-height:1.5; padding:2px 7px; border-radius:7px;
+    border:1px solid var(--line-2); background:var(--panel-3); color:var(--muted); overflow-wrap:anywhere;
+  }
+  .sd-card .sd-desc{
+    margin:9px 0 0; padding-top:8px; border-top:1px dashed var(--line-2);
+    font-size:.7rem; line-height:1.6; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .sd-card .sd-proof{
+    margin:6px 0 0; font-size:.63rem; line-height:1.5; color:var(--muted);
+    font-family:'JetBrains Mono',monospace; overflow-wrap:anywhere;
+  }
+  .sd-card .sd-proof[hidden]{ display:none !important; }
+  .sd-card .sd-proof code{ color:#bae6fd; font-family:inherit; }
   .gpu-audio-wrap{ margin-top:8px; padding:9px 10px; border:1px solid var(--line-2); border-radius:11px; background:var(--panel-2); }
   .gpu-audio-lb{ font-size:.7rem; font-weight:800; color:var(--gold-2); margin-bottom:6px; letter-spacing:.02em; }
   .gpu-audio{ display:block; width:100%; height:40px; border-radius:9px; }
@@ -2258,6 +2292,17 @@
         </div>
         <p class="pv-note" id="previewModeNote"></p>
       </div>
+    <div class="sd-card" id="soundDirectingCard" hidden>
+      <div class="sd-head">
+        <span class="sd-t" data-i18n="sd.title">🎛️ 사운드 디렉팅 · 인간 기여 기록</span>
+        <span class="sd-badge" id="sdBadge"></span>
+      </div>
+      <div class="sd-track" id="sdTrack"></div>
+      <div class="sd-sum" id="sdSummary"></div>
+      <div class="sd-chips" id="sdChips"></div>
+      <p class="sd-desc" id="sdDesc" data-i18n="sd.desc">이 기록은 창작자가 믹싱·마스터링 과정에서 직접 사운드 밸런스와 음색을 선택·편집한 작업 이력입니다. 음반 제작·사운드 디렉팅 과정의 인간 개입 증빙으로 활용할 수 있으며, 작곡(멜로디) 저작권 자체를 대신하지는 않습니다.</p>
+      <p class="sd-proof" id="sdProof" hidden></p>
+    </div>
     </div>
     <p class="next-note" style="text-align:left;margin-top:6px;" data-i18n="save.hint">저장을 누르면 폰의 저장·공유 화면이 열립니다. PC에서는 다운로드 폴더에 저장됩니다.</p>
     <details class="exp" id="plainTerms" style="margin-top:9px;text-align:left;">
@@ -3188,6 +3233,32 @@ var I18N = {
     "rn.save.pending": "WAV 파일 저장",
     "rn.save.done": "WAV 파일 저장 · {bits}bit",
     "rn.snap.title": "완성본에 적용된 설정",
+    "sd.title": "🎛️ 사운드 디렉팅 · 인간 기여 기록",
+    "sd.track": "곡명",
+    "sd.badge.direct": "직접 사운드 디렉팅",
+    "sd.badge.auto": "원클릭 자동",
+    "sd.badge.bypass": "원본 유지",
+    "sd.summary.direct": "직접 사운드 디렉팅 {n}항목 ({items})",
+    "sd.summary.auto": "원클릭 자동 마스터링 (장르 기본 프리셋)",
+    "sd.summary.bypass": "원본 유지 (사운드 무가공)",
+    "sd.desc": "이 기록은 창작자가 믹싱·마스터링 과정에서 직접 사운드 밸런스와 음색을 선택·편집한 작업 이력입니다. 음반 제작·사운드 디렉팅 과정의 인간 개입 증빙으로 활용할 수 있으며, 작곡(멜로디) 저작권 자체를 대신하지는 않습니다.",
+    "sd.proof": "위변조 방지 지문 (SHA-256)",
+    "sd.it.vocal": "보컬 {v}",
+    "sd.it.drums": "드럼 {v}",
+    "sd.it.bass": "베이스 {v}",
+    "sd.it.guitar": "기타 {v}",
+    "sd.it.mutesolo": "뮤트/솔로",
+    "sd.it.session": "세션 악기 {n}종",
+    "sd.it.refmatch": "레퍼런스 매칭",
+    "sd.it.eq": "EQ {n}밴드",
+    "sd.it.comp": "컴프레서",
+    "sd.it.sat": "새츄레이션",
+    "sd.it.width": "스테레오 폭",
+    "sd.it.char": "캐릭터",
+    "sd.it.intensity": "마스터 강도",
+    "sd.it.target": "타깃 LUFS",
+    "sd.it.pitch": "키 {v}반음",
+    "sd.it.deess": "동적 디에서",
     "rn.snap.deess": "디에서 ON",
     "rn.snap.staleNote": "설정이 변경됨 · 다시 렌더하면 반영됩니다 (완성본 파일은 그대로 유지)",
     "pv.edit": "🎧 편집 미리듣기 (변경된 설정)",
@@ -4235,6 +4306,32 @@ var I18N = {
     "rn.save.pending": "Save WAV",
     "rn.save.done": "Save WAV · {bits}bit",
     "rn.snap.title": "Settings baked into this render",
+    "sd.title": "🎛️ Sound Directing · Human Contribution Log",
+    "sd.track": "Track",
+    "sd.badge.direct": "Direct sound directing",
+    "sd.badge.auto": "One-click auto",
+    "sd.badge.bypass": "Original kept",
+    "sd.summary.direct": "Direct sound directing — {n} adjustments ({items})",
+    "sd.summary.auto": "One-click automatic mastering (genre default preset)",
+    "sd.summary.bypass": "Original kept (no sound processing)",
+    "sd.desc": "This log records the sound balance and tone choices and edits the creator made while mixing and mastering. It can serve as evidence of human involvement in record production and sound directing, but it does not by itself replace songwriting (melody) copyright.",
+    "sd.proof": "Tamper-evidence fingerprint (SHA-256)",
+    "sd.it.vocal": "Vocal {v}",
+    "sd.it.drums": "Drums {v}",
+    "sd.it.bass": "Bass {v}",
+    "sd.it.guitar": "Guitar {v}",
+    "sd.it.mutesolo": "Mute/Solo",
+    "sd.it.session": "Session instruments ×{n}",
+    "sd.it.refmatch": "Reference matching",
+    "sd.it.eq": "EQ {n} bands",
+    "sd.it.comp": "Compressor",
+    "sd.it.sat": "Saturation",
+    "sd.it.width": "Stereo width",
+    "sd.it.char": "Character",
+    "sd.it.intensity": "Mastering intensity",
+    "sd.it.target": "Target LUFS",
+    "sd.it.pitch": "Key {v} semitones",
+    "sd.it.deess": "Dynamic de-esser",
     "rn.snap.deess": "De-esser ON",
     "rn.snap.staleNote": "Settings changed · render again to apply (your finished file stays available)",
     "pv.edit": "🎧 Edit preview (new settings)",
@@ -5282,6 +5379,32 @@ var I18N = {
     "rn.save.pending": "WAV を保存",
     "rn.save.done": "WAV を保存 · {bits}bit",
     "rn.snap.title": "この結果に適用された設定",
+    "sd.title": "🎛️ サウンドディレクティング · 人的貢献の記録",
+    "sd.track": "曲名",
+    "sd.badge.direct": "直接サウンドディレクティング",
+    "sd.badge.auto": "ワンクリック自動",
+    "sd.badge.bypass": "原曲のまま",
+    "sd.summary.direct": "直接サウンドディレクティング {n}項目（{items}）",
+    "sd.summary.auto": "ワンクリック自動マスタリング（ジャンル標準プリセット）",
+    "sd.summary.bypass": "原曲のまま（音の加工なし）",
+    "sd.desc": "この記録は、制作者がミキシング・マスタリングの過程でサウンドバランスと音色を自ら選択・編集した作業履歴です。レコード制作・サウンドディレクティング過程における人間の関与の証拠として活用できますが、作詞作曲（メロディ）の著作権そのものに代わるものではありません。",
+    "sd.proof": "改ざん防止指紋（SHA-256）",
+    "sd.it.vocal": "ボーカル {v}",
+    "sd.it.drums": "ドラム {v}",
+    "sd.it.bass": "ベース {v}",
+    "sd.it.guitar": "ギター {v}",
+    "sd.it.mutesolo": "ミュート/ソロ",
+    "sd.it.session": "セッション楽器 {n}種",
+    "sd.it.refmatch": "リファレンスマッチング",
+    "sd.it.eq": "EQ {n}バンド",
+    "sd.it.comp": "コンプレッサー",
+    "sd.it.sat": "サチュレーション",
+    "sd.it.width": "ステレオ幅",
+    "sd.it.char": "キャラクター",
+    "sd.it.intensity": "マスター強度",
+    "sd.it.target": "ターゲット LUFS",
+    "sd.it.pitch": "キー {v}半音",
+    "sd.it.deess": "ダイナミック・デエッサー",
     "rn.snap.deess": "デエッサー ON",
     "rn.snap.staleNote": "設定が変更されました · 再レンダリングで反映されます（完成ファイルはそのまま保持）",
     "pv.edit": "🎧 編集プレビュー（変更した設定）",
@@ -6329,6 +6452,32 @@ var I18N = {
     "rn.save.pending": "保存 WAV",
     "rn.save.done": "保存 WAV · {bits}bit",
     "rn.snap.title": "应用于此渲染的设置",
+    "sd.title": "🎛️ 声音指导 · 人工贡献记录",
+    "sd.track": "曲名",
+    "sd.badge.direct": "直接声音指导",
+    "sd.badge.auto": "一键自动",
+    "sd.badge.bypass": "保留原曲",
+    "sd.summary.direct": "直接声音指导 {n}项（{items}）",
+    "sd.summary.auto": "一键自动母带处理（流派默认预设）",
+    "sd.summary.bypass": "保留原曲（声音未加工）",
+    "sd.desc": "本记录是创作者在混音与母带处理过程中亲自选择、编辑声音平衡与音色的操作记录。可作为唱片制作与声音指导过程中人工参与的佐证，但本身不能替代作曲（旋律）著作权。",
+    "sd.proof": "防篡改指纹（SHA-256）",
+    "sd.it.vocal": "人声 {v}",
+    "sd.it.drums": "鼓 {v}",
+    "sd.it.bass": "贝斯 {v}",
+    "sd.it.guitar": "吉他 {v}",
+    "sd.it.mutesolo": "静音/独奏",
+    "sd.it.session": "伴奏乐器 {n}种",
+    "sd.it.refmatch": "参考曲匹配",
+    "sd.it.eq": "EQ {n}段",
+    "sd.it.comp": "压缩器",
+    "sd.it.sat": "饱和度",
+    "sd.it.width": "立体声宽度",
+    "sd.it.char": "音色风格",
+    "sd.it.intensity": "母带强度",
+    "sd.it.target": "目标 LUFS",
+    "sd.it.pitch": "调性 {v} 半音",
+    "sd.it.deess": "动态去齿音",
     "rn.snap.deess": "去齿音 ON",
     "rn.snap.staleNote": "设置已更改 · 重新渲染即可应用（已完成文件保持不变）",
     "pv.edit": "🎧 编辑预览（修改后的设置）",
@@ -7376,6 +7525,32 @@ var I18N = {
     "rn.save.pending": "Guardar WAV",
     "rn.save.done": "Guardar WAV · {bits}bit",
     "rn.snap.title": "Ajustes aplicados a este render",
+    "sd.title": "🎛️ Dirección de sonido · Registro de aporte humano",
+    "sd.track": "Pista",
+    "sd.badge.direct": "Dirección de sonido directa",
+    "sd.badge.auto": "Automático en un clic",
+    "sd.badge.bypass": "Original conservado",
+    "sd.summary.direct": "Dirección de sonido directa: {n} ajustes ({items})",
+    "sd.summary.auto": "Masterización automática en un clic (preajuste por defecto del género)",
+    "sd.summary.bypass": "Original conservado (sin procesar el sonido)",
+    "sd.desc": "Este registro recopila las decisiones y ediciones de equilibrio sonoro y timbre que el creador realizó durante la mezcla y la masterización. Puede servir como prueba de la intervención humana en la producción discográfica y la dirección de sonido, pero no sustituye por sí mismo los derechos de autor de la composición (melodía).",
+    "sd.proof": "Huella a prueba de alteraciones (SHA-256)",
+    "sd.it.vocal": "Voz {v}",
+    "sd.it.drums": "Batería {v}",
+    "sd.it.bass": "Bajo {v}",
+    "sd.it.guitar": "Guitarra {v}",
+    "sd.it.mutesolo": "Silencio/Solo",
+    "sd.it.session": "Instrumentos de sesión ×{n}",
+    "sd.it.refmatch": "Coincidencia de referencia",
+    "sd.it.eq": "EQ {n} bandas",
+    "sd.it.comp": "Compresor",
+    "sd.it.sat": "Saturación",
+    "sd.it.width": "Ancho estéreo",
+    "sd.it.char": "Carácter",
+    "sd.it.intensity": "Intensidad de masterización",
+    "sd.it.target": "LUFS objetivo",
+    "sd.it.pitch": "Tono {v} semitonos",
+    "sd.it.deess": "De-esser dinámico",
     "rn.snap.deess": "Des-ess ON",
     "rn.snap.staleNote": "Configuración cambiada · vuelve a renderizar para aplicarla (el archivo terminado se mantiene)",
     "pv.edit": "🎧 Vista previa editada (ajustes nuevos)",
@@ -9020,13 +9195,22 @@ function ensureCanRun(cb){
 }
 /* 브라우저 렌더 1회 기록 — 렌더 시작 시 만든 고유 run_id + 곡 지문(track_hash)을 보낸다.
    같은 달에 같은 곡(track_hash)을 다시 렌더하면 서버가 추가 차감 없이 repeat 로 돌려준다. */
-function recordLocalRun(runId, retried, trackHash, bypass){
+function recordLocalRun(runId, retried, trackHash, bypass, contrib){
   if (!authToken()) return;
   var id = runId || makeRunId();
   var th = trackHash || (audio && audio.trackHash) || '';
   var bp = !!bypass;
-  api('/api/run/local', { run_id: id, track_hash: th, bypass: bp }).then(function(d){
+  var body = { run_id: id, track_hash: th, bypass: bp };
+  if (contrib){
+    body.track_title = contrib.track_title || '';
+    body.contrib_summary = contrib.contrib_summary || '';
+    body.contrib_detail = contrib.contrib_detail || null;
+    body.manual_count = (typeof contrib.manual_count === 'number') ? contrib.manual_count : 0;
+  }
+  api('/api/run/local', body).then(function(d){
     if (d && d.ok){
+      /* 서버가 만든 위변조 방지 지문(proof_hash)을 3단계 사운드 디렉팅 카드에 표시한다 */
+      if (d.proof_hash && lastRender){ lastRender.proofHash = d.proof_hash; if (typeof paintSoundDirecting === 'function') paintSoundDirecting(); }
       if (d.bypass && d.charged === false) toast(t('toast.bypassFree'));
       else if (d.repeat) toast(t('toast.repeatFree'));
       refreshServerMe().then(function(){ loadSurvey(); });
@@ -9035,7 +9219,7 @@ function recordLocalRun(runId, retried, trackHash, bypass){
     else if (d && d.code === 'survey_required'){ loadSurvey(); }
   }).catch(function(){
     /* 네트워크 오류(응답 없음)일 때만 같은 run_id 로 1회 재시도 — 서버가 멱등 처리해 중복 차감되지 않는다 */
-    if (!retried) setTimeout(function(){ recordLocalRun(id, true, th, bp); }, 1200);
+    if (!retried) setTimeout(function(){ recordLocalRun(id, true, th, bp, contrib); }, 1200);
   });
 }
 
@@ -16251,6 +16435,7 @@ function applyMasteringGenre(g, includeMix){
     S.stems = g.stems.slice();
     for (i = 0; i < STEMS.length; i++){ lsSet('st' + i, S.stems[i]); }
   }
+  sdSetAutoFromGenre(g.id, includeMix === true);
   invalidateRender();
   buildGenres(); buildTargets(); syncAll();
   updateLiveParams(); reliveIfPlaying();
@@ -17055,6 +17240,7 @@ function autoCorrect(){
   invalidateRender();
   var vals = computeAutoCorrection(a);
   sbSaveAutoValues(vals);
+  sdApplyAutoFromState({ master: true });
   S.bypass = false; lsSet('bypass', 0);
   S.sbMode = 'active'; lsSet('sbMode', 'active');
   syncAll();
@@ -17143,6 +17329,8 @@ function applySmartBypass(mode){
     renderSbPills(a);
     toast(t('toast.sb.keep'));
   }
+  if (mode === 'keep'){ SD_REF_MATCH.on = false; SD_REF_MATCH.count = 0; }
+  else { sdApplyAutoFromState({ master: true, char: true, stems: true }); SD_REF_MATCH.on = false; SD_REF_MATCH.count = 0; }
   updateSbUI();
   /* 스마트 바이패스로 설정이 바뀌었으니 완성본 대비 변경 여부와 미리듣기 모드를 다시 계산한다 */
   if (typeof refreshRenderStaleState === 'function') refreshRenderStaleState();
@@ -17834,6 +18022,7 @@ function applyMatch(){
     S.eq[i] = Math.round(gains[i] * 2) / 2;
     lsSet('eq' + i, S.eq[i]);
   }
+  SD_REF_MATCH.on = true; SD_REF_MATCH.count = audio.refs.length;
   invalidateRender();
   syncAll();
   reliveIfPlaying();
@@ -18113,6 +18302,7 @@ function updateRenderLabels(){
   var ca = el('cmpAfter');
   if (ca) ca.textContent = (renderState === 'done' && lastRender) ? lastRender.lufs.toFixed(1) + ' LUFS' : '-- LUFS';
   paintRenderSnapshot();
+  paintSoundDirecting();
   paintPreviewSwitch();
   updateStepper();
   if (typeof syncEnvUI === 'function') syncEnvUI();
@@ -18162,6 +18352,9 @@ function captureRenderSnapshot(){
     mixMode: S.mixMode,
     masterMode: S.masterMode,
     bypass: !!S.bypass,
+    refMatch: !!SD_REF_MATCH.on,
+    refCount: SD_REF_MATCH.count || 0,
+    sdBase: (SD_AUTO ? sdCloneBase() : sdGenreDefaults(S.genre, [0,0,0,0])),
     runId: makeRunId()
   };
   if (snap.deess){
@@ -18172,6 +18365,7 @@ function captureRenderSnapshot(){
   }
   snap.eqEff = [];
   for (var i = 0; i < 6; i++) snap.eqEff.push(clamp(snap.eq[i] + charOffset(i, snap), -12, 12));
+  snap.sd = collectSoundDirecting(snap);
   return snap;
 }
 /* 렌더 완료 시점의 현재 설정(S·음원)이 스냅샷과 달라졌는지 */
@@ -18375,11 +18569,12 @@ function doRenderCore(){
       renderState = 'done';
       mp3Busy = false;
       lastRender = { lufs: post.lufs, peak: post.peakDb, err: '', buf: rendered, bits: snap.bit, snapshot: snap, settingsChanged: renderSnapshotChanged(snap) };
+      if (snap.sd) saveLocalContribution(snap);
       previewMode = 'final';
       updateRenderLabels();
       updateLmNote();
       if (player.playing) reliveIfPlaying();
-      recordLocalRun(snap.runId, false, audio.trackHash, !!snap.bypass);
+      recordLocalRun(snap.runId, false, audio.trackHash, !!snap.bypass, snap.sd);
       /* 비로그인 게스트: 성공한 첫 곡을 체험 1곡으로 기록하고 저장 시 로그인을 안내한다 */
       if (!account){
         rawSet('aimx_guest_trial', audio.trackHash || '1');
@@ -18545,8 +18740,333 @@ window.loadSurvey = loadSurvey;
 window.openSurvey = openSurvey;
 window.__aimxToast = toast;
 window.__aimxOpenReadjust = openReadjustConfirm;
+if (typeof window !== 'undefined'){
+  window.__aimxSdCollect = collectSoundDirecting;
+  window.__aimxSdAuto = function(){ return SD_AUTO ? sdCloneBase() : null; };
+}
 /* GPU 서버(/api/dispatch) 요청에 담는 현재 화면 설정 스냅샷.
    서버(src/lib/gpu-params.ts · app.py build_engine_request)가 검증·clamp 후 Modal RenderParams 로 옮긴다. */
+
+/* =========================================================
+   🎛️ 사운드 디렉팅 · 인간 기여 기록 (collectSoundDirecting)
+   - snap.bypass('원본 유지') → manual_count 0 · "원본 유지 (사운드 무가공)"
+   - 그 외에는 '자동 적용 기준값'(장르 프리셋 · AI 자동 보정 · 스마트 바이패스)과 달라진
+     항목만 정직하게 카운트한다.
+       · 1단계 믹싱: 스템 게인(0이 아닌 항목), 뮤트/솔로, 세션 악기, 레퍼런스 매칭
+       · 2단계 마스터링: EQ 밴드, 컴프레서, 새츄레이션, 스테레오 폭, 캐릭터,
+         강도, 타깃 LUFS, 키(피치), 동적 디에서
+   ========================================================= */
+var SD_AUTO = null; /* 마지막 자동 적용 기준값 {genre, character, intensity, target, eq, drive, comp, width, stems} */
+var SD_REF_MATCH = { on: false, count: 0 }; /* 레퍼런스 Match EQ 적용 여부 */
+var SD_HIST_KEY = 'aimm_contrib_history';
+
+function sdGenreObj(genreId){
+  for (var i = 0; i < GENRES.length; i++){ if (GENRES[i].id === genreId) return GENRES[i]; }
+  return GENRES[0];
+}
+function sdGenreDefaults(genreId, stemsDefault){
+  var g = sdGenreObj(genreId);
+  return {
+    genre: g.id, character: g.char, intensity: g.intensity, target: g.target,
+    eq: g.eq.slice(), drive: g.drive, comp: g.comp.slice(), width: g.width,
+    stems: (stemsDefault || [0,0,0,0]).slice()
+  };
+}
+function sdCloneBase(){
+  if (!SD_AUTO) return null;
+  return {
+    genre: SD_AUTO.genre, character: SD_AUTO.character, intensity: SD_AUTO.intensity, target: SD_AUTO.target,
+    eq: SD_AUTO.eq.slice(), drive: SD_AUTO.drive, comp: SD_AUTO.comp.slice(), width: SD_AUTO.width,
+    stems: SD_AUTO.stems.slice()
+  };
+}
+function sdSetAutoFromGenre(genreId, includeMix){
+  var prevStems = (SD_AUTO && SD_AUTO.stems) ? SD_AUTO.stems.slice() : [0,0,0,0];
+  var b = sdGenreDefaults(genreId, prevStems);
+  if (includeMix === true) b.stems = sdGenreObj(genreId).stems.slice();
+  b.genre = genreId;
+  SD_AUTO = b;
+  SD_REF_MATCH.on = false; SD_REF_MATCH.count = 0;
+}
+function sdApplyAutoFromState(which){
+  if (!SD_AUTO) SD_AUTO = sdGenreDefaults(S.genre, [0,0,0,0]);
+  SD_AUTO.genre = S.genre;
+  if (!which || which.master){
+    SD_AUTO.target = S.target;
+    SD_AUTO.eq = S.eq.slice(); SD_AUTO.drive = S.drive; SD_AUTO.comp = S.comp.slice(); SD_AUTO.width = S.width;
+  }
+  if (which && which.char){ SD_AUTO.character = S.character; SD_AUTO.intensity = S.intensity; }
+  if (which && which.stems) SD_AUTO.stems = S.stems.slice(0,4);
+}
+function sdSetAutoStems(){
+  if (!SD_AUTO) SD_AUTO = sdGenreDefaults(S.genre, [0,0,0,0]);
+  SD_AUTO.genre = S.genre;
+  SD_AUTO.stems = S.stems.slice(0,4);
+}
+function sdR1(v){ var n = Number(v); return isFinite(n) ? Math.round(n * 10) / 10 : 0; }
+function sdDb(v){ var n = sdR1(v); return (n > 0 ? '+' : '') + n.toFixed(1) + 'dB'; }
+
+/* 현재 상태(또는 렌더 스냅샷)에서 사운드 디렉팅 기록을 수집한다.
+   src 를 주지 않으면 지금 화면의 S·audio 를 읽는다(GPU 디스패치용). */
+function collectSoundDirecting(src){
+  var live = !src;
+  var bypass = live ? !!S.bypass : !!src.bypass;
+  var genre = live ? S.genre : (src.genre || S.genre);
+  var trackName = live ? (audio.name || '') : (src.trackName || (audio && audio.name) || '');
+  var title = String(trackName || '').replace(/\.[^.]+$/, '').trim();
+  var targetVal = sdR1(live ? S.target : src.target);
+
+  if (bypass){
+    var bpValues = {
+      genre: genre, target_lufs: targetVal,
+      character: live ? S.character : src.character,
+      intensity: Math.round(Number(live ? S.intensity : src.intensity) || 0),
+      eq: (live ? S.eq : (src.eq || [])).slice(0,6).map(sdR1),
+      comp: (live ? S.comp : (src.comp || [])).slice(0,3).map(function(v){ return Math.round(Number(v) || 0); }),
+      saturation: Math.round(Number(live ? S.drive : src.drive) || 0),
+      width: Math.round(Number(live ? S.width : src.width) || 0),
+      pitch: sdR1(live ? S.pitch : src.pitch),
+      stems: (live ? S.stems : (src.stems || [])).slice(0,4).map(sdR1),
+      mute: (live ? S.mute : (src.mute || [])).slice(0,4).map(Boolean),
+      solo: (live ? S.solo : (src.solo || [])).slice(0,4).map(Boolean),
+      sessions: [], deess: false, ref_match: false, bypass: true
+    };
+    return {
+      bypass: true, manual_count: 0, track_title: title,
+      contrib_summary: t('sd.summary.bypass'),
+      contrib_detail: { v: 1, genre: genre, bypass: true, manual_count: 0, items: [], track_title: title, target_lufs: targetVal, values: bpValues }
+    };
+  }
+
+  var b = live
+    ? (SD_AUTO ? sdCloneBase() : sdGenreDefaults(genre, [0,0,0,0]))
+    : (src.sdBase ? JSON.parse(JSON.stringify(src.sdBase)) : sdGenreDefaults(genre, [0,0,0,0]));
+  if (!b.eq || b.eq.length !== 6) b.eq = sdGenreDefaults(genre, [0,0,0,0]).eq;
+  if (!b.comp || b.comp.length !== 3) b.comp = sdGenreDefaults(genre, [0,0,0,0]).comp;
+  if (!b.stems || b.stems.length !== 4) b.stems = [0,0,0,0];
+
+  var stems = (live ? S.stems : (src.stems || [0,0,0,0])).slice(0,4);
+  var mute = (live ? S.mute : (src.mute || [])).slice(0,4);
+  var solo = (live ? S.solo : (src.solo || [])).slice(0,4);
+  var sess = (live ? S.sess : (src.sess || [])).slice(0,4);
+  var eq = (live ? S.eq : (src.eq || [0,0,0,0,0,0])).slice(0,6);
+  var comp = (live ? S.comp : (src.comp || [0,0,0])).slice(0,3);
+  var drive = Number(live ? S.drive : src.drive) || 0;
+  var width = Number(live ? S.width : src.width) || 0;
+  var character = String(live ? S.character : src.character || 'balanced');
+  var intensity = Number(live ? S.intensity : src.intensity) || 0;
+  var target = Number(live ? S.target : src.target) || 0;
+  var pitch = Number(live ? S.pitch : src.pitch) || 0;
+  var deess = !!(live ? S.deess : src.deess);
+  var refMatch = live ? !!SD_REF_MATCH.on : !!src.refMatch;
+  var refCount = live ? (SD_REF_MATCH.count || 0) : (Number(src.refCount) || 0);
+
+  var items = [];   /* 요약 배지에 들어갈 항목 문자열 */
+  var ditems = [];  /* 구조화된 상세 항목 (언어 무관) */
+  var i, g, bg;
+
+  /* 1단계 믹싱 — 스템 게인(0이 아니면서 자동 기준값과 다른 항목) */
+  var stemIds = ['vocal','drums','bass','guitar'];
+  for (i = 0; i < 4; i++){
+    g = sdR1(stems[i]); bg = sdR1(b.stems[i] || 0);
+    if (Math.abs(g) > 0.05 && Math.abs(g - bg) > 0.05){
+      var sv = (g > 0 ? '+' : '') + g.toFixed(1) + 'dB';
+      items.push(t('sd.it.' + stemIds[i], { v: sv }));
+      ditems.push({ key: 'stem.' + stemIds[i], label: t('stem.' + stemIds[i]), value: g, text: sv });
+    }
+  }
+  /* 1단계 믹싱 — 뮤트/솔로 */
+  var anyMute = false, anySolo = false;
+  for (i = 0; i < 4; i++){ if (mute[i]) anyMute = true; if (solo[i]) anySolo = true; }
+  if (anyMute || anySolo){
+    items.push(t('sd.it.mutesolo'));
+    ditems.push({ key: 'mutesolo', mute: mute.map(Boolean), solo: solo.map(Boolean) });
+  }
+  /* 1단계 믹싱 — 세션 악기 */
+  var sessOn = [];
+  for (i = 0; i < 4; i++){
+    if (Number(sess[i]) > -59) sessOn.push({ id: SESSIONS[i].id, db: Math.round(Number(sess[i])) });
+  }
+  if (sessOn.length){
+    items.push(t('sd.it.session', { n: sessOn.length }));
+    ditems.push({ key: 'sessions', list: sessOn });
+  }
+  /* 1단계 믹싱 — 레퍼런스(세션) 매칭 사용 */
+  if (refMatch){
+    items.push(t('sd.it.refmatch'));
+    ditems.push({ key: 'refmatch', count: refCount });
+  }
+  /* 2단계 — 동적 디에서 */
+  if (deess){
+    items.push(t('sd.it.deess'));
+    ditems.push({ key: 'deess' });
+  }
+  /* 2단계 — 장르 프리셋과 다른 EQ 밴드 */
+  var eqChanged = [];
+  for (i = 0; i < 6; i++){
+    var ev = sdR1(eq[i]), eb = sdR1(b.eq[i] || 0);
+    if (Math.abs(ev - eb) > 0.05){
+      eqChanged.push({ band: EQ_BANDS[i].tag, value: ev, delta: sdR1(ev - eb) });
+    }
+  }
+  if (eqChanged.length){
+    items.push(t('sd.it.eq', { n: eqChanged.length }));
+    ditems.push({ key: 'eq', bands: eqChanged });
+  }
+  /* 2단계 — 컴프레서(멀티밴드) 변경 */
+  var compChanged = false;
+  for (i = 0; i < 3; i++){ if (Math.abs((Number(comp[i]) || 0) - (Number(b.comp[i]) || 0)) > 0.5) compChanged = true; }
+  if (compChanged){
+    items.push(t('sd.it.comp'));
+    ditems.push({ key: 'comp', value: comp.slice(0,3).map(function(v){ return Math.round(Number(v) || 0); }) });
+  }
+  /* 2단계 — 새츄레이션(드라이브) 변경 */
+  if (Math.abs(drive - (Number(b.drive) || 0)) > 0.05){
+    items.push(t('sd.it.sat'));
+    ditems.push({ key: 'saturation', value: Math.round(drive) });
+  }
+  /* 2단계 — 스테레오 폭 변경 */
+  if (Math.abs(width - (Number(b.width) || 0)) > 0.05){
+    items.push(t('sd.it.width'));
+    ditems.push({ key: 'width', value: Math.round(width) });
+  }
+  /* 2단계 — 캐릭터 변경 */
+  if (character !== String(b.character || '')){
+    items.push(t('sd.it.char'));
+    ditems.push({ key: 'character', value: character });
+  }
+  /* 2단계 — 마스터 강도 변경 */
+  if (Math.abs(intensity - (Number(b.intensity) || 0)) > 0.5){
+    items.push(t('sd.it.intensity'));
+    ditems.push({ key: 'intensity', value: Math.round(intensity) });
+  }
+  /* 2단계 — 타깃 LUFS 변경 */
+  if (Math.abs(target - (Number(b.target) || 0)) > 0.05){
+    items.push(t('sd.it.target'));
+    ditems.push({ key: 'target', value: sdR1(target) });
+  }
+  /* 2단계 — 키(피치) 조절 */
+  if (Math.abs(pitch) > 0.05){
+    var pv = (pitch > 0 ? '+' : '') + sdR1(pitch).toFixed(1);
+    items.push(t('sd.it.pitch', { v: pv }));
+    ditems.push({ key: 'pitch', value: sdR1(pitch) });
+  }
+
+  var n = items.length;
+  var summary = n ? t('sd.summary.direct', { n: n, items: items.join(' · ') }) : t('sd.summary.auto');
+  var detail = {
+    v: 1, genre: genre, bypass: false, manual_count: n, items: ditems, track_title: title, target_lufs: targetVal,
+    values: {
+      genre: genre, character: character, intensity: Math.round(intensity), target_lufs: targetVal,
+      eq: eq.map(sdR1), comp: comp.slice(0,3).map(function(v){ return Math.round(Number(v) || 0); }),
+      saturation: Math.round(drive), width: Math.round(width), pitch: sdR1(pitch),
+      stems: stems.map(sdR1), mute: mute.map(Boolean), solo: solo.map(Boolean),
+      sessions: sessOn, deess: deess, ref_match: !!refMatch
+    },
+    basis: {
+      genre: b.genre || genre, character: b.character, intensity: b.intensity, target_lufs: b.target,
+      eq: b.eq.map(sdR1), comp: b.comp.map(function(v){ return Math.round(Number(v) || 0); }),
+      saturation: Math.round(Number(b.drive) || 0), width: Math.round(Number(b.width) || 0), stems: b.stems.map(sdR1)
+    }
+  };
+  return { bypass: false, manual_count: n, track_title: title, contrib_summary: summary, contrib_detail: detail };
+}
+
+/* 게스트·미니앱용 로컬 사운드 디렉팅 기록(최근 30건) */
+function saveLocalContribution(snap){
+  try {
+    if (!snap || !snap.sd) return;
+    var arr = [];
+    try { arr = JSON.parse(rawGet(SD_HIST_KEY, '[]')) || []; } catch(e){ arr = []; }
+    if (Object.prototype.toString.call(arr) !== '[object Array]') arr = [];
+    arr.unshift({
+      created_at: new Date().toISOString(),
+      track_title: snap.sd.track_title || '',
+      manual_count: snap.sd.manual_count || 0,
+      contrib_summary: snap.sd.contrib_summary || '',
+      contrib_detail: snap.sd.contrib_detail || null
+    });
+    rawSet(SD_HIST_KEY, JSON.stringify(arr.slice(0, 30)));
+  } catch(e){}
+}
+
+/* 카드의 구체적 설정 값 칩 */
+function soundDirectingChips(snap){
+  var chips = [], i;
+  if (!snap) return chips;
+  if (snap.bypass){
+    chips.push(t('genre.' + snap.genre));
+    chips.push(t('sd.summary.bypass'));
+    return chips;
+  }
+  var stems = snap.stems || [];
+  var sk = ['stem.vocal','stem.drums','stem.bass','stem.guitar'];
+  for (i = 0; i < 4; i++){
+    var g = sdR1(stems[i]);
+    var so = (snap.solo || [])[i], mu = (snap.mute || [])[i];
+    if (Math.abs(g) > 0.05 || so || mu){
+      chips.push(t(sk[i]) + ' ' + (so ? 'SOLO' : (mu ? 'MUTE' : sdDb(g))));
+    }
+  }
+  for (i = 0; i < 4; i++){ if ((snap.sess || [])[i] > -59) chips.push(t('sess.' + SESSIONS[i].id) + ' ' + Math.round(snap.sess[i]) + 'dB'); }
+  if (snap.refMatch) chips.push(t('sd.it.refmatch'));
+  if (snap.deess) chips.push(t('rn.snap.deess'));
+  var tags = ['30Hz','110Hz','400Hz','2.5kHz','6.5kHz','12kHz'];
+  var eqEff = snap.eqEff || snap.eq || [];
+  for (i = 0; i < 6 && i < eqEff.length; i++){
+    if (Math.abs(eqEff[i]) >= 0.05) chips.push('EQ ' + tags[i] + ' ' + (eqEff[i] > 0 ? '+' : '') + eqEff[i].toFixed(1) + 'dB');
+  }
+  chips.push(t('pill.char') + ' ' + t('char.' + snap.character + '.name'));
+  chips.push(t('pill.intensity') + ' ' + Math.round(snap.intensity) + '%');
+  chips.push(t('pill.target') + ' ' + snap.target + ' LUFS');
+  var satV = (typeof snap.satEff === 'number') ? snap.satEff : effDrive(snap);
+  chips.push(t('pill.sat') + ' ' + Math.round(satV) + '%');
+  var wV = (typeof snap.widthEff === 'number') ? snap.widthEff : effWidth(snap);
+  chips.push(t('pill.width') + ' ' + Math.round(wV) + '%');
+  var compEff = snap.compEff || [effComp(0, snap), effComp(1, snap), effComp(2, snap)];
+  chips.push(t('pill.comp') + ' ' + compEff.map(function(x){ return Math.round(x); }).join('/'));
+  if (Math.abs(Number(snap.pitch) || 0) > 0.05){ var pv = (snap.pitch > 0 ? '+' : '') + sdR1(snap.pitch).toFixed(1); chips.push(t('sd.it.pitch', { v: pv })); }
+  return chips;
+}
+
+/* 3단계 완료 화면: 🎛️ 사운드 디렉팅 · 인간 기여 기록 카드 */
+function paintSoundDirecting(){
+  var box = el('soundDirectingCard');
+  if (!box) return;
+  var snap = (lastRender && lastRender.snapshot) ? lastRender.snapshot : null;
+  if (renderState !== 'done' || !snap){ box.hidden = true; return; }
+  if (!snap.sd) snap.sd = collectSoundDirecting(snap);
+  var sd = snap.sd;
+  box.hidden = false;
+  var cls = sd.bypass ? 'bypass' : (sd.manual_count > 0 ? 'direct' : 'auto');
+  var badge = el('sdBadge');
+  if (badge){
+    badge.className = 'sd-badge ' + cls;
+    badge.textContent = t(sd.bypass ? 'sd.badge.bypass' : (sd.manual_count > 0 ? 'sd.badge.direct' : 'sd.badge.auto'));
+  }
+  var tr = el('sdTrack');
+  if (tr) tr.innerHTML = esc(t('sd.track')) + ': <b>' + esc(sd.track_title || snap.trackName || t('hist.untitled')) + '</b>';
+  var sum = el('sdSummary');
+  if (sum) sum.textContent = sd.contrib_summary || '';
+  var chips = el('sdChips');
+  if (chips){
+    chips.innerHTML = '';
+    var list = soundDirectingChips(snap);
+    for (var i = 0; i < list.length; i++){
+      var c = document.createElement('i');
+      c.textContent = list[i];
+      chips.appendChild(c);
+    }
+  }
+  var pr = el('sdProof');
+  if (pr){
+    var hash = (lastRender && lastRender.proofHash) || '';
+    pr.hidden = !hash;
+    if (hash) pr.innerHTML = esc(t('sd.proof')) + ': <code>' + esc(String(hash).slice(0, 16)) + '…</code>';
+    else pr.textContent = '';
+  }
+}
+
 window.__aimxGpuSettings = function(){
   var i, eq = [], mb = [], stems = [], muted = [], solo = [], sess = [];
   for (i = 0; i < 6; i++) eq.push(Math.round(clamp(S.eq[i] + charOffset(i), -12, 12) * 10) / 10);
@@ -18589,6 +19109,8 @@ window.__aimxGpuUnsupported = function(){
   return { deess: !!S.deess, width: w, widthCustom: w !== 100, bpmManual: bpmManual, bpm: S.bpm || 0 };
 };
 window.__aimmIsLoggedIn = function(){ return !!account; };
+/* GPU 패널이 /api/dispatch 로 보낼 사운드 디렉팅 기록을 현재 화면 설정에서 수집 */
+window.__aimxSdContrib = function(){ try { return collectSoundDirecting(null); } catch(e){ return null; } };
 window.__aimmOpenAuth = function(msg){ openAuth('login', msg); };
 window.__aimmToast = toast;
 window.__aimmRefreshServerMe = refreshServerMe;
@@ -18831,6 +19353,7 @@ function applyStandardMix(){
   invalidateRender();
   syncAll();
   reliveIfPlaying();
+  sdSetAutoStems();
   MIXSTATE.applied = 'standard'; MIXSTATE.genre = rec;
   renderMixStatus();
   updateStepper();
@@ -19192,6 +19715,7 @@ function bindEvents(){
     if (!needPlan('stems')) return;
     invalidateRender();
     S.stems = genreObj().stems.slice();
+    sdSetAutoStems();
     for (var k = 0; k < STEMS.length; k++){
       lsSet('st' + k, S.stems[k]);
       S.mute[k] = false; S.solo[k] = false;
@@ -19723,7 +20247,15 @@ if (document.readyState === 'loading'){
 
   function dispatchLoop(tries){
     tries = tries || 0;
-    return api('/api/dispatch', { job_id: S.job, settings: S.settings || currentSettings() }).then(function(d){
+    if (!S.sd && typeof window.__aimxSdContrib === 'function'){ try { S.sd = window.__aimxSdContrib(); } catch(e){ S.sd = null; } }
+    var _sdBody = { job_id: S.job, settings: S.settings || currentSettings() };
+    if (S.sd){
+      _sdBody.track_title = S.sd.track_title || '';
+      _sdBody.contrib_summary = S.sd.contrib_summary || '';
+      _sdBody.contrib_detail = S.sd.contrib_detail || null;
+      _sdBody.manual_count = S.sd.manual_count || 0;
+    }
+    return api('/api/dispatch', _sdBody).then(function(d){
       if (d.ok && d.dispatched) return true;
       if (d && d.code === 'survey_required'){
         S.busy = false; updateRunBtn(); setBar(0); setStage('gpu.stage.wait');
@@ -19830,7 +20362,9 @@ if (document.readyState === 'loading'){
     S.job = null;
     try { localStorage.removeItem(LS); } catch(e){}
     try { localStorage.removeItem(LS_SET); } catch(e){}
+    try { localStorage.removeItem('aimx_gpu_sd'); } catch(e){}
     S.settings = null;
+    S.sd = null;
     if (box){ box.hidden = true; box.innerHTML = ''; }
     var en = el('gpuResultEmpty');
     if (en) en.hidden = false;
@@ -19888,6 +20422,10 @@ if (document.readyState === 'loading'){
     var emptyNote = el('gpuResultEmpty'); if (emptyNote) emptyNote.hidden = false;
     var gs = currentSettings();
     saveSettings(gs);
+    try {
+      S.sd = (typeof window.__aimxSdContrib === 'function') ? window.__aimxSdContrib() : null;
+      localStorage.setItem('aimx_gpu_sd', S.sd ? JSON.stringify(S.sd) : '');
+    } catch(e){ S.sd = null; }
     renderPreset();
     var bit = (gs && gs.bit === 16) ? 16 : 24;
     var sr = (gs && gs.sample_rate === 44100) ? 44100 : 48000;

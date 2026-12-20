@@ -5,6 +5,7 @@ import { getUsageSummary, getTrackRevisionState } from "@/lib/usage";
 import { headObject, presignGet, presignPut, readObjectPrefix, monthKst } from "@/lib/r2";
 import { dispatchToEngine } from "@/lib/engine";
 import { buildWorkerRequest } from "@/lib/gpu-params";
+import { parseContrib, aimRunProofHash } from "@/lib/contrib";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -41,6 +42,7 @@ export async function POST(req: Request) {
   const user = auth.user;
 
   const body = await readBody(req);
+  const contrib = parseContrib(body);
   const jobId = String(body.job_id ?? "").trim();
   if (!jobId) return err("job_not_found", "작업을 찾을 수 없습니다.", 404);
 
@@ -81,7 +83,7 @@ export async function POST(req: Request) {
     // 이 작업이 이미 사용량에 잡혔는지(job_id) 확인한다.
     const { data: existingRun } = await db
       .from("aimm_runs")
-      .select("id")
+      .select("id, proof_hash")
       .eq("job_id", jobId)
       .maybeSingle();
 
@@ -158,16 +160,39 @@ export async function POST(req: Request) {
       })
       .eq("id", jobId);
 
+    /* 사운드 디렉팅 기록 + 서버 시각 + SHA-256 위변조 방지 지문 (로컬 렌더 기록과 같은 형식) */
+    const runContribFields = () => {
+      const hashForRow = job.track_hash ?? null;
+      return {
+        created_at: nowIso,
+        track_title: contrib.track_title,
+        contrib_summary: contrib.contrib_summary,
+        contrib_detail: contrib.contrib_detail,
+        manual_count: contrib.manual_count,
+        proof_hash: aimRunProofHash({
+          user_id: user.id,
+          track_hash: hashForRow,
+          track_title: contrib.track_title,
+          contrib_summary: contrib.contrib_summary,
+          contrib_detail: contrib.contrib_detail,
+          created_at: nowIso,
+        }),
+      };
+    };
+
     if (needsCharge) {
       await db.from("aimm_runs").upsert(
-        { user_id: user.id, job_id: jobId, kind: "gpu", month, track_hash: job.track_hash ?? null, charged: true },
+        { user_id: user.id, job_id: jobId, kind: "gpu", month, track_hash: job.track_hash ?? null, charged: true, ...runContribFields() },
         { onConflict: "job_id", ignoreDuplicates: true },
       );
     } else if (isFreeRevision) {
       await db.from("aimm_runs").upsert(
-        { user_id: user.id, job_id: jobId, kind: "gpu", month, track_hash: job.track_hash ?? null, charged: false },
+        { user_id: user.id, job_id: jobId, kind: "gpu", month, track_hash: job.track_hash ?? null, charged: false, ...runContribFields() },
         { onConflict: "job_id", ignoreDuplicates: true },
       );
+    } else if (existingRun && !(existingRun as { proof_hash?: string | null }).proof_hash && (contrib.contrib_summary || contrib.contrib_detail)) {
+      /* 이미 기록된 행에 사운드 디렉팅 기록이 빠져 있으면(재시도·이전 버전 기록) 채워 넣는다 */
+      await db.from("aimm_runs").update(runContribFields()).eq("job_id", jobId).eq("user_id", user.id);
     }
 
     const result = await dispatchToEngine(payload, 50_000);
