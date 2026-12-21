@@ -1276,6 +1276,51 @@
     .genre, .sb-btn, .mx-mode{ min-height:56px; }
     .mode-tab{ min-height:48px; }
   }
+  /* ================= v5.1 · 앱 내비게이션 (← 이전 · 🏠 홈) ================= */
+  :root{ --aimnav-h:46px; }
+  .appnav{
+    position:fixed; top:0; left:0; right:0; z-index:80;
+    padding-top:env(safe-area-inset-top, 0px);
+    background:linear-gradient(180deg, rgba(13,16,23,.97), rgba(13,16,23,.93));
+    border-bottom:1px solid rgba(226,183,106,.30);
+    box-shadow:0 12px 26px -20px #000;
+  }
+  .appnav-in{
+    display:flex; align-items:center; gap:7px;
+    max-width:1480px; margin:0 auto; height:var(--aimnav-h); padding:0 12px;
+  }
+  .navbtn{
+    display:inline-flex; align-items:center; justify-content:center; gap:5px; flex-shrink:0;
+    min-height:36px; padding:6px 12px; border-radius:999px; cursor:pointer;
+    font:inherit; font-size:.76rem; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+    border:1px solid var(--line-2); background:var(--panel-2); color:var(--txt);
+    transition:border-color .15s, background .15s, transform .1s;
+  }
+  .navbtn:hover{ border-color:var(--gold); }
+  .navbtn:active{ transform:translateY(1px); }
+  .navbtn .nb-ico{ font-size:.86rem; line-height:1; }
+  .navbtn.nav-home{
+    border-color:rgba(226,183,106,.72); color:var(--gold-2);
+    background:linear-gradient(180deg, rgba(226,183,106,.22), rgba(226,183,106,.06)), var(--panel-2);
+  }
+  .navcrumb{
+    margin-left:auto; min-width:0; padding-left:6px;
+    font-size:.68rem; font-weight:700; color:var(--muted);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  body{ padding-top: calc(var(--aimnav-h) + env(safe-area-inset-top, 0px) + 22px); }
+  .modal{ padding-top: calc(var(--aimnav-h) + env(safe-area-inset-top, 0px) + 14px); }
+  @media (max-width:430px){
+    :root{ --aimnav-h:44px; }
+    .appnav-in{ gap:6px; padding:0 8px; }
+    .navbtn{ padding:6px 10px; font-size:.74rem; }
+    .navcrumb{ font-size:.64rem; }
+  }
+  @media (prefers-color-scheme: light){
+    .appnav{ background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(244,241,233,.96)); border-bottom-color:rgba(184,112,0,.35); box-shadow:0 10px 22px -20px rgba(30,40,60,.5); }
+    .navbtn{ background:linear-gradient(180deg,#ffffff,#eef0f5); }
+  }
+
 </style>
 </head>
 <body>
@@ -1319,6 +1364,15 @@
     <button class="btn btn-gold plan-btn" id="planBtn" type="button" aria-haspopup="dialog" aria-controls="pricingModal"><span data-i18n="plan.open">요금제</span></button>
   </div>
 </header>
+
+<!-- ↩️ 앱 내비게이션 — 어느 단계·모달에서든 작업 유지 그대로 이전 화면 · 첫 화면(홈)으로 -->
+<nav class="appnav" id="appNav" aria-label="화면 이동" data-i18n-aria="nav.aria">
+  <div class="appnav-in">
+    <button class="navbtn nav-back" id="navBackBtn" type="button" data-i18n-title="nav.backTitle" title="직전 화면으로 (작업 유지)"><span class="nb-ico" aria-hidden="true">←</span><span data-i18n="nav.back">이전</span></button>
+    <button class="navbtn nav-home" id="navHomeBtn" type="button" data-i18n-title="nav.homeTitle" title="첫 화면으로 (작업 유지)"><span class="nb-ico" aria-hidden="true">🏠</span><span data-i18n="nav.home">홈</span></button>
+    <span class="navcrumb" id="navCrumb" aria-live="polite"></span>
+  </div>
+</nav>
 
 <div id="noAudioWarn" class="warn">
   <b data-i18n="warn.title">이 화면에서는 Web Audio 엔진을 사용할 수 없습니다.</b><br>
@@ -3126,6 +3180,11 @@ var I18N = {
     "nav.next.saveNote": "마스터링 설정이 끝났다면 렌더 후 WAV로 저장하세요.",
     "nav.back.mix": "1단계 믹싱",
     "nav.back.master": "2단계 마스터링",
+    "nav.aria": "화면 이동",
+    "nav.back": "이전",
+    "nav.home": "홈",
+    "nav.backTitle": "직전 화면으로 (작업 유지)",
+    "nav.homeTitle": "첫 화면으로 (작업 유지)",
     "rn.step1": "① 마스터 렌더",
     "rn.step2": "② WAV 저장",
     "save.before": "원음 (Before)",
@@ -4318,6 +4377,11 @@ var I18N = {
     "nav.next.saveNote": "When your mastering settings are set, render and save the WAV.",
     "nav.back.mix": "Step 1 Mixing",
     "nav.back.master": "Step 2 Mastering",
+    "nav.aria": "Screen navigation",
+    "nav.back": "Back",
+    "nav.home": "Home",
+    "nav.backTitle": "Back to the previous screen (your work is kept)",
+    "nav.homeTitle": "Go to the first screen (your work is kept)",
     "rn.step1": "① Render master",
     "rn.step2": "② Save WAV",
     "save.before": "Before",
@@ -5510,6 +5574,11 @@ var I18N = {
     "nav.next.saveNote": "設定が終わったらレンダーして WAV で保存してください。",
     "nav.back.mix": "ステップ1 ミックス",
     "nav.back.master": "ステップ2 マスタリング",
+    "nav.aria": "画面移動",
+    "nav.back": "戻る",
+    "nav.home": "ホーム",
+    "nav.backTitle": "前の画面へ戻る（作業は保持）",
+    "nav.homeTitle": "最初の画面へ（作業は保持）",
     "rn.step1": "① マスターをレンダー",
     "rn.step2": "② WAV を保存",
     "save.before": "原音 (Before)",
@@ -6702,6 +6771,11 @@ var I18N = {
     "nav.next.saveNote": "设置完成后渲染并保存为 WAV。",
     "nav.back.mix": "第1步 混音",
     "nav.back.master": "第2步 母带处理",
+    "nav.aria": "页面导航",
+    "nav.back": "返回",
+    "nav.home": "首页",
+    "nav.backTitle": "返回上一个画面（保留当前作业）",
+    "nav.homeTitle": "回到首页（保留当前作业）",
     "rn.step1": "① 渲染母带",
     "rn.step2": "② 保存 WAV",
     "save.before": "原曲 (Before)",
@@ -7894,6 +7968,11 @@ var I18N = {
     "nav.next.saveNote": "Cuando termines los ajustes, renderiza y guarda el WAV.",
     "nav.back.mix": "Paso 1 Mezcla",
     "nav.back.master": "Paso 2 Masterización",
+    "nav.aria": "Navegación de pantalla",
+    "nav.back": "Atrás",
+    "nav.home": "Inicio",
+    "nav.backTitle": "Volver a la pantalla anterior (tu trabajo se conserva)",
+    "nav.homeTitle": "Ir a la pantalla de inicio (tu trabajo se conserva)",
     "rn.step1": "① Renderizar master",
     "rn.step2": "② Guardar WAV",
     "save.before": "Original (Before)",
@@ -9397,6 +9476,7 @@ function applyLang(lang){
     if (k4) nodes[i].setAttribute('title', t(k4));
   }
   refreshLangUI();
+  if (typeof navCrumb === 'function') navCrumb();
 }
 
 /* 언어와 무관하게 다시 그려야 하는 조각들 */
@@ -10186,6 +10266,7 @@ function openCS(force){
     csStarted = true;
     csAdd('ai', t('cs.greet'));
   }
+  navTouch();
 }
 function csAdd(who, text){
   var host = el('csMsgs');
@@ -15328,8 +15409,8 @@ function syncModalLock(){
   }
   try { document.body.classList.toggle('modal-open', any); } catch(e){}
 }
-function openModal(id){ var m = el(id); if (m){ m.classList.add('show'); syncModalLock(); } }
-function closeModal(id){ var m = el(id); if (m){ m.classList.remove('show'); syncModalLock(); } if (id === 'readjustModal') readjustPending = ''; }
+function openModal(id){ var m = el(id); if (m){ m.classList.add('show'); syncModalLock(); navTouch(); } }
+function closeModal(id){ var m = el(id); if (m){ m.classList.remove('show'); syncModalLock(); } if (id === 'readjustModal') readjustPending = ''; navTouch(); }
 function closeAllModals(){ for (var i = 0; i < MODAL_IDS.length; i++) closeModal(MODAL_IDS[i]); }
 function openPricing(){ buildPlans(); updatePlanUI(); fillNotifyEmails(); openModal('pricingModal'); }
 function openHistory(){ renderHistory(); openModal('historyModal'); }
@@ -19917,7 +19998,208 @@ function goTab(name, opts){
     }
   }, 50);
   updateStepper();
+  navTouch();
 }
+
+
+/* =========================================================
+   v5.1 · 앱 내비게이션 — ← 이전 · 🏠 홈 + 브라우저/스마트폰 뒤로가기
+   화면(탭·모달·AI 상담)만 오가고 업로드한 곡·설정·로그인 세션은 그대로 유지한다.
+   모든 화면 전환은 history.pushState 로 기록되고 popstate(뒤로가기)에서 같은 화면을 복원한다.
+   ========================================================= */
+var NAV = { ready: false, view: null, fromKey: '', depth: 0, pending: false, restoring: false, backTimer: 0 };
+
+function navViewNow(){
+  var mods = [], i;
+  for (i = 0; i < MODAL_IDS.length; i++){
+    var m = el(MODAL_IDS[i]);
+    if (m && m.classList.contains('show')) mods.push(MODAL_IDS[i]);
+  }
+  var p = el('csPanel');
+  return { tab: currentTab(), modals: mods, cs: !!(p && p.classList.contains('show')) };
+}
+function navKey(v){
+  if (!v) return '';
+  return v.tab + '|' + (v.modals || []).join(',') + '|' + (v.cs ? '1' : '0');
+}
+function navIsBackward(from, to){
+  if (!from || !to) return false;
+  if (from.tab !== to.tab) return false;
+  if (to.cs && !from.cs) return false;
+  var fm = from.modals || [], tm = to.modals || [], i;
+  if (tm.length > fm.length) return false;
+  for (i = 0; i < tm.length; i++){ if (fm.indexOf(tm[i]) < 0) return false; }
+  return true;
+}
+function navCrumb(){
+  var b = el('navCrumb');
+  if (!b) return;
+  var parts = [];
+  var tb = document.querySelector('.tabbtn.is-on');
+  var lbl = tb ? tb.querySelector('.tb-lbl') : null;
+  if (lbl) parts.push(String(lbl.textContent || '').trim());
+  var i;
+  for (i = 0; i < MODAL_IDS.length; i++){
+    var m = el(MODAL_IDS[i]);
+    if (m && m.classList.contains('show')){
+      var st = m.querySelector('.sheet-title');
+      var tx = st ? String(st.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      if (tx) parts.push(tx);
+    }
+  }
+  var cp = el('csPanel');
+  if (cp && cp.classList.contains('show')) parts.push(t('cs.title'));
+  var out = parts.join(' › ');
+  if (b.textContent !== out) b.textContent = out;
+  if (b.getAttribute('title') !== out) b.setAttribute('title', out);
+}
+/* 화면 상태(v)를 DOM 에 그대로 반영 — 상태·업로드 곡·로그인은 건드리지 않는다 */
+function navPaint(v){
+  if (!v) return;
+  var i;
+  for (i = 0; i < MODAL_IDS.length; i++){
+    var m = el(MODAL_IDS[i]);
+    if (!m) continue;
+    var want = (v.modals || []).indexOf(MODAL_IDS[i]) >= 0;
+    var has = m.classList.contains('show');
+    if (want && !has) m.classList.add('show');
+    else if (!want && has){
+      m.classList.remove('show');
+      if (MODAL_IDS[i] === 'readjustModal') readjustPending = '';
+    }
+  }
+  syncModalLock();
+  var p = el('csPanel');
+  if (p){
+    var wcs = !!v.cs, hcs = p.classList.contains('show');
+    if (wcs !== hcs) openCS(wcs);
+  }
+  var pane = el('pane-' + v.tab);
+  if (currentTab() !== v.tab || !pane || pane.hidden) goTab(v.tab, {});
+  navCrumb();
+}
+function navRestore(v){
+  NAV.restoring = true;
+  try { navPaint(v); } finally { NAV.restoring = false; }
+  NAV.view = navViewNow();
+  navCrumb();
+}
+function navTouch(){
+  if (!NAV.ready || NAV.restoring) return;
+  navCrumb();
+  if (NAV.pending) return;
+  NAV.pending = true;
+  setTimeout(function(){ navSync(); }, 0);
+}
+function navPush(cur){
+  var fromKey = navKey(NAV.view);
+  NAV.depth = (NAV.depth || 0) + 1;
+  NAV.view = cur;
+  NAV.fromKey = fromKey;
+  try { history.pushState({ aimmNav: 1, v: cur, from: fromKey, depth: NAV.depth }, ''); } catch(e){}
+}
+function navReplace(cur){
+  NAV.view = cur;
+  try { history.replaceState({ aimmNav: 1, v: cur, from: NAV.fromKey || '', depth: NAV.depth || 0, guard: false }, ''); } catch(e){}
+}
+function navSync(){
+  NAV.pending = false;
+  if (!NAV.ready || NAV.restoring) return;
+  var cur = navViewNow();
+  var ck = navKey(cur);
+  if (ck === navKey(NAV.view)){ navCrumb(); return; }
+  if (NAV.backTimer && (Date.now() - NAV.backTimer) < 600) return; /* history.back() 결과 대기 */
+  if (navIsBackward(NAV.view, cur)){
+    /* 닫기·뒤로 성격의 전환: 직전 히스토리 엔트리가 이 화면이면 history.back() 으로 되돌린다 */
+    if ((NAV.depth || 0) > 0 && NAV.fromKey && NAV.fromKey === ck){
+      NAV.backTimer = Date.now();
+      try { history.back(); return; } catch(e){}
+    }
+    navReplace(cur);
+    navCrumb();
+    return;
+  }
+  navPush(cur);
+  navCrumb();
+}
+function navApplyState(st){
+  NAV.depth = (typeof st.depth === 'number') ? st.depth : 0;
+  NAV.fromKey = st.from || '';
+  NAV.backTimer = 0;
+  navRestore(st.v || { tab: 'mix', modals: [], cs: false });
+}
+function navGuardHome(){
+  /* 앱 바깥으로 나가려는 뒤로가기 — 앱을 닫지 않고 첫 화면(홈)으로 붙잡아 둔다 */
+  NAV.backTimer = 0;
+  NAV.depth = 0;
+  NAV.fromKey = '';
+  navRestore({ tab: 'mix', modals: [], cs: false });
+  try { history.pushState({ aimmNav: 1, v: NAV.view, from: '', depth: 0, guard: true }, ''); } catch(e){}
+  try { window.scrollTo(0, 0); } catch(e){}
+  navCrumb();
+}
+function navOnPop(ev){
+  if (!NAV.ready) return;
+  var st = ev ? ev.state : null;
+  if (st && st.aimmNav && st.v){
+    navApplyState(st);
+    if (!st.guard && (st.depth || 0) === 0){
+      /* 기본 홈 엔트리까지 왔다 — 뒤로가기 한 번을 더 막아 둔다 */
+      try { history.pushState({ aimmNav: 1, v: NAV.view, from: '', depth: 0, guard: true }, ''); } catch(e){}
+    }
+    return;
+  }
+  navGuardHome();
+}
+function navGoBack(){
+  if (!NAV.ready) return;
+  if ((NAV.depth || 0) > 0){
+    NAV.backTimer = 0;
+    try { history.back(); return; } catch(e){}
+  }
+  navGoHome();
+}
+function navGoHome(){
+  if (!NAV.ready) return;
+  var cur = navViewNow();
+  var home = { tab: 'mix', modals: [], cs: false };
+  var hk = navKey(home);
+  if (navKey(cur) !== hk){
+    NAV.restoring = true;
+    try { navPaint(home); } finally { NAV.restoring = false; }
+    try { window.scrollTo(0, 0); } catch(e){}
+    setTimeout(function(){ try { window.scrollTo(0, 0); } catch(e){} }, 60);
+    if (NAV.pending) return;
+    NAV.pending = true;
+    setTimeout(function(){ navSync(); }, 0);
+    return;
+  }
+  try { window.scrollTo(0, 0); } catch(e){}
+  navCrumb();
+}
+function navInit(){
+  var bb = el('navBackBtn'), hb = el('navHomeBtn');
+  if (bb && !bb.getAttribute('data-nav-bound')){
+    bb.setAttribute('data-nav-bound', '1');
+    bb.addEventListener('click', function(){ navGoBack(); });
+  }
+  if (hb && !hb.getAttribute('data-nav-bound')){
+    hb.setAttribute('data-nav-bound', '1');
+    hb.addEventListener('click', function(){ navGoHome(); });
+  }
+  window.addEventListener('popstate', navOnPop);
+  NAV.ready = true;
+  NAV.view = navViewNow();
+  NAV.fromKey = '';
+  NAV.depth = 0;
+  NAV.backTimer = 0;
+  try {
+    history.replaceState({ aimmNav: 1, v: NAV.view, from: '', depth: 0, guard: false }, '');
+    history.pushState({ aimmNav: 1, v: NAV.view, from: '', depth: 0, guard: true }, '');
+  } catch(e){}
+  navCrumb();
+}
+window.__aimxNav = { goHome: navGoHome, goBack: navGoBack, state: function(){ return { view: NAV.view, depth: NAV.depth, from: NAV.fromKey, hist: (function(){ try { return history.state; } catch(e){ return null; } })() }; } };
 
 function setPaneState(id, kind){
   var e = el(id);
@@ -21448,6 +21730,7 @@ function init(){
   updateModeUI();
   goTab(currentTab(), { top: true });
   updateStepper();
+  navInit();
   updateLmNote();
   setAB('mast');
   syncEnvUI();
