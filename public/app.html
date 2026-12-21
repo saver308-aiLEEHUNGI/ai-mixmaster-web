@@ -1752,6 +1752,59 @@
   }
   .suno-cta:hover{ border-color:var(--gold); }
   .suno-cta:active{ transform:translateY(1px); }
+
+  /* ================= 🔗 연동 앱 — Suno 발음·음절 교정기 · 15초 숏폼 MV 생성기 ================= */
+  .linked-apps{
+    border:1px solid rgba(226,183,106,.34); border-radius:20px; padding:13px 14px 14px;
+    background:
+      radial-gradient(120% 160% at 0% 0%, rgba(226,183,106,.14), transparent 58%),
+      radial-gradient(100% 140% at 100% 100%, rgba(95,216,232,.12), transparent 60%),
+      var(--panel);
+    box-shadow:var(--inset), var(--shadow);
+  }
+  .la-head{ display:flex; flex-direction:column; gap:3px; margin-bottom:9px; }
+  .la-title{ font-size:.84rem; font-weight:900; letter-spacing:-.01em; color:var(--gold-2); }
+  .la-sub{ font-size:.72rem; line-height:1.5; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere; }
+  .la-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  @media (max-width:620px){ .la-grid{ grid-template-columns:1fr; } }
+  .la-card{
+    display:flex; flex-direction:column; gap:4px; min-height:44px; padding:12px 13px;
+    border:1px solid var(--line-2); border-radius:14px; text-decoration:none; color:var(--txt);
+    background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,0)), var(--panel-2);
+    transition:border-color .15s, transform .1s;
+  }
+  .la-card:hover{ border-color:var(--gold); }
+  .la-card:active{ transform:translateY(1px); }
+  .la-card.la-mv{ border-color:rgba(95,216,232,.4); }
+  .la-name{ font-size:.86rem; font-weight:900; line-height:1.35; color:var(--txt); word-break:keep-all; overflow-wrap:anywhere; }
+  .la-desc{ font-size:.74rem; line-height:1.5; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere; }
+  .la-price{ font-size:.68rem; font-weight:800; line-height:1.45; color:var(--gold-2); word-break:keep-all; overflow-wrap:anywhere; }
+  .la-go{ margin-top:auto; padding-top:4px; font-size:.72rem; font-weight:900; color:var(--cyan); }
+  .la-inline{ margin-top:10px; padding-top:9px; border-top:1px dashed var(--line-2); display:flex; flex-direction:column; gap:7px; }
+  .la-inline-t{ font-size:.72rem; font-weight:900; letter-spacing:.01em; color:var(--gold-2); }
+  .la-inline-btns{ display:flex; flex-wrap:wrap; gap:7px; }
+  .la-link-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:4px; flex:1 1 200px;
+    min-height:44px; padding:8px 11px; border:1px solid var(--line-2); border-radius:10px;
+    background:linear-gradient(180deg, var(--panel-3), var(--panel-2)); color:var(--txt);
+    font-size:.74rem; font-weight:800; line-height:1.35; text-align:center; text-decoration:none;
+    overflow-wrap:anywhere; transition:border-color .15s, transform .1s;
+  }
+  .la-link-btn:hover{ border-color:var(--gold); }
+  .la-link-btn:active{ transform:translateY(1px); }
+  .la-inline-note{ font-size:.64rem; line-height:1.5; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere; }
+  .la-done{
+    margin-top:8px; padding:11px 12px 10px; border:1px solid var(--gold); border-radius:13px;
+    background:linear-gradient(180deg,rgba(226,183,106,.12),rgba(0,0,0,0) 60%),var(--panel-2);
+    display:flex; flex-direction:column; gap:7px;
+  }
+  .la-done[hidden]{ display:none !important; }
+  .la-done .la-price{ margin:0; }
+  @media (prefers-color-scheme: light){
+    .linked-apps{ border-color:#e5cf9d; background:radial-gradient(120% 160% at 0% 0%, rgba(226,183,106,.22), transparent 58%), radial-gradient(100% 140% at 100% 100%, rgba(95,216,232,.13), transparent 60%), var(--panel); }
+    .la-card{ background:linear-gradient(180deg,#ffffff,#f5f1e6); border-color:#d9cba8; }
+    .la-done{ background:linear-gradient(180deg,rgba(226,183,106,.18),rgba(0,0,0,0) 60%),var(--panel-2); }
+  }
 </style>
 
 <!-- ==================== 1 · 믹싱 ==================== -->
@@ -1777,6 +1830,26 @@
     <span data-i18n="hero.tag2">BS.1770 음량 측정</span>
     <span data-i18n="hero.tag3">웹 분석·렌더는 기기 안 · GPU 베타는 서버</span>
     <span data-i18n="beta.tag">무료 오픈 베타 · 월 5곡 · 전 기능 개방</span>
+  </div>
+</section>
+
+<section class="linked-apps" id="linkedApps" aria-labelledby="linkedAppsTitle">
+  <div class="la-head">
+    <b class="la-title" id="linkedAppsTitle" data-i18n="partner.title">🎁 함께 쓰면 좋은 무료 연동 앱</b>
+    <span class="la-sub" data-i18n="partner.sub">가사 발음 교정부터 15초 숏폼 영상까지 — AI MIX MASTERING과 이어지는 무료 도구 2종</span>
+  </div>
+  <div class="la-grid">
+    <a class="la-card la-pron" id="partnerPronLink" href="https://suno-pronounce-fixer.vercel.app" target="_blank" rel="noopener noreferrer">
+      <span class="la-name" data-i18n="partner.pron.name">🎙️ Suno 한국어 발음·음절 교정기</span>
+      <span class="la-desc" data-i18n="partner.pron.desc">겹받침·된소리·음절 균형 점검, 무료</span>
+      <span class="la-go" data-i18n="partner.pron.cta">발음 교정기 열기 →</span>
+    </a>
+    <a class="la-card la-mv" id="partnerMvLink" href="https://shortform-mv-maker.vercel.app/?lang=ko" target="_blank" rel="noopener noreferrer">
+      <span class="la-name" data-i18n="partner.mv.name">🎬 15초 숏폼 MV 생성기</span>
+      <span class="la-desc" data-i18n="partner.mv.desc">음원·가사로 9:16 숏폼 영상 제작</span>
+      <span class="la-price" data-i18n="partner.mv.price">무료 체험 + AI MIX MASTERING 유료 회원 $2.90 교차 할인</span>
+      <span class="la-go" data-i18n="partner.mv.cta">숏폼 MV 생성기 열기 →</span>
+    </a>
   </div>
 </section>
 
@@ -2397,6 +2470,15 @@
         <p class="dg-warn" data-i18n="dg.warn">실제 음원 유통 시에는 각 유통사(DistroKid 등)의 최신 AI 음원 정책과 수익 정산 약관을 반드시 직접 확인해 주세요.</p>
       </div>
     </details>
+    <div class="la-done" id="donePartnerCard" hidden>
+      <div class="la-inline-t" data-i18n="partner.done.title">🎁 완성한 곡으로 이어서 만들기</div>
+      <div class="la-inline-btns">
+        <a class="la-link-btn" id="donePronLink" href="https://suno-pronounce-fixer.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="partner.done.pron">🎙️ 발음·음절 교정기로 가사 점검</a>
+        <a class="la-link-btn" id="doneMvLink" href="https://shortform-mv-maker.vercel.app/?lang=ko" target="_blank" rel="noopener noreferrer" data-i18n="partner.done.mv">🎬 이 곡으로 15초 숏폼 MV 만들기</a>
+      </div>
+      <p class="la-inline-note" id="donePartnerNote" data-i18n="partner.done.note">이 곡에 가사를 연결하면 가사도 함께 전달됩니다.</p>
+      <p class="la-price" data-i18n="partner.mv.price">무료 체험 + AI MIX MASTERING 유료 회원 $2.90 교차 할인</p>
+    </div>
     </div>
     <p class="next-note" style="text-align:left;margin-top:6px;" data-i18n="save.hint">저장을 누르면 폰의 저장·공유 화면이 열립니다. PC에서는 다운로드 폴더에 저장됩니다.</p>
     <details class="exp" id="plainTerms" style="margin-top:9px;text-align:left;">
@@ -2891,6 +2973,14 @@
       </div>
       <label class="suno-autosave-toggle" for="sunoAutoSaveChk"><input type="checkbox" id="sunoAutoSaveChk" checked><span data-i18n="suno.save.autoHint">복사·Suno 이동 시 내 방 자동 저장</span></label>
       <p class="suno-theme-hint" id="sunoThemeHint" hidden></p>
+      <div class="la-inline" id="sunoPartnerLinks">
+        <div class="la-inline-t" data-i18n="partner.suno.title">이 가사로 이어서 만들기</div>
+        <div class="la-inline-btns">
+          <a class="la-link-btn" id="sunoPronLink" href="https://suno-pronounce-fixer.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="partner.suno.pron">🎙️ 발음·음절 교정기에서 점검</a>
+          <a class="la-link-btn" id="sunoMvLink" href="https://shortform-mv-maker.vercel.app/?lang=ko" target="_blank" rel="noopener noreferrer" data-i18n="partner.suno.mv">🎬 이 가사로 15초 숏폼 MV 만들기</a>
+        </div>
+        <p class="la-inline-note" data-i18n="partner.suno.note">가사는 주소(#lyrics=)로만 전달되며 서버에 저장되지 않습니다.</p>
+      </div>
     </div>
 
     <div class="suno-foot">
@@ -4143,7 +4233,24 @@ var I18N = {
     "notify.already": "이미 신청된 이메일입니다. 유료 출시 전에 알려드립니다.",
     "notify.invalid": "이메일 주소를 확인해 주세요.",
     "notify.err": "신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.",
-    "gpu.quotaGuest": "로그인 후 확인"
+    "gpu.quotaGuest": "로그인 후 확인",
+    "partner.title": "🎁 함께 쓰면 좋은 무료 연동 앱",
+    "partner.sub": "가사 발음 교정부터 15초 숏폼 영상까지 — AI MIX MASTERING과 이어지는 무료 도구 2종",
+    "partner.pron.name": "🎙️ Suno 한국어 발음·음절 교정기",
+    "partner.pron.desc": "겹받침·된소리·음절 균형 점검, 무료",
+    "partner.pron.cta": "발음 교정기 열기 →",
+    "partner.mv.name": "🎬 15초 숏폼 MV 생성기",
+    "partner.mv.desc": "음원·가사로 9:16 숏폼 영상 제작",
+    "partner.mv.price": "무료 체험 + AI MIX MASTERING 유료 회원 $2.90 교차 할인",
+    "partner.mv.cta": "숏폼 MV 생성기 열기 →",
+    "partner.suno.title": "이 가사로 이어서 만들기",
+    "partner.suno.pron": "🎙️ 발음·음절 교정기에서 점검",
+    "partner.suno.mv": "🎬 이 가사로 15초 숏폼 MV 만들기",
+    "partner.suno.note": "가사는 주소(#lyrics=)로만 전달되며 서버에 저장되지 않습니다.",
+    "partner.done.title": "🎁 완성한 곡으로 이어서 만들기",
+    "partner.done.pron": "🎙️ 발음·음절 교정기로 가사 점검",
+    "partner.done.mv": "🎬 이 곡으로 15초 숏폼 MV 만들기",
+    "partner.done.note": "이 곡에 가사를 연결하면 가사도 함께 전달됩니다."
   },
   "en": {
     "tab.mix": "Mix",
@@ -5316,7 +5423,24 @@ var I18N = {
     "notify.already": "This email is already on the list. We'll let you know before paid launch.",
     "notify.invalid": "Please check your email address.",
     "notify.err": "Couldn't save your request. Please try again shortly.",
-    "gpu.quotaGuest": "Sign in to see"
+    "gpu.quotaGuest": "Sign in to see",
+    "partner.title": "🎁 Free linked apps to use with AI MIX MASTERING",
+    "partner.sub": "From fixing lyric pronunciation to a 15-second shortform video — two free tools connected to AI MIX MASTERING",
+    "partner.pron.name": "🎙️ Suno Korean Pronunciation & Syllable Fixer",
+    "partner.pron.desc": "Checks double final consonants, tensed sounds and syllable balance, free",
+    "partner.pron.cta": "Open the pronunciation fixer →",
+    "partner.mv.name": "🎬 15-Second Shortform MV Maker",
+    "partner.mv.desc": "Create a 9:16 shortform video from your audio and lyrics",
+    "partner.mv.price": "Free trial + $2.90 cross discount for AI MIX MASTERING paid members",
+    "partner.mv.cta": "Open the MV maker →",
+    "partner.suno.title": "Continue with these lyrics",
+    "partner.suno.pron": "🎙️ Check in the pronunciation & syllable fixer",
+    "partner.suno.mv": "🎬 Make a 15s shortform MV with these lyrics",
+    "partner.suno.note": "Lyrics are passed only in the URL (#lyrics=) and are not stored on a server.",
+    "partner.done.title": "🎁 Continue with your finished track",
+    "partner.done.pron": "🎙️ Check the lyrics in the pronunciation fixer",
+    "partner.done.mv": "🎬 Make a 15s shortform MV with this track",
+    "partner.done.note": "Link lyrics to this track and they will be passed along too."
   },
   "ja": {
     "tab.mix": "ミックス",
@@ -6489,7 +6613,24 @@ var I18N = {
     "notify.already": "すでに登録済みのメールです。有料リリース前にお知らせします。",
     "notify.invalid": "メールアドレスをご確認ください。",
     "notify.err": "申し込みを受け付けられませんでした。少ししてから再度お試しください。",
-    "gpu.quotaGuest": "ログイン後に確認"
+    "gpu.quotaGuest": "ログイン後に確認",
+    "partner.title": "🎁 一緒に使うと便利な無料連携アプリ",
+    "partner.sub": "歌詞の発音補正から15秒ショート動画まで — AI MIX MASTERING とつながる無料ツール2種",
+    "partner.pron.name": "🎙️ Suno 韓国語 発音・音節 矯正ツール",
+    "partner.pron.desc": "二重パッチム・濃音・音節バランスを点検、無料",
+    "partner.pron.cta": "発音矯正ツールを開く →",
+    "partner.mv.name": "🎬 15秒ショートMVメーカー",
+    "partner.mv.desc": "音源と歌詞から9:16のショート動画を作成",
+    "partner.mv.price": "無料体験 + AI MIX MASTERING 有料会員 $2.90 クロス割引",
+    "partner.mv.cta": "ショートMVメーカーを開く →",
+    "partner.suno.title": "この歌詞で続けて作る",
+    "partner.suno.pron": "🎙️ 発音・音節矯正ツールで点検",
+    "partner.suno.mv": "🎬 この歌詞で15秒ショートMVを作る",
+    "partner.suno.note": "歌詞はURL（#lyrics=）でのみ渡され、サーバーには保存されません。",
+    "partner.done.title": "🎁 完成した曲で続けて作る",
+    "partner.done.pron": "🎙️ 発音・音節矯正ツールで歌詞を点検",
+    "partner.done.mv": "🎬 この曲で15秒ショートMVを作る",
+    "partner.done.note": "歌詞をこの曲にひもづけると、歌詞も一緒に渡されます。"
   },
   "zh": {
     "tab.mix": "混音",
@@ -7662,7 +7803,24 @@ var I18N = {
     "notify.already": "该邮箱已订阅过。付费上线前会通知您。",
     "notify.invalid": "请检查邮箱地址。",
     "notify.err": "未能提交申请，请稍后再试。",
-    "gpu.quotaGuest": "登录后查看"
+    "gpu.quotaGuest": "登录后查看",
+    "partner.title": "🎁 一起使用的免费联动应用",
+    "partner.sub": "从歌词发音校正到15秒短视频 — 与 AI MIX MASTERING 联动的两款免费工具",
+    "partner.pron.name": "🎙️ Suno 韩语发音·音节校正器",
+    "partner.pron.desc": "检查复合收音、紧音与音节平衡，免费",
+    "partner.pron.cta": "打开发音校正器 →",
+    "partner.mv.name": "🎬 15秒短视频 MV 生成器",
+    "partner.mv.desc": "用音频和歌词制作 9:16 短视频",
+    "partner.mv.price": "免费体验 + AI MIX MASTERING 付费会员 $2.90 交叉折扣",
+    "partner.mv.cta": "打开短视频 MV 生成器 →",
+    "partner.suno.title": "用这段歌词继续制作",
+    "partner.suno.pron": "🎙️ 用发音·音节校正器检查",
+    "partner.suno.mv": "🎬 用这段歌词制作15秒短视频 MV",
+    "partner.suno.note": "歌词仅通过网址（#lyrics=）传递，不会保存到服务器。",
+    "partner.done.title": "🎁 用完成的歌曲继续制作",
+    "partner.done.pron": "🎙️ 用发音·音节校正器检查歌词",
+    "partner.done.mv": "🎬 用这首歌制作15秒短视频 MV",
+    "partner.done.note": "把歌词与这首歌关联后，歌词也会一并传递。"
   },
   "es": {
     "tab.mix": "Mezcla",
@@ -8835,7 +8993,24 @@ var I18N = {
     "notify.already": "Este correo ya está en la lista. Te avisaremos antes del lanzamiento de pago.",
     "notify.invalid": "Revisa tu dirección de correo.",
     "notify.err": "No se pudo guardar tu solicitud. Inténtalo de nuevo en un momento.",
-    "gpu.quotaGuest": "Ver tras iniciar sesión"
+    "gpu.quotaGuest": "Ver tras iniciar sesión",
+    "partner.title": "🎁 Apps gratuitas vinculadas para usar con AI MIX MASTERING",
+    "partner.sub": "De corregir la pronunciación de la letra a un video corto de 15 segundos: dos herramientas gratuitas conectadas con AI MIX MASTERING",
+    "partner.pron.name": "🎙️ Corrector de pronunciación y sílabas en coreano para Suno",
+    "partner.pron.desc": "Revisa consonantes finales dobles, sonidos tensos y equilibrio silábico, gratis",
+    "partner.pron.cta": "Abrir el corrector →",
+    "partner.mv.name": "🎬 Creador de MV corto de 15 segundos",
+    "partner.mv.desc": "Crea un video corto 9:16 con tu audio y letra",
+    "partner.mv.price": "Prueba gratis + descuento cruzado de $2.90 para miembros de pago de AI MIX MASTERING",
+    "partner.mv.cta": "Abrir el creador de MV →",
+    "partner.suno.title": "Continuar con esta letra",
+    "partner.suno.pron": "🎙️ Revisar en el corrector de pronunciación y sílabas",
+    "partner.suno.mv": "🎬 Crear un MV corto de 15 s con esta letra",
+    "partner.suno.note": "La letra solo se pasa en la URL (#lyrics=) y no se guarda en ningún servidor.",
+    "partner.done.title": "🎁 Continuar con tu pista terminada",
+    "partner.done.pron": "🎙️ Revisar la letra en el corrector de pronunciación",
+    "partner.done.mv": "🎬 Crear un MV corto de 15 s con esta pista",
+    "partner.done.note": "Si vinculas la letra a esta pista, también se pasará junto con ella."
   }
 };
 var LANG = 'ko';
@@ -9180,6 +9355,7 @@ function detectLang(){
 function applyLang(lang){
   if (LANGS.indexOf(lang) < 0) lang = 'ko';
   LANG = lang;
+  if (typeof S !== 'undefined' && S) S.lang = lang;
   rawSet('aimm_lang', lang);
   try { document.documentElement.lang = lang; } catch(e){}
   var sel = el('langSelect');
@@ -9234,6 +9410,7 @@ function refreshLangUI(){
   updateRefLabels();
   updateTransportLabels();
   updateRenderLabels();
+  if (typeof updatePartnerLinks === 'function') updatePartnerLinks();
   updateStepper();
   if (typeof updateModeUI === 'function') updateModeUI();
   if (typeof buildDemos === 'function') buildDemos();
@@ -14605,6 +14782,7 @@ function renderSuno(opts){
     else thEl.textContent = t('suno.themeAuto', { theme: sunoThemeLabel(tid) });
   }
   if (typeof sunoUpdateAiUI === 'function') sunoUpdateAiUI();
+  if (typeof updatePartnerLinks === 'function') updatePartnerLinks();
 }
 function openSuno(){
   SUNO.opened = true;
@@ -14815,12 +14993,14 @@ function sunoLinkCurrentTrack(quiet){
   if (!audio || !audio.trackHash) return false;
   SUNO.linkedTrackHash = audio.trackHash;
   try { if (typeof paintDistroGuide === 'function') paintDistroGuide(); } catch(e){}
+  try { if (typeof paintDonePartner === 'function') paintDonePartner(); } catch(e){}
   if (!quiet) toast(t('dg.link.done'));
   return true;
 }
 function sunoUnlinkCurrentTrack(quiet){
   SUNO.linkedTrackHash = '';
   try { if (typeof paintDistroGuide === 'function') paintDistroGuide(); } catch(e){}
+  try { if (typeof paintDonePartner === 'function') paintDonePartner(); } catch(e){}
   if (!quiet) toast(t('dg.link.undone'));
 }
 /* 응답 대기 중 원고가 바뀌어 보관해 둔 새 AI 초안을 사용자가 확인 후 적용 */
@@ -14898,6 +15078,48 @@ function sunoGenerateAi(){
   });
 }
 function sunoCurrentLyrics(){ var ly = el('sunoLyricsOut'); return ly ? String(ly.value || '') : ''; }
+/* 🔗 연동 앱 — Suno 한국어 발음·음절 교정기 · 15초 숏폼 MV 생성기 */
+var PARTNER_PRONOUNCE_URL = 'https://suno-pronounce-fixer.vercel.app';
+var PARTNER_MV_URL = 'https://shortform-mv-maker.vercel.app/';
+function partnerLyricsHash(lyrics){
+  var lx = String(lyrics == null ? '' : lyrics).replace(/\s+$/, '');
+  return lx.replace(/\s/g, '').length ? ('#lyrics=' + encodeURIComponent(lx)) : '';
+}
+function partnerPronounceUrl(lyrics){
+  return PARTNER_PRONOUNCE_URL + partnerLyricsHash(lyrics);
+}
+function partnerMvUrl(lyrics){
+  var lg = (typeof S !== 'undefined' && S && S.lang) ? S.lang : ((typeof LANG !== 'undefined' && LANG) ? LANG : 'ko');
+  return PARTNER_MV_URL + '?lang=' + encodeURIComponent(lg) + partnerLyricsHash(lyrics);
+}
+function partnerDoneLyrics(){
+  try {
+    if (SUNO.vocal === 'instr') return '';
+    if (audio && audio.trackHash && SUNO.linkedTrackHash && SUNO.linkedTrackHash === audio.trackHash) return String(sunoCurrentLyrics() || '');
+  } catch(e){}
+  return '';
+}
+function updatePartnerLinks(){
+  var a;
+  a = el('partnerPronLink'); if (a) a.setAttribute('href', PARTNER_PRONOUNCE_URL);
+  a = el('partnerMvLink'); if (a) a.setAttribute('href', partnerMvUrl(''));
+  var modalLy = '';
+  try { modalLy = (SUNO.vocal === 'instr') ? '' : String(sunoCurrentLyrics() || ''); } catch(e){ modalLy = ''; }
+  a = el('sunoPronLink'); if (a) a.setAttribute('href', partnerPronounceUrl(modalLy));
+  a = el('sunoMvLink'); if (a) a.setAttribute('href', partnerMvUrl(modalLy));
+  var doneLy = partnerDoneLyrics();
+  a = el('donePronLink'); if (a) a.setAttribute('href', partnerPronounceUrl(doneLy));
+  a = el('doneMvLink'); if (a) a.setAttribute('href', partnerMvUrl(doneLy));
+  var note = el('donePartnerNote');
+  if (note) note.setAttribute('data-lyrics', doneLy.trim() ? '1' : '0');
+}
+function paintDonePartner(){
+  var box = el('donePartnerCard');
+  if (!box) return;
+  var show = !!(renderState === 'done' && lastRender);
+  box.hidden = !show;
+  if (show) updatePartnerLinks();
+}
 /* 문자 편집 거리(Levenshtein) — AI 초안/예시 원문 대비 사용자가 직접 고친 비율 계산용 */
 function sunoLevenshtein(a, b){
   a = String(a || ''); b = String(b || '');
@@ -15273,6 +15495,7 @@ function genreDefaultTarget(id){
 }
 
 var S = {
+  lang: 'ko',
   mode: lsGet('mode', 'auto'),
   mixMode: lsGet('mixMode', 'standard') === 'expert' ? 'expert' : 'standard',
   masterMode: lsGet('masterMode', 'standard') === 'expert' ? 'expert' : 'standard',
@@ -19230,6 +19453,7 @@ function updateRenderLabels(){
   paintRenderSnapshot();
   paintSoundDirecting();
   paintDistroGuide();
+  paintDonePartner();
   paintPreviewSwitch();
   updateStepper();
   if (typeof syncEnvUI === 'function') syncEnvUI();
@@ -20777,6 +21001,7 @@ function bindEvents(){
     SUNO.dirty = base ? (val !== base) : (val.length > 0);
     sunoUpdateCounts();
     sunoUpdateAiUI();
+    if (typeof updatePartnerLinks === 'function') updatePartnerLinks();
   });
   var sunoAiBtn = el('sunoAiBtn');
   if (sunoAiBtn) sunoAiBtn.addEventListener('click', sunoGenerateAi);
