@@ -22,7 +22,7 @@ const LANGS = ["ko", "en", "ja", "zh", "es"] as const;
 type LangId = (typeof LANGS)[number];
 
 type Provider = "claude" | "openai";
-type LyricsData = { title: string; lyrics: string };
+type LyricsData = { title: string; lyrics: string; style_prompt: string };
 type ProviderSuccess = { provider: Provider; model: string; data: LyricsData };
 type ProviderFailure = { provider: Provider; status?: number; reason: string };
 
@@ -67,6 +67,15 @@ const LANG_NAMES: Record<LangId, string> = {
   ja: "Japanese (日本語)",
   zh: "Mandarin Chinese (中文)",
   es: "Spanish (Español)",
+};
+
+/** Suno v6 스타일 프롬프트 첫머리에 붙는 가창 언어 태그 */
+const SUNO_LANG_TAGS: Record<LangId, string> = {
+  ko: "sung in Korean",
+  en: "sung in English",
+  ja: "sung in Japanese",
+  zh: "sung in Mandarin Chinese",
+  es: "sung in Spanish",
 };
 
 type PlanInfo = {
@@ -165,9 +174,16 @@ SUNO V6 PRODUCTION META-TAGS (these exact bracketed tags must appear in the lyri
 
 ${koreanRules}
 
+SUNO V6 STYLE PROMPT (style_prompt) — write this for the SAME song:
+- ENGLISH ONLY, a single line (no line breaks), comma-separated production descriptors, 120–400 characters.
+- No lyrics, no bracketed section tags, no explanations inside it.
+- Must include: genre/sub-genre, key instruments, vocal tone and delivery, arrangement/build, tempo with a numeric BPM (e.g. 96 BPM), and mixing/texture tags.
+- Must match the requested genre, moods, vocal, tempo, story/keywords and clean-mix setting.
+- Start with the sung-language tag (e.g. "sung in Korean, ...") for vocal tracks, or "instrumental, no vocals, ..." for instrumental.
+
 OUTPUT FORMAT:
-Return ONLY valid JSON with exactly two keys:
-{"title": "short poetic title in the requested language", "lyrics": "full lyrics with \\n line breaks and the bracketed section tags"}
+Return ONLY valid JSON with exactly three keys:
+{"title": "short poetic title in the requested language", "lyrics": "full lyrics with \\n line breaks and the bracketed section tags", "style_prompt": "English Suno v6 style prompt, 120–400 characters"}
 No markdown, no explanation, no extra keys.`;
 }
 
@@ -194,19 +210,23 @@ function buildUserPrompt(input: {
     `- Tempo: ${input.tempo}`,
     `- Master-friendly clean mix: ${input.cleanMix ? "yes — clean studio mix, crisp vocal separation, balanced low-end" : "no preference"}`,
     `- Story / keywords: ${input.story || "a fresh, poetic story fitting the mood above"}`,
+    `- Style prompt start tag: ${input.vocal === "instr" ? "instrumental, no vocals" : SUNO_LANG_TAGS[input.lang]}`,
     `- Variation seed: ${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     "",
-    "Write the complete lyrics now with all required Suno v6 section tags, and return only the JSON object.",
+    "Write the complete lyrics now with all required Suno v6 section tags.",
+    "Also write style_prompt: ONE English line (120–400 characters, comma-separated) describing the instruments, vocal tone, arrangement, a numeric BPM (e.g. 96 BPM) and mixing tags that fit these exact settings and story — no lyrics inside.",
+    "Return only the JSON object with title, lyrics and style_prompt.",
   ].join("\n");
 }
 
 function parseModelJson(content: string): LyricsData | null {
   let text = content.trim();
   text = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
-  const tryParse = (s: string): { title?: unknown; lyrics?: unknown } | null => {
+  type Raw = { title?: unknown; lyrics?: unknown; style_prompt?: unknown; stylePrompt?: unknown };
+  const tryParse = (s: string): Raw | null => {
     try {
       const o = JSON.parse(s);
-      return o && typeof o === "object" ? (o as { title?: unknown; lyrics?: unknown }) : null;
+      return o && typeof o === "object" ? (o as Raw) : null;
     } catch {
       return null;
     }
@@ -221,7 +241,11 @@ function parseModelJson(content: string): LyricsData | null {
   const title = typeof obj.title === "string" ? obj.title.trim().slice(0, 140) : "";
   const lyrics = typeof obj.lyrics === "string" ? obj.lyrics.trim() : "";
   if (!lyrics) return null;
-  return { title: title || "AI 맞춤 가사", lyrics };
+  /* style_prompt 는 있으면 함께 반환하고, 모델이 빠뜨려도 빈 문자열로 기존처럼 동작한다. */
+  const rawStyle = typeof obj.style_prompt === "string" ? obj.style_prompt : (typeof obj.stylePrompt === "string" ? obj.stylePrompt : "");
+  let style_prompt = rawStyle.replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim().replace(/^```[a-z]*\s*/i, "").replace(/\s*```$/i, "").trim();
+  if (style_prompt.length > 600) style_prompt = style_prompt.slice(0, 600).trim();
+  return { title: title || "AI 맞춤 가사", lyrics, style_prompt };
 }
 
 /** 요청 body.provider → 'claude' | 'openai'. 값이 없거나 알 수 없으면 화면 기본값과 같은 'claude'. */
@@ -251,7 +275,7 @@ async function callOpenaiLyrics(
       body: JSON.stringify({
         model: OPENAI_MODEL,
         temperature: 0.88,
-        max_tokens: 1100,
+        max_tokens: 1400,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: prompts.system },
@@ -306,7 +330,7 @@ async function callClaudeLyrics(
       },
       body: JSON.stringify({
         model: CLAUDE_MODEL,
-        max_tokens: 1100,
+        max_tokens: 1400,
         temperature: 0.88,
         system: prompts.system,
         messages: [{ role: "user", content: prompts.user }],
@@ -465,6 +489,7 @@ export async function POST(req: Request) {
       ok: true,
       title: parsed.title,
       lyrics: parsed.lyrics,
+      style_prompt: parsed.style_prompt || "",
       provider_requested: requested,
       provider_used: success.provider,
       fallback,

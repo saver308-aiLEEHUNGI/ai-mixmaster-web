@@ -1717,6 +1717,8 @@
   .suno-prov-btn:active{ transform:translateY(1px); }
   .suno-ai-engine{ margin:0 0 8px; padding:8px 11px; border-radius:10px; border:1px dashed rgba(62,224,164,.5); background:rgba(62,224,164,.08); color:var(--emerald); font-size:.72rem; font-weight:800; line-height:1.5; word-break:break-word; overflow-wrap:anywhere; }
   .suno-ai-engine.is-fallback{ border-color:rgba(255,176,32,.6); background:rgba(255,176,32,.12); color:var(--amber); }
+  .suno-prompt-ai{ margin:0 0 7px; padding:7px 10px; border-radius:10px; border:1px dashed rgba(62,224,164,.5); background:rgba(62,224,164,.08); color:var(--emerald); font-size:.7rem; font-weight:800; line-height:1.45; word-break:break-word; overflow-wrap:anywhere; }
+  .suno-ai-hint{ margin:0 0 8px; padding:7px 10px; border-radius:10px; border:1px solid rgba(226,183,106,.4); background:rgba(226,183,106,.08); color:var(--gold-2); font-size:.7rem; font-weight:700; line-height:1.5; }
   .suno-open-row{ margin-top:8px; }
   .suno-open-row .btn{ flex:1 1 180px; justify-content:center; }
   .suno-out-head{ flex-wrap:wrap; }
@@ -1822,9 +1824,9 @@
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-eyebrow" data-i18n="hero.eyebrow">AI MIX MASTERING STUDIO</div>
   <h2 class="hero-title" data-i18n="hero.title">당신의 곡을, 스튜디오 사운드로</h2>
-  <p class="hero-sub" data-i18n="hero.sub">곡을 만들기 전 고품질 시적 가사·장르별 Suno용 프롬프트부터 완성해, 스튜디오 믹싱·마스터링까지 한 번에 — Suno용 한국어 발음·보컬 명료도 최적화, 무료.</p>
+  <p class="hero-sub" data-i18n="hero.sub">곡을 만들기 전 고품질 시적 가사·장르별 Suno용 프롬프트부터 완성해, 스튜디오 믹싱·마스터링까지 한 번에 — Claude · ChatGPT로 가사와 곡에 꼭 맞는 스타일 프롬프트도 함께 만들고, Suno용 한국어 발음·보컬 명료도 최적화, 무료.</p>
   <div class="hero-tags">
-    <button type="button" class="hero-suno-cta" id="heroSunoBtn" aria-haspopup="dialog" aria-controls="sunoModal">🎹 <span data-i18n="hero.sunoCta">고퀄리티 시적 가사 · Suno용 프롬프트 무료 생성</span></button>
+    <button type="button" class="hero-suno-cta" id="heroSunoBtn" aria-haspopup="dialog" aria-controls="sunoModal">🎹 <span data-i18n="hero.sunoCta">고퀄리티 시적 가사 · Suno용 프롬프트 무료 생성 — Claude · ChatGPT로 가사+곡 맞춤 스타일 프롬프트까지</span></button>
     <span data-i18n="hero.tag4">Suno용 한국어 발음·보컬 명료도 최적화</span>
     <span data-i18n="hero.tag1">실제 파형 분석</span>
     <span data-i18n="hero.tag2">BS.1770 음량 측정</span>
@@ -2859,7 +2861,7 @@
     <div class="sheet-head">
       <div>
         <div class="sheet-title" id="sunoTitle">🎹 <span data-i18n="suno.title">Suno용 프롬프트 도우미</span></div>
-        <div class="sheet-sub" data-i18n="suno.sub">장르별 히트형 표준 뼈대에 내 가사의 분위기·보컬·템포를 얹어 Suno에 바로 붙여넣을 영문 프롬프트를 만듭니다.</div>
+        <div class="sheet-sub" data-i18n="suno.sub">장르·분위기·줄거리를 고르면 시적 가사와 Suno용 v6 프롬프트(한국어 발음 최적화)를 함께 만들어 드립니다. ✨ AI 맞춤 작사로 Claude · ChatGPT가 이 곡에 꼭 맞는 스타일 프롬프트까지 함께 생성합니다.</div>
       </div>
       <button class="x-btn" type="button" data-close="sunoModal" aria-label="Close">×</button>
     </div>
@@ -2910,6 +2912,7 @@
           <button class="btn btn-gold btn-sm suno-copy" type="button" data-suno-copy="style">📋 <span data-i18n="suno.copy">복사</span></button>
         </div>
       </div>
+      <div class="suno-prompt-ai" id="sunoPromptAi" hidden></div>
       <pre class="suno-out" id="sunoStyleOut"></pre>
     </div>
 
@@ -2939,9 +2942,10 @@
         <button class="suno-prov-btn" type="button" role="radio" aria-checked="false" data-prov="openai" data-i18n="suno.prov.openai">⚡ GPT (OpenAI)</button>
       </div>
       <div class="suno-ai-row">
-        <button class="btn btn-gold btn-sm suno-ai-btn" id="sunoAiBtn" type="button"><span data-i18n="suno.ai.btn">✨ AI 맞춤 작사 (나만의 새 가사)</span></button>
+        <button class="btn btn-gold btn-sm suno-ai-btn" id="sunoAiBtn" type="button"><span data-i18n="suno.ai.btn">✨ AI 맞춤 작사 + 스타일 프롬프트 (Claude · ChatGPT)</span></button>
         <span class="suno-ai-quota" id="sunoAiQuota"></span>
       </div>
+      <p class="suno-ai-hint" data-i18n="suno.ai.styleHint">Claude · ChatGPT가 이 곡의 장르·분위기·줄거리에 맞는 가사와 영문 Suno 스타일 프롬프트를 함께 만들어 ① 스타일 프롬프트에 바로 채워 드립니다.</p>
       <div class="suno-ai-banner is-example" id="sunoExampleWarn" data-i18n="suno.ai.exampleWarn">⚠️ 예시 가사입니다 — 그대로 쓰면 다른 분과 겹칠 수 있으니 직접 고쳐 쓰거나 [✨ AI 맞춤 작사]를 이용해 주세요</div>
       <div class="suno-ai-banner is-ai" id="sunoAiBadge" hidden data-i18n="suno.ai.aiBadge">✨ AI가 만든 맞춤 가사 초안입니다 — 직접 다듬을수록 내 창작이 됩니다</div>
       <div class="suno-ai-engine" id="sunoAiEngine" hidden></div>
@@ -3259,7 +3263,7 @@ var I18N = {
     "src.title": "소스 트랙",
     "suno.open": "Suno용 프롬프트 도우미",
     "suno.title": "Suno용 프롬프트 도우미",
-    "suno.sub": "장르·분위기·줄거리를 고르면 시적 가사와 Suno용 v6 프롬프트(한국어 발음 최적화)를 함께 만들어 드립니다.",
+    "suno.sub": "장르·분위기·줄거리를 고르면 시적 가사와 Suno용 v6 프롬프트(한국어 발음 최적화)를 함께 만들어 드립니다. ✨ AI 맞춤 작사로 Claude · ChatGPT가 이 곡에 꼭 맞는 스타일 프롬프트까지 함께 생성합니다.",
     "suno.cta": "Suno용 프롬프트 도우미 — 장르별 표준 프롬프트 만들기",
     "suno.sec.genre": "장르별 표준 프롬프트 (뼈대)",
     "suno.sec.mood": "가사 분위기 · 감정",
@@ -3332,7 +3336,9 @@ var I18N = {
     "suno.char.style": "{n} / 1000자 · 권장 250~450자",
     "suno.version": "버전 {n}",
     "suno.rewrite": "다른 표현으로 다시 쓰기",
-    "suno.ai.btn": "✨ AI 맞춤 작사 (나만의 새 가사)",
+    "suno.ai.btn": "✨ AI 맞춤 작사 + 스타일 프롬프트 (Claude · ChatGPT)",
+    "suno.ai.styleHint": "Claude · ChatGPT가 이 곡의 장르·분위기·줄거리에 맞는 가사와 영문 Suno 스타일 프롬프트를 함께 만들어 ① 스타일 프롬프트에 바로 채워 드립니다.",
+    "suno.promptAi": "{engine}가 가사와 함께 만든 맞춤 스타일 · {model}",
     "suno.prov.label": "AI 작사 엔진 선택",
     "suno.prov.claude": "✨ 클로드 (Claude)",
     "suno.prov.openai": "⚡ GPT (OpenAI)",
@@ -3352,7 +3358,7 @@ var I18N = {
     "suno.ai.exampleWarn": "⚠️ 예시 가사입니다 — 그대로 쓰면 다른 분과 겹칠 수 있으니 직접 고쳐 쓰거나 [✨ AI 맞춤 작사]를 이용해 주세요",
     "suno.ai.quotaOut": "이번 달 AI 작사 횟수를 모두 사용했어요.",
     "suno.ai.error": "AI 작사에 실패했습니다. 잠시 뒤 다시 시도해 주세요.",
-    "suno.ai.done": "AI가 새 맞춤 가사를 완성했습니다 ✨",
+    "suno.ai.done": "AI가 새 맞춤 가사와 스타일 프롬프트를 완성했습니다 ✨",
     "suno.ai.preserved": "AI 가사가 도착했지만 그동안 원고/설정이 바뀌어 현재 가사를 유지했습니다 — 새 AI 초안을 적용할 수 있습니다",
     "suno.ai.pendingMsg": "응답을 기다리는 동안 가사나 보컬·장르가 바뀌어 현재 원고를 그대로 보존했습니다. 아래 새 AI 초안을 확인하고 원하면 적용하세요.",
     "suno.ai.pendingApply": "새 AI 초안 적용",
@@ -3892,11 +3898,11 @@ var I18N = {
     "toast.phaseWarn": "위상 상관이 낮은 곡입니다 — 스테레오 확장을 멈추고 모노 합산을 확인하세요",
     "hero.eyebrow": "AI MIX MASTERING STUDIO",
     "hero.title": "당신의 곡을, 스튜디오 사운드로",
-    "hero.sub": "곡을 만들기 전 고품질 시적 가사·장르별 Suno용 프롬프트부터 완성해, 스튜디오 믹싱·마스터링까지 한 번에 — Suno용 한국어 발음·보컬 명료도 최적화, 무료.",
+    "hero.sub": "곡을 만들기 전 고품질 시적 가사·장르별 Suno용 프롬프트부터 완성해, 스튜디오 믹싱·마스터링까지 한 번에 — Claude · ChatGPT로 가사와 곡에 꼭 맞는 스타일 프롬프트도 함께 만들고, Suno용 한국어 발음·보컬 명료도 최적화, 무료.",
     "hero.tag1": "실제 파형 분석",
     "hero.tag2": "유튜브·스포티파이 기준 음량에 맞춤",
     "hero.tag3": "웹 분석·렌더는 기기 안 · GPU 베타는 서버",
-    "hero.sunoCta": "고퀄리티 시적 가사 · Suno용 프롬프트 무료 생성",
+    "hero.sunoCta": "고퀄리티 시적 가사 · Suno용 프롬프트 무료 생성 — Claude · ChatGPT로 가사+곡 맞춤 스타일 프롬프트까지",
     "hero.tag4": "Suno용 한국어 발음·보컬 명료도 최적화",
     "price.save": "유명 AI 마스터링 사이트(월 $15~$25)의 약 40% 수준 요금",
     "auth.fast": "이메일·비밀번호만 넣으면 10초면 끝 · 카드 등록 없이 무료로 시작",
@@ -4449,7 +4455,7 @@ var I18N = {
     "src.title": "Source track",
     "suno.open": "Prompt Helper for Suno",
     "suno.title": "Prompt Helper for Suno",
-    "suno.sub": "Pick a genre, mood and story — get poetic full lyrics plus a prompt for Suno v6 (Korean pronunciation optimized) together.",
+    "suno.sub": "Pick a genre, mood and story — get poetic full lyrics plus a prompt for Suno v6 (Korean pronunciation optimized) together. With AI Custom Lyrics, Claude · ChatGPT also creates a style prompt tailored to your song.",
     "suno.cta": "Prompt Helper for Suno — build a genre-based prompt",
     "suno.sec.genre": "Genre standard prompt (foundation)",
     "suno.sec.mood": "Lyric mood · emotion",
@@ -4522,7 +4528,9 @@ var I18N = {
     "suno.char.style": "{n} / 1000 chars · sweet spot 250–450",
     "suno.version": "Version {n}",
     "suno.rewrite": "Rewrite with a different expression",
-    "suno.ai.btn": "✨ AI Custom Lyrics (a brand-new song for you)",
+    "suno.ai.btn": "✨ AI Custom Lyrics + Style Prompt (Claude · ChatGPT)",
+    "suno.ai.styleHint": "Claude · ChatGPT writes your lyrics together with an English Suno style prompt matched to this song's genre, mood and story, and fills it straight into ① Style Prompt.",
+    "suno.promptAi": "Custom style created with your lyrics by {engine} · {model}",
     "suno.prov.label": "Choose AI lyric engine",
     "suno.prov.claude": "✨ Claude (Anthropic)",
     "suno.prov.openai": "⚡ GPT (OpenAI)",
@@ -4542,7 +4550,7 @@ var I18N = {
     "suno.ai.exampleWarn": "⚠️ Example lyrics — using them as-is may overlap with other users. Edit them yourself or use [✨ AI Custom Lyrics].",
     "suno.ai.quotaOut": "You've used all your AI lyrics for this month.",
     "suno.ai.error": "AI lyrics failed. Please try again in a moment.",
-    "suno.ai.done": "AI finished your new custom lyrics ✨",
+    "suno.ai.done": "AI finished your new custom lyrics and style prompt ✨",
     "suno.ai.preserved": "AI lyrics arrived but your draft/settings changed meanwhile, so your current lyrics were kept — you can apply the new AI draft.",
     "suno.ai.pendingMsg": "Your lyrics or vocal/genre settings changed while waiting, so your current draft was kept as-is. Review the new AI draft below and apply it if you want.",
     "suno.ai.pendingApply": "Apply new AI draft",
@@ -5082,11 +5090,11 @@ var I18N = {
     "toast.phaseWarn": "Low stereo correlation — widening is disabled; check the mono mix",
     "hero.eyebrow": "AI MIX MASTERING STUDIO",
     "hero.title": "Studio sound for your track",
-    "hero.sub": "Before you make the song, craft high-quality poetic lyrics and genre-specific prompts for Suno, then go all the way to studio mixing and mastering — Korean pronunciation and vocal clarity optimized for Suno, free.",
+    "hero.sub": "Before you make the song, craft high-quality poetic lyrics and genre-specific prompts for Suno, then go all the way to studio mixing and mastering — Claude · ChatGPT also builds your lyrics and a style prompt tailored to your song, Korean pronunciation and vocal clarity optimized for Suno, free.",
     "hero.tag1": "Real waveform analysis",
     "hero.tag2": "Matched to YouTube & Spotify loudness",
     "hero.tag3": "Web audio on this device · GPU beta on the server",
-    "hero.sunoCta": "High-quality poetic lyrics · prompts for Suno by genre, free",
+    "hero.sunoCta": "High-quality poetic lyrics · prompts for Suno by genre, free — lyrics + tailored style prompt with Claude · ChatGPT",
     "hero.tag4": "Korean pronunciation · vocal clarity optimized for Suno",
     "price.save": "About 40% of major AI mastering services ($15–$25/month)",
     "auth.fast": "Email and password only, 10 seconds · start free with no card",
@@ -5639,7 +5647,7 @@ var I18N = {
     "src.title": "ソーストラック",
     "suno.open": "Suno用プロンプト補助",
     "suno.title": "Suno用プロンプト補助",
-    "suno.sub": "ジャンル・雰囲気・あらすじを選ぶと、詩的な歌詞と Suno用 v6 プロンプト（韓国語発音最適化）を一緒に作ります。",
+    "suno.sub": "ジャンル・雰囲気・あらすじを選ぶと、詩的な歌詞と Suno用 v6 プロンプト（韓国語発音最適化）を一緒に作ります。✨ AI カスタム作詞では Claude · ChatGPT がこの曲にぴったりのスタイルプロンプトも一緒に作ります。",
     "suno.cta": "Suno用プロンプト補助 — ジャンル別標準プロンプトを作る",
     "suno.sec.genre": "ジャンル別標準プロンプト（骨組み）",
     "suno.sec.mood": "歌詞の雰囲気・感情",
@@ -5712,7 +5720,9 @@ var I18N = {
     "suno.char.style": "{n} / 1000文字 · 推奨 250〜450文字",
     "suno.version": "バージョン {n}",
     "suno.rewrite": "別の表現で書き直す",
-    "suno.ai.btn": "✨ AI カスタム作詞（あなただけの新しい歌詞）",
+    "suno.ai.btn": "✨ AI カスタム作詞＋スタイルプロンプト（Claude · ChatGPT）",
+    "suno.ai.styleHint": "Claude · ChatGPT がこの曲のジャンル・雰囲気・あらすじに合う歌詞と英語の Suno スタイルプロンプトを一緒に作り、① スタイルプロンプトにすぐ反映します。",
+    "suno.promptAi": "{engine} が歌詞と一緒に作ったカスタムスタイル · {model}",
     "suno.prov.label": "AI作詞エンジンを選択",
     "suno.prov.claude": "✨ クロード (Claude)",
     "suno.prov.openai": "⚡ GPT (OpenAI)",
@@ -5732,7 +5742,7 @@ var I18N = {
     "suno.ai.exampleWarn": "⚠️ サンプル歌詞です — そのまま使うと他の人と重なる可能性があります。自分で直すか、[✨ AI カスタム作詞] を使ってください。",
     "suno.ai.quotaOut": "今月の AI 作詞回数を使い切りました。",
     "suno.ai.error": "AI 作詞に失敗しました。少し後でもう一度お試しください。",
-    "suno.ai.done": "AI が新しいカスタム歌詞を完成しました ✨",
+    "suno.ai.done": "AI が新しいカスタム歌詞とスタイルプロンプトを完成しました ✨",
     "suno.ai.preserved": "AI歌詞が届きましたが、その間に歌詞または設定が変わったため現在の原稿を保持しました — 新しいAI草案を適用できます。",
     "suno.ai.pendingMsg": "応答待ちの間に歌詞やボーカル・ジャンルが変わったため、現在の原稿をそのまま保持しました。下の新しいAI草案を確認し、必要なら適用してください。",
     "suno.ai.pendingApply": "新しいAI草案を適用",
@@ -6272,11 +6282,11 @@ var I18N = {
     "toast.phaseWarn": "位相相関が低い曲です — ステレオ拡張を止め、モノラルでの確認をしてください",
     "hero.eyebrow": "AI MIX MASTERING STUDIO",
     "hero.title": "あなたの曲を、スタジオの音へ",
-    "hero.sub": "曲を作る前に、高品質な詩的な歌詞とジャンル別 Suno用プロンプトから仕上げ、スタジオのミックス・マスタリングまで一気に — Suno用に韓国語発音・ボーカル明瞭度を最適化、無料。",
+    "hero.sub": "曲を作る前に、高品質な詩的な歌詞とジャンル別 Suno用プロンプトから仕上げ、スタジオのミックス・マスタリングまで一気に — Claude · ChatGPT が歌詞と曲にぴったりのスタイルプロンプトも一緒に作り、Suno用に韓国語発音・ボーカル明瞭度を最適化、無料。",
     "hero.tag1": "実波形分析",
     "hero.tag2": "YouTube・Spotify 基準の音量に合わせる",
     "hero.tag3": "ウェブ処理は端末内 · GPU ベータはサーバー",
-    "hero.sunoCta": "高品質な詩的歌詞・Suno用プロンプトを無料生成",
+    "hero.sunoCta": "高品質な詩的歌詞・Suno用プロンプトを無料生成 — Claude · ChatGPT で歌詞＋ぴったりのスタイルプロンプトまで",
     "hero.tag4": "Suno用 韓国語の発音・ボーカル明瞭度を最適化",
     "price.save": "有名 AI マスタリングサービス（月 $15〜$25）の約 40% の料金",
     "auth.fast": "メールとパスワードだけで10秒 · カード不要で無料開始",
@@ -6829,7 +6839,7 @@ var I18N = {
     "src.title": "源音频",
     "suno.open": "Suno专用提示词助手",
     "suno.title": "Suno专用提示词助手",
-    "suno.sub": "选好流派、氛围和故事，即可同时生成诗意完整歌词与 Suno 专用 v6 提示词（韩语发音优化）。",
+    "suno.sub": "选好流派、氛围和故事，即可同时生成诗意完整歌词与 Suno 专用 v6 提示词（韩语发音优化）。✨ AI 定制作词时，Claude · ChatGPT 还会一起生成贴合这首歌的风格提示词。",
     "suno.cta": "Suno专用提示词助手 — 生成各曲风标准提示词",
     "suno.sec.genre": "各曲风标准提示词（骨架）",
     "suno.sec.mood": "歌词氛围 · 情感",
@@ -6902,7 +6912,9 @@ var I18N = {
     "suno.char.style": "{n} / 1000 字 · 建议 250~450 字",
     "suno.version": "版本 {n}",
     "suno.rewrite": "换一种表达重写",
-    "suno.ai.btn": "✨ AI 定制作词（专属于你的新歌词）",
+    "suno.ai.btn": "✨ AI 定制作词＋风格提示词（Claude · ChatGPT）",
+    "suno.ai.styleHint": "Claude · ChatGPT 会根据这首歌的流派、氛围和故事，同时写出歌词与英文 Suno 风格提示词，并直接填入 ① 风格提示词。",
+    "suno.promptAi": "由 {engine} 随歌词一起生成的定制风格 · {model}",
     "suno.prov.label": "选择 AI 作词引擎",
     "suno.prov.claude": "✨ Claude (Anthropic)",
     "suno.prov.openai": "⚡ GPT (OpenAI)",
@@ -6922,7 +6934,7 @@ var I18N = {
     "suno.ai.exampleWarn": "⚠️ 这是示例歌词 — 直接使用可能与他人重复，请自行修改或使用 [✨ AI 定制作词]。",
     "suno.ai.quotaOut": "本月 AI 作词次数已用完。",
     "suno.ai.error": "AI 作词失败，请稍后再试。",
-    "suno.ai.done": "AI 已完成新的专属歌词 ✨",
+    "suno.ai.done": "AI 已完成新的定制歌词和风格提示词 ✨",
     "suno.ai.preserved": "AI 歌词已返回，但等待期间歌词或设置已改动，因此保留了当前稿件 — 可应用新的 AI 初稿。",
     "suno.ai.pendingMsg": "等待响应期间歌词或人声·流派发生了改动，因此原样保留了当前稿件。请查看下方的新 AI 初稿，如需使用可点击应用。",
     "suno.ai.pendingApply": "应用新 AI 初稿",
@@ -7462,11 +7474,11 @@ var I18N = {
     "toast.phaseWarn": "相位相关性偏低 — 已停止加宽立体声，请检查单声道合并",
     "hero.eyebrow": "AI MIX MASTERING STUDIO",
     "hero.title": "让您的歌曲拥有录音室级音质",
-    "hero.sub": "在制作歌曲之前，先用高品质的诗意歌词与按流派定制的 Suno专用提示词起稿，再一路完成录音室级混音与母带 — 针对 Suno 优化韩语发音与主唱清晰度，免费。",
+    "hero.sub": "在制作歌曲之前，先用高品质的诗意歌词与按流派定制的 Suno专用提示词起稿，再一路完成录音室级混音与母带 — Claude · ChatGPT 还能同时写歌词和贴合歌曲的风格提示词，针对 Suno 优化韩语发音与主唱清晰度，免费。",
     "hero.tag1": "真实波形分析",
     "hero.tag2": "匹配 YouTube · Spotify 标准响度",
     "hero.tag3": "网页处理在本机 · GPU 公测在服务器",
-    "hero.sunoCta": "高品质诗意歌词 · Suno专用提示词，免费",
+    "hero.sunoCta": "高品质诗意歌词 · Suno专用提示词，免费 — Claude · ChatGPT 同时生成歌词＋量身风格提示词",
     "hero.tag4": "针对 Suno 优化韩语发音 · 主唱清晰度",
     "price.save": "约为主流 AI 母带服务（月 $15~$25）的 40% 价格",
     "auth.fast": "只需邮箱和密码，10 秒完成 · 无需绑卡即可免费开始",
@@ -8019,7 +8031,7 @@ var I18N = {
     "src.title": "Pista original",
     "suno.open": "Asistente de Prompts para Suno",
     "suno.title": "Asistente de Prompts para Suno",
-    "suno.sub": "Elige género, ambiente e historia y obtén juntos una letra poética completa y un prompt para Suno v6 (pronunciación coreana optimizada).",
+    "suno.sub": "Elige género, ambiente e historia y obtén juntos una letra poética completa y un prompt para Suno v6 (pronunciación coreana optimizada). Con Letra personalizada con IA, Claude · ChatGPT también crea un style prompt a medida para tu canción.",
     "suno.cta": "Asistente de Prompts para Suno — crea un prompt por género",
     "suno.sec.genre": "Prompt estándar por género (base)",
     "suno.sec.mood": "Ambiente · emoción de la letra",
@@ -8092,7 +8104,9 @@ var I18N = {
     "suno.char.style": "{n} / 1000 caracteres · ideal 250–450",
     "suno.version": "Versión {n}",
     "suno.rewrite": "Reescribir con otra expresión",
-    "suno.ai.btn": "✨ Letra personalizada con IA (una canción nueva para ti)",
+    "suno.ai.btn": "✨ Letra personalizada con IA + Style Prompt (Claude · ChatGPT)",
+    "suno.ai.styleHint": "Claude · ChatGPT escribe tu letra junto con un style prompt de Suno en inglés adaptado al género, ambiente e historia de esta canción y lo rellena directamente en ① Style Prompt.",
+    "suno.promptAi": "Estilo a medida creado junto a la letra por {engine} · {model}",
     "suno.prov.label": "Elige el motor de letras con IA",
     "suno.prov.claude": "✨ Claude (Anthropic)",
     "suno.prov.openai": "⚡ GPT (OpenAI)",
@@ -8112,7 +8126,7 @@ var I18N = {
     "suno.ai.exampleWarn": "⚠️ Letra de ejemplo — usarla tal cual puede coincidir con la de otras personas. Edítala tú mismo o usa [✨ Letra personalizada con IA].",
     "suno.ai.quotaOut": "Has agotado tus letras con IA de este mes.",
     "suno.ai.error": "No se pudo generar la letra con IA. Inténtalo de nuevo en un momento.",
-    "suno.ai.done": "La IA terminó tu nueva letra personalizada ✨",
+    "suno.ai.done": "La IA terminó tu nueva letra personalizada y el style prompt ✨",
     "suno.ai.preserved": "Llegó la letra de IA, pero tu borrador o ajustes cambiaron mientras tanto, así que se conservó tu letra actual — puedes aplicar el nuevo borrador de IA.",
     "suno.ai.pendingMsg": "La letra o el ajuste de voz/género cambió mientras esperabas, así que tu borrador actual se conservó tal cual. Revisa abajo el nuevo borrador de IA y aplícalo si quieres.",
     "suno.ai.pendingApply": "Aplicar nuevo borrador de IA",
@@ -8652,11 +8666,11 @@ var I18N = {
     "toast.phaseWarn": "Correlación estéreo baja: se desactiva la ampliación; revisa la mezcla mono.",
     "hero.eyebrow": "AI MIX MASTERING STUDIO",
     "hero.title": "Sonido de estudio para tu canción",
-    "hero.sub": "Antes de crear la canción, parte de letras poéticas de alta calidad y prompts para Suno por género, y sigue hasta la mezcla y el mastering de estudio — pronunciación coreana y claridad vocal optimizadas para Suno, gratis.",
+    "hero.sub": "Antes de crear la canción, parte de letras poéticas de alta calidad y prompts para Suno por género, y sigue hasta la mezcla y el mastering de estudio — Claude · ChatGPT también crea tu letra y un style prompt a medida para tu canción, pronunciación coreana y claridad vocal optimizadas para Suno, gratis.",
     "hero.tag1": "Análisis real de onda",
     "hero.tag2": "Ajustado a la sonoridad de YouTube y Spotify",
     "hero.tag3": "Proceso web en tu dispositivo · GPU beta en el servidor",
-    "hero.sunoCta": "Letras poéticas de alta calidad · prompts para Suno por género, gratis",
+    "hero.sunoCta": "Letras poéticas de alta calidad · prompts para Suno por género, gratis — letra + style prompt a medida con Claude · ChatGPT",
     "hero.tag4": "Pronunciación coreana · claridad vocal optimizadas para Suno",
     "price.save": "Cerca del 40 % de los servicios de mastering IA habituales ($15–$25/mes)",
     "auth.fast": "Solo correo y contraseña, 10 segundos · empieza gratis sin tarjeta",
@@ -14407,7 +14421,7 @@ var SUNO_V6 = {
  }
 };
 
-var SUNO = { genre:'kpop', moods:['breakup'], vocal:'female', tempo:'default', clean:true, keyword:'', theme:'', seed:0, title:'', titleTouched:false, titleAuto:'', ai:false, aiText:'', aiTitle:'', aiDraft:'', templateDraft:'', dirty:false, savedVocal:null, linkedTrackHash:'', aiPending:null, aiEngine:null, provider: (function(){ try { return lsGet('suno_provider','claude') === 'openai' ? 'openai' : 'claude'; } catch(e){ return 'claude'; } })() };
+var SUNO = { genre:'kpop', moods:['breakup'], vocal:'female', tempo:'default', clean:true, keyword:'', theme:'', seed:0, title:'', titleTouched:false, titleAuto:'', ai:false, aiText:'', aiTitle:'', aiDraft:'', templateDraft:'', dirty:false, savedVocal:null, linkedTrackHash:'', aiPending:null, aiEngine:null, customPrompt:'', customPromptLang:'', provider: (function(){ try { return lsGet('suno_provider','claude') === 'openai' ? 'openai' : 'claude'; } catch(e){ return 'claude'; } })() };
 var SUNO_AI_USAGE = null;
 var SUNO_AI_BUSY = false;
 var SUNO_AI_REQ = 0;
@@ -14434,6 +14448,8 @@ function sunoTempoTag(mode){
   return 'tempo ' + n + ' BPM';
 }
 function sunoBuildStyle(){
+  /* AI 맞춤 작사가 함께 만든 스타일 프롬프트가 있으면 그것을 우선 사용 (옵션 변경·예시 되돌리기 시 기본 규칙 프롬프트로 복귀) */
+  if (SUNO.customPrompt && SUNO.customPromptLang === sunoLyricLang()) return SUNO.customPrompt;
   var g = sunoGenre(), v6 = SUNO_V6[g.id] || SUNO_V6.kpop;
   var instr = SUNO.vocal === 'instr';
   var parts = [];
@@ -14690,6 +14706,8 @@ function renderSuno(opts){
   opts = opts || {};
   var g = sunoGenre(), i, j;
   sunoRenderChips();
+  /* 가사 언어가 바뀌면 AI 맞춤 스타일 프롬프트는 기본 규칙 프롬프트로 자연스럽게 되돌린다 */
+  if (SUNO.customPrompt && SUNO.customPromptLang !== sunoLyricLang()){ SUNO.customPrompt = ''; SUNO.customPromptLang = ''; }
   var styleEl = el('sunoStyleOut');
   if (styleEl) styleEl.textContent = sunoBuildStyle();
   var exEl = el('sunoExclOut');
@@ -14794,9 +14812,9 @@ function openSuno(){
   if (typeof sunoRefreshAiUsage === 'function') sunoRefreshAiUsage();
 }
 
-function sunoResetAi(){ SUNO.ai = false; SUNO.aiText = ''; SUNO.aiTitle = ''; SUNO.aiDraft = ''; SUNO.aiPending = null; SUNO.aiEngine = null; }
+function sunoResetAi(){ SUNO.ai = false; SUNO.aiText = ''; SUNO.aiTitle = ''; SUNO.aiDraft = ''; SUNO.aiPending = null; SUNO.aiEngine = null; SUNO.customPrompt = ''; SUNO.customPromptLang = ''; }
 function sunoResetToExample(){
-  SUNO.dirty = false; SUNO.ai = false; SUNO.aiText = ''; SUNO.aiTitle = ''; SUNO.aiDraft = ''; SUNO.aiEngine = null;
+  SUNO.dirty = false; SUNO.ai = false; SUNO.aiText = ''; SUNO.aiTitle = ''; SUNO.aiDraft = ''; SUNO.aiEngine = null; SUNO.customPrompt = ''; SUNO.customPromptLang = '';
   var rc = el('sunoRewriteConfirm'); if (rc) rc.hidden = true;
   renderSuno();
   toast(t('suno.resetExampleDone'));
@@ -14814,6 +14832,7 @@ function sunoSetVocal(id){
         lyrics: sunoCurrentLyrics(), ai: !!SUNO.ai, aiText: SUNO.aiText || '',
         aiTitle: SUNO.aiTitle || '', aiDraft: SUNO.aiDraft || '',
         aiEngine: SUNO.aiEngine || null,
+        customPrompt: SUNO.customPrompt || '', customPromptLang: SUNO.customPromptLang || '',
         dirty: !!SUNO.dirty, templateDraft: SUNO.templateDraft || ''
       };
     }
@@ -14829,6 +14848,7 @@ function sunoSetVocal(id){
     if (sv){
       SUNO.ai = !!sv.ai; SUNO.aiText = sv.aiText || ''; SUNO.aiTitle = sv.aiTitle || '';
       SUNO.aiDraft = sv.aiDraft || ''; SUNO.aiEngine = sv.aiEngine || null; SUNO.dirty = !!sv.dirty;
+      SUNO.customPrompt = sv.customPrompt || ''; SUNO.customPromptLang = sv.customPromptLang || '';
       SUNO.templateDraft = sv.templateDraft || '';
       if (lyEl) lyEl.value = sv.lyrics || '';
       renderSuno({ keepLyrics: true });
@@ -14838,6 +14858,7 @@ function sunoSetVocal(id){
     }
   } else {
     SUNO.vocal = id;
+    SUNO.customPrompt = ''; SUNO.customPromptLang = '';
     renderSuno({ keepLyrics: true });
   }
   sunoUpdateCounts();
@@ -14918,6 +14939,17 @@ function sunoUpdateAiUI(){
     } else {
       eng.hidden = true;
       eng.textContent = '';
+    }
+  }
+  var pai = el('sunoPromptAi');
+  if (pai){
+    var hasCp = !!SUNO.customPrompt && SUNO.customPromptLang === sunoLyricLang();
+    pai.hidden = !hasCp;
+    if (hasCp){
+      var pEng = (SUNO.aiEngine && SUNO.aiEngine.provider_used) ? sunoProvShort(SUNO.aiEngine.provider_used) : '';
+      pai.textContent = pEng ? ((SUNO.aiEngine.fallback ? '⚠️ ' : '') + t('suno.promptAi', { engine: pEng, model: (SUNO.aiEngine && SUNO.aiEngine.model_used) || '' })) : '✨ AI';
+    } else {
+      pai.textContent = '';
     }
   }
   var pbox = el('sunoAiPendingBox');
@@ -15010,6 +15042,7 @@ function sunoApplyPendingAi(){
   SUNO.aiPending = null;
   SUNO.ai = true; SUNO.aiText = String(p.lyrics || ''); SUNO.aiTitle = String(p.title || '');
   SUNO.aiDraft = SUNO.aiText; SUNO.aiEngine = p.engine || null; SUNO.dirty = false;
+  SUNO.customPrompt = String(p.style_prompt || '').trim(); SUNO.customPromptLang = SUNO.customPrompt ? sunoLyricLang() : '';
   var ly = el('sunoLyricsOut'); if (ly) ly.value = SUNO.aiText;
   SUNO.title = SUNO.aiTitle || SUNO.title; SUNO.titleAuto = SUNO.title; SUNO.titleTouched = false;
   sunoLinkCurrentTrack(true);
@@ -15050,7 +15083,7 @@ function sunoGenerateAi(){
       var contextChanged = SUNO.vocal !== start.vocal || SUNO.genre !== start.genre || sunoLyricLang() !== start.lang;
       if (lyricsChanged || contextChanged){
         /* 응답 대기 중 수동 수정/설정 변경 — 현재 원고 보존, 새 AI 초안은 보관 후 비교 적용 */
-        SUNO.aiPending = { lyrics: String(d.lyrics), title: String(d.title || ''), reason: contextChanged ? 'context' : 'edited', at: Date.now(), engine: engInfo };
+        SUNO.aiPending = { lyrics: String(d.lyrics), title: String(d.title || ''), style_prompt: String(d.style_prompt || ''), reason: contextChanged ? 'context' : 'edited', at: Date.now(), engine: engInfo };
         renderSuno({ keepLyrics: true });
         sunoUpdateAiUI();
         toast(t('suno.ai.preserved'));
@@ -15058,6 +15091,7 @@ function sunoGenerateAi(){
       }
       SUNO.ai = true; SUNO.aiText = String(d.lyrics); SUNO.aiTitle = String(d.title || '');
       SUNO.aiDraft = SUNO.aiText; SUNO.aiEngine = engInfo; SUNO.dirty = false;
+      SUNO.customPrompt = String(d.style_prompt || '').trim(); SUNO.customPromptLang = SUNO.customPrompt ? lg : '';
       var lyGen = el('sunoLyricsOut'); if (lyGen) lyGen.value = SUNO.aiText;
       SUNO.title = SUNO.aiTitle || SUNO.title; SUNO.titleAuto = SUNO.title; SUNO.titleTouched = false;
       sunoLinkCurrentTrack(true);
@@ -20987,7 +21021,7 @@ function bindEvents(){
   var sunoGoMix = el('sunoGoMix');
   if (sunoGoMix) sunoGoMix.addEventListener('click', function(){ closeModal('sunoModal'); goTab('mix', { top: true }); });
   var sunoKw = el('sunoKeyword');
-  if (sunoKw) sunoKw.addEventListener('input', function(){ SUNO.keyword = sunoKw.value; SUNO.theme = sunoDetectTheme(SUNO.keyword); SUNO.seed = 0; renderSuno(); });
+  if (sunoKw) sunoKw.addEventListener('input', function(){ SUNO.keyword = sunoKw.value; SUNO.theme = sunoDetectTheme(SUNO.keyword); SUNO.seed = 0; SUNO.customPrompt = ''; SUNO.customPromptLang = ''; renderSuno(); });
   var sunoRw = el('sunoRewriteBtn');
   if (sunoRw) sunoRw.addEventListener('click', function(){
     if (SUNO.ai && SUNO.aiText){ sunoAskRewriteAi(); return; }
@@ -21048,6 +21082,7 @@ function bindEvents(){
         SUNO.theme = sid2;
         SUNO.keyword = (LYR_THEMES[sid2][slg] && LYR_THEMES[sid2][slg].story) || LYR_THEMES[sid2].ko.story;
         SUNO.seed = 0;
+        SUNO.customPrompt = ''; SUNO.customPromptLang = '';
         var keepS = SUNO.dirty || SUNO.ai;
         if (!keepS) sunoResetAi();
         renderSuno();
@@ -21060,6 +21095,7 @@ function bindEvents(){
       var gid = sg.getAttribute('data-suno-genre');
       if (gid && gid !== SUNO.genre){
         SUNO.genre = gid;
+        SUNO.customPrompt = ''; SUNO.customPromptLang = '';
         var gg = sunoGenre();
         if (gg.vocal && SUNO.vocal !== 'instr') SUNO.vocal = gg.vocal;
         var keepG = SUNO.dirty || SUNO.ai;
@@ -21075,6 +21111,7 @@ function bindEvents(){
       var idx = SUNO.moods.indexOf(mid);
       if (idx >= 0){ if (SUNO.moods.length > 1) SUNO.moods.splice(idx, 1); }
       else { SUNO.moods.push(mid); }
+      SUNO.customPrompt = ''; SUNO.customPromptLang = '';
       var keepM = SUNO.dirty || SUNO.ai;
       if (!keepM) sunoResetAi();
       renderSuno();
@@ -21084,8 +21121,8 @@ function bindEvents(){
     var sv = tgt.closest('[data-suno-vocal]');
     if (sv){ sunoSetVocal(sv.getAttribute('data-suno-vocal')); return; }
     var stp = tgt.closest('[data-suno-tempo]');
-    if (stp){ SUNO.tempo = stp.getAttribute('data-suno-tempo'); renderSuno({ keepLyrics: true }); return; }
-    if (tgt.closest('#sunoClean')){ SUNO.clean = !SUNO.clean; renderSuno({ keepLyrics: true }); return; }
+    if (stp){ SUNO.tempo = stp.getAttribute('data-suno-tempo'); SUNO.customPrompt = ''; SUNO.customPromptLang = ''; renderSuno({ keepLyrics: true }); return; }
+    if (tgt.closest('#sunoClean')){ SUNO.clean = !SUNO.clean; SUNO.customPrompt = ''; SUNO.customPromptLang = ''; renderSuno({ keepLyrics: true }); return; }
     var sc = tgt.closest('[data-suno-copy]');
     if (sc){
       var kind = sc.getAttribute('data-suno-copy');
