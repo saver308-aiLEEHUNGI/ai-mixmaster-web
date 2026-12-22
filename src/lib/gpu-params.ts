@@ -17,7 +17,9 @@ import { PRESET } from "./beta";
  *   - phase_mode "linear" | "analog"  (analog = 소프트 새츄레이션 + 최소위상 EQ)
  *   - mode "simple"(스탠다드) | "quick_pro" | "master_pro"(전문가)
  * 워커에 없어 보내지 않는 화면 설정: 스테레오 폭(master_pro 경로 미지원),
- * 새츄레이션 강도(analog/linear 이분법으로만 근사).
+ * 새츄레이션 강도(analog/linear 이분법으로만 근사),
+ * Match EQ(reference_url=null · match_strength=0.0 — GPU 워커 미지원),
+ * 대역별 밸런서(화면 stems 는 주파수 대역 기준, 워커 stems 는 악기 분리 기준이라 보내지 않음).
  */
 
 const GENRE_LABEL: Record<string, string> = {
@@ -221,25 +223,13 @@ export function buildWorkerRequest(rawSettings: unknown): WorkerRequest {
     multiband = { ...PRESET.multiband };
   }
 
+  /* ⑨ 화면의 '대역별 밸런서'는 주파수 대역(700Hz~2.6kHz 등) 기준이고, GPU 워커의 stems 는
+     Demucs 악기 분리(vocals·drums·bass·guitar) 기준이다. 뜻이 달라 화면 대역 게인·뮤트·솔로를
+     악기 게인으로 보내지 않는다 — GPU 서버 처리에는 대역별 밸런서를 적용하지 않는다.
+     (app.html GPU 미지원 안내에 '대역별 밸런서'로 표시. 악기 분리 스템 연동은 별도 과제) */
   let stems: WorkerRenderParams["stems"];
   if (s.stems) {
-    if (!s.stem_mode) {
-      // 스템 밸런서가 꺼져 있으면 0dB — 워커가 스템 분리 없이 원음 그대로 진행한다.
-      stems = UI_STEM_NAMES.map((name) => ({ name, gain_db: 0, muted: false, pan: 0 }));
-    } else {
-      const anySolo = s.solo.some(Boolean);
-      stems = UI_STEM_NAMES.map((name, i) => ({
-        name,
-        gain_db: s.stems![i],
-        muted: anySolo ? !s.solo[i] : s.muted[i],
-        pan: 0,
-      }));
-      if (anySolo) {
-        // 솔로는 "그 스템만" — 화면에 없는 나머지 Demucs 스템(코러스·건반)도 함께 뮤트
-        stems.push({ name: "chorus", gain_db: 0, muted: true, pan: 0 });
-        stems.push({ name: "keys", gain_db: 0, muted: true, pan: 0 });
-      }
-    }
+    stems = UI_STEM_NAMES.map((name) => ({ name, gain_db: 0, muted: false, pan: 0 }));
   } else {
     stems = PRESET.stems.map((st) => ({ name: st.name, gain_db: st.gain_db, muted: false, pan: 0 }));
   }

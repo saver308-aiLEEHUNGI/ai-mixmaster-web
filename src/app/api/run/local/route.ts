@@ -1,10 +1,10 @@
 import { resolveAuth, isAdminEmail } from "@/lib/auth";
 import { json, err, readBody } from "@/lib/http";
-import { getUsageSummary, getTrackRevisionState, FREE_RERENDERS_PER_TRACK } from "@/lib/usage";
+import { getUsageSummary, FREE_RERENDERS_PER_TRACK } from "@/lib/usage";
 import { getServiceClient } from "@/lib/supabase";
 import { monthKst } from "@/lib/r2";
 import { parseContrib, aimRunProofHash } from "@/lib/contrib";
-import { betaActive } from "@/lib/beta";
+import { betaActive, monthLimit, SURVEY_AFTER } from "@/lib/beta";
 import {
   normalizeTrackHash,
   normalizeTicket,
@@ -32,6 +32,21 @@ interface RenderTicketRow {
   plan_features: unknown;
   status: string;
   expires_at: string;
+}
+
+interface LocalCharge {
+  decision?: string;
+  run_id?: string | null;
+  proof_hash?: string | null;
+  track_hash?: string | null;
+  created_at?: string | null;
+  charged?: boolean;
+  used?: number;
+  limit?: number;
+  total?: number;
+  threshold?: number;
+  free_left?: number;
+  rerender_limit_exceeded?: boolean;
 }
 
 /**
@@ -64,28 +79,6 @@ export async function POST(req: Request) {
     const contrib = parseContrib(body);
     const db = getServiceClient();
     const month = monthKst();
-
-    /* 새 aimm_runs 행에 함께 저장할 사운드 디렉팅 기록 + 서버 시각 + SHA-256 위변조 방지 지문.
-       지문 입력: user_id + track_hash + track_title + contrib_summary + contrib_detail + created_at */
-    const makeRunFields = (hashForRow: string | null) => {
-      const createdAt = new Date().toISOString();
-      const proof = aimRunProofHash({
-        user_id: auth.user.id,
-        track_hash: hashForRow,
-        track_title: contrib.track_title,
-        contrib_summary: contrib.contrib_summary,
-        contrib_detail: contrib.contrib_detail,
-        created_at: createdAt,
-      });
-      return {
-        created_at: createdAt,
-        track_title: contrib.track_title,
-        contrib_summary: contrib.contrib_summary,
-        contrib_detail: contrib.contrib_detail,
-        manual_count: contrib.manual_count,
-        proof_hash: proof,
-      };
-    };
 
     /* 같은 run_id 의 기록이 이미 있으면 한도·게이트·티켓 검사보다 먼저 성공으로 돌려준다
        (차감 후 한도가 찬 상태에서 재시도해도 실패로 보이지 않게) */
@@ -175,117 +168,74 @@ export async function POST(req: Request) {
       if (error) console.error("[render-ticket] mark used failed:", error.message);
     };
 
-    /* ‘원본 유지’(bypass) 저장: 곡 수 한도를 차감하지 않는 기록만 남긴다.
-       track_hash 를 비워 두어 무료 재렌더 10회(charged:false) 집계와도 섞이지 않게 한다. */
-    if (bypass) {
-      const fields = makeRunFields(null);
-      const { error } = await db.from("aimm_runs").insert({
-        user_id: auth.user.id,
-        kind: "local",
-        month,
-        run_id: runId,
-        track_hash: null,
-        charged: false,
-        ...fields,
+    /* ---------- 출시 조건 1: 검사·기록을 회원별 advisory lock 안에서 원자적으로 (aimm_charge_local) ---------- */
+    const { data: chargeData, error: chargeErr } = await db.rpc("aimm_charge_local", {
+      p_user: auth.user.id,
+      p_month: month,
+      p_track_hash: trackHash,
+      p_bypass: bypass,
+      p_run_id: runId,
+      p_limit: monthLimit(),
+      p_survey_threshold: SURVEY_AFTER,
+      p_admin: isAdminEmail(auth.user.email),
+      p_fields: {
+        track_title: contrib.track_title,
+        contrib_summary: contrib.contrib_summary,
+        contrib_detail: contrib.contrib_detail,
+        manual_count: contrib.manual_count,
+      },
+    });
+    if (chargeErr) return err("run_failed", `사용량 기록 실패: ${chargeErr.message}`, 500);
+    const charge = (chargeData ?? {}) as LocalCharge;
+    if (charge.decision === "idempotent") {
+      return await usageResponse({ idempotent: true, ...(charge.proof_hash ? { proof_hash: charge.proof_hash } : {}) });
+    }
+    if (charge.decision === "survey_required") {
+      return err("survey_required", "짧은 의견을 먼저 들려주세요. 응답을 제출하면 바로 이어서 진행됩니다.", 409, undefined, {
+        survey_required: true,
+        usage: charge.total ?? 0,
+        threshold: charge.threshold ?? SURVEY_AFTER,
       });
-      if (error) {
-        if (runId && (error as { code?: string }).code === "23505") {
-          const ex = await findExisting();
-          return await idempotentResponse(ex?.proof_hash);
-        }
-        return err("run_failed", error.message, 500);
-      }
-      await markTicketUsed();
-      return await usageResponse({ repeat: false, charged: false, bypass: true, proof_hash: fields.proof_hash });
+    }
+    if (charge.decision === "quota_exhausted") {
+      const lim = charge.limit ?? monthLimit();
+      return err("quota_exhausted", `이번 달 한도(${lim}곡)를 모두 사용했습니다.`, 429, { n: lim }, { quota: { used: charge.used ?? 0, limit: lim } });
+    }
+    if (charge.decision !== "charged" && charge.decision !== "repeat" && charge.decision !== "bypass") {
+      return err("run_failed", "사용량 기록을 확인할 수 없습니다.", 500);
     }
 
-    /* 같은 달에 같은 곡(track_hash)이 이미 있고 무료 재렌더 상한(10회) 이내면
-       charged:false 이력 행을 남기고 추가 차감 없이 통과한다 */
-    const rev = trackHash ? await getTrackRevisionState(auth.user.id, month, trackHash) : null;
-    const recordRevision = async (state: Awaited<ReturnType<typeof getTrackRevisionState>>) => {
-      const fields = makeRunFields(trackHash);
-      const { error } = await db.from("aimm_runs").insert({
+    /* 새 행의 위변조 방지 지문 — 함수가 확정한 created_at·track_hash 로 계산해 채운다 */
+    let proof: string | null = null;
+    if (charge.run_id && charge.created_at) {
+      proof = aimRunProofHash({
         user_id: auth.user.id,
-        kind: "local",
-        month,
-        run_id: runId,
-        track_hash: trackHash,
-        charged: false,
-        ...fields,
+        track_hash: charge.track_hash ?? null,
+        track_title: contrib.track_title,
+        contrib_summary: contrib.contrib_summary,
+        contrib_detail: contrib.contrib_detail,
+        created_at: charge.created_at,
       });
-      if (error) {
-        /* 동시 재시도가 같은 run_id 로 둘 다 insert 를 시도하면 하나만 성공한다 — 진 쪽은 이미 기록됨으로 본다 */
-        if (runId && (error as { code?: string }).code === "23505") {
-          const ex = await findExisting();
-          return await idempotentResponse(ex?.proof_hash);
-        }
-        return err("run_failed", error.message, 500);
-      }
-      await markTicketUsed();
+      await db.from("aimm_runs").update({ proof_hash: proof }).eq("id", charge.run_id);
+    }
+    await markTicketUsed();
+
+    if (charge.decision === "bypass") {
+      return await usageResponse({ repeat: false, charged: false, bypass: true, proof_hash: proof });
+    }
+    if (charge.decision === "repeat") {
       return await usageResponse({
         repeat: true,
         charged: false,
-        free_left: Math.max(0, state.freeLeft - 1),
-        proof_hash: fields.proof_hash,
+        free_left: charge.free_left ?? 0,
+        proof_hash: proof,
       });
-    };
-    if (rev && rev.repeatAllowed) return await recordRevision(rev);
-
-    const s = await getUsageSummary(auth.user.id);
-    if (s.survey.required) {
-      /* 동시 재시도의 첫 요청이 방금 기록돼 게이트가 켜진 경우 — 같은 run_id 면 차감 없이 성공으로 돌려준다 */
-      const ex = await findExisting();
-      if (ex) return await idempotentResponse(ex.proof_hash);
-      return err(
-        "survey_required",
-        "짧은 의견을 먼저 들려주세요. 응답을 제출하면 바로 이어서 진행됩니다.",
-        409,
-        undefined,
-        { survey_required: true, usage: s.total, threshold: s.survey.threshold },
-      );
     }
-    /* 관리자(ADMIN_EMAILS)는 월 한도 예외 — /api/run/local/authorize 와 같은 기준 */
-    if (!isAdminEmail(auth.user.email) && s.used >= s.limit) {
-      const ex = await findExisting();
-      if (ex) return await idempotentResponse(ex.proof_hash);
-      /* 동시 요청으로 같은 곡이 방금 기록돼 무료 재렌더 상한 이내가 된 경우도 차감 없이 통과 */
-      if (trackHash) {
-        const rev2 = await getTrackRevisionState(auth.user.id, month, trackHash);
-        if (rev2.repeatAllowed) return await recordRevision(rev2);
-      }
-      return err(
-        "quota_exhausted",
-        `이번 달 한도(${s.limit}곡)를 모두 사용했습니다.`,
-        429,
-        { n: s.limit },
-        { quota: { used: s.used, limit: s.limit } },
-      );
-    }
-    const fields = makeRunFields(trackHash);
-    const { error } = await db.from("aimm_runs").insert({
-      user_id: auth.user.id,
-      kind: "local",
-      month,
-      run_id: runId,
-      track_hash: trackHash,
-      charged: true,
-      ...fields,
-    });
-    if (error) {
-      /* 동시 재시도가 같은 run_id 로 둘 다 insert 를 시도하면 하나만 성공한다 — 진 쪽은 이미 기록됨으로 본다 */
-      if (runId && (error as { code?: string }).code === "23505") {
-        const ex = await findExisting();
-        return await idempotentResponse(ex?.proof_hash);
-      }
-      return err("run_failed", error.message, 500);
-    }
-    await markTicketUsed();
     return await usageResponse({
       charged: true,
       repeat: false,
-      /* 같은 곡의 무료 재렌더 10회를 넘겨 새 곡처럼 차감된 경우 표시 */
-      rerender_limit_exceeded: Boolean(rev && rev.hasTrack && !rev.repeatAllowed),
-      proof_hash: fields.proof_hash,
+      rerender_limit_exceeded: Boolean(charge.rerender_limit_exceeded),
+      proof_hash: proof,
     });
   } catch (e) {
     return err("run_failed", (e as Error).message, 500);

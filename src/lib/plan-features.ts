@@ -102,3 +102,32 @@ export function normalizeTicket(raw: unknown): string | null {
   if (!/^[A-Za-z0-9_-]{8,120}$/.test(v)) return null;
   return v;
 }
+
+/**
+ * GPU 경로에서 요청된 유료 기능 코드 추정 (⑫ job·dispatch 플랜 권한 검사용).
+ *   · 24bit → bit24, 화면 eq_bands(값이 하나라도 0 이 아니면) → console,
+ *     stem_mode → stems, sessions → sessions, match 플래그 → match
+ *   · body.plan_features / features 가 있으면 함께 포함한다.
+ * 베타 기간에는 disallowedFeatures 가 항상 [] 이므로 아무 제한도 없다.
+ */
+export function gpuRequestedFeatures(opts: {
+  bitDepth?: unknown;
+  settings?: unknown;
+  features?: unknown;
+}): string[] {
+  const out: string[] = [];
+  const add = (f: string) => {
+    if (!out.includes(f)) out.push(f);
+  };
+  for (const f of normalizeFeatures(opts.features)) add(f);
+  if (Number(opts.bitDepth) === 24) add("bit24");
+  const s = opts.settings;
+  if (s && typeof s === "object" && !Array.isArray(s)) {
+    const o = s as Record<string, unknown>;
+    if (Array.isArray(o.eq_bands) && o.eq_bands.some((v) => Number(v) !== 0)) add("console");
+    if (o.stem_mode === true || o.stem_mode === "true") add("stems");
+    if (Array.isArray(o.sessions) && o.sessions.some((v) => typeof v === "number" && v > -59)) add("sessions");
+    if (o.match === true || o.match_eq === true || o.matchEq === true) add("match");
+  }
+  return out;
+}

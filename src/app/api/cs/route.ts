@@ -22,6 +22,8 @@ export const maxDuration = 30;
  */
 
 const APP_NAME = "ai-mixmaster";
+/** 회원당 하루 문의 접수 상한 (출시 조건 1) */
+const CS_DAILY_LIMIT = 10;
 const CATEGORIES = ["qa", "policy", "bug"] as const;
 const STATUSES = ["open", "answered", "closed"] as const;
 const APP_NAMES = ["ai-mixmaster", "k-aimusic"] as const;
@@ -150,20 +152,28 @@ export async function POST(req: Request) {
 
   try {
     const db = getServiceClient();
-    const { data, error } = await db
-      .from("cs_tickets")
-      .insert({
-        app_name: APP_NAME,
-        user_id: auth.user.id,
-        user_email: auth.user.email,
-        category,
-        title,
-        content,
-        status: "open",
-        reported_to_owner: false,
-      })
-      .select("*")
-      .single();
+    /* 출시 조건 1: 회원당 하루 상한(10건)을 advisory lock 안에서 확인하고 insert (aimm_cs_insert_limited) */
+    const { data: insData, error: insErr } = await db.rpc("aimm_cs_insert_limited", {
+      p_user: auth.user.id,
+      p_email: auth.user.email,
+      p_category: category,
+      p_title: title,
+      p_content: content,
+      p_daily_limit: CS_DAILY_LIMIT,
+    });
+    if (insErr) return err("cs_insert_failed", insErr.message, 500);
+    const ins = (insData ?? {}) as { decision?: string; id?: string; count?: number; limit?: number };
+    if (ins.decision === "rate_limited") {
+      return err(
+        "cs_rate_limited",
+        "오늘 접수할 수 있는 문의 수를 넘었습니다. 내일 다시 시도해 주세요.",
+        429,
+        { limit: CS_DAILY_LIMIT },
+        { count: ins.count ?? 0, limit: ins.limit ?? CS_DAILY_LIMIT },
+      );
+    }
+    if (ins.decision !== "inserted" || !ins.id) return err("cs_insert_failed", "문의를 접수하지 못했습니다.", 500);
+    const { data, error } = await db.from("cs_tickets").select("*").eq("id", ins.id).single();
     if (error) return err("cs_insert_failed", error.message, 500);
 
     /* 접수 직후 AI 자동응답 — 어떤 실패에도 티켓 등록 자체는 성공으로 돌려준다. */

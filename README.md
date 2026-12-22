@@ -4,7 +4,7 @@ K-AI MUSIC 에서 완전히 분리된 **AI MIX MASTERING 단독 웹앱**입니�
 Next.js 15 (App Router) + Supabase Auth + Cloudflare R2 + Modal GPU(`kaim-audio-engine`) 로 동작합니다.
 
 - 화면·문구·요금제·설문 로직: 최신 피클 미니앱 `mini-apps/mastering-pro` 기준 (5개국어 ko/en/ja/zh/es, 스탠다드/전문가 2모드, 1~4단계)
-- 무료 오픈 베타: **2026-12-16 ~ 2027-01-14 · 월 5곡 · 전 기능 무료**
+- 무료 오픈 베타: **2026-12-16 ~ 2027-02-28 · 월 5곡 · 전 기능 무료**
 - 요금제(베타 후): Free $0 월 2곡(16-bit) / Starter ₩6,900·$4.90 월 30곡(매월 1일 초기화) / Pro ₩12,900·$9.90 월 80곡 (매월 1일 초기화)
 
 ## 화면

@@ -16,6 +16,8 @@ const TOTAL_BUDGET_MS = 27000;
 const PRIMARY_ATTEMPT_CAP_MS = 16000;
 
 const MONTHLY_LIMITS = { free: 5, starter: 50, pro: 150 } as const;
+/** AI 작사 분당 상한 (출시 조건 1 — 회원당 1분에 이 횟수까지) */
+const LYRICS_RATE_PER_MIN = 5;
 type PlanId = keyof typeof MONTHLY_LIMITS;
 
 const LANGS = ["ko", "en", "ja", "zh", "es"] as const;
@@ -402,16 +404,54 @@ export async function POST(req: Request) {
 
     const plan = await resolvePlan(auth.user);
     const month = monthKst();
-    const used = await countUsed(auth.user.id, month);
-    if (!plan.unlimited && plan.limit !== null && used >= plan.limit) {
+    const db = getServiceClient();
+
+    /* 출시 조건 1: 월 한도 + 분당 상한을 회원별 advisory lock 안에서 확인하고 기록 자리를 먼저 예약한다.
+       동시에 여러 요청이 와도 한도를 넘겨 AI 호출이 나가지 않는다. (성공 시 채우고 실패 시 지운다) */
+    const { data: resvData, error: resvErr } = await db.rpc("aimm_reserve_lyrics", {
+      p_user: auth.user.id,
+      p_month: month,
+      p_limit: plan.unlimited ? 0 : (plan.limit ?? 0),
+      p_unlimited: plan.unlimited,
+      p_rate_per_min: LYRICS_RATE_PER_MIN,
+      p_genre: genre,
+      p_mood: moods.join(", "),
+      p_lang: lang,
+      p_theme: story || null,
+    });
+    if (resvErr) {
+      return err("lyrics_record_failed", `AI 작사 사용량 확인 실패: ${resvErr.message}`, 500);
+    }
+    const resv = (resvData ?? {}) as { decision?: string; id?: string; used?: number; limit?: number };
+    if (resv.decision === "rate_limited") {
+      return err(
+        "rate_limited",
+        "AI 작사 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+        429,
+        { per_min: LYRICS_RATE_PER_MIN },
+        { usage: usagePayload(plan, resv.used ?? 0) },
+      );
+    }
+    if (resv.decision === "quota_exhausted") {
       return err(
         "quota_exhausted",
         `이번 달 AI 맞춤 작사 한도(${plan.limit}회)를 모두 사용했습니다.`,
         429,
         { n: plan.limit },
-        { usage: usagePayload(plan, used) },
+        { usage: usagePayload(plan, resv.used ?? 0) },
       );
     }
+    if (resv.decision !== "reserved" || !resv.id) {
+      return err("lyrics_record_failed", "AI 작사 사용량을 확인할 수 없습니다.", 500);
+    }
+    const reserveId = resv.id;
+    const releaseReservation = async () => {
+      try {
+        await db.from("aimm_lyrics_runs").delete().eq("id", reserveId).eq("user_id", auth.user.id);
+      } catch {
+        /* 예약 해제 실패 — 다음 요청의 한도에 남을 수 있으나 응답은 원래 오류를 그대로 돌려준다 */
+      }
+    };
 
     const prompts = {
       system: systemPrompt(lang),
@@ -455,6 +495,7 @@ export async function POST(req: Request) {
     }
 
     if (!success) {
+      await releaseReservation();
       if (missingKeys === order.length) {
         return err("lyrics_unconfigured", "AI 작사 API 키가 서버에 설정되지 않았습니다.", 500);
       }
@@ -467,24 +508,17 @@ export async function POST(req: Request) {
     const fallback = success.provider !== requested;
     const parsed = success.data;
 
-    const db = getServiceClient();
-    const { error: insErr } = await db.from("aimm_lyrics_runs").insert({
-      user_id: auth.user.id,
-      month,
-      genre,
-      mood: moods.join(", "),
-      lang,
-      theme: story || null,
-      model: success.model,
-      provider: success.provider,
-      fallback,
-      charged: true,
-    });
+    const { error: insErr } = await db
+      .from("aimm_lyrics_runs")
+      .update({ model: success.model, provider: success.provider, fallback, charged: true })
+      .eq("id", reserveId)
+      .eq("user_id", auth.user.id);
     if (insErr) {
+      await releaseReservation();
       return err("lyrics_record_failed", `AI 작사 기록 저장 실패: ${insErr.message}`, 500);
     }
 
-    const newUsed = used + 1;
+    const newUsed = resv.used ?? (await countUsed(auth.user.id, month));
     return json({
       ok: true,
       title: parsed.title,

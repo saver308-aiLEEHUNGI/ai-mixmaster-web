@@ -8,6 +8,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
+/** 결과 파일 없이 이 시간(15분)이 지나면 실패 처리하고 사용한 곡을 환급한다 (출시 조건 4) */
+const JOB_TIMEOUT_MS = 15 * 60 * 1000;
+
 interface JobRow {
   id: string;
   user_id: string;
@@ -83,6 +86,25 @@ async function handle(req: Request) {
     }
     const ref = job.dispatched_at || job.dispatch_started_at;
     const elapsed = ref ? Math.max(0, Math.round((Date.now() - new Date(ref).getTime()) / 1000)) : null;
+    /* 출시 조건 4: GPU 결과가 없이 15분이 지나면 job failed + 이 job_id 의 aimm_runs 행 삭제(환급) */
+    if (ref && elapsed !== null && elapsed * 1000 > JOB_TIMEOUT_MS) {
+      const message = "GPU 처리 시간이 초과되어(15분) 작업이 실패 처리되었고 사용한 곡은 환급되었습니다.";
+      const { data: failedRows, error: failErr } = await db
+        .from("aimm_jobs")
+        .update({ status: "failed", error: message, finished_at: new Date().toISOString() })
+        .eq("id", job.id)
+        .in("status", ["dispatching", "processing"])
+        .select("id");
+      if (failErr) return err("status_failed", failErr.message, 500);
+      if (failedRows && failedRows.length > 0) {
+        await db.from("aimm_runs").delete().eq("job_id", job.id).eq("user_id", auth.user.id).eq("kind", "gpu");
+      }
+      return err("engine_error", message, 504, undefined, {
+        job_id: job.id,
+        refunded: true,
+        timeout_sec: Math.round(JOB_TIMEOUT_MS / 1000),
+      });
+    }
     return json({ ...base, stage: "processing", elapsed_sec: elapsed });
   }
 
@@ -119,7 +141,10 @@ async function handle(req: Request) {
   const detail = ((analysis as Record<string, unknown>)?.detail ?? {}) as Record<string, unknown>;
   const metrics = (detail.metrics ?? {}) as Record<string, unknown>;
   const notes = Array.isArray(detail.notes) ? (detail.notes as unknown[]).slice(0, 4) : [];
-  const downloadUrl = await presignGet(job.result_key, 21600);
+  const filename = `${name}_AI-MIX-MASTERING_${job.bit_depth}bit.wav`;
+  /* ⑧ 미리듣기(inline) 링크와 지정 파일명으로 저장(attachment)되는 다운로드 링크를 나눈다 */
+  const previewUrl = await presignGet(job.result_key, 21600);
+  const downloadUrl = await presignGet(job.result_key, 21600, filename);
 
   return json({
     ...base,
@@ -139,6 +164,7 @@ async function handle(req: Request) {
     },
     notes,
     download_url: downloadUrl,
-    filename: `${name}_AI-MIX-MASTERING_${job.bit_depth}bit.wav`,
+    preview_url: previewUrl,
+    filename,
   });
 }

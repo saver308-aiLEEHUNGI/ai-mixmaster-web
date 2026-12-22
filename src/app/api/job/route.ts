@@ -1,20 +1,18 @@
-import { resolveAuth } from "@/lib/auth";
+import { resolveAuth, isAdminEmail } from "@/lib/auth";
 import { json, err, readBody } from "@/lib/http";
 import { getUsageSummary, getTrackRevisionState } from "@/lib/usage";
 import { getServiceClient } from "@/lib/supabase";
 import { buildInputKey, buildResultKey, presignPut, monthKst } from "@/lib/r2";
+import { betaActive } from "@/lib/beta";
+import { disallowedFeatures, requiredPlanFor, gpuRequestedFeatures, normalizeTrackHash } from "@/lib/plan-features";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MAX_BYTES = 200 * 1024 * 1024;
-
-function normalizeTrackHash(raw: unknown): string | null {
-  if (typeof raw !== "string") return null;
-  const v = raw.trim();
-  if (!/^[A-Za-z0-9_-]{8,80}$/.test(v)) return null;
-  return v;
-}
+/** 회원당 최근 1시간 미실행(created·dispatching) GPU 작업 상한 (출시 조건 2) */
+const MAX_PENDING_JOBS = 10;
+const PENDING_JOB_WINDOW_MIN = 60;
 
 /** POST /api/job — GPU 작업 생성 + R2 입력 presigned PUT 발급 */
 export async function POST(req: Request) {
@@ -36,14 +34,32 @@ export async function POST(req: Request) {
   }
   const bit = Number(body.bit_depth) === 16 ? 16 : 24;
   const sr = Number(body.sample_rate) === 44100 ? 44100 : 48000;
+  // 브라우저가 보낸 곡 지문 — 최종 신뢰는 dispatch 에서 업로드 파일의 R2 ETag 로 다시 검증한다 (⑩)
   const trackHash = normalizeTrackHash(body.track_hash ?? body.trackHash);
 
   try {
+    /* ⑫ GPU 경로 플랜 권한 검사 — 베타 중에는 전부 허용 */
+    if (!betaActive()) {
+      const features = gpuRequestedFeatures({ bitDepth: bit, features: body.plan_features ?? body.features });
+      const blocked = disallowedFeatures(features, false, "free");
+      if (blocked.length) {
+        const need = requiredPlanFor(blocked);
+        return err(
+          "plan_locked",
+          `${need === "pro" ? "Pro" : "Starter"} 플랜에서 쓸 수 있는 기능입니다.`,
+          403,
+          { plan: need === "pro" ? "Pro" : "Starter", feature: blocked[0] },
+          { required: need, features: blocked },
+        );
+      }
+    }
+
     const db = getServiceClient();
     const month = monthKst();
 
     /* 같은 달에 같은 곡(track_hash)이 이미 있고 무료 재렌더 상한(10회) 이내면 설문 게이트·한도 검사 없이 통과
-       (최초 1회 차감 + 무료 재렌더 10회 = 총 11회까지 무차감 · 12회째부터 새 곡처럼 1곡 차감) */
+       (최초 1회 차감 + 무료 재렌더 10회 = 총 11회까지 무차감 · 12회째부터 새 곡처럼 1곡 차감)
+       — 이 사전 검사는 화면 안내용이고, 최종 차감 판정은 dispatch 의 원자적 함수(aimm_charge_gpu)가 한다. */
     const rev = trackHash ? await getTrackRevisionState(user.id, month, trackHash) : null;
     const repeatTrack = Boolean(rev && rev.repeatAllowed);
 
@@ -74,20 +90,33 @@ export async function POST(req: Request) {
     const resultKey = buildResultKey(user.id, jobId, bit, sr);
     const name = filename.replace(/\.[^.]+$/, "");
 
-    const { error } = await db.from("aimm_jobs").insert({
-      id: jobId,
-      user_id: user.id,
-      filename,
-      name,
-      file_size_bytes: size,
-      input_key: inputKey,
-      result_key: resultKey,
-      bit_depth: bit,
-      sample_rate: sr,
-      status: "created",
-      track_hash: trackHash,
+    /* 미실행 작업 상한 + insert 를 회원별 advisory lock 안에서 원자적으로 처리한다 */
+    const { data: created, error: insErr } = await db.rpc("aimm_create_job_limited", {
+      p_user: user.id,
+      p_id: jobId,
+      p_filename: filename,
+      p_name: name,
+      p_size: size,
+      p_input_key: inputKey,
+      p_result_key: resultKey,
+      p_bit_depth: bit,
+      p_sample_rate: sr,
+      p_track_hash: trackHash,
+      p_pending_limit: MAX_PENDING_JOBS,
+      p_window_min: PENDING_JOB_WINDOW_MIN,
+      p_admin: isAdminEmail(user.email),
     });
-    if (error) return err("job_insert_failed", error.message, 500);
+    if (insErr) return err("job_insert_failed", insErr.message, 500);
+    const decision = (created ?? {}) as { decision?: string; count?: number; limit?: number };
+    if (decision.decision === "too_many") {
+      return err(
+        "too_many_jobs",
+        "대기 중인 GPU 작업이 너무 많습니다. 1시간 뒤에 다시 시도해 주세요.",
+        429,
+        { limit: MAX_PENDING_JOBS },
+        { pending: decision.count ?? 0, limit: MAX_PENDING_JOBS, window_minutes: PENDING_JOB_WINDOW_MIN },
+      );
+    }
 
     const uploadUrl = await presignPut(inputKey, "audio/wav", 900);
     return json({

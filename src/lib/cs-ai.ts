@@ -139,19 +139,21 @@ const FACTS = `
 
 [PROCESSING & PRIVACY]
 - Browser rendering: analysis, mixing and mastering run inside the user's browser (Web Audio). The uploaded WAV is processed only on the device; browser rendering does not send the audio to a server.
-- GPU server mixing & mastering (available during the free open beta): the song is uploaded to Cloudflare R2 storage and processed on a Modal GPU. The result is delivered through a link that expires after 6 hours; the uploaded and result files are kept only for processing and delivery, then expire. Audio is never used for AI model training.
-- GPU server limitation: dynamic de-esser, stereo width, and manual BPM are not applied on the GPU server — they work only in browser rendering.
+- GPU server mixing & mastering (available during the free open beta): the song is uploaded to Cloudflare R2 storage and processed on a Modal GPU. The result is delivered through a link that expires after 6 hours; the uploaded and result files are used only for processing and delivery and are automatically deleted from Cloudflare R2 by a 1-day lifecycle rule. Audio is never used for AI model training.
+- GPU server limitation: dynamic de-esser, stereo width, manual BPM, the band balancer (frequency bands) and Match EQ are not applied on the GPU server — they work only in browser rendering.
+- Work records (song title, settings, loudness, date) are stored in your account record on the server as well as on the device; device history can be cleared by you at any time and server records are deleted when the account is deleted. On account deletion, GPU files in storage are deleted and the email on support tickets is anonymized.
+- AI custom lyrics and Questions · Feedback text are sent to OpenAI or Anthropic only to generate the reply and are never used for AI model training.
 - Guests (not signed in) can try 1 free trial track with A/B preview; saving files and GPU rendering require sign-in.
 
 [FREE OPEN BETA]
-- Free open beta period: 2026-12-16 through 2027-01-14. Up to 5 tracks per month, all features free (including 24-bit, 6-band console, Match EQ, 4-stem balancer, session instruments).
+- Free open beta period: 2026-12-16 through 2027-02-28 (extended). Up to 5 tracks per month, all features free (including 24-bit, 6-band console, Match EQ, 4-stem balancer, session instruments).
 
 [PLANS — applied after the beta; prices include VAT and are shown in KRW and USD]
 - Free: $0 — 2 tracks per month, 16-bit WAV.
 - Starter: ₩6,900 per month ($4.90) — 30 tracks per month, 24-bit WAV, 6-band console, Match EQ 1 track.
 - Pro: ₩12,900 per month ($9.90) — 80 tracks per month, 24-bit WAV, 4-stem balancer, Match EQ 3 tracks, session instruments.
 - Monthly track quotas reset on the 1st of each month.
-- Paid subscriptions/billing are not open yet; the service is currently free during the open beta.
+- Paid subscriptions/billing are not open yet; the service is currently free during the open beta. Refund, recurring-billing notice and cancellation procedures are being prepared and will be announced before payments start.
 
 [TRACK COUNTING]
 - A new song is counted (1 track) only the first time it is processed, identified by the audio's track fingerprint. Re-rendering the same song (for example after "Readjust") is free up to 10 times per month. Replaying a finished result does not count. Saving with "Keep original" (bypass) does not count.

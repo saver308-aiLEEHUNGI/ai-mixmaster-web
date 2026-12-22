@@ -3,10 +3,10 @@
 export const BETA = {
   name: "무료 오픈 베타",
   from: "2026-12-16",
-  to: "2027-01-14",
+  to: "2027-02-28",
   songs_per_month: 5,
   all_features: true,
-  note: "2026-12-16 ~ 2027-01-14 · 월 5곡 무료 · 전문가 스튜디오(스템 믹싱) 전 기능 개방",
+  note: "2026-12-16 ~ 2027-02-28 · 월 5곡 무료 · 전문가 스튜디오(스템 믹싱) 전 기능 개방",
 } as const;
 
 export const PLANS = {
@@ -15,7 +15,15 @@ export const PLANS = {
   pro: { id: "pro", monthly: 80, total: 80, price: "$9.90", krw: "₩12,900" },
 } as const;
 
+/**
+ * ⑪ 유료 결제 도입 여부. 결제 기능을 붙이기 전에는(BETA.to 날짜가 지나도)
+ * 요금제가 조용히 Free 2곡·16bit 로 바뀌지 않도록 베타 상태를 유지한다.
+ * 결제를 붙일 때 이 값을 true 로 바꾸고 BETA.to 를 실제 종료일로 맞춘다.
+ */
+export const PAYMENTS_OPEN = false;
+
 export function betaActive(now = new Date()): boolean {
+  if (!PAYMENTS_OPEN) return true;
   const k = new Date(now.getTime() + 9 * 3600 * 1000);
   const ymd = `${k.getUTCFullYear()}-${String(k.getUTCMonth() + 1).padStart(2, "0")}-${String(k.getUTCDate()).padStart(2, "0")}`;
   return ymd >= BETA.from && ymd <= BETA.to;
