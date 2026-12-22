@@ -2351,7 +2351,7 @@
     <span id="gpuFileName" data-i18n="gpu.file.choose" style="font-weight:700;">WAV 파일을 선택하세요 (최대 200MB)</span>
     <input type="file" id="gpuFile" accept=".wav,audio/wav" style="display:none;">
   </label>
-  <p class="p-note gpu-file-sub" data-i18n="gpu.file.sub">1단계에 올린 곡(MP3 포함)은 자동 연결되며, 비WAV 파일은 추가 음질 손실 없이 24bit WAV로 변환해 처리합니다.</p>
+  <p class="p-note gpu-file-sub" data-i18n="gpu.file.sub">1단계에 올린 곡(MP3 포함)은 자동 연결되며 비WAV 파일은 24bit WAV로 변환해 처리합니다. 직접 다른 파일로 바꿀 때는 WAV 파일(최대 200MB)만 고를 수 있습니다.</p>
   <div class="gpu-songs" id="gpuSongs"></div>
   <button class="btn btn-emerald" id="gpuRunBtn" type="button" style="width:100%;justify-content:center;" disabled data-i18n="gpu.run">▶ 이 곡을 GPU로 믹싱·마스터링</button>
   <div class="bar"><i id="gpuBar"></i></div>
@@ -2608,7 +2608,7 @@
       <div class="p-title" data-i18n="cs.title">AI 상담</div>
       <span class="p-note" data-i18n="cs.fab">AI 상담</span>
     </div>
-    <p class="hintbox" style="margin-top:0;" data-i18n="plan.cs.body">요금제 차이 · 환불 · 구독 해지 · 사용법을 바로 물어볼 수 있습니다. (시제품 자동 응답)</p>
+    <p class="hintbox" style="margin-top:0;" data-i18n="plan.cs.body">요금제 차이 · 환불 · 구독 해지 · 사용법을 바로 물어볼 수 있습니다. (자동 응답)</p>
     <button class="btn btn-emerald" type="button" id="openCsBtn" style="width:100%;justify-content:center;margin-top:10px;">💬 <span data-i18n="plan.cs.open">AI 상담 열기</span></button>
   </section>
 
@@ -2693,7 +2693,7 @@
     <div class="sheet-head">
       <div>
         <div class="sheet-title" id="legalTitle">⚖ <span data-i18n="legal.title">약관 · 정책</span></div>
-        <div class="sheet-sub" data-i18n="legal.sub">고지 · 최종 개정 2026-12-18</div>
+        <div class="sheet-sub" data-i18n="legal.sub">고지 · 최종 개정 2026-12-20</div>
       </div>
       <button class="x-btn" type="button" data-close="legalModal" aria-label="Close">×</button>
     </div>
@@ -2776,7 +2776,7 @@
     <div class="sheet-head">
       <div>
         <div class="sheet-title" id="payTitle">💳 <span data-i18n="pay.title">결제 확인</span></div>
-        <div class="sheet-sub" data-i18n="pay.sub">시제품 화면입니다 · 실제 청구되지 않습니다</div>
+        <div class="sheet-sub" data-i18n="pay.sub">결제 기능은 준비 중입니다 · 지금은 청구되지 않습니다</div>
       </div>
       <button class="x-btn" type="button" data-close="payModal" aria-label="Close">×</button>
     </div>
@@ -4072,7 +4072,7 @@ var I18N = {
     "gpu.file.selected": "{name} 선택됨",
     "gpu.file.choose": "WAV 파일을 선택하세요 (최대 200MB)",
     "gpu.file.auto": "1단계 곡 자동 연결 · {name}",
-    "gpu.file.sub": "1단계에 올린 곡(MP3 포함)은 자동 연결되며, 비WAV 파일은 추가 음질 손실 없이 24bit WAV로 변환해 처리합니다.",
+    "gpu.file.sub": "1단계에 올린 곡(MP3 포함)은 자동 연결되며 비WAV 파일은 24bit WAV로 변환해 처리합니다. 직접 다른 파일로 바꿀 때는 WAV 파일(최대 200MB)만 고를 수 있습니다.",
     "gpu.msg.convert": "곡을 WAV로 변환하는 중…",
     "pay.betaNotice": "무료 오픈 베타 기간에는 전 기능을 무료로 사용합니다. 유료 전환은 베타가 끝난 뒤 열립니다.",
     "err.network": "네트워크 연결을 확인해 주세요.",
@@ -4143,7 +4143,7 @@ var I18N = {
     "acct.provider.kakao": "카카오",
     "acct.provider.naver": "네이버",
     "pay.title": "결제 확인",
-    "pay.sub": "시제품 화면입니다 · 실제 청구되지 않습니다",
+    "pay.sub": "결제 기능은 준비 중입니다 · 지금은 청구되지 않습니다",
     "pay.plan": "선택한 플랜",
     "pay.amount": "월 요금",
     "pay.next": "다음 결제일",
@@ -5011,7 +5011,7 @@ var I18N = {
     "price.title": "Plans",
     "price.sub": "During the free open beta you get 5 tracks a month with every feature open. Web rendering runs on your device; GPU mixing and mastering runs on R2 and the GPU server.",
     "price.usage": "Renders used this month",
-    "price.trial": "Free open beta · Dec 16 2026 – Jan 14 2027",
+    "price.trial": "Free open beta · Dec 16 2026 – Feb 28 2027",
     "price.notice": "<b>During the free open beta you get 5 tracks a month with every feature free.</b> The plans above apply after the beta; payment is not open yet. We will tell you the amount and date before charging and offer one-click cancellation.",
     "price.current": "Current plan",
     "price.pick": "Try this plan",
@@ -5195,7 +5195,7 @@ var I18N = {
     "settle.when.year": "Jan 10 (previous year)",
     "settle.note": "Prototype shows sample numbers. Once connected to the server, daily, weekly, monthly, quarterly, half-year and year-end reports are issued automatically.",
     "beta.tag": "Free open beta · 5 tracks/month · all features",
-    "beta.note": "🎁 Free open beta — Dec 16 2026 – Jan 14 2027 (30 days): 5 tracks a month free, every feature open including the expert studio (stem mixing). A participant survey follows before paid launch.",
+    "beta.note": "🎁 Free open beta — Dec 16 2026 – Feb 28 2027 (75 days): 5 tracks a month free, every feature open including the expert studio (stem mixing). A participant survey follows before paid launch.",
     "survey.open": "Beta feedback survey",
     "survey.title": "Beta feedback survey",
     "survey.sub": "We collect feedback before paid launch after the 30-day beta",
@@ -5228,7 +5228,7 @@ var I18N = {
     "sv.plans.pro.price": "₩12,900 / mo ($9.90)",
     "sv.plans.pro.qty": "80 tracks / month",
     "sv.plans.pro.feat": "(24-bit · 4-stem balancer · 3 Match EQ · session instruments)",
-    "sv.beta.note": "🎁 Free open beta period: Dec 16 2026 – Jan 14 2027 · 5 tracks a month, all features free — the plans above apply after the beta.",
+    "sv.beta.note": "🎁 Free open beta period: Dec 16 2026 – Feb 28 2027 · 5 tracks a month, all features free — the plans above apply after the beta.",
     "sv.question": "We'd like a quick word to build a better AI mixing & mastering service. If this becomes a paid service, would you keep using it? An honest answer helps a lot.",
     "sv.yes": "Yes",
     "sv.yes.sub": "Would pay to keep using",
@@ -5274,7 +5274,7 @@ var I18N = {
     "gpu.file.selected": "{name} selected",
     "gpu.file.choose": "Choose a WAV file (up to 200MB)",
     "gpu.file.auto": "Step 1 track auto-linked · {name}",
-    "gpu.file.sub": "The track from step 1 (including MP3) is linked automatically; non-WAV files are converted to 24-bit WAV without any further quality loss before processing.",
+    "gpu.file.sub": "The track from step 1 (including MP3) is linked automatically and non-WAV files are converted to 24-bit WAV before processing. When choosing a different file yourself, only WAV files (up to 200MB) can be selected.",
     "gpu.msg.convert": "Converting the track to WAV…",
     "pay.betaNotice": "Every feature is free during the open beta. Paid plans open after the beta.",
     "err.network": "Check your network connection.",
@@ -5345,7 +5345,7 @@ var I18N = {
     "acct.provider.kakao": "Kakao",
     "acct.provider.naver": "Naver",
     "pay.title": "Confirm payment",
-    "pay.sub": "Prototype screen · no real charge",
+    "pay.sub": "Payments are coming soon · you will not be charged now",
     "pay.plan": "Selected plan",
     "pay.amount": "Monthly price",
     "pay.next": "Next billing",
@@ -5366,7 +5366,7 @@ var I18N = {
     "cs.q.usage": "My subscription",
     "cs.q.howto": "How to use",
     "cs.q.human": "Talk to a human",
-    "cs.a.plans": "During the free open beta (Dec 16 2026 – Jan 14 2027) the Free plan gets 5 tracks a month with every feature open — 24-bit, 6-band console, stem mixing, Match EQ. After the beta: Free 2 tracks/month (16-bit), Starter ₩6,900/$4.90 (24-bit · 6-band console · 1 Match EQ), Pro ₩12,900/$9.90 (80 tracks / month · 3 Match EQ · band balancer).",
+    "cs.a.plans": "During the free open beta (Dec 16 2026 – Feb 28 2027) the Free plan gets 5 tracks a month with every feature open — 24-bit, 6-band console, stem mixing, Match EQ. After the beta: Free 2 tracks/month (16-bit), Starter ₩6,900/$4.90 (24-bit · 6-band console · 1 Match EQ), Pro ₩12,900/$9.90 (80 tracks / month · 3 Match EQ · band balancer).",
     "cs.a.refund": "Payments are not open yet. The service is free during the open beta; paid billing, advance notice before recurring charges and refund procedures will start together with payments and will be announced in the app and by email beforehand.",
     "cs.a.cancel": "Subscription cancellation is being prepared together with payments. During the free beta there is no paid subscription to cancel.",
     "cs.a.usage": "Current plan: {plan} · usage this month: {use} · tracks left: {left}.",
@@ -5382,7 +5382,7 @@ var I18N = {
     "csb.tabBody": "Send a question (Q&A), a policy idea or direction for the service, or a bug/billing report, and check the admin's reply here. FAQs are also available right here.",
     "csb.faq.title": "Frequently asked questions",
     "csb.faq.q1": "How long is the beta and how many tracks can I use?",
-    "csb.faq.a1": "The free open beta runs Dec 16 2026 – Jan 14 2027: 5 tracks a month with every feature open, including 24-bit, the 6-band console and Match EQ. After the beta: Free is 2 tracks/month (16-bit); Starter is ₩6,900/$4.90 per month (30 tracks · 24-bit · 1 Match EQ); Pro is ₩12,900/$9.90 per month (80 tracks · 4-stem balancer · 3 Match EQ · session instruments).",
+    "csb.faq.a1": "The free open beta runs Dec 16 2026 – Feb 28 2027: 5 tracks a month with every feature open, including 24-bit, the 6-band console and Match EQ. After the beta: Free is 2 tracks/month (16-bit); Starter is ₩6,900/$4.90 per month (30 tracks · 24-bit · 1 Match EQ); Pro is ₩12,900/$9.90 per month (80 tracks · 4-stem balancer · 3 Match EQ · session instruments).",
     "csb.faq.q2": "How are browser rendering and the GPU server different?",
     "csb.faq.a2": "Browser rendering processes your WAV only on this device and sends no audio to a server. GPU mixing & mastering uploads the song to R2 and processes it on a Modal GPU. Dynamic de-esser, stereo width and manual BPM are not applied on the GPU server — they only work in browser rendering.",
     "csb.faq.q3": "Does 'Readjust' count toward my usage?",
@@ -6476,7 +6476,7 @@ var I18N = {
     "gpu.file.selected": "{name} を選択",
     "gpu.file.choose": "WAVファイルを選択（最大200MB）",
     "gpu.file.auto": "ステップ1の曲を自動接続 · {name}",
-    "gpu.file.sub": "ステップ1でアップロードした曲（MP3を含む）は自動で接続され、WAV以外のファイルは追加の音質劣化なしに24bit WAVへ変換して処理します。",
+    "gpu.file.sub": "ステップ1でアップロードした曲（MP3を含む）は自動で接続され、WAV以外のファイルは24bit WAVへ変換して処理します。別のファイルを自分で選ぶときはWAVファイル（最大200MB）のみ選択できます。",
     "gpu.msg.convert": "曲をWAVに変換中…",
     "pay.betaNotice": "無料オープンベータ期間中は全機能を無料で利用できます。有料への切り替えはベータ終了後に開始します。",
     "err.network": "ネットワーク接続をご確認ください。",
@@ -6547,7 +6547,7 @@ var I18N = {
     "acct.provider.kakao": "カカオ",
     "acct.provider.naver": "ネイバー",
     "pay.title": "決済確認",
-    "pay.sub": "試作画面 · 実際の請求はありません",
+    "pay.sub": "決済機能は準備中です · 現在は請求されません",
     "pay.plan": "選択プラン",
     "pay.amount": "月額",
     "pay.next": "次回決済日",
@@ -7678,7 +7678,7 @@ var I18N = {
     "gpu.file.selected": "已选择 {name}",
     "gpu.file.choose": "选择 WAV 文件（最大 200MB）",
     "gpu.file.auto": "已自动连接第1步的歌曲 · {name}",
-    "gpu.file.sub": "第1步上传的歌曲（含 MP3）会自动连接，非 WAV 文件会在不增加额外音质损失的情况下转换为 24bit WAV 后处理。",
+    "gpu.file.sub": "第1步上传的歌曲（含 MP3）会自动连接，非 WAV 文件会转换为 24bit WAV 后处理。自行更换其他文件时只能选择 WAV 文件（最大 200MB）。",
     "gpu.msg.convert": "正在将歌曲转换为 WAV…",
     "pay.betaNotice": "免费公开测试期间全部功能均可免费使用。付费转换将在测试结束后开放。",
     "err.network": "请检查网络连接。",
@@ -7749,7 +7749,7 @@ var I18N = {
     "acct.provider.kakao": "Kakao",
     "acct.provider.naver": "Naver",
     "pay.title": "确认支付",
-    "pay.sub": "原型画面 · 不会真实扣款",
+    "pay.sub": "支付功能准备中 · 目前不会扣款",
     "pay.plan": "所选套餐",
     "pay.amount": "月费",
     "pay.next": "下次扣款日",
@@ -8617,7 +8617,7 @@ var I18N = {
     "price.title": "Planes",
     "price.sub": "Durante la beta abierta gratuita tienes 5 pistas al mes con todas las funciones. El render web corre en tu dispositivo; la mezcla y masterización GPU, en R2 y el servidor GPU.",
     "price.usage": "Renders usados este mes",
-    "price.trial": "Beta abierta gratuita · 16 dic 2026 – 14 ene 2027",
+    "price.trial": "Beta abierta gratuita · 16 dic 2026 – 28 feb 2027",
     "price.notice": "<b>Durante la beta abierta gratuita tienes 5 pistas al mes con todas las funciones gratis.</b> Los planes de arriba se aplican al terminar la beta; el pago aún no está disponible. Te avisaremos del importe y la fecha antes de cobrar y ofreceremos cancelación en un clic.",
     "price.current": "Plan actual",
     "price.pick": "Probar este plan",
@@ -8834,7 +8834,7 @@ var I18N = {
     "sv.plans.pro.price": "₩12,900/mes ($9.90)",
     "sv.plans.pro.qty": "80 pistas / mes",
     "sv.plans.pro.feat": "(24 bits · balanceador de 4 stems · 3 Match EQ · instrumentos de sesión)",
-    "sv.beta.note": "🎁 Periodo de beta abierta gratuita: 16 dic 2026 – 14 ene 2027 · 5 pistas al mes y todas las funciones gratis — los planes de arriba se aplican al terminar la beta.",
+    "sv.beta.note": "🎁 Periodo de beta abierta gratuita: 16 dic 2026 – 28 feb 2027 · 5 pistas al mes y todas las funciones gratis — los planes de arriba se aplican al terminar la beta.",
     "sv.question": "Queremos una opinión breve para ofrecer un mejor servicio de mezcla y masterización con IA. Si pasa a ser un servicio de pago, ¿seguiría usándolo? Una respuesta sincera ayuda mucho.",
     "sv.yes": "A favor",
     "sv.yes.sub": "Seguiría pagando",
@@ -8880,7 +8880,7 @@ var I18N = {
     "gpu.file.selected": "{name} seleccionado",
     "gpu.file.choose": "Elige un archivo WAV (hasta 200MB)",
     "gpu.file.auto": "Pista del paso 1 conectada automáticamente · {name}",
-    "gpu.file.sub": "La pista subida en el paso 1 (incluido MP3) se conecta automáticamente; los archivos que no sean WAV se convierten a WAV de 24 bits sin pérdida adicional de calidad antes de procesarse.",
+    "gpu.file.sub": "La pista subida en el paso 1 (incluido MP3) se conecta automáticamente y los archivos que no sean WAV se convierten a WAV de 24 bits antes de procesarse. Al elegir otro archivo manualmente solo se admiten archivos WAV (hasta 200MB).",
     "gpu.msg.convert": "Convirtiendo la pista a WAV…",
     "pay.betaNotice": "Durante la beta abierta todas las funciones son gratis. Los planes de pago se abrirán al terminar la beta.",
     "err.network": "Revisa tu conexión de red.",
@@ -8951,7 +8951,7 @@ var I18N = {
     "acct.provider.kakao": "Kakao",
     "acct.provider.naver": "Naver",
     "pay.title": "Confirmar pago",
-    "pay.sub": "Pantalla de prototipo · no se cobra de verdad",
+    "pay.sub": "Pagos en preparación · ahora no se cobra nada",
     "pay.plan": "Plan elegido",
     "pay.amount": "Precio mensual",
     "pay.next": "Próximo cobro",
@@ -8972,7 +8972,7 @@ var I18N = {
     "cs.q.usage": "Mi suscripción",
     "cs.q.howto": "Cómo usar",
     "cs.q.human": "Hablar con una persona",
-    "cs.a.plans": "Durante la beta abierta (16 dic 2026 – 14 ene 2027) el plan Free da 5 pistas al mes con todo abierto: 24 bits, consola de 6 bandas, mix por stems y Match EQ. Después: Free 2 pistas/mes (16 bits), Starter ₩6,900/$4.90 (24 bits · consola de 6 bandas · 1 Match EQ), Pro ₩12,900/$9.90 (80 pistas/mes · 3 Match EQ · balanceador por bandas).",
+    "cs.a.plans": "Durante la beta abierta (16 dic 2026 – 28 feb 2027) el plan Free da 5 pistas al mes con todo abierto: 24 bits, consola de 6 bandas, mix por stems y Match EQ. Después: Free 2 pistas/mes (16 bits), Starter ₩6,900/$4.90 (24 bits · consola de 6 bandas · 1 Match EQ), Pro ₩12,900/$9.90 (80 pistas/mes · 3 Match EQ · balanceador por bandas).",
     "cs.a.refund": "Los pagos aún están en preparación. Durante la beta abierta el servicio es gratuito; el cobro, el aviso previo al cobro recurrente y los reembolsos comenzarán junto con los pagos y se anunciarán antes en la app y por correo.",
     "cs.a.cancel": "La cancelación de suscripción está en preparación junto con los pagos. Durante la beta gratuita no hay ninguna suscripción de pago que cancelar.",
     "cs.a.usage": "Plan actual: {plan} · uso de este mes: {use} · pistas restantes: {left}",
@@ -8988,7 +8988,7 @@ var I18N = {
     "csb.tabBody": "Envía preguntas (Q&A), ideas o dirección sobre políticas del servicio, o problemas de error y pago, y consulta la respuesta del administrador. Las preguntas frecuentes también están aquí.",
     "csb.faq.title": "Preguntas frecuentes",
     "csb.faq.q1": "¿Cuánto dura la beta y cuántas canciones puedo usar?",
-    "csb.faq.a1": "La beta abierta gratuita va del 16 dic 2026 al 14 ene 2027: 5 canciones al mes con todas las funciones abiertas, 24-bit, consola de 6 bandas y Match EQ. Después de la beta: Free 2 canciones/mes (16-bit); Starter ₩6,900/$4.90 al mes (30 canciones · 24-bit · 1 Match EQ); Pro ₩12,900/$9.90 al mes (80 canciones · balanceador de 4 stems · 3 Match EQ · instrumentos de sesión).",
+    "csb.faq.a1": "La beta abierta gratuita va del 16 dic 2026 al 28 feb 2027: 5 canciones al mes con todas las funciones abiertas, 24-bit, consola de 6 bandas y Match EQ. Después de la beta: Free 2 canciones/mes (16-bit); Starter ₩6,900/$4.90 al mes (30 canciones · 24-bit · 1 Match EQ); Pro ₩12,900/$9.90 al mes (80 canciones · balanceador de 4 stems · 3 Match EQ · instrumentos de sesión).",
     "csb.faq.q2": "¿En qué se diferencian el render del navegador y el servidor GPU?",
     "csb.faq.a2": "El render del navegador procesa tu WAV solo en este dispositivo y no envía audio al servidor. La mezcla/masterización GPU sube la canción a R2 y un Modal GPU la procesa. El de-esser dinámico, el ancho estéreo y el BPM manual no se aplican en el servidor GPU; solo funcionan en el render del navegador.",
     "csb.faq.q3": "¿«Reajustar» cuenta para mi uso?",

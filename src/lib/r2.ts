@@ -1,4 +1,5 @@
 import {
+  CopyObjectCommand,
   DeleteObjectCommand,
   DeleteObjectsCommand,
   GetObjectCommand,
@@ -73,6 +74,17 @@ export async function headObjectInfo(key: string): Promise<HeadObjectInfo | null
   } catch {
     return null;
   }
+}
+
+/**
+ * 업로드 원본을 서버 전용 키로 복사한다. 브라우저는 이 키의 PUT 주소를 받은 적이 없어
+ * 검사 뒤에 파일을 바꿔치기할 수 없다. 확인한 ETag 와 다르면 복사가 실패한다.
+ */
+export async function copyObjectIfMatch(from: string, to: string, etag: string): Promise<void> {
+  const source = `${env.r2Bucket}/${from}`.split("/").map(encodeURIComponent).join("/");
+  await r2().send(
+    new CopyObjectCommand({ Bucket: env.r2Bucket, Key: to, CopySource: source, CopySourceIfMatch: `"${etag}"` }),
+  );
 }
 
 /** 결과 오브젝트 크기(바이트) — 없으면 null */

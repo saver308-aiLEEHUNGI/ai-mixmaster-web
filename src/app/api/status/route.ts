@@ -80,6 +80,10 @@ async function handle(req: Request) {
   }
 
   const resultSize = await headObject(job.result_key);
+  if (resultSize === null && job.status === "done") {
+    /* 완료된 작업의 파일이 1일 수명주기로 지워진 경우 — 시간 초과·환급이 아니다 */
+    return err("result_expired", "보관 기간(1일)이 지나 결과 파일이 삭제되었습니다.", 410);
+  }
   if (resultSize === null) {
     if (!job.dispatched_at && job.status !== "dispatching") {
       return json({ ...base, stage: "ready" });

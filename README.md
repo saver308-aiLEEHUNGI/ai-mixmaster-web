@@ -1,7 +1,7 @@
 # AI MIX MASTERING — 단독 공개 웹앱
 
 K-AI MUSIC 에서 완전히 분리된 **AI MIX MASTERING 단독 웹앱**입니다.
-Next.js 15 (App Router) + Supabase Auth + Cloudflare R2 + Modal GPU(`kaim-audio-engine`) 로 동작합니다.
+Next.js 16 (App Router) + Supabase Auth + Cloudflare R2 + Modal GPU(`kaim-audio-engine`) 로 동작합니다.
 
 - 화면·문구·요금제·설문 로직: 최신 피클 미니앱 `mini-apps/mastering-pro` 기준 (5개국어 ko/en/ja/zh/es, 스탠다드/전문가 2모드, 1~4단계)
 - 무료 오픈 베타: **2026-12-16 ~ 2027-02-28 · 월 5곡 · 전 기능 무료**

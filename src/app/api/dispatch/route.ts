@@ -1,7 +1,7 @@
 import { resolveAuth, isAdminEmail } from "@/lib/auth";
 import { json, err, readBody } from "@/lib/http";
 import { getServiceClient } from "@/lib/supabase";
-import { headObject, headObjectInfo, presignGet, presignPut, readObjectPrefix, deleteObject, monthKst } from "@/lib/r2";
+import { headObject, headObjectInfo, presignGet, presignPut, readObjectPrefix, deleteObject, copyObjectIfMatch, monthKst } from "@/lib/r2";
 import { dispatchToEngine } from "@/lib/engine";
 import { buildWorkerRequest } from "@/lib/gpu-params";
 import { parseContrib, aimRunProofHash } from "@/lib/contrib";
@@ -93,12 +93,24 @@ export async function POST(req: Request) {
     const month = monthKst();
 
     /* ---------- 출시 조건 2: 업로드 크기·헤더를 서버에서 검증 ---------- */
-    const head = await headObjectInfo(job.input_key);
+    /* 검사·과금·GPU 전달은 모두 서버 전용 복사본(lockedKey)으로 한다 — 재전송 때는 기존 복사본을 그대로 쓴다 */
+    const lockedKey = job.input_key.replace(/\.wav$/i, "") + ".locked.wav";
+    let head = await headObjectInfo(lockedKey);
+    if (!head) {
+      const original = await headObjectInfo(job.input_key);
+      if (original && original.size > 0 && original.size <= MAX_INPUT_BYTES && original.etag) {
+        await copyObjectIfMatch(job.input_key, lockedKey, original.etag);
+        head = await headObjectInfo(lockedKey);
+      } else {
+        head = original; // 아래 검사에서 거절된다
+      }
+    }
     if (!head || head.size <= 0) {
       return err("upload_incomplete", "아직 업로드가 끝나지 않았습니다.", 409, undefined, { uploaded: 0 });
     }
     const failUploaded = async (message: string) => {
       await deleteObject(job.input_key);
+      await deleteObject(lockedKey);
       await db
         .from("aimm_jobs")
         .update({ status: "failed", error: message })
@@ -109,7 +121,7 @@ export async function POST(req: Request) {
       await failUploaded("업로드 파일 크기가 신고한 크기와 다르거나 200MB를 넘습니다.");
       return err("invalid_file_size", "파일 크기가 신고한 크기와 다르거나 200MB를 넘습니다. 다시 업로드해 주세요.", 413, { mb: 200 });
     }
-    const prefix = await readObjectPrefix(job.input_key, 4096);
+    const prefix = await readObjectPrefix(lockedKey, 4096);
     const wav = parseWavHeader(prefix, head.size);
     if (!wav.riff) {
       await failUploaded("RIFF/WAVE 헤더가 아닙니다.");
@@ -229,7 +241,7 @@ export async function POST(req: Request) {
       await db.from("aimm_runs").update({ proof_hash: proof }).eq("id", charge.run_id);
     }
 
-    const inputUrl = await presignGet(job.input_key, 7200);
+    const inputUrl = await presignGet(lockedKey, 7200);
     const uploadUrl = await presignPut(job.result_key, "audio/wav", 7200);
     const payload = {
       job_id: job.id,
