@@ -397,20 +397,30 @@ function expandSpanishAbbrev(s: string): string {
 
 /**
  * 일본어 의미 보존 검사 — 한자·숫자 구간만 히라가나/가타카나/장음 독음으로 바뀌고,
- * 나머지 가나·문자 문맥은 원문과 그대로 일치해야 통과한다.
+ * 나머지 가나·문자 문맥은 원문과 그대로 일치해야 통과한다. 숫자 구간은 그대로 남겨도 허용한다.
  *  例: 君の名前を呼ぶ → きみのなまえをよぶ (통과) / → さよならもう会わない (차단)
+ *     100の愛 → 100のあい (통과 · 숫자 유지 허용)
+ * v8: 가변 정규식 백트래킹(긴 한자 입력에서 수초~폭발)을 없애고 동적 Set(위치 집합)으로 판정한다 — O(n)급.
  */
 function jaKeepsText(original: string, suggested: string): boolean {
   const clean = (s: string) => s.replace(/[\s\p{P}\p{S}]/gu, "");
-  const parts = clean(original).split(/([\u3400-\u9FFF々ヶ0-9０-９]+)/u);
-  const pattern = parts
-    .map((p, i) =>
-      i % 2
-        ? `[ぁ-ゖァ-ヺー]{1,${p.length * 5 + 2}}`
-        : p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-    )
-    .join("");
-  return new RegExp("^" + pattern + "$", "u").test(clean(suggested));
+  const src = clean(original), out = clean(suggested);
+  const parts = src.split(/([\u3400-\u9FFF々ヶ0-9０-９]+)/u);
+  const kana = /^[ぁ-ゖァ-ヺー]$/u;
+  let ends = new Set<number>([0]);
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i];
+    const next = new Set<number>();
+    for (const at of ends) {
+      if (i % 2) {
+        for (let k = 0; k < p.length * 5 + 2 && at + k < out.length && kana.test(out[at + k]); k++) next.add(at + k + 1);
+        if (/^[0-9０-９]+$/.test(p) && out.startsWith(p, at)) next.add(at + p.length); // 숫자 유지 허용
+      } else if (out.startsWith(p, at)) next.add(at + p.length);
+    }
+    if (!next.size) return false;
+    ends = next;
+  }
+  return ends.has(out.length);
 }
 
 /**

@@ -15348,13 +15348,19 @@ function partnerLyricsHash(lyrics){
   return lx.replace(/\s/g, '').length ? ('#lyrics=' + encodeURIComponent(lx)) : '';
 }
 function partnerLangCode(){
-  /* v7: 화면 언어가 아니라 가사 언어(sunoLyricLang)를 ?lang= 으로 넘긴다 */
+  /* v8: partnerLangCode 는 화면(UI) 언어를 돌려준다 — MV 생성기·교정기 링크의 ?lang= 은 화면 언어(원래대로 복구) */
+  var lg = (typeof S !== 'undefined' && S && S.lang) ? S.lang : ((typeof LANG !== 'undefined' && LANG) ? LANG : 'ko');
+  lg = String(lg || '').toLowerCase();
+  return (typeof LANGS !== 'undefined' && LANGS.indexOf(lg) >= 0) ? lg : 'ko';
+}
+function partnerLyricLangCode(){
+  /* v8: 교정 대상(가사) 언어 — suno-pronounce-fixer 링크에만 ?lyric= 으로 따로 넘긴다 */
   var lg = '';
   try { lg = String(sunoLyricLang() || '').toLowerCase(); } catch(e){ lg = ''; }
   return (typeof LANGS !== 'undefined' && LANGS.indexOf(lg) >= 0) ? lg : 'ko';
 }
 function partnerPronounceUrl(lyrics){
-  return PARTNER_PRONOUNCE_URL + '?lang=' + encodeURIComponent(partnerLangCode()) + partnerLyricsHash(lyrics);
+  return PARTNER_PRONOUNCE_URL + '?lang=' + encodeURIComponent(partnerLangCode()) + '&lyric=' + encodeURIComponent(partnerLyricLangCode()) + partnerLyricsHash(lyrics);
 }
 function partnerMvUrl(lyrics){
   return PARTNER_MV_URL + '?lang=' + encodeURIComponent(partnerLangCode()) + partnerLyricsHash(lyrics);
@@ -15393,7 +15399,7 @@ function paintDonePartner(){
    · 한국어(ko)는 로컬 엔진이 이미 정밀하므로 버튼을 숨기고 ja/zh/en/es에서만 쓴다.
    · 사용자가 인라인 고지에 동의한 뒤에만 서버로 선택한 가사 줄을 보낸다.
    · AI 제안은 체크박스로 직접 체크해야만 가사 칸(#sunoLyricsOut)에 반영된다. */
-var SUNO_PR = { phase: 'idle', items: [], skipped: 0, message: '', lang: '', model: '', undoPrev: null, applying: false };
+var SUNO_PR = { phase: 'idle', items: [], skipped: 0, message: '', lang: '', model: '', undoPrev: null, undoApplied: null, applying: false };
 function sunoPrLang(){
   var lg = '';
   try { lg = String(sunoLyricLang() || '').toLowerCase(); } catch(e){ lg = ''; }
@@ -15461,7 +15467,7 @@ function sunoPrRender(){
   panel.innerHTML = html;
 }
 function sunoPrReset(){
-  SUNO_PR.phase = 'idle'; SUNO_PR.items = []; SUNO_PR.skipped = 0; SUNO_PR.message = ''; SUNO_PR.lang = ''; SUNO_PR.undoPrev = null;
+  SUNO_PR.phase = 'idle'; SUNO_PR.items = []; SUNO_PR.skipped = 0; SUNO_PR.message = ''; SUNO_PR.lang = ''; SUNO_PR.undoPrev = null; SUNO_PR.undoApplied = null;
   sunoPrRender();
 }
 function sunoPrRun(){
@@ -15517,13 +15523,15 @@ function sunoPrApply(){
   }
   if (!n){ toast(t('partner.suno.aiReviewNothing')); return; }
   var ly = el('sunoLyricsOut');
+  var appliedText = lines.join('\n');
   if (ly){
     SUNO_PR.applying = true;
-    ly.value = lines.join('\n');
+    ly.value = appliedText;
     try { ly.dispatchEvent(new Event('input', { bubbles: true })); } catch(e){}
     SUNO_PR.applying = false;
   }
   SUNO_PR.undoPrev = raw; /* v7: 반영 직후 1단계 실행 취소용 스냅샷 */
+  SUNO_PR.undoApplied = appliedText; /* v8: 이 값 그대로일 때만 되돌린다(수동 편집 보호) */
   try { updatePartnerLinks(); } catch(e){}
   toast(t('partner.suno.aiReviewApplied'));
   SUNO_PR.phase = 'applied'; SUNO_PR.items = []; SUNO_PR.skipped = 0; SUNO_PR.message = '';
@@ -15531,9 +15539,17 @@ function sunoPrApply(){
 }
 function sunoPrUndo(){
   var ly = el('sunoLyricsOut');
-  if (!ly || typeof SUNO_PR.undoPrev !== 'string'){ toast(t('partner.suno.aiReviewNothing')); return; }
+  if (!ly || typeof SUNO_PR.undoPrev !== 'string' || typeof SUNO_PR.undoApplied !== 'string'){ toast(t('partner.suno.aiReviewNothing')); return; }
+  /* v8: 반영한 값에서 사용자가 가사를 한 글자라도 고치면 되돌리지 않는다(수동 편집 덮어쓰기 방지) */
+  if (String(ly.value || '') !== SUNO_PR.undoApplied){
+    SUNO_PR.undoPrev = null; SUNO_PR.undoApplied = null;
+    SUNO_PR.phase = 'idle'; SUNO_PR.items = []; SUNO_PR.skipped = 0; SUNO_PR.message = '';
+    sunoPrRender();
+    toast(t('partner.suno.aiReviewNothing'));
+    return;
+  }
   var prev = SUNO_PR.undoPrev;
-  SUNO_PR.undoPrev = null;
+  SUNO_PR.undoPrev = null; SUNO_PR.undoApplied = null;
   SUNO_PR.applying = true;
   ly.value = prev;
   try { ly.dispatchEvent(new Event('input', { bubbles: true })); } catch(e){}
@@ -21663,7 +21679,7 @@ function bindEvents(){
     var base = SUNO.ai ? SUNO.aiDraft : SUNO.templateDraft;
     SUNO.dirty = base ? (val !== base) : (val.length > 0);
     /* v7: AI 반영 직후 사용자가 가사를 직접 고치면 1단계 실행 취소 제안을 내린다 */
-    if (!SUNO_PR.applying && SUNO_PR.phase === 'applied'){ SUNO_PR.undoPrev = null; SUNO_PR.phase = 'idle'; SUNO_PR.message = ''; }
+    if (!SUNO_PR.applying && SUNO_PR.phase === 'applied'){ SUNO_PR.undoPrev = null; SUNO_PR.undoApplied = null; SUNO_PR.phase = 'idle'; SUNO_PR.message = ''; }
     sunoUpdateCounts();
     sunoUpdateAiUI();
     if (typeof updatePartnerLinks === 'function') updatePartnerLinks();
