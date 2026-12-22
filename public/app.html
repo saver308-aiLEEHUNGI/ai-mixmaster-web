@@ -1849,6 +1849,21 @@
   .la-link-btn:hover{ border-color:var(--gold); }
   .la-link-btn:active{ transform:translateY(1px); }
   .la-inline-note{ font-size:.64rem; line-height:1.5; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere; }
+  .la-link-btn[hidden]{ display:none !important; }
+  button.la-link-btn{ cursor:pointer; font-family:inherit; }
+  .suno-ai-pron{ margin-top:8px; border:1px solid rgba(95,216,232,.45); border-radius:11px; background:rgba(95,216,232,.06); padding:9px 11px; display:flex; flex-direction:column; gap:7px; font-size:.72rem; color:#d4f1f5; line-height:1.55; overflow-wrap:anywhere; }
+  .suno-ai-pron[hidden]{ display:none !important; }
+  .suno-ai-pron-actions{ display:flex; flex-wrap:wrap; gap:7px; }
+  .suno-ai-pron-actions button{ min-height:40px; padding:0 12px; border-radius:9px; border:1px solid var(--line-2); background:var(--panel-2); color:var(--txt); font-weight:800; font-size:.72rem; cursor:pointer; }
+  .suno-ai-pron-actions button.primary{ border-color:rgba(62,224,164,.55); background:rgba(62,224,164,.15); color:#b9f7df; }
+  .suno-ai-pron-item{ border:1px solid rgba(95,216,232,.3); border-radius:9px; padding:7px 9px; display:flex; flex-direction:column; gap:3px; background:rgba(0,0,0,.12); }
+  .suno-ai-pron-item .pa-badge{ display:inline-block; font-size:.62rem; font-weight:900; color:#bff0f6; margin-right:5px; }
+  .suno-ai-pron-item .pa-orig{ color:var(--muted); font-size:.68rem; }
+  .suno-ai-pron-item .pa-sug{ color:#e8fbfd; font-weight:700; }
+  .suno-ai-pron-item .pa-read{ color:#c7f2f8; }
+  .suno-ai-pron-item .pa-note{ color:var(--muted); font-size:.68rem; }
+  .suno-ai-pron-item label{ display:inline-flex; align-items:center; gap:6px; min-height:40px; font-weight:800; color:#bff0f6; cursor:pointer; }
+  .suno-ai-pron-item input{ width:18px; height:18px; accent-color:var(--gold); }
   .la-done{
     margin-top:8px; padding:11px 12px 10px; border:1px solid var(--gold); border-radius:13px;
     background:linear-gradient(180deg,rgba(226,183,106,.12),rgba(0,0,0,0) 60%),var(--panel-2);
@@ -3035,9 +3050,11 @@
         <div class="la-inline-t" data-i18n="partner.suno.title">이 가사로 이어서 만들기</div>
         <div class="la-inline-btns">
           <a class="la-link-btn" id="sunoPronLink" href="https://suno-pronounce-fixer.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="partner.suno.pron">🎙️ 발음·음절 교정기에서 점검</a>
+          <button class="la-link-btn" id="sunoAiPronBtn" type="button" hidden data-i18n="partner.suno.aiReviewBtn">✨ AI 발음·독음 정밀 점검</button>
           <a class="la-link-btn" id="sunoMvLink" href="https://shortform-mv-maker.vercel.app/?lang=ko" target="_blank" rel="noopener noreferrer" data-i18n="partner.suno.mv">🎬 이 가사로 15초 숏폼 MV 만들기</a>
         </div>
         <p class="la-inline-note" data-i18n="partner.suno.note">가사는 주소(#lyrics=)로만 전달되며 서버에 저장되지 않습니다.</p>
+        <div class="suno-ai-pron" id="sunoAiPronPanel" hidden></div>
       </div>
     </div>
 
@@ -4315,6 +4332,25 @@ var I18N = {
     "partner.mv.cta": "숏폼 MV 생성기 열기 →",
     "partner.suno.title": "이 가사로 이어서 만들기",
     "partner.suno.pron": "🎙️ 발음·음절 교정기에서 점검",
+    "partner.suno.aiReviewBtn": "✨ AI 발음·독음 정밀 점검",
+    "partner.suno.aiReviewConsent": "선택한 가사 줄만 Claude/GPT로 전송해 한자·다음자·동음이의어의 문맥 발음을 점검합니다. 서버에 저장되지 않습니다.",
+    "partner.suno.aiReviewAnalyze": "동의하고 점검",
+    "partner.suno.aiReviewCancel": "취소",
+    "partner.suno.aiReviewLoading": "AI가 문맥 발음을 점검하는 중이에요…",
+    "partner.suno.aiReviewDone": "✨ AI 정밀 점검 결과",
+    "partner.suno.aiReviewSuggestion": "제안",
+    "partner.suno.aiReviewReading": "읽기",
+    "partner.suno.aiReviewApplyCheck": "이 제안 반영",
+    "partner.suno.aiReviewApplyBtn": "선택한 제안을 가사에 반영",
+    "partner.suno.aiReviewPickNone": "반영할 제안을 먼저 체크해 주세요.",
+    "partner.suno.aiReviewNothing": "가사에서 일치하는 줄을 찾지 못했어요. (원문이 바뀌었을 수 있어요)",
+    "partner.suno.aiReviewApplied": "선택한 AI 제안을 가사에 반영했어요.",
+    "partner.suno.aiReviewNoLines": "점검할 가사 줄이 없어요. (섹션 태그 제외 · 1줄 200자 이하 · 30줄 · 전체 1,500자 이하)",
+    "partner.suno.aiReviewPartial": "가사 줄 중 {n}줄은 길이 제한으로 이번 점검에서 제외했어요.",
+    "partner.suno.aiReviewUnauthorized": "AI 정밀 점검은 AI MIX MASTERING 로그인 후 이용할 수 있어요.",
+    "partner.suno.aiReviewNeedLogin": "AI 정밀 점검은 로그인 후 이용할 수 있어요.",
+    "partner.suno.aiReviewFailed": "AI 정밀 점검에 실패했어요. 잠시 후 다시 시도해 주세요.",
+    "partner.suno.aiReviewRetry": "다시 시도",
     "partner.suno.mv": "🎬 이 가사로 15초 숏폼 MV 만들기",
     "partner.suno.note": "가사는 주소(#lyrics=)로만 전달되며 서버에 저장되지 않습니다.",
     "partner.done.title": "🎁 완성한 곡으로 이어서 만들기",
@@ -5517,6 +5553,25 @@ var I18N = {
     "partner.mv.cta": "Open the MV maker →",
     "partner.suno.title": "Continue with these lyrics",
     "partner.suno.pron": "🎙️ Check in the pronunciation & syllable fixer",
+    "partner.suno.aiReviewBtn": "✨ AI pronunciation/reading check",
+    "partner.suno.aiReviewConsent": "Only the selected lyric lines are sent to Claude/GPT to check the contextual reading of kanji, polyphones and heteronyms. Not stored on the server.",
+    "partner.suno.aiReviewAnalyze": "Agree and check",
+    "partner.suno.aiReviewCancel": "Cancel",
+    "partner.suno.aiReviewLoading": "AI is checking the contextual pronunciation…",
+    "partner.suno.aiReviewDone": "✨ AI precision check results",
+    "partner.suno.aiReviewSuggestion": "Suggestion",
+    "partner.suno.aiReviewReading": "Reading",
+    "partner.suno.aiReviewApplyCheck": "Apply this suggestion",
+    "partner.suno.aiReviewApplyBtn": "Apply selected suggestions to lyrics",
+    "partner.suno.aiReviewPickNone": "Tick the suggestions you want to apply first.",
+    "partner.suno.aiReviewNothing": "No matching lyric lines were found. (The original text may have changed.)",
+    "partner.suno.aiReviewApplied": "Applied the selected AI suggestions to the lyrics.",
+    "partner.suno.aiReviewNoLines": "No lyric lines to check. (Section tags excluded · max 200 chars/line · 30 lines · 1,500 chars total)",
+    "partner.suno.aiReviewPartial": "{n} lines were left out of this run because of the length limit.",
+    "partner.suno.aiReviewUnauthorized": "AI precision check is available after signing in to AI MIX MASTERING.",
+    "partner.suno.aiReviewNeedLogin": "AI precision check is available after signing in.",
+    "partner.suno.aiReviewFailed": "AI precision check failed. Please try again later.",
+    "partner.suno.aiReviewRetry": "Try again",
     "partner.suno.mv": "🎬 Make a 15s shortform MV with these lyrics",
     "partner.suno.note": "Lyrics are passed only in the URL (#lyrics=) and are not stored on a server.",
     "partner.done.title": "🎁 Continue with your finished track",
@@ -6719,6 +6774,25 @@ var I18N = {
     "partner.mv.cta": "ショートMVメーカーを開く →",
     "partner.suno.title": "この歌詞で続けて作る",
     "partner.suno.pron": "🎙️ 発音・音節矯正ツールで点検",
+    "partner.suno.aiReviewBtn": "✨ AI 発音・読み 精密チェック",
+    "partner.suno.aiReviewConsent": "選択した歌詞の行だけをClaude/GPTに送り、漢字・多音字・同綴異音語の文脈上の読みを点検します。サーバーには保存されません。",
+    "partner.suno.aiReviewAnalyze": "同意して点検",
+    "partner.suno.aiReviewCancel": "キャンセル",
+    "partner.suno.aiReviewLoading": "AIが文脈上の発音を点検中です…",
+    "partner.suno.aiReviewDone": "✨ AI精密チェック結果",
+    "partner.suno.aiReviewSuggestion": "提案",
+    "partner.suno.aiReviewReading": "読み",
+    "partner.suno.aiReviewApplyCheck": "この提案を反映",
+    "partner.suno.aiReviewApplyBtn": "選択した提案を歌詞に反映",
+    "partner.suno.aiReviewPickNone": "反映する提案を先にチェックしてください。",
+    "partner.suno.aiReviewNothing": "歌詞から一致する行が見つかりませんでした。（原文が変わった可能性があります）",
+    "partner.suno.aiReviewApplied": "選択したAI提案を歌詞に反映しました。",
+    "partner.suno.aiReviewNoLines": "点検する歌詞の行がありません。（セクションタグ除外 · 1行200文字以下 · 30行 · 合計1,500文字以下）",
+    "partner.suno.aiReviewPartial": "長さ制限のため{n}行は今回の点検から除外しました。",
+    "partner.suno.aiReviewUnauthorized": "AI精密チェックはAI MIX MASTERINGにログインすると利用できます。",
+    "partner.suno.aiReviewNeedLogin": "AI精密チェックはログイン後に利用できます。",
+    "partner.suno.aiReviewFailed": "AI精密チェックに失敗しました。しばらくしてからお試しください。",
+    "partner.suno.aiReviewRetry": "もう一度",
     "partner.suno.mv": "🎬 この歌詞で15秒ショートMVを作る",
     "partner.suno.note": "歌詞はURL（#lyrics=）でのみ渡され、サーバーには保存されません。",
     "partner.done.title": "🎁 完成した曲で続けて作る",
@@ -7921,6 +7995,25 @@ var I18N = {
     "partner.mv.cta": "打开短视频 MV 生成器 →",
     "partner.suno.title": "用这段歌词继续制作",
     "partner.suno.pron": "🎙️ 用发音·音节校正器检查",
+    "partner.suno.aiReviewBtn": "✨ AI 发音·读音精准检查",
+    "partner.suno.aiReviewConsent": "只把选中的歌词行发送给 Claude/GPT，检查汉字、多音字、同形异音词的语境读音。服务器不会保存。",
+    "partner.suno.aiReviewAnalyze": "同意并检查",
+    "partner.suno.aiReviewCancel": "取消",
+    "partner.suno.aiReviewLoading": "AI 正在检查语境读音…",
+    "partner.suno.aiReviewDone": "✨ AI 精准检查结果",
+    "partner.suno.aiReviewSuggestion": "建议",
+    "partner.suno.aiReviewReading": "读音",
+    "partner.suno.aiReviewApplyCheck": "应用此建议",
+    "partner.suno.aiReviewApplyBtn": "把选中的建议应用到歌词",
+    "partner.suno.aiReviewPickNone": "请先勾选要应用的建议。",
+    "partner.suno.aiReviewNothing": "没有在歌词中找到匹配的行。（原文可能已改变）",
+    "partner.suno.aiReviewApplied": "已将选中的 AI 建议应用到歌词。",
+    "partner.suno.aiReviewNoLines": "没有可检查的歌词行。（不含段落标签 · 每行 200 字以内 · 30 行 · 合计 1,500 字以内）",
+    "partner.suno.aiReviewPartial": "因长度限制，有 {n} 行本次未检查。",
+    "partner.suno.aiReviewUnauthorized": "登录 AI MIX MASTERING 后即可使用 AI 精准检查。",
+    "partner.suno.aiReviewNeedLogin": "登录后即可使用 AI 精准检查。",
+    "partner.suno.aiReviewFailed": "AI 精准检查失败，请稍后再试。",
+    "partner.suno.aiReviewRetry": "重试",
     "partner.suno.mv": "🎬 用这段歌词制作15秒短视频 MV",
     "partner.suno.note": "歌词仅通过网址（#lyrics=）传递，不会保存到服务器。",
     "partner.done.title": "🎁 用完成的歌曲继续制作",
@@ -9123,6 +9216,25 @@ var I18N = {
     "partner.mv.cta": "Abrir el creador de MV →",
     "partner.suno.title": "Continuar con esta letra",
     "partner.suno.pron": "🎙️ Revisar en el corrector de pronunciación y sílabas",
+    "partner.suno.aiReviewBtn": "✨ Revisión IA fina de pronunciación/lectura",
+    "partner.suno.aiReviewConsent": "Solo las líneas de letra seleccionadas se envían a Claude/GPT para revisar la lectura contextual de kanji, polifonía y homógrafos. No se guardan en el servidor.",
+    "partner.suno.aiReviewAnalyze": "Aceptar y revisar",
+    "partner.suno.aiReviewCancel": "Cancelar",
+    "partner.suno.aiReviewLoading": "La IA está revisando la pronunciación contextual…",
+    "partner.suno.aiReviewDone": "✨ Resultados de la revisión IA fina",
+    "partner.suno.aiReviewSuggestion": "Sugerencia",
+    "partner.suno.aiReviewReading": "Lectura",
+    "partner.suno.aiReviewApplyCheck": "Aplicar esta sugerencia",
+    "partner.suno.aiReviewApplyBtn": "Aplicar sugerencias seleccionadas a la letra",
+    "partner.suno.aiReviewPickNone": "Marca primero las sugerencias que quieras aplicar.",
+    "partner.suno.aiReviewNothing": "No se encontraron líneas coincidentes en la letra. (El texto original puede haber cambiado.)",
+    "partner.suno.aiReviewApplied": "Se aplicaron las sugerencias de IA seleccionadas a la letra.",
+    "partner.suno.aiReviewNoLines": "No hay líneas de letra para revisar. (Sin etiquetas de sección · máx. 200 car./línea · 30 líneas · 1.500 car. en total)",
+    "partner.suno.aiReviewPartial": "Por límite de longitud, {n} líneas quedaron fuera de esta revisión.",
+    "partner.suno.aiReviewUnauthorized": "La revisión IA fina está disponible tras iniciar sesión en AI MIX MASTERING.",
+    "partner.suno.aiReviewNeedLogin": "La revisión IA fina está disponible tras iniciar sesión.",
+    "partner.suno.aiReviewFailed": "La revisión IA fina falló. Inténtalo de nuevo más tarde.",
+    "partner.suno.aiReviewRetry": "Reintentar",
     "partner.suno.mv": "🎬 Crear un MV corto de 15 s con esta letra",
     "partner.suno.note": "La letra solo se pasa en la URL (#lyrics=) y no se guarda en ningún servidor.",
     "partner.done.title": "🎁 Continuar con tu pista terminada",
@@ -15256,6 +15368,7 @@ function updatePartnerLinks(){
   a = el('doneMvLink'); if (a) a.setAttribute('href', partnerMvUrl(doneLy));
   var note = el('donePartnerNote');
   if (note) note.setAttribute('data-lyrics', doneLy.trim() ? '1' : '0');
+  if (typeof sunoPrRender === 'function'){ try { sunoPrRender(); } catch(e){} }
 }
 function paintDonePartner(){
   var box = el('donePartnerCard');
@@ -15263,6 +15376,153 @@ function paintDonePartner(){
   var show = !!(renderState === 'done' && lastRender);
   box.hidden = !show;
   if (show) updatePartnerLinks();
+}
+/* ✨ AI 발음·독음 정밀 점검 (POST /api/pronounce-review) — Suno 가사 모달 인라인
+   · 이미 로그인된 사용자가 원할 때만 호출한다(로그인 전에는 버튼 숨김).
+   · 한국어(ko)는 로컬 엔진이 이미 정밀하므로 버튼을 숨기고 ja/zh/en/es에서만 쓴다.
+   · 사용자가 인라인 고지에 동의한 뒤에만 서버로 선택한 가사 줄을 보낸다.
+   · AI 제안은 체크박스로 직접 체크해야만 가사 칸(#sunoLyricsOut)에 반영된다. */
+var SUNO_PR = { phase: 'idle', items: [], skipped: 0, message: '', lang: '' };
+function sunoPrLang(){
+  var lg = '';
+  try { lg = String(sunoLyricLang() || '').toLowerCase(); } catch(e){ lg = ''; }
+  return (lg === 'ja' || lg === 'zh' || lg === 'en' || lg === 'es') ? lg : '';
+}
+function sunoPrNeedLines(){
+  var raw = String(sunoCurrentLyrics() || '').replace(/\r\n?/g, '\n');
+  var arr = raw.split('\n');
+  var out = [], total = 0, skipped = 0;
+  for (var i = 0; i < arr.length; i++){
+    var s = String(arr[i] || '').replace(/^\s+|\s+$/g, '');
+    if (!s) continue;
+    if (/^\[[^\]]+\]\s*$/.test(s) || /^\([^()]*\)\s*$/.test(s)) continue; /* [Verse 1] 같은 섹션 태그·아드립 제외 */
+    if (out.length >= 30 || s.length > 200 || total + s.length > 1500){ skipped++; continue; }
+    out.push({ idx: out.length + 1, text: s });
+    total += s.length;
+  }
+  return { lines: out, skipped: skipped };
+}
+function sunoPrRender(){
+  var btn = el('sunoAiPronBtn'), panel = el('sunoAiPronPanel');
+  if (!btn || !panel) return;
+  var lang = sunoPrLang();
+  btn.hidden = !(account && lang);
+  if (btn.hidden){ panel.hidden = true; panel.innerHTML = ''; return; }
+  var p = SUNO_PR.phase;
+  if (p === 'idle'){ panel.hidden = true; panel.innerHTML = ''; return; }
+  panel.hidden = false;
+  var html = '';
+  if (p === 'consent'){
+    html = '<div>' + esc(t('partner.suno.aiReviewConsent')) + '</div>' +
+      '<div class="suno-ai-pron-actions"><button type="button" class="primary" data-pr-act="run">' + esc(t('partner.suno.aiReviewAnalyze')) + '</button><button type="button" data-pr-act="cancel">' + esc(t('partner.suno.aiReviewCancel')) + '</button></div>';
+  } else if (p === 'loading'){
+    html = '<div>' + esc(t('partner.suno.aiReviewLoading')) + '</div>';
+  } else if (p === 'error'){
+    html = '<div>⚠️ ' + esc(SUNO_PR.message || t('partner.suno.aiReviewFailed')) + '</div>' +
+      '<div class="suno-ai-pron-actions"><button type="button" class="primary" data-pr-act="consent">' + esc(t('partner.suno.aiReviewRetry')) + '</button><button type="button" data-pr-act="cancel">' + esc(t('partner.suno.aiReviewCancel')) + '</button></div>';
+  } else if (p === 'done'){
+    html = '<div><b>' + esc(t('partner.suno.aiReviewDone')) + (SUNO_PR.model ? ' · ' + esc(SUNO_PR.model) : '') + '</b></div>';
+    if (SUNO_PR.skipped > 0) html += '<div>' + esc(t('partner.suno.aiReviewPartial', { n: SUNO_PR.skipped })) + '</div>';
+    for (var i = 0; i < SUNO_PR.items.length; i++){
+      var it = SUNO_PR.items[i] || {};
+      var changed = !!(it.suggested && it.suggested !== it.original);
+      html += '<div class="suno-ai-pron-item" data-pr-idx="' + esc(String(it.idx)) + '">' +
+        '<div class="pa-orig"><span class="pa-badge">#' + esc(String(it.idx)) + '</span>' + esc(String(it.original || '')) + '</div>' +
+        (changed ? '<div class="pa-sug"><span class="pa-badge">' + esc(t('partner.suno.aiReviewSuggestion')) + '</span>' + esc(String(it.suggested)) + '</div>' : '') +
+        (it.reading ? '<div class="pa-read"><span class="pa-badge">' + esc(t('partner.suno.aiReviewReading')) + '</span>' + esc(String(it.reading)) + '</div>' : '') +
+        (it.note ? '<div class="pa-note">' + esc(String(it.note)) + '</div>' : '') +
+        '<label><input type="checkbox" data-pr-chk="' + i + '"><span>' + esc(t('partner.suno.aiReviewApplyCheck')) + '</span></label>' +
+      '</div>';
+    }
+    html += '<div class="suno-ai-pron-actions"><button type="button" class="primary" data-pr-act="apply">' + esc(t('partner.suno.aiReviewApplyBtn')) + '</button><button type="button" data-pr-act="cancel">' + esc(t('partner.suno.aiReviewCancel')) + '</button></div>';
+  }
+  panel.innerHTML = html;
+}
+function sunoPrReset(){
+  SUNO_PR.phase = 'idle'; SUNO_PR.items = []; SUNO_PR.skipped = 0; SUNO_PR.message = ''; SUNO_PR.lang = '';
+  sunoPrRender();
+}
+function sunoPrRun(){
+  var lang = sunoPrLang();
+  if (!lang) return;
+  var need = sunoPrNeedLines();
+  if (!need.lines.length){ SUNO_PR.phase = 'error'; SUNO_PR.message = t('partner.suno.aiReviewNoLines'); sunoPrRender(); return; }
+  SUNO_PR.skipped = need.skipped;
+  SUNO_PR.lang = lang;
+  SUNO_PR.phase = 'loading'; SUNO_PR.message = '';
+  sunoPrRender();
+  api('/api/pronounce-review', { lang: lang, lines: need.lines }).then(function(d){
+    if (d && d.ok && d.items && d.items.length){
+      SUNO_PR.items = d.items;
+      SUNO_PR.phase = 'done';
+      SUNO_PR.model = d.model || d.provider || '';
+      sunoPrRender();
+      return;
+    }
+    if (d && d.code === 'unauthorized'){
+      SUNO_PR.phase = 'error';
+      SUNO_PR.message = t('partner.suno.aiReviewUnauthorized');
+      sunoPrRender();
+      try { openAuth('login', SUNO_PR.message); } catch(e){}
+      return;
+    }
+    SUNO_PR.phase = 'error';
+    SUNO_PR.message = (d && (d.message || d.error)) ? String(d.message || d.error) : t('partner.suno.aiReviewFailed');
+    sunoPrRender();
+  }).catch(function(){
+    SUNO_PR.phase = 'error'; SUNO_PR.message = t('partner.suno.aiReviewFailed'); sunoPrRender();
+  });
+}
+function sunoPrApply(){
+  var panel = el('sunoAiPronPanel');
+  if (!panel) return;
+  var picked = [];
+  var boxes = panel.querySelectorAll('input[data-pr-chk]');
+  for (var b = 0; b < boxes.length; b++){
+    if (boxes[b].checked){ var it = SUNO_PR.items[Number(boxes[b].getAttribute('data-pr-chk'))]; if (it) picked.push(it); }
+  }
+  if (!picked.length){ toast(t('partner.suno.aiReviewPickNone')); return; }
+  var map = {};
+  for (var k = 0; k < picked.length; k++){
+    if (picked[k].suggested && picked[k].original) map[String(picked[k].original).replace(/^\s+|\s+$/g, '')] = picked[k].suggested;
+  }
+  var raw = String(sunoCurrentLyrics() || '').replace(/\r\n?/g, '\n');
+  var lines = raw.split('\n');
+  var n = 0;
+  for (var j = 0; j < lines.length; j++){
+    var tr = String(lines[j]).replace(/^\s+|\s+$/g, '');
+    if (Object.prototype.hasOwnProperty.call(map, tr) && map[tr]){ lines[j] = map[tr]; n++; }
+  }
+  if (!n){ toast(t('partner.suno.aiReviewNothing')); return; }
+  var ly = el('sunoLyricsOut');
+  if (ly){
+    ly.value = lines.join('\n');
+    try { ly.dispatchEvent(new Event('input', { bubbles: true })); } catch(e){}
+  }
+  try { updatePartnerLinks(); } catch(e){}
+  toast(t('partner.suno.aiReviewApplied'));
+  SUNO_PR.phase = 'idle'; SUNO_PR.items = []; SUNO_PR.skipped = 0; SUNO_PR.message = '';
+  sunoPrRender();
+}
+function sunoPrBtnClick(){
+  if (!account){
+    var msg = t('partner.suno.aiReviewNeedLogin');
+    toast(msg);
+    try { openAuth('login', msg); } catch(e){}
+    return;
+  }
+  if (!sunoPrLang()) return;
+  SUNO_PR.phase = 'consent'; SUNO_PR.message = ''; SUNO_PR.items = []; SUNO_PR.skipped = 0;
+  sunoPrRender();
+  try { var p = el('sunoAiPronPanel'); if (p && p.scrollIntoView) p.scrollIntoView({ block: 'nearest' }); } catch(e){}
+}
+function sunoPrPanelClick(e){
+  var b = e.target && e.target.closest ? e.target.closest('button[data-pr-act]') : null;
+  if (!b) return;
+  var act = b.getAttribute('data-pr-act');
+  if (act === 'run' || act === 'consent'){ sunoPrRun(); return; }
+  if (act === 'apply'){ sunoPrApply(); return; }
+  if (act === 'cancel'){ sunoPrReset(); return; }
 }
 /* 문자 편집 거리(Levenshtein) — AI 초안/예시 원문 대비 사용자가 직접 고친 비율 계산용 */
 function sunoLevenshtein(a, b){
@@ -21353,6 +21613,10 @@ function bindEvents(){
     if (SUNO.dirty){ sunoAskRewriteDirty(); return; }
     sunoNextExample();
   });
+  var sunoPrBtn = el('sunoAiPronBtn');
+  if (sunoPrBtn) sunoPrBtn.addEventListener('click', sunoPrBtnClick);
+  var sunoPrPanel = el('sunoAiPronPanel');
+  if (sunoPrPanel) sunoPrPanel.addEventListener('click', sunoPrPanelClick);
   var sunoLy = el('sunoLyricsOut');
   if (sunoLy) sunoLy.addEventListener('input', function(){
     var val = String(sunoLy.value || '');
