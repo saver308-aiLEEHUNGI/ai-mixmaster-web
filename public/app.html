@@ -15225,12 +15225,16 @@ function partnerLyricsHash(lyrics){
   var lx = String(lyrics == null ? '' : lyrics).replace(/\s+$/, '');
   return lx.replace(/\s/g, '').length ? ('#lyrics=' + encodeURIComponent(lx)) : '';
 }
+function partnerLangCode(){
+  var lg = (typeof S !== 'undefined' && S && S.lang) ? S.lang : ((typeof LANG !== 'undefined' && LANG) ? LANG : 'ko');
+  lg = String(lg || '').toLowerCase();
+  return (typeof LANGS !== 'undefined' && LANGS.indexOf(lg) >= 0) ? lg : 'ko';
+}
 function partnerPronounceUrl(lyrics){
-  return PARTNER_PRONOUNCE_URL + partnerLyricsHash(lyrics);
+  return PARTNER_PRONOUNCE_URL + '?lang=' + encodeURIComponent(partnerLangCode()) + partnerLyricsHash(lyrics);
 }
 function partnerMvUrl(lyrics){
-  var lg = (typeof S !== 'undefined' && S && S.lang) ? S.lang : ((typeof LANG !== 'undefined' && LANG) ? LANG : 'ko');
-  return PARTNER_MV_URL + '?lang=' + encodeURIComponent(lg) + partnerLyricsHash(lyrics);
+  return PARTNER_MV_URL + '?lang=' + encodeURIComponent(partnerLangCode()) + partnerLyricsHash(lyrics);
 }
 function partnerDoneLyrics(){
   try {
@@ -15241,7 +15245,7 @@ function partnerDoneLyrics(){
 }
 function updatePartnerLinks(){
   var a;
-  a = el('partnerPronLink'); if (a) a.setAttribute('href', PARTNER_PRONOUNCE_URL);
+  a = el('partnerPronLink'); if (a) a.setAttribute('href', partnerPronounceUrl(''));
   a = el('partnerMvLink'); if (a) a.setAttribute('href', partnerMvUrl(''));
   var modalLy = '';
   try { modalLy = (SUNO.vocal === 'instr') ? '' : String(sunoCurrentLyrics() || ''); } catch(e){ modalLy = ''; }
