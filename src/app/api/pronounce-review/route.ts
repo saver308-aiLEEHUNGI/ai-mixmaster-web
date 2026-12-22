@@ -179,16 +179,16 @@ function validateBody(raw: unknown): { ok: true; lang: ReviewLang; lines: ValidL
   const parsed = bodySchema.safeParse(raw);
   if (!parsed.success) {
     const first = parsed.error.issues[0];
-    const path = first?.path?.join(".") || "body";
-    const map: Record<string, string> = {
-      lang: "lang 은 ja, zh, en, es 중 하나여야 합니다.",
-      lines: `lines 는 1~${MAX_LINES}줄이어야 하며 각 줄 text 는 1~${MAX_LINE_CHARS}자여야 합니다.`,
-      "lines.idx": "각 줄의 idx 는 1 이상의 정수여야 합니다.",
-      "lines.text": `각 줄 text 는 1~${MAX_LINE_CHARS}자여야 합니다.`,
-    };
+    const p0 = String(first?.path?.[0] ?? "");
+    const p1 = String(first?.path?.[1] ?? "");
+    let message = "입력값을 확인해 주세요.";
+    if (p0 === "lang") message = "lang 은 ja, zh, en, es 중 하나여야 합니다.";
+    else if (p0 === "lines" && p1 === "text") message = `각 줄 text 는 1~${MAX_LINE_CHARS}자여야 합니다.`;
+    else if (p0 === "lines" && p1 === "idx") message = "각 줄의 idx 는 1 이상의 정수여야 합니다.";
+    else if (p0 === "lines") message = `lines 는 1~${MAX_LINES}줄이어야 합니다. (각 줄 1~${MAX_LINE_CHARS}자)`;
     return {
       ok: false,
-      message: map[path] || `입력값을 확인해 주세요. (${first?.message || "invalid"})`,
+      message,
       issues: parsed.error.flatten(),
     };
   }
@@ -220,9 +220,9 @@ function validateBody(raw: unknown): { ok: true; lang: ReviewLang; lines: ValidL
 
 const LANG_RULE: Record<ReviewLang, string> = {
   ja: `Language: Japanese (ja).
-- suggested: rewrite the FULL line with kanji words replaced by their contextually correct hiragana/katakana reading for singing. Keep all existing kana, particles, numbers, Latin letters and punctuation as originally written. Never paraphrase, translate, drop or add words. If no kanji needs a reading, return the original line unchanged.
-- reading: compact memo of the key kanji readings in the line (e.g. "名前→なまえ, 呼ぶ→よぶ").
-- note: one short Korean sentence explaining the chosen reading (ambiguity, 熟字訓, 人名, 数字+助数詞 etc.).`,
+- suggested: rewrite the FULL line for singing with EVERY kanji word replaced by its contextually correct hiragana/katakana reading. No kanji may remain in suggested: convert all kanji, including kanji inside number+counter expressions (e.g. 君→きみ, 名前→なまえ, 呼ぶ→よぶ, 1人→ひとり, 月光→げっこう). Keep the same words, particles, okurigana, punctuation and meaning; never paraphrase, translate, drop or add words. Digits with no kanji may stay as written only if they are standalone numbers — still prefer reading them in kana when a counter follows. If the line has no kanji at all, return the original line unchanged.
+- reading: compact memo of the key kanji readings in the line (e.g. "名前→なまえ, 呼ぶ→よぶ, 1人→ひとり").
+- note: one short Korean sentence explaining the chosen reading (ambiguity, 熟字訓, 人名, 数字+助数詞 etc.). Write the Korean sentence in Hangul only — never mix Hangul into a Japanese word (write 요ぶ X, write よぶ or '요부' in Hangul O).`,
   zh: `Language: Mandarin Chinese (zh).
 - suggested: keep the original Hanzi characters EXACTLY as written (meaning and wording must never change). You may ONLY add spaces between words to help rhythm; otherwise suggested = original. Do not replace a character with a homophone.
 - reading: full-line Hanyu Pinyin with tone marks for the correct contextual readings (resolve polyphones, e.g. 长→cháng, 乐→lè, 还→hái, 弹→tán, 着→zhe). Use spaces between words and keep punctuation.
