@@ -200,7 +200,13 @@ export async function POST(req: Request) {
       );
     }
     if (charge.decision === "quota_exhausted") {
-      await revertCreated();
+      /* 한도 소진은 이 작업을 실패로 정리한다 — 대기 중 작업(row)이 남아 job 생성 상한을 잡아먹지 않게.
+         다음 달·한도 회복 후에는 새 작업으로 다시 실행하면 된다. */
+      await db
+        .from("aimm_jobs")
+        .update({ status: "failed", error: "이번 달 한도를 모두 사용했습니다." })
+        .eq("id", jobId)
+        .eq("status", "dispatching");
       return err(
         "quota_exhausted",
         `이번 달 무료 베타 ${limit}곡을 모두 사용했습니다.`,
