@@ -244,8 +244,9 @@ You NEVER rewrite lyrics: the words, meaning, tense, nuance and imagery must sta
 TASK: For every input line, return exactly one item that helps Suno sing the line with the correct pronunciation.
 
 OUTPUT FORMAT — return ONLY one valid JSON object, no markdown fences, no commentary, no extra keys:
-{"items":[{"idx":<same integer idx as input>,"original":"<the exact input line, unchanged>","suggested":"<candidate text for the Suno lyrics as defined below>","reading":"<pronunciation hint>","note":"<short Korean explanation>","confidence":<number 0..1>}]}
-- Include exactly one item for EVERY input line, in input order, with the same idx and original.
+{"items":[{"idx":<same integer idx as input>,"suggested":"<candidate text for the Suno lyrics as defined below>","reading":"<pronunciation hint>","note":"<short Korean explanation>","confidence":<number 0..1>}]}
+- Include exactly one item for EVERY input line, in input order, with the same idx.
+- Do NOT include an "original" field: the server already has the input line for each idx.
 - confidence: 0..1 (how sure you are of the contextual reading).
 
 ${LANG_RULE[lang]}`;
@@ -395,8 +396,26 @@ function expandSpanishAbbrev(s: string): string {
 }
 
 /**
+ * 일본어 의미 보존 검사 — 한자·숫자 구간만 히라가나/가타카나/장음 독음으로 바뀌고,
+ * 나머지 가나·문자 문맥은 원문과 그대로 일치해야 통과한다.
+ *  例: 君の名前を呼ぶ → きみのなまえをよぶ (통과) / → さよならもう会わない (차단)
+ */
+function jaKeepsText(original: string, suggested: string): boolean {
+  const clean = (s: string) => s.replace(/[\s\p{P}\p{S}]/gu, "");
+  const parts = clean(original).split(/([\u3400-\u9FFF々ヶ0-9０-９]+)/u);
+  const pattern = parts
+    .map((p, i) =>
+      i % 2
+        ? `[ぁ-ゖァ-ヺー]{1,${p.length * 5 + 2}}`
+        : p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+    )
+    .join("");
+  return new RegExp("^" + pattern + "$", "u").test(clean(suggested));
+}
+
+/**
  * 의미 보존 안전장치 — 모델이 규칙을 어기고 단어/한자를 바꾼 경우 원문으로 되돌린다.
- *  · ja: 가나 독음 변환만 허용 (한글 섞임·과도한 길이 차단)
+ *  · ja: 한자·숫자 구간만 가나 독음 변환 허용 (jaKeepsText로 문맥 보존 강제)
  *  · zh: 한자 유지, 공백/구두점만 허용
  *  · en: 항상 원문 유지
  *  · es: 표준 철자 약어 전개만 허용
@@ -418,6 +437,7 @@ function guardSuggested(lang: ReviewLang, original: string, suggestedRaw: string
   // ja
   if (/[\uAC00-\uD7A3]/.test(suggested)) return original;
   if (suggested.length > original.length * 3 + 24) return original;
+  if (!jaKeepsText(original, suggested)) return original;
   return suggested;
 }
 
@@ -569,16 +589,27 @@ export async function POST(req: Request) {
       return respond(req, err("pronounce_record_failed", "AI 정밀 교정 사용량을 확인할 수 없습니다.", 500));
     }
     const reserveId = resv.id;
+    /* 실패 시 예약 행을 지우지 않고 charged=false 로 남긴다.
+       · 월 한도는 charged=true 만 세므로 차감되지 않는다.
+       · 분당 상한(5회/분)과 하루 실패 상한(20회/일, aimm_reserve_pronounce)이
+         이 실패 행까지 세므로 반복 실패로 AI 비용을 우회할 수 없다. */
     const releaseReservation = async () => {
       try {
-        await db.from("aimm_pronounce_runs").delete().eq("id", reserveId).eq("user_id", auth.user.id);
+        await db
+          .from("aimm_pronounce_runs")
+          .update({ charged: false })
+          .eq("id", reserveId)
+          .eq("user_id", auth.user.id);
       } catch {
         /* 예약 해제 실패 — 다음 요청 한도에 남을 수 있으나 응답은 원래 오류를 그대로 돌려준다 */
       }
     };
 
-    /* 5) 주 공급자 Claude → 실패 시 OpenAI 자동 백업 (전체 시간 예산 안에서) */
-    const prompts: ChatPrompts = { system: systemPrompt(lang), user: userPrompt(lang, lines) };
+    /* 5) 주 공급자 Claude → 실패 시 OpenAI 자동 백업 (전체 시간 예산 안에서)
+          긴 가사 응답 잘림을 막기 위해 10줄씩 나눠 병렬 호출하고 items를 합친다. */
+    const CHUNK_LINES = 10;
+    const chunks: ValidLine[][] = [];
+    for (let k = 0; k < lines.length; k += CHUNK_LINES) chunks.push(lines.slice(k, k + CHUNK_LINES));
     const startedAt = Date.now();
     const order: Provider[] = ["claude", "openai"];
     let success: ProviderSuccess | null = null;
@@ -601,15 +632,21 @@ export async function POST(req: Request) {
         continue;
       }
       tried.push(provider);
-      const out =
-        provider === "claude"
-          ? await callClaude(apiKey, prompts, lang, lines, timeoutMs)
-          : await callOpenai(apiKey, prompts, lang, lines, timeoutMs);
-      if ("items" in out) {
-        success = out;
+      const outs = await Promise.all(
+        chunks.map((c) => {
+          const p: ChatPrompts = { system: systemPrompt(lang), user: userPrompt(lang, c) };
+          return provider === "claude"
+            ? callClaude(apiKey, p, lang, c, timeoutMs)
+            : callOpenai(apiKey, p, lang, c, timeoutMs);
+        }),
+      );
+      const bad = outs.find((o): o is ProviderFailure => !("items" in o));
+      if (!bad) {
+        const ok = outs as ProviderSuccess[];
+        success = { ...ok[0], items: ok.flatMap((o) => o.items) };
         break;
       }
-      lastFailure = out;
+      lastFailure = bad;
     }
 
     if (!success) {

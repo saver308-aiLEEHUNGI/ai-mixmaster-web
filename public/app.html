@@ -4333,7 +4333,7 @@ var I18N = {
     "partner.suno.title": "이 가사로 이어서 만들기",
     "partner.suno.pron": "🎙️ 발음·음절 교정기에서 점검",
     "partner.suno.aiReviewBtn": "✨ AI 발음·독음 정밀 점검",
-    "partner.suno.aiReviewConsent": "선택한 가사 줄만 Claude/GPT로 전송해 한자·다음자·동음이의어의 문맥 발음을 점검합니다. 서버에 저장되지 않습니다.",
+    "partner.suno.aiReviewConsent": "가사 줄(섹션 태그 제외, 최대 30줄)을 Claude/GPT로 보내 발음을 점검합니다. 가사 원문은 저희 서버에 저장하지 않으며, AI 업체에는 해당 업체 정책이 적용됩니다.",
     "partner.suno.aiReviewAnalyze": "동의하고 점검",
     "partner.suno.aiReviewCancel": "취소",
     "partner.suno.aiReviewLoading": "AI가 문맥 발음을 점검하는 중이에요…",
@@ -4345,6 +4345,8 @@ var I18N = {
     "partner.suno.aiReviewPickNone": "반영할 제안을 먼저 체크해 주세요.",
     "partner.suno.aiReviewNothing": "가사에서 일치하는 줄을 찾지 못했어요. (원문이 바뀌었을 수 있어요)",
     "partner.suno.aiReviewApplied": "선택한 AI 제안을 가사에 반영했어요.",
+    "partner.suno.aiReviewUndo": "↩️ 방금 반영 되돌리기",
+    "partner.suno.aiReviewUndone": "AI 제안 반영을 되돌렸어요.",
     "partner.suno.aiReviewNoLines": "점검할 가사 줄이 없어요. (섹션 태그 제외 · 1줄 200자 이하 · 30줄 · 전체 1,500자 이하)",
     "partner.suno.aiReviewPartial": "가사 줄 중 {n}줄은 길이 제한으로 이번 점검에서 제외했어요.",
     "partner.suno.aiReviewUnauthorized": "AI 정밀 점검은 AI MIX MASTERING 로그인 후 이용할 수 있어요.",
@@ -5554,7 +5556,7 @@ var I18N = {
     "partner.suno.title": "Continue with these lyrics",
     "partner.suno.pron": "🎙️ Check in the pronunciation & syllable fixer",
     "partner.suno.aiReviewBtn": "✨ AI pronunciation/reading check",
-    "partner.suno.aiReviewConsent": "Only the selected lyric lines are sent to Claude/GPT to check the contextual reading of kanji, polyphones and heteronyms. Not stored on the server.",
+    "partner.suno.aiReviewConsent": "Lyric lines (section tags excluded, up to 30 lines) are sent to Claude/GPT to check their pronunciation. The original lyrics are not stored on our server, and the AI provider’s own policy applies.",
     "partner.suno.aiReviewAnalyze": "Agree and check",
     "partner.suno.aiReviewCancel": "Cancel",
     "partner.suno.aiReviewLoading": "AI is checking the contextual pronunciation…",
@@ -5566,6 +5568,8 @@ var I18N = {
     "partner.suno.aiReviewPickNone": "Tick the suggestions you want to apply first.",
     "partner.suno.aiReviewNothing": "No matching lyric lines were found. (The original text may have changed.)",
     "partner.suno.aiReviewApplied": "Applied the selected AI suggestions to the lyrics.",
+    "partner.suno.aiReviewUndo": "↩️ Undo last apply",
+    "partner.suno.aiReviewUndone": "Undid the AI suggestion change.",
     "partner.suno.aiReviewNoLines": "No lyric lines to check. (Section tags excluded · max 200 chars/line · 30 lines · 1,500 chars total)",
     "partner.suno.aiReviewPartial": "{n} lines were left out of this run because of the length limit.",
     "partner.suno.aiReviewUnauthorized": "AI precision check is available after signing in to AI MIX MASTERING.",
@@ -6775,7 +6779,7 @@ var I18N = {
     "partner.suno.title": "この歌詞で続けて作る",
     "partner.suno.pron": "🎙️ 発音・音節矯正ツールで点検",
     "partner.suno.aiReviewBtn": "✨ AI 発音・読み 精密チェック",
-    "partner.suno.aiReviewConsent": "選択した歌詞の行だけをClaude/GPTに送り、漢字・多音字・同綴異音語の文脈上の読みを点検します。サーバーには保存されません。",
+    "partner.suno.aiReviewConsent": "歌詞の行（セクションタグ除外、最大30行）をClaude/GPTに送って発音を点検します。歌詞の原文は当社サーバーには保存せず、AI事業者には各社のポリシーが適用されます。",
     "partner.suno.aiReviewAnalyze": "同意して点検",
     "partner.suno.aiReviewCancel": "キャンセル",
     "partner.suno.aiReviewLoading": "AIが文脈上の発音を点検中です…",
@@ -6787,6 +6791,8 @@ var I18N = {
     "partner.suno.aiReviewPickNone": "反映する提案を先にチェックしてください。",
     "partner.suno.aiReviewNothing": "歌詞から一致する行が見つかりませんでした。（原文が変わった可能性があります）",
     "partner.suno.aiReviewApplied": "選択したAI提案を歌詞に反映しました。",
+    "partner.suno.aiReviewUndo": "↩️ 直前の反映を元に戻す",
+    "partner.suno.aiReviewUndone": "AI提案の反映を元に戻しました。",
     "partner.suno.aiReviewNoLines": "点検する歌詞の行がありません。（セクションタグ除外 · 1行200文字以下 · 30行 · 合計1,500文字以下）",
     "partner.suno.aiReviewPartial": "長さ制限のため{n}行は今回の点検から除外しました。",
     "partner.suno.aiReviewUnauthorized": "AI精密チェックはAI MIX MASTERINGにログインすると利用できます。",
@@ -7996,7 +8002,7 @@ var I18N = {
     "partner.suno.title": "用这段歌词继续制作",
     "partner.suno.pron": "🎙️ 用发音·音节校正器检查",
     "partner.suno.aiReviewBtn": "✨ AI 发音·读音精准检查",
-    "partner.suno.aiReviewConsent": "只把选中的歌词行发送给 Claude/GPT，检查汉字、多音字、同形异音词的语境读音。服务器不会保存。",
+    "partner.suno.aiReviewConsent": "歌词行（不含段落标签，最多 30 行）会发送给 Claude/GPT 检查发音。歌词原文不会保存在我们的服务器上，AI 服务商适用其自身政策。",
     "partner.suno.aiReviewAnalyze": "同意并检查",
     "partner.suno.aiReviewCancel": "取消",
     "partner.suno.aiReviewLoading": "AI 正在检查语境读音…",
@@ -8008,6 +8014,8 @@ var I18N = {
     "partner.suno.aiReviewPickNone": "请先勾选要应用的建议。",
     "partner.suno.aiReviewNothing": "没有在歌词中找到匹配的行。（原文可能已改变）",
     "partner.suno.aiReviewApplied": "已将选中的 AI 建议应用到歌词。",
+    "partner.suno.aiReviewUndo": "↩️ 撤销刚才的应用",
+    "partner.suno.aiReviewUndone": "已撤销 AI 建议的应用。",
     "partner.suno.aiReviewNoLines": "没有可检查的歌词行。（不含段落标签 · 每行 200 字以内 · 30 行 · 合计 1,500 字以内）",
     "partner.suno.aiReviewPartial": "因长度限制，有 {n} 行本次未检查。",
     "partner.suno.aiReviewUnauthorized": "登录 AI MIX MASTERING 后即可使用 AI 精准检查。",
@@ -9217,7 +9225,7 @@ var I18N = {
     "partner.suno.title": "Continuar con esta letra",
     "partner.suno.pron": "🎙️ Revisar en el corrector de pronunciación y sílabas",
     "partner.suno.aiReviewBtn": "✨ Revisión IA fina de pronunciación/lectura",
-    "partner.suno.aiReviewConsent": "Solo las líneas de letra seleccionadas se envían a Claude/GPT para revisar la lectura contextual de kanji, polifonía y homógrafos. No se guardan en el servidor.",
+    "partner.suno.aiReviewConsent": "Las líneas de letra (sin etiquetas de sección, máx. 30 líneas) se envían a Claude/GPT para revisar su pronunciación. La letra original no se guarda en nuestro servidor; se aplica la política de cada proveedor de IA.",
     "partner.suno.aiReviewAnalyze": "Aceptar y revisar",
     "partner.suno.aiReviewCancel": "Cancelar",
     "partner.suno.aiReviewLoading": "La IA está revisando la pronunciación contextual…",
@@ -9229,6 +9237,8 @@ var I18N = {
     "partner.suno.aiReviewPickNone": "Marca primero las sugerencias que quieras aplicar.",
     "partner.suno.aiReviewNothing": "No se encontraron líneas coincidentes en la letra. (El texto original puede haber cambiado.)",
     "partner.suno.aiReviewApplied": "Se aplicaron las sugerencias de IA seleccionadas a la letra.",
+    "partner.suno.aiReviewUndo": "↩️ Deshacer la última aplicación",
+    "partner.suno.aiReviewUndone": "Se deshizo el cambio de la sugerencia de IA.",
     "partner.suno.aiReviewNoLines": "No hay líneas de letra para revisar. (Sin etiquetas de sección · máx. 200 car./línea · 30 líneas · 1.500 car. en total)",
     "partner.suno.aiReviewPartial": "Por límite de longitud, {n} líneas quedaron fuera de esta revisión.",
     "partner.suno.aiReviewUnauthorized": "La revisión IA fina está disponible tras iniciar sesión en AI MIX MASTERING.",
@@ -15338,8 +15348,9 @@ function partnerLyricsHash(lyrics){
   return lx.replace(/\s/g, '').length ? ('#lyrics=' + encodeURIComponent(lx)) : '';
 }
 function partnerLangCode(){
-  var lg = (typeof S !== 'undefined' && S && S.lang) ? S.lang : ((typeof LANG !== 'undefined' && LANG) ? LANG : 'ko');
-  lg = String(lg || '').toLowerCase();
+  /* v7: 화면 언어가 아니라 가사 언어(sunoLyricLang)를 ?lang= 으로 넘긴다 */
+  var lg = '';
+  try { lg = String(sunoLyricLang() || '').toLowerCase(); } catch(e){ lg = ''; }
   return (typeof LANGS !== 'undefined' && LANGS.indexOf(lg) >= 0) ? lg : 'ko';
 }
 function partnerPronounceUrl(lyrics){
@@ -15382,7 +15393,7 @@ function paintDonePartner(){
    · 한국어(ko)는 로컬 엔진이 이미 정밀하므로 버튼을 숨기고 ja/zh/en/es에서만 쓴다.
    · 사용자가 인라인 고지에 동의한 뒤에만 서버로 선택한 가사 줄을 보낸다.
    · AI 제안은 체크박스로 직접 체크해야만 가사 칸(#sunoLyricsOut)에 반영된다. */
-var SUNO_PR = { phase: 'idle', items: [], skipped: 0, message: '', lang: '' };
+var SUNO_PR = { phase: 'idle', items: [], skipped: 0, message: '', lang: '', model: '', undoPrev: null, applying: false };
 function sunoPrLang(){
   var lg = '';
   try { lg = String(sunoLyricLang() || '').toLowerCase(); } catch(e){ lg = ''; }
@@ -15423,23 +15434,34 @@ function sunoPrRender(){
   } else if (p === 'done'){
     html = '<div><b>' + esc(t('partner.suno.aiReviewDone')) + (SUNO_PR.model ? ' · ' + esc(SUNO_PR.model) : '') + '</b></div>';
     if (SUNO_PR.skipped > 0) html += '<div>' + esc(t('partner.suno.aiReviewPartial', { n: SUNO_PR.skipped })) + '</div>';
+    var hasChanged = false;
+    for (var ci = 0; ci < SUNO_PR.items.length; ci++){
+      var cit = SUNO_PR.items[ci] || {};
+      if (cit.suggested && cit.original && String(cit.suggested).trim() !== String(cit.original).trim()) { hasChanged = true; break; }
+    }
     for (var i = 0; i < SUNO_PR.items.length; i++){
       var it = SUNO_PR.items[i] || {};
-      var changed = !!(it.suggested && it.suggested !== it.original);
+      var changed = !!(it.suggested && it.original && String(it.suggested).trim() !== String(it.original).trim());
       html += '<div class="suno-ai-pron-item" data-pr-idx="' + esc(String(it.idx)) + '">' +
         '<div class="pa-orig"><span class="pa-badge">#' + esc(String(it.idx)) + '</span>' + esc(String(it.original || '')) + '</div>' +
         (changed ? '<div class="pa-sug"><span class="pa-badge">' + esc(t('partner.suno.aiReviewSuggestion')) + '</span>' + esc(String(it.suggested)) + '</div>' : '') +
         (it.reading ? '<div class="pa-read"><span class="pa-badge">' + esc(t('partner.suno.aiReviewReading')) + '</span>' + esc(String(it.reading)) + '</div>' : '') +
         (it.note ? '<div class="pa-note">' + esc(String(it.note)) + '</div>' : '') +
-        '<label><input type="checkbox" data-pr-chk="' + i + '"><span>' + esc(t('partner.suno.aiReviewApplyCheck')) + '</span></label>' +
+        /* v7: 읽기·메모만 제공되는 줄(en/zh·원문 유지 제안)은 체크박스 없이 보여 준다 */
+        (changed ? '<label><input type="checkbox" data-pr-chk="' + i + '"><span>' + esc(t('partner.suno.aiReviewApplyCheck')) + '</span></label>' : '') +
       '</div>';
     }
-    html += '<div class="suno-ai-pron-actions"><button type="button" class="primary" data-pr-act="apply">' + esc(t('partner.suno.aiReviewApplyBtn')) + '</button><button type="button" data-pr-act="cancel">' + esc(t('partner.suno.aiReviewCancel')) + '</button></div>';
+    /* v7: 바뀐 제안이 하나도 없으면 반영 버튼을 숨긴다 */
+    html += '<div class="suno-ai-pron-actions">' + (hasChanged ? '<button type="button" class="primary" data-pr-act="apply">' + esc(t('partner.suno.aiReviewApplyBtn')) + '</button>' : '') + '<button type="button" data-pr-act="cancel">' + esc(t('partner.suno.aiReviewCancel')) + '</button></div>';
+  } else if (p === 'applied'){
+    /* v7: 반영 직후 1단계 실행 취소 */
+    html = '<div><b>✅ ' + esc(t('partner.suno.aiReviewApplied')) + '</b></div>' +
+      '<div class="suno-ai-pron-actions"><button type="button" class="primary" data-pr-act="undo">' + esc(t('partner.suno.aiReviewUndo')) + '</button><button type="button" data-pr-act="cancel">' + esc(t('partner.suno.aiReviewCancel')) + '</button></div>';
   }
   panel.innerHTML = html;
 }
 function sunoPrReset(){
-  SUNO_PR.phase = 'idle'; SUNO_PR.items = []; SUNO_PR.skipped = 0; SUNO_PR.message = ''; SUNO_PR.lang = '';
+  SUNO_PR.phase = 'idle'; SUNO_PR.items = []; SUNO_PR.skipped = 0; SUNO_PR.message = ''; SUNO_PR.lang = ''; SUNO_PR.undoPrev = null;
   sunoPrRender();
 }
 function sunoPrRun(){
@@ -15496,13 +15518,30 @@ function sunoPrApply(){
   if (!n){ toast(t('partner.suno.aiReviewNothing')); return; }
   var ly = el('sunoLyricsOut');
   if (ly){
+    SUNO_PR.applying = true;
     ly.value = lines.join('\n');
     try { ly.dispatchEvent(new Event('input', { bubbles: true })); } catch(e){}
+    SUNO_PR.applying = false;
   }
+  SUNO_PR.undoPrev = raw; /* v7: 반영 직후 1단계 실행 취소용 스냅샷 */
   try { updatePartnerLinks(); } catch(e){}
   toast(t('partner.suno.aiReviewApplied'));
+  SUNO_PR.phase = 'applied'; SUNO_PR.items = []; SUNO_PR.skipped = 0; SUNO_PR.message = '';
+  sunoPrRender();
+}
+function sunoPrUndo(){
+  var ly = el('sunoLyricsOut');
+  if (!ly || typeof SUNO_PR.undoPrev !== 'string'){ toast(t('partner.suno.aiReviewNothing')); return; }
+  var prev = SUNO_PR.undoPrev;
+  SUNO_PR.undoPrev = null;
+  SUNO_PR.applying = true;
+  ly.value = prev;
+  try { ly.dispatchEvent(new Event('input', { bubbles: true })); } catch(e){}
+  SUNO_PR.applying = false;
+  try { updatePartnerLinks(); } catch(e){}
   SUNO_PR.phase = 'idle'; SUNO_PR.items = []; SUNO_PR.skipped = 0; SUNO_PR.message = '';
   sunoPrRender();
+  toast(t('partner.suno.aiReviewUndone'));
 }
 function sunoPrBtnClick(){
   if (!account){
@@ -15522,6 +15561,7 @@ function sunoPrPanelClick(e){
   var act = b.getAttribute('data-pr-act');
   if (act === 'run' || act === 'consent'){ sunoPrRun(); return; }
   if (act === 'apply'){ sunoPrApply(); return; }
+  if (act === 'undo'){ sunoPrUndo(); return; }
   if (act === 'cancel'){ sunoPrReset(); return; }
 }
 /* 문자 편집 거리(Levenshtein) — AI 초안/예시 원문 대비 사용자가 직접 고친 비율 계산용 */
@@ -21622,6 +21662,8 @@ function bindEvents(){
     var val = String(sunoLy.value || '');
     var base = SUNO.ai ? SUNO.aiDraft : SUNO.templateDraft;
     SUNO.dirty = base ? (val !== base) : (val.length > 0);
+    /* v7: AI 반영 직후 사용자가 가사를 직접 고치면 1단계 실행 취소 제안을 내린다 */
+    if (!SUNO_PR.applying && SUNO_PR.phase === 'applied'){ SUNO_PR.undoPrev = null; SUNO_PR.phase = 'idle'; SUNO_PR.message = ''; }
     sunoUpdateCounts();
     sunoUpdateAiUI();
     if (typeof updatePartnerLinks === 'function') updatePartnerLinks();
