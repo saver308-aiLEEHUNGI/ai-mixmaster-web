@@ -35,8 +35,8 @@ test("saveAbBox — #savePanel 안에서 .save-actions(#dlBtn) 바로 위에 있
 
 test("A/B 버튼 2열 그리드 · 라벨 · 재생·탐색·음량 배지 요소", () => {
   assert.ok(appHtml.includes(".sab-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }"));
-  assert.ok(appHtml.includes('id="sabA" data-i18n="sab.abA">A · 원본 들어보기<'));
-  assert.ok(appHtml.includes('id="sabB" class="on-b" data-i18n="sab.abB">B · 저장 전 들어보기<'));
+  assert.ok(appHtml.includes('id="sabA" aria-pressed="false" disabled data-i18n="sab.abA">A · 원본 들어보기<'));
+  assert.ok(appHtml.includes('id="sabB" class="on-b" aria-pressed="true" disabled data-i18n="sab.abB">B · 저장 전 들어보기<'));
   for (const id of ["sabPlay", "sabSeekBar", "sabCurTime", "sabDurTime", "sabLmSw", "sabLmNote", "sabStatus"]) {
     assert.ok(appHtml.includes(`id="${id}"`), id);
   }
@@ -46,8 +46,14 @@ test("A/B 버튼 2열 그리드 · 라벨 · 재생·탐색·음량 배지 요�
   assert.ok(appHtml.includes("['sabA', 'orig'], ['sabB', 'mast']"));
   assert.ok(appHtml.includes("var lmIds = ['lmSw', 'svLmSw', 'sabLmSw'];"));
   assert.ok(appHtml.includes("var aIds = ['abA', 'svAbA', 'sabA'], bIds = ['abB', 'svAbB', 'sabB'];"));
+  // 들어보기 버튼 — 정지 중에 누르면 그 소리를 바로 재생, 곡이 없을 때는 disabled
+  assert.ok(appHtml.includes("var listenIds = ['sabA', 'sabB'];"));
+  assert.ok(appHtml.includes("'sabPlay','sabSeekBar','sabA','sabB','renderBtn'"));
   // 렌더 완료 시 B 자동 선택
   assert.ok(appHtml.includes("/* 렌더 완료 후에는 자동으로 B · 저장 전 들어보기(완성본)를 선택한다 */\n      setAB('mast');"));
+  // 설정 변경(stale)·게스트 문구 분기
+  assert.ok(appHtml.includes("key = 'sab.status.stale'"));
+  assert.ok(appHtml.includes("key = 'sab.status.readyGuest'"));
 });
 
 test("GPU 결과 카드도 같은 라벨·2열 그리드", () => {
@@ -62,7 +68,7 @@ test("i18n — 5개국어 키 parity + 새 sab.* 13키 · 비한국어 한글 0"
   const langs = Object.keys(I);
   assert.deepEqual(langs.sort(), ["en", "es", "ja", "ko", "zh"]);
   const base = Object.keys(I.ko).sort();
-  const NEW = ["sab.title", "sab.abA", "sab.abB", "sab.play", "sab.pause", "sab.seek", "sab.lm", "sab.lm.on", "sab.lm.off", "sab.status.idle", "sab.status.preview", "sab.status.busy", "sab.status.ready"];
+  const NEW = ["sab.title", "sab.abA", "sab.abB", "sab.play", "sab.pause", "sab.seek", "sab.lm", "sab.lm.on", "sab.lm.off", "sab.status.idle", "sab.status.preview", "sab.status.busy", "sab.status.ready", "sab.status.stale", "sab.status.readyGuest"];
   for (const l of langs) {
     assert.deepEqual(Object.keys(I[l]).sort(), base, l + " 키 parity");
     for (const k of NEW) {

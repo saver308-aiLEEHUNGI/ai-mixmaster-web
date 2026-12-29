@@ -1667,6 +1667,8 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
   }
   .sab-grid button:focus-visible{ outline:2px solid var(--gold-2); outline-offset:2px; }
+  .sab-grid button:disabled{ opacity:.48; cursor:not-allowed; }
+  .sab-status.stale{ color:var(--amber); }
   .sab-transport{ display:flex; align-items:center; gap:8px; margin-top:8px; }
   .sab-transport .sab-play{
     flex:0 0 auto; min-width:92px; min-height:46px; justify-content:center;
@@ -2505,8 +2507,8 @@
         <button type="button" class="sab-lm-badge on" id="sabLmSw" role="switch" aria-checked="true" aria-label="음량 맞춤" data-i18n-aria="sab.lm"><span id="sabLmState">음량 맞춤 켜짐</span></button>
       </div>
       <div class="sab-grid" role="group" aria-label="A/B">
-        <button type="button" id="sabA" data-i18n="sab.abA">A · 원본 들어보기</button>
-        <button type="button" id="sabB" class="on-b" data-i18n="sab.abB">B · 저장 전 들어보기</button>
+        <button type="button" id="sabA" aria-pressed="false" disabled data-i18n="sab.abA">A · 원본 들어보기</button>
+        <button type="button" id="sabB" class="on-b" aria-pressed="true" disabled data-i18n="sab.abB">B · 저장 전 들어보기</button>
       </div>
       <div class="sab-transport">
         <button class="btn btn-gold sab-play" id="sabPlay" type="button" disabled>▶ 재생</button>
@@ -3294,6 +3296,8 @@ var I18N = {
     "sab.status.preview": "곡이 올라가 있어요 — A 원본과 B 실시간 프리뷰를 바로 비교할 수 있고, 렌더를 마치면 B가 저장할 결과로 바뀝니다.",
     "sab.status.busy": "마스터 렌더링 중입니다 — 끝나면 여기서 바로 비교 듣기와 WAV 저장이 열립니다.",
     "sab.status.ready": "렌더 완료 — A · 원본 들어보기와 B · 저장 전 들어보기를 번갈아 듣고 바로 저장하세요.",
+    "sab.status.stale": "설정이 바뀌었어요 — 지금 B는 바뀐 설정의 실시간 미리듣기입니다. 다시 렌더링하면 그 결과가 저장됩니다.",
+    "sab.status.readyGuest": "렌더 완료 — A · 원본 들어보기와 B · 저장 전 들어보기를 번갈아 듣고, 로그인하면 이 결과를 WAV로 저장할 수 있어요.",
     "gpu.result.title": "GPU 믹싱·마스터링 결과",
     "gpu.result.note": "서버 처리 · 링크 6시간",
     "gpu.result.empty": "GPU 서버 믹싱·마스터링을 실행하면 여기에 결과와 저장 버튼이 나옵니다.",
@@ -4493,7 +4497,7 @@ var I18N = {
     "save.abNote": "Use the A/B buttons in the Preview · A/B compare panel above to switch between before and after.",
     "sab.title": "🔊 Compare before saving",
     "sab.abA": "A · Hear original",
-    "sab.abB": "B · Hear before saving",
+    "sab.abB": "B · Hear final master",
     "sab.play": "▶ Play",
     "sab.pause": "⏸ Stop",
     "sab.seek": "Playback position",
@@ -4503,7 +4507,9 @@ var I18N = {
     "sab.status.idle": "Finish the master render and you can compare A/B right here, then save.",
     "sab.status.preview": "Your track is loaded — compare A original with B live preview right now; when the render finishes, B becomes the saved result.",
     "sab.status.busy": "Master rendering — when it finishes, compare listening and WAV saving open right here.",
-    "sab.status.ready": "Render complete — switch between A · Hear original and B · Hear before saving, then save.",
+    "sab.status.ready": "Render complete — switch between A · Hear original and B · Hear final master, then save.",
+    "sab.status.stale": "Settings changed — B is now a live preview of the new settings. Render again to save that result.",
+    "sab.status.readyGuest": "Render complete — switch between A · Hear original and B · Hear final master, then sign in to save this result as WAV.",
     "gpu.result.title": "GPU mixing & mastering result",
     "gpu.result.note": "Server processed · link valid 6h",
     "gpu.result.empty": "Run GPU server mixing and mastering and the result with its save button appears here.",
@@ -5714,6 +5720,8 @@ var I18N = {
     "sab.status.preview": "曲が読み込まれています — A 原音と B リアルタイムプレビューをすぐ聴き比べできます。レンダリング後は B が保存する結果に変わります。",
     "sab.status.busy": "マスターレンダリング中です — 終わるとここで聴き比べと WAV 保存ができます。",
     "sab.status.ready": "レンダリング完了 — A · 原音を聴くと B · 保存前に聴くを切り替えて、そのまま保存できます。",
+    "sab.status.stale": "設定が変わりました — B は変更後のリアルタイムプレビューです。もう一度レンダリングすると、その結果が保存されます。",
+    "sab.status.readyGuest": "レンダリング完了 — A · 原音を聴くと B · 保存前に聴くを切り替えて、ログインするとこの結果を WAV で保存できます。",
     "gpu.result.title": "GPU ミックス・マスタリング結果",
     "gpu.result.note": "サーバー処理 · リンク6時間",
     "gpu.result.empty": "GPU サーバーのミックス・マスタリングを実行すると、ここに結果と保存ボタンが表示されます。",
@@ -6913,7 +6921,7 @@ var I18N = {
     "save.abNote": "可用上方「试听 · A/B 比较」的 A/B 按钮随时切换对比前后声音。",
     "sab.title": "🔊 保存前对比试听",
     "sab.abA": "A · 试听原音",
-    "sab.abB": "B · 试听保存前",
+    "sab.abB": "B · 试听成品",
     "sab.play": "▶ 播放",
     "sab.pause": "⏸ 停止",
     "sab.seek": "播放位置",
@@ -6923,7 +6931,9 @@ var I18N = {
     "sab.status.idle": "母带渲染完成后，可在此直接 A/B 对比试听并保存。",
     "sab.status.preview": "曲目已载入 — 可立即对比 A 原音与 B 实时预览；渲染完成后 B 变为保存的结果。",
     "sab.status.busy": "正在渲染母带 — 完成后可在此对比试听并保存 WAV。",
-    "sab.status.ready": "渲染完成 — 在 A · 试听原音与 B · 试听保存前之间切换，然后直接保存。",
+    "sab.status.ready": "渲染完成 — 在 A · 试听原音与 B · 试听成品之间切换，然后直接保存。",
+    "sab.status.stale": "设置已更改 — B 现在是新设置的实时预览。重新渲染后才会保存该结果。",
+    "sab.status.readyGuest": "渲染完成 — 在 A · 试听原音与 B · 试听成品之间切换，登录后即可把此结果保存为 WAV。",
     "gpu.result.title": "GPU 混音 · 母带结果",
     "gpu.result.note": "服务器处理 · 链接 6 小时",
     "gpu.result.empty": "运行 GPU 服务器混音 · 母带处理后，这里会显示结果和保存按钮。",
@@ -8134,6 +8144,8 @@ var I18N = {
     "sab.status.preview": "La pista está cargada — compara A original con B vista previa en vivo; al terminar el renderizado, B pasa a ser el resultado que se guarda.",
     "sab.status.busy": "Renderizando el máster — al terminar podrás comparar y guardar el WAV aquí mismo.",
     "sab.status.ready": "Renderizado listo — alterna entre A · Escuchar original y B · Escuchar antes de guardar y guarda enseguida.",
+    "sab.status.stale": "Cambiaste los ajustes — B ahora es una vista previa en vivo de los nuevos ajustes. Vuelve a renderizar para guardar ese resultado.",
+    "sab.status.readyGuest": "Renderizado listo — alterna entre A · Escuchar original y B · Escuchar antes de guardar; al iniciar sesión podrás guardar este resultado como WAV.",
     "gpu.result.title": "Resultado de mezcla y master GPU",
     "gpu.result.note": "Procesado en servidor · enlace 6 h",
     "gpu.result.empty": "Al ejecutar la mezcla y masterización en el servidor GPU, aquí aparecen el resultado y su botón de guardado.",
@@ -18747,7 +18759,7 @@ function updateReport(){
    13. 음원 · 레퍼런스 로딩
    ========================================================= */
 function enableControls(on){
-  var ids = ['playBtn','stopBtn','seekBar','svPlayBtn','svStopBtn','svSeekBar','sabPlay','sabSeekBar','renderBtn','autoFixBtn','autoRunBtn','autoRenderOnlyBtn',
+  var ids = ['playBtn','stopBtn','seekBar','svPlayBtn','svStopBtn','svSeekBar','sabPlay','sabSeekBar','sabA','sabB','renderBtn','autoFixBtn','autoRunBtn','autoRenderOnlyBtn',
              'mixStdRunBtn','mixProRunBtn','masterStdRunBtn','masterProRunBtn'];
   for (var i = 0; i < ids.length; i++){
     var e = el(ids[i]);
@@ -19254,11 +19266,11 @@ function setAB(mode){
   var i;
   for (i = 0; i < aIds.length; i++){
     var a = el(aIds[i]);
-    if (a) a.className = mode === 'orig' ? 'on-a' : '';
+    if (a){ a.className = mode === 'orig' ? 'on-a' : ''; a.setAttribute('aria-pressed', mode === 'orig' ? 'true' : 'false'); }
   }
   for (i = 0; i < bIds.length; i++){
     var b = el(bIds[i]);
-    if (b) b.className = mode === 'mast' ? 'on-b' : '';
+    if (b){ b.className = mode === 'mast' ? 'on-b' : ''; b.setAttribute('aria-pressed', mode === 'mast' ? 'true' : 'false'); }
   }
   var mixNote = el('abModeNote'), saveNote = el('svAbModeNote');
   if (mixNote) mixNote.textContent = mode === 'orig' ? t('tp.abMode.a') : t('tp.abMode.bmix');
@@ -19714,17 +19726,23 @@ function updateRenderLabels(){
   updateStepper();
   if (typeof syncEnvUI === 'function') syncEnvUI();
 }
-/* 저장 전 비교 듣기 상자 안내 문구 — 렌더 상태/곡 유무에 따라 바뀐다 */
+/* 저장 전 비교 듣기 상자 안내 문구 — 렌더 상태/곡 유무에 따라 바뀐다
+   · 설정을 바꿔 완성본이 오래되면(settingsChanged) B 는 실시간 미리듣기이므로 stale 문구로 분리
+   · 게스트는 저장에 로그인이 필요하므로 readyGuest 문구 */
 function updateSaveAbStatus(){
   var st = el('sabStatus');
   if (!st) return;
   var key;
-  if (renderState === 'done' && lastRender && lastRender.buf) key = 'sab.status.ready';
+  if (renderState === 'done' && lastRender && lastRender.buf){
+    if (lastRender.settingsChanged) key = 'sab.status.stale';
+    else if (!account) key = 'sab.status.readyGuest';
+    else key = 'sab.status.ready';
+  }
   else if (renderState === 'busy') key = 'sab.status.busy';
   else if (audio && audio.work && audio.state === 'ready') key = 'sab.status.preview';
   else key = 'sab.status.idle';
   st.textContent = t(key);
-  st.className = 'sab-status' + (key === 'sab.status.ready' ? ' ready' : '');
+  st.className = 'sab-status' + ((key === 'sab.status.ready' || key === 'sab.status.readyGuest') ? ' ready' : (key === 'sab.status.stale' ? ' stale' : ''));
 }
 function ensureSessionBufsIfNeeded(){
   for (var i = 0; i < SESSIONS.length; i++){
@@ -21758,6 +21776,18 @@ function bindEvents(){
   for (i = 0; i < abIds.length; i++){
     (function(b, mode){ if (b) b.addEventListener('click', function(){ setAB(mode); }); })(el(abIds[i][0]), abIds[i][1]);
   }
+  /* 「들어보기」 버튼 — 정지 중에 A/B를 누르면 선택만 바뀌지 않고 그 소리를 바로 재생한다 */
+  var listenIds = ['sabA', 'sabB'];
+  for (i = 0; i < listenIds.length; i++){
+    (function(id){
+      var b = el(id);
+      if (!b) return;
+      b.addEventListener('click', function(){
+        var p = el('sabPlay');
+        if (!player.playing && p && !p.disabled) p.click();
+      });
+    })(listenIds[i]);
+  }
   var lmIds = ['lmSw', 'svLmSw', 'sabLmSw'];
   for (i = 0; i < lmIds.length; i++){
     (function(sw){
@@ -22689,8 +22719,8 @@ if (document.readyState === 'loading'){
     stopGpuPlayer();
     GP.env = 'orig'; GP.ab = 'after'; GP.match = true;
     var a = el('gpuAbA'), b = el('gpuAbB'), lm = el('gpuLm'), pb = el('gpuPlayBtn'), sb = el('gpuSeekBar');
-    if (a) a.addEventListener('click', function(){ gpuSetAb('before'); });
-    if (b) b.addEventListener('click', function(){ gpuSetAb('after'); });
+    if (a) a.addEventListener('click', function(){ gpuSetAb('before'); if (GP.ab === 'before' && !GP.playing && !GP.loading) gpuTogglePlay(); });
+    if (b) b.addEventListener('click', function(){ gpuSetAb('after'); if (!GP.playing && !GP.loading) gpuTogglePlay(); });
     if (lm) lm.addEventListener('change', function(){ GP.match = !!lm.checked; gpuSyncLmNote(); if (GP.fallback) gpuGainWriteFallbackVol(); else gpuWriteGains(false); });
     if (pb) pb.addEventListener('click', gpuTogglePlay);
     if (sb) sb.addEventListener('input', function(){
