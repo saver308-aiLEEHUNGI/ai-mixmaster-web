@@ -80,4 +80,17 @@ test("i18n — 5개국어 키 parity + 새 sab.* 13키 · 비한국어 한글 0"
   }
   assert.equal(I.ko["sab.abA"], "A · 원본 들어보기");
   assert.equal(I.ko["sab.abB"], "B · 저장 전 들어보기");
+  assert.equal(I.en["sab.abB"], "B · Hear final master");
+  assert.equal(I.zh["sab.abB"], "B · 试听成品");
+  assert.equal(I.ja["sab.abB"], "B · 完成版を聴く");
+  assert.equal(I.es["sab.abB"], "B · Escuchar máster final");
+});
+
+test("새로고침 후 음량 맞춤 스위치(lmSw/svLmSw)도 updateLmNote 가 함께 동기화", () => {
+  const i = appHtml.indexOf("function updateLmNote(){");
+  const j = appHtml.indexOf("\nfunction ", i + 10);
+  const body = appHtml.slice(i, j);
+  assert.ok(body.includes("var swIds = ['lmSw', 'svLmSw'];"));
+  assert.ok(body.includes("sw.className = 'sw' + (S.loudMatch ? ' on' : '');"));
+  assert.ok(body.includes("document.getElementById('sabLmState')") || body.includes("el('sabLmState')"));
 });
