@@ -1570,6 +1570,8 @@
   .gpu-audio-err[hidden]{ display:none !important; }
   .gpu-audio[hidden]{ display:none !important; }
   .gpu-ab-row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
+  .gpu-ab-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:0; }
+  .gpu-ab-grid button{ min-height:46px; font-size:.76rem; padding:8px 5px; line-height:1.25; word-break:keep-all; overflow-wrap:anywhere; }
   .gpu-lm{ display:inline-flex; align-items:center; gap:5px; font-size:.7rem; font-weight:800; cursor:pointer; }
   .gpu-lm input{ width:16px; height:16px; }
   .gpu-fair{ margin:5px 0 0; font-size:.64rem; font-weight:700; color:var(--cyan); line-height:1.4; }
@@ -1631,6 +1633,55 @@
   }
   @media (max-width:340px){
     .save-actions{ grid-template-columns:1fr; }
+  }
+
+  /* 저장 전 비교 듣기 — WAV 저장 바로 위 A(원본) / B(저장 전) 2열 나란히 */
+  .save-ab-box{
+    margin-top:10px; margin-bottom:8px; padding:10px 11px 11px;
+    border:1px solid rgba(226,183,106,.42); border-radius:14px;
+    background:linear-gradient(180deg, rgba(226,183,106,.10), rgba(0,0,0,0) 60%), var(--panel-2);
+  }
+  .sab-head{ display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; }
+  .sab-title{ font-size:.78rem; font-weight:900; letter-spacing:.01em; color:var(--gold-2); word-break:keep-all; }
+  .sab-lm-badge{
+    display:inline-flex; align-items:center; justify-content:center; min-height:30px;
+    padding:4px 10px; border-radius:999px; border:1px solid var(--line-2);
+    background:var(--panel-3); color:var(--muted); font-size:.62rem; font-weight:800;
+    cursor:pointer; white-space:nowrap; flex-shrink:0;
+  }
+  .sab-lm-badge.on{ color:#04231a; border-color:#1e8f68; background:linear-gradient(180deg,#7bf3c6,#2ac48c); box-shadow:inset 0 1px 0 rgba(255,255,255,.5); }
+  .sab-lm-badge:focus-visible{ outline:2px solid var(--gold-2); outline-offset:2px; }
+  .sab-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .sab-grid button{
+    min-width:0; min-height:50px; padding:9px 5px; border-radius:11px;
+    border:1px solid var(--line-2); background:var(--panel-3); color:var(--muted);
+    font-size:.78rem; font-weight:800; line-height:1.25; cursor:pointer;
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .sab-grid button.on-a{
+    color:#0b1220; border-color:#8b9ab3; background:linear-gradient(180deg,#c9d4e6,#8b9ab3);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .sab-grid button.on-b{
+    color:#04231a; border-color:#1e8f68; background:linear-gradient(180deg,#7bf3c6,#2ac48c);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .sab-grid button:focus-visible{ outline:2px solid var(--gold-2); outline-offset:2px; }
+  .sab-transport{ display:flex; align-items:center; gap:8px; margin-top:8px; }
+  .sab-transport .sab-play{
+    flex:0 0 auto; min-width:92px; min-height:46px; justify-content:center;
+    padding:8px 12px; border-radius:11px; font-weight:900; font-size:.82rem;
+  }
+  .sab-seek{
+    display:flex; align-items:center; gap:6px; flex:1; min-width:0;
+    font-family:'JetBrains Mono',monospace; font-size:.66rem; color:var(--muted);
+  }
+  .sab-seek input[type=range]{ flex:1; min-width:0; }
+  .sab-lm-note{ margin:6px 0 0; font-size:.64rem; color:var(--dim); line-height:1.4; }
+  .sab-status{ margin:6px 0 0; font-size:.7rem; font-weight:700; color:var(--cyan); line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; }
+  .sab-status.ready{ color:var(--emerald); }
+  @media (max-width:359px){
+    .sab-grid button{ font-size:.7rem; padding:8px 3px; }
   }
 
   /* ---------- 스탠다드 / 전문가 2모드 선택 카드 ---------- */
@@ -2448,6 +2499,26 @@
       <span id="ssRender" class="on" data-i18n="rn.step1">① 마스터 렌더</span>
       <span id="ssSave" data-i18n="rn.step2">② WAV 저장</span>
     </div>
+    <div class="save-ab-box" id="saveAbBox">
+      <div class="sab-head">
+        <span class="sab-title" data-i18n="sab.title">🔊 저장 전 비교 듣기</span>
+        <button type="button" class="sab-lm-badge on" id="sabLmSw" role="switch" aria-checked="true" aria-label="음량 맞춤" data-i18n-aria="sab.lm"><span id="sabLmState">음량 맞춤 켜짐</span></button>
+      </div>
+      <div class="sab-grid" role="group" aria-label="A/B">
+        <button type="button" id="sabA" data-i18n="sab.abA">A · 원본 들어보기</button>
+        <button type="button" id="sabB" class="on-b" data-i18n="sab.abB">B · 저장 전 들어보기</button>
+      </div>
+      <div class="sab-transport">
+        <button class="btn btn-gold sab-play" id="sabPlay" type="button" disabled>▶ 재생</button>
+        <div class="sab-seek">
+          <span id="sabCurTime">0:00</span>
+          <input type="range" id="sabSeekBar" min="0" max="100" step="0.1" value="0" disabled aria-label="재생 위치" data-i18n-aria="sab.seek">
+          <span id="sabDurTime">0:00</span>
+        </div>
+      </div>
+      <p class="sab-lm-note" id="sabLmNote"></p>
+      <p class="sab-status" id="sabStatus">마스터 렌더링을 마치면 여기서 A/B로 바로 비교하고 저장할 수 있어요.</p>
+    </div>
     <div class="save-actions">
       <a class="save-hero pending" id="dlBtn" role="button">
         <span class="sh-ico" aria-hidden="true">💾</span><span id="dlBtnLabel">WAV 파일 저장</span>
@@ -3210,6 +3281,19 @@ var I18N = {
     "save.after": "마스터 (After)",
     "save.hint": "저장을 누르면 폰의 저장·공유 화면이 열립니다. PC에서는 다운로드 폴더에 저장됩니다.",
     "save.abNote": "위 미리듣기 · A/B 비교의 A/B 버튼으로 전/후 소리를 바로 바꿔 들을 수 있습니다.",
+    "sab.title": "🔊 저장 전 비교 듣기",
+    "sab.abA": "A · 원본 들어보기",
+    "sab.abB": "B · 저장 전 들어보기",
+    "sab.play": "▶ 재생",
+    "sab.pause": "⏸ 정지",
+    "sab.seek": "재생 위치",
+    "sab.lm": "음량 맞춤",
+    "sab.lm.on": "음량 맞춤 켜짐",
+    "sab.lm.off": "음량 맞춤 꺼짐",
+    "sab.status.idle": "마스터 렌더링을 마치면 여기서 A/B로 바로 비교하고 저장할 수 있어요.",
+    "sab.status.preview": "곡이 올라가 있어요 — A 원본과 B 실시간 프리뷰를 바로 비교할 수 있고, 렌더를 마치면 B가 저장할 결과로 바뀝니다.",
+    "sab.status.busy": "마스터 렌더링 중입니다 — 끝나면 여기서 바로 비교 듣기와 WAV 저장이 열립니다.",
+    "sab.status.ready": "렌더 완료 — A · 원본 들어보기와 B · 저장 전 들어보기를 번갈아 듣고 바로 저장하세요.",
     "gpu.result.title": "GPU 믹싱·마스터링 결과",
     "gpu.result.note": "서버 처리 · 링크 6시간",
     "gpu.result.empty": "GPU 서버 믹싱·마스터링을 실행하면 여기에 결과와 저장 버튼이 나옵니다.",
@@ -4407,6 +4491,19 @@ var I18N = {
     "save.after": "After",
     "save.hint": "Tap save to open your phone's save/share sheet. On a PC the file goes to your Downloads folder.",
     "save.abNote": "Use the A/B buttons in the Preview · A/B compare panel above to switch between before and after.",
+    "sab.title": "🔊 Compare before saving",
+    "sab.abA": "A · Hear original",
+    "sab.abB": "B · Hear before saving",
+    "sab.play": "▶ Play",
+    "sab.pause": "⏸ Stop",
+    "sab.seek": "Playback position",
+    "sab.lm": "Loudness matched",
+    "sab.lm.on": "Loudness matched ON",
+    "sab.lm.off": "Loudness matched OFF",
+    "sab.status.idle": "Finish the master render and you can compare A/B right here, then save.",
+    "sab.status.preview": "Your track is loaded — compare A original with B live preview right now; when the render finishes, B becomes the saved result.",
+    "sab.status.busy": "Master rendering — when it finishes, compare listening and WAV saving open right here.",
+    "sab.status.ready": "Render complete — switch between A · Hear original and B · Hear before saving, then save.",
     "gpu.result.title": "GPU mixing & mastering result",
     "gpu.result.note": "Server processed · link valid 6h",
     "gpu.result.empty": "Run GPU server mixing and mastering and the result with its save button appears here.",
@@ -5604,6 +5701,19 @@ var I18N = {
     "save.after": "マスター (After)",
     "save.hint": "保存を押すと端末の保存・共有画面が開きます。PC ではダウンロードフォルダに保存されます。",
     "save.abNote": "上の「試聴・A/B 比較」のA/Bボタンで前後の音をすぐ切り替えて聴けます。",
+    "sab.title": "🔊 保存前に聴き比べ",
+    "sab.abA": "A · 原音を聴く",
+    "sab.abB": "B · 保存前に聴く",
+    "sab.play": "▶ 再生",
+    "sab.pause": "⏸ 停止",
+    "sab.seek": "再生位置",
+    "sab.lm": "音量合わせ",
+    "sab.lm.on": "音量合わせ オン",
+    "sab.lm.off": "音量合わせ オフ",
+    "sab.status.idle": "マスターレンダリングが終わると、ここで A/B をすぐ聴き比べて保存できます。",
+    "sab.status.preview": "曲が読み込まれています — A 原音と B リアルタイムプレビューをすぐ聴き比べできます。レンダリング後は B が保存する結果に変わります。",
+    "sab.status.busy": "マスターレンダリング中です — 終わるとここで聴き比べと WAV 保存ができます。",
+    "sab.status.ready": "レンダリング完了 — A · 原音を聴くと B · 保存前に聴くを切り替えて、そのまま保存できます。",
     "gpu.result.title": "GPU ミックス・マスタリング結果",
     "gpu.result.note": "サーバー処理 · リンク6時間",
     "gpu.result.empty": "GPU サーバーのミックス・マスタリングを実行すると、ここに結果と保存ボタンが表示されます。",
@@ -6801,6 +6911,19 @@ var I18N = {
     "save.after": "母带 (After)",
     "save.hint": "点击保存会打开手机的保存／分享界面。电脑上则存入下载文件夹。",
     "save.abNote": "可用上方「试听 · A/B 比较」的 A/B 按钮随时切换对比前后声音。",
+    "sab.title": "🔊 保存前对比试听",
+    "sab.abA": "A · 试听原音",
+    "sab.abB": "B · 试听保存前",
+    "sab.play": "▶ 播放",
+    "sab.pause": "⏸ 停止",
+    "sab.seek": "播放位置",
+    "sab.lm": "响度匹配",
+    "sab.lm.on": "响度匹配 已开",
+    "sab.lm.off": "响度匹配 已关",
+    "sab.status.idle": "母带渲染完成后，可在此直接 A/B 对比试听并保存。",
+    "sab.status.preview": "曲目已载入 — 可立即对比 A 原音与 B 实时预览；渲染完成后 B 变为保存的结果。",
+    "sab.status.busy": "正在渲染母带 — 完成后可在此对比试听并保存 WAV。",
+    "sab.status.ready": "渲染完成 — 在 A · 试听原音与 B · 试听保存前之间切换，然后直接保存。",
     "gpu.result.title": "GPU 混音 · 母带结果",
     "gpu.result.note": "服务器处理 · 链接 6 小时",
     "gpu.result.empty": "运行 GPU 服务器混音 · 母带处理后，这里会显示结果和保存按钮。",
@@ -7998,6 +8121,19 @@ var I18N = {
     "save.after": "Master (After)",
     "save.hint": "Al pulsar guardar se abre la hoja de guardado/compartir del teléfono. En un PC va a la carpeta de descargas.",
     "save.abNote": "Usa los botones A/B de «Vista previa · Comparar A/B» arriba para cambiar entre antes y después.",
+    "sab.title": "🔊 Escuchar antes de guardar",
+    "sab.abA": "A · Escuchar original",
+    "sab.abB": "B · Escuchar antes de guardar",
+    "sab.play": "▶ Reproducir",
+    "sab.pause": "⏸ Detener",
+    "sab.seek": "Posición de reproducción",
+    "sab.lm": "Sonoridad igualada",
+    "sab.lm.on": "Sonoridad igualada ON",
+    "sab.lm.off": "Sonoridad igualada OFF",
+    "sab.status.idle": "Cuando termine el renderizado del máster podrás comparar A/B aquí mismo y guardar.",
+    "sab.status.preview": "La pista está cargada — compara A original con B vista previa en vivo; al terminar el renderizado, B pasa a ser el resultado que se guarda.",
+    "sab.status.busy": "Renderizando el máster — al terminar podrás comparar y guardar el WAV aquí mismo.",
+    "sab.status.ready": "Renderizado listo — alterna entre A · Escuchar original y B · Escuchar antes de guardar y guarda enseguida.",
     "gpu.result.title": "Resultado de mezcla y master GPU",
     "gpu.result.note": "Procesado en servidor · enlace 6 h",
     "gpu.result.empty": "Al ejecutar la mezcla y masterización en el servidor GPU, aquí aparecen el resultado y su botón de guardado.",
@@ -16961,11 +17097,19 @@ function updateLmNote(){
     txt = t('tp.lm.calc', { g: (g >= 0 ? '+' : '') + g.toFixed(1) });
   }
   /* 1단계 트랜스포트와 3단계 미리듣기 패널의 안내 문구를 함께 갱신 */
-  var notes = ['lmNote', 'svLmNote'];
+  var notes = ['lmNote', 'svLmNote', 'sabLmNote'];
   for (var i = 0; i < notes.length; i++){
     var note = el(notes[i]);
     if (note) note.textContent = txt;
   }
+  /* 저장 전 비교 듣기 상자의 음량 맞춤 배지 */
+  var sabSw = el('sabLmSw');
+  if (sabSw){
+    sabSw.className = 'sab-lm-badge' + (S.loudMatch ? ' on' : '');
+    sabSw.setAttribute('aria-checked', S.loudMatch ? 'true' : 'false');
+  }
+  var sabSt = el('sabLmState');
+  if (sabSt) sabSt.textContent = t(S.loudMatch ? 'sab.lm.on' : 'sab.lm.off');
 }
 
 function stopGraph(){
@@ -17048,9 +17192,11 @@ function seekAndPlay(startSec, endSec){
   if (player.playing) stopGraph();
   var sb = el('seekBar'); if (sb) sb.value = String(s);
   var sb2 = el('svSeekBar'); if (sb2) sb2.value = String(s);
+  var sb3 = el('sabSeekBar'); if (sb3) sb3.value = String(s);
   var ct = fmtTime(s);
   var c1 = el('curTime'); if (c1) c1.textContent = ct;
   var c2 = el('svCurTime'); if (c2) c2.textContent = ct;
+  var c3 = el('sabCurTime'); if (c3) c3.textContent = ct;
   startPlay();
 }
 function toasterr(err){
@@ -17068,10 +17214,13 @@ function tick(){
   var curTxt = fmtTime(cur);
   el('curTime').textContent = curTxt;
   var svCur = el('svCurTime'); if (svCur) svCur.textContent = curTxt;
+  var sabCur = el('sabCurTime'); if (sabCur) sabCur.textContent = curTxt;
   var sb = el('seekBar');
   if (sb && !sb.dataset.drag) sb.value = String(cur);
   var sb2 = el('svSeekBar');
   if (sb2 && !sb2.dataset.drag) sb2.value = String(cur);
+  var sb3 = el('sabSeekBar');
+  if (sb3 && !sb3.dataset.drag) sb3.value = String(cur);
   drawScope();
   player.raf = requestAnimationFrame(tick);
 }
@@ -17082,10 +17231,13 @@ function stopPlay(reset){
   var tOff = fmtTime(player.offset);
   el('curTime').textContent = tOff;
   var svCur = el('svCurTime'); if (svCur) svCur.textContent = tOff;
+  var sabCur = el('sabCurTime'); if (sabCur) sabCur.textContent = tOff;
   var sb = el('seekBar');
   if (sb) sb.value = String(player.offset);
   var sb2 = el('svSeekBar');
   if (sb2) sb2.value = String(player.offset);
+  var sb3 = el('sabSeekBar');
+  if (sb3) sb3.value = String(player.offset);
   drawScope();
 }
 
@@ -18595,7 +18747,7 @@ function updateReport(){
    13. 음원 · 레퍼런스 로딩
    ========================================================= */
 function enableControls(on){
-  var ids = ['playBtn','stopBtn','seekBar','svPlayBtn','svStopBtn','svSeekBar','renderBtn','autoFixBtn','autoRunBtn','autoRenderOnlyBtn',
+  var ids = ['playBtn','stopBtn','seekBar','svPlayBtn','svStopBtn','svSeekBar','sabPlay','sabSeekBar','renderBtn','autoFixBtn','autoRunBtn','autoRenderOnlyBtn',
              'mixStdRunBtn','mixProRunBtn','masterStdRunBtn','masterProRunBtn'];
   for (var i = 0; i < ids.length; i++){
     var e = el(ids[i]);
@@ -18960,6 +19112,8 @@ function loadTrack(file, restored){
         el('seekBar').max = String(buf.duration);
         var svDur = el('svDurTime'); if (svDur) svDur.textContent = fmtTime(buf.duration);
         var svSb = el('svSeekBar'); if (svSb) svSb.max = String(buf.duration);
+        var sabDur = el('sabDurTime'); if (sabDur) sabDur.textContent = fmtTime(buf.duration);
+        var sabSb = el('sabSeekBar'); if (sabSb) sabSb.max = String(buf.duration);
         player.offset = 0;
         stopPlay(true);
         lockUI(false);
@@ -19048,6 +19202,8 @@ function onWorkReady(){
   el('seekBar').max = String(audio.work.duration);
   var svDur = el('svDurTime'); if (svDur) svDur.textContent = fmtTime(audio.work.duration);
   var svSb = el('svSeekBar'); if (svSb) svSb.max = String(audio.work.duration);
+  var sabDur = el('sabDurTime'); if (sabDur) sabDur.textContent = fmtTime(audio.work.duration);
+  var sabSb = el('sabSeekBar'); if (sabSb) sabSb.max = String(audio.work.duration);
   player.offset = Math.min(player.offset, audio.work.duration);
   updateLmNote();
   reliveIfPlaying();
@@ -19094,7 +19250,7 @@ function updateLiveParams(){
 function setAB(mode){
   S.ab = mode;
   /* 1단계 트랜스포트와 3단계 미리듣기 패널의 A/B 버튼을 함께 동기화 */
-  var aIds = ['abA', 'svAbA'], bIds = ['abB', 'svAbB'];
+  var aIds = ['abA', 'svAbA', 'sabA'], bIds = ['abB', 'svAbB', 'sabB'];
   var i;
   for (i = 0; i < aIds.length; i++){
     var a = el(aIds[i]);
@@ -19508,6 +19664,11 @@ function updateTransportLabels(){
     var pb = el(ids[i]);
     if (pb) pb.textContent = player.playing ? t('tp.pause') : t('tp.play');
   }
+  var sabPb = el('sabPlay');
+  if (sabPb){
+    sabPb.textContent = player.playing ? t('sab.pause') : t('sab.play');
+    sabPb.setAttribute('aria-pressed', player.playing ? 'true' : 'false');
+  }
   var pb0 = el('playBtn');
   if (pb0) pb0.setAttribute('aria-pressed', player.playing ? 'true' : 'false');
 }
@@ -19549,8 +19710,21 @@ function updateRenderLabels(){
   paintDistroGuide();
   paintDonePartner();
   paintPreviewSwitch();
+  updateSaveAbStatus();
   updateStepper();
   if (typeof syncEnvUI === 'function') syncEnvUI();
+}
+/* 저장 전 비교 듣기 상자 안내 문구 — 렌더 상태/곡 유무에 따라 바뀐다 */
+function updateSaveAbStatus(){
+  var st = el('sabStatus');
+  if (!st) return;
+  var key;
+  if (renderState === 'done' && lastRender && lastRender.buf) key = 'sab.status.ready';
+  else if (renderState === 'busy') key = 'sab.status.busy';
+  else if (audio && audio.work && audio.state === 'ready') key = 'sab.status.preview';
+  else key = 'sab.status.idle';
+  st.textContent = t(key);
+  st.className = 'sab-status' + (key === 'sab.status.ready' ? ' ready' : '');
 }
 function ensureSessionBufsIfNeeded(){
   for (var i = 0; i < SESSIONS.length; i++){
@@ -19839,6 +20013,8 @@ function doRenderCore(auth){
       lastRender = { lufs: post.lufs, peak: post.peakDb, err: '', buf: rendered, bits: snap.bit, snapshot: snap, settingsChanged: renderSnapshotChanged(snap) };
       if (snap.sd) saveLocalContribution(snap);
       previewMode = 'final';
+      /* 렌더 완료 후에는 자동으로 B · 저장 전 들어보기(완성본)를 선택한다 */
+      setAB('mast');
       updateRenderLabels();
       updateLmNote();
       if (player.playing) reliveIfPlaying();
@@ -21526,7 +21702,7 @@ function bindEvents(){
   });
 
   /* 1단계 트랜스포트 + 3단계 미리듣기 패널이 같은 재생 엔진을 함께 조작한다 */
-  var playIds = ['playBtn', 'svPlayBtn'];
+  var playIds = ['playBtn', 'svPlayBtn', 'sabPlay'];
   for (i = 0; i < playIds.length; i++){
     (function(id){
       var b = el(id);
@@ -21551,7 +21727,7 @@ function bindEvents(){
     })(stopIds[i]);
   }
 
-  var seekIds = ['seekBar', 'svSeekBar'];
+  var seekIds = ['seekBar', 'svSeekBar', 'sabSeekBar'];
   for (i = 0; i < seekIds.length; i++){
     (function(sb){
       if (!sb) return;
@@ -21561,6 +21737,7 @@ function bindEvents(){
         var txt = fmtTime(player.offset);
         el('curTime').textContent = txt;
         var sc = el('svCurTime'); if (sc) sc.textContent = txt;
+        var sc3 = el('sabCurTime'); if (sc3) sc3.textContent = txt;
       });
       sb.addEventListener('change', function(){
         delete sb.dataset.drag;
@@ -21577,11 +21754,11 @@ function bindEvents(){
     })(el(seekIds[i]));
   }
 
-  var abIds = [['abA', 'orig'], ['svAbA', 'orig'], ['abB', 'mast'], ['svAbB', 'mast']];
+  var abIds = [['abA', 'orig'], ['svAbA', 'orig'], ['abB', 'mast'], ['svAbB', 'mast'], ['sabA', 'orig'], ['sabB', 'mast']];
   for (i = 0; i < abIds.length; i++){
     (function(b, mode){ if (b) b.addEventListener('click', function(){ setAB(mode); }); })(el(abIds[i][0]), abIds[i][1]);
   }
-  var lmIds = ['lmSw', 'svLmSw'];
+  var lmIds = ['lmSw', 'svLmSw', 'sabLmSw'];
   for (i = 0; i < lmIds.length; i++){
     (function(sw){
       if (!sw) return;
@@ -22229,11 +22406,11 @@ if (document.readyState === 'loading'){
     html += '</div>';
     html += '<div class="gpu-audio-wrap">';
     html += '<div class="gpu-audio-lb">' + esc(tt('gpu.res.preview')) + '</div>';
-    html += '<div class="gpu-ab-row">';
-    html += '<div class="ab-switch" role="group" aria-label="A/B">';
-    html += '<button id="gpuAbA" type="button">' + esc(tt('tp.abA')) + '</button>';
-    html += '<button id="gpuAbB" type="button" class="on-b">' + esc(tt('tp.abB')) + '</button>';
+    html += '<div class="ab-switch gpu-ab-grid" role="group" aria-label="A/B">';
+    html += '<button id="gpuAbA" type="button">' + esc(tt('sab.abA')) + '</button>';
+    html += '<button id="gpuAbB" type="button" class="on-b">' + esc(tt('sab.abB')) + '</button>';
     html += '</div>';
+    html += '<div class="gpu-ab-row">';
     html += '<label class="gpu-lm"><input type="checkbox" id="gpuLm" checked> <span>🔊 ' + esc(tt('tp.lm')) + '</span></label>';
     html += '</div>';
     html += '<p class="gpu-fair">🎚️ ' + esc(tt('tp.lmFair')) + '</p>';
