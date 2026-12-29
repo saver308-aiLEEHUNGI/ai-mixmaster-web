@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2436"/>
+      <stop offset="0.52" stop-color="#0d1017"/>
+      <stop offset="1" stop-color="#07080b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.3" r="0.66">
+      <stop offset="0" stop-color="#e2b76a" stop-opacity="0.30"/>
+      <stop offset="0.5" stop-color="#e2b76a" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#e2b76a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0.12" y1="0.05" x2="0.88" y2="0.95">
+      <stop offset="0" stop-color="#fff1d2"/>
+      <stop offset="0.32" stop-color="#e9c079"/>
+      <stop offset="0.68" stop-color="#c9983f"/>
+      <stop offset="1" stop-color="#9a7128"/>
+    </linearGradient>
+    <radialGradient id="plate" cx="0.5" cy="0.36" r="0.78">
+      <stop offset="0" stop-color="#263148"/>
+      <stop offset="0.62" stop-color="#121722"/>
+      <stop offset="1" stop-color="#090b11"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff2d4"/>
+      <stop offset="0.48" stop-color="#edc47d"/>
+      <stop offset="1" stop-color="#a97715"/>
+    </linearGradient>
+    <linearGradient id="barMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="0.45" stop-color="#f7dcab"/>
+      <stop offset="1" stop-color="#c9983f"/>
+    </linearGradient>
+    <radialGradient id="led" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d9fbff"/>
+      <stop offset="0.45" stop-color="#5fd8e8"/>
+      <stop offset="1" stop-color="#1c8fa3"/>
+    </radialGradient>
+    <radialGradient id="ledHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5fd8e8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5fd8e8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurRing" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <!-- knob dial plate -->
+  <circle cx="512.0" cy="512.0" r="238" fill="url(#plate)"/>
+  <circle cx="512.0" cy="512.0" r="238" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="3"/>
+
+  <!-- ring glow + ring -->
+  <path d="M 766.38 434.23 A 266 266 0 1 1 589.77 257.62" fill="none" stroke="#e2b76a" stroke-opacity="0.55" stroke-width="36" stroke-linecap="round" filter="url(#blurRing)"/>
+  <path d="M 766.38 434.23 A 266 266 0 1 1 589.77 257.62" fill="none" stroke="url(#ring)" stroke-width="36" stroke-linecap="round"/>
+
+  <!-- equalizer bars -->
+  <rect x="303.0" y="437.0" width="58" height="150" rx="29.0" fill="url(#bar)" opacity="0.9"/><rect x="393.0" y="387.0" width="58" height="250" rx="29.0" fill="url(#bar)" opacity="0.9"/><rect x="483.0" y="342.0" width="58" height="340" rx="29.0" fill="url(#barMid)" opacity="1.0"/><rect x="573.0" y="389.0" width="58" height="246" rx="29.0" fill="url(#bar)" opacity="0.9"/><rect x="663.0" y="430.0" width="58" height="164" rx="29.0" fill="url(#bar)" opacity="0.9"/>
+
+  <!-- status LED in the ring gap -->
+  <circle cx="700.1" cy="323.9" r="64" fill="url(#ledHalo)"/>
+  <circle cx="700.1" cy="323.9" r="22" fill="url(#led)"/>
+</svg>

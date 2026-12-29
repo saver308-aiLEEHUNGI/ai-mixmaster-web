@@ -73,3 +73,12 @@ npm run build && npm run start
 1. Vercel 프로덕션 도메인을 Supabase **Authentication → URL Configuration → Redirect URLs** 에 추가 (`https://<domain>/**`) — 기존 `k-aimusic.vercel.app` 설정은 유지
 2. Cloudflare R2 버킷 `kaim-audio` **CORS AllowedOrigins** 에 새 프로덕션 도메인 추가
 3. 브라우저에서 이메일 회원가입 → 확인 메일 → 로그인 → 비밀번호 찾기 → GPU 실행 1곡 확인
+
+## 2026-12-29 PWA 앱 아이콘·매니페스트 (안드로이드 홈 화면 단독 앱 설치)
+
+- **`public/manifest.json`** — `id: "/"` · `name: "AI MIX MASTERING"` · `short_name: "AI MIX"` · `start_url: "/"` · `scope: "/"` · `display: "standalone"` · `background_color: "#090a0d"` · `theme_color: "#0a0b0e"` · `icons`(192/512 `any`+`maskable` 동일 파일, `icon.svg`).
+- **고정 규칙(바꾸지 말 것)**: 배포 후 `id`·`start_url`·`scope`·아이콘 경로(`/icons/icon-192.png`, `/icons/icon-512.png`)를 바꾸면 크롬이 설치된 앱을 다른 앱으로 인식해 아이콘이 새로 생기거나 모양이 달라진다. 아이콘을 바꿀 때도 같은 파일명을 덮어쓴다.
+- **아이콘 파일**: `public/icons/icon-512.png`(512) · `icon-192.png`(192) · `apple-touch-icon.png`(180, RGB) · `favicon-32.png`(32) · `icon.svg`(벡터 원본). 1024 마스터 → LANCZOS 축소, 배경 풀블리드, 로고는 중앙 70% 안전영역 안(원형 마스크 대비 확인). 제작 스크립트: `verify/pwa-icons-20261229/build_icons.py`(SVG → Chromium 1024 렌더 → Pillow). 색은 앱 테마(다크 `#090a0d`/`#1b2334` + 골드 `#e2b76a`/`#f7dcab`, 포인트 시안 `#5fd8e8`) 그대로.
+- **`<head>` 연결**: `/` 로 서빙되는 `public/app.html`(rewrite)에 `manifest`·`icons`·`apple-touch-icon`·`apple-mobile-web-app-*`·`mobile-web-app-capable`·`theme-color` 삽입. 나머지 Next 라우트는 `src/app/layout.tsx`의 `metadata`(manifest/icons/appleWebApp) + `viewport`(themeColor) 로 동일 연결.
+- **캐시 헤더**(`next.config.ts`): `/manifest.json` → `Cache-Control: public, max-age=0, must-revalidate` + `Content-Type: application/manifest+json; charset=utf-8`, `/icons/:path*` → `public, max-age=86400`.
+- 설치: 안드로이드 크롬에서 `https://ai-mixmaster-web.vercel.app` 열고 메뉴 → 「앱 설치」(또는 「홈 화면에 추가」). 네이버 앱 내 '홈 화면에 추가'가 아니라 크롬 설치를 써야 N 딱지 없는 단독 아이콘이 된다. 서비스 워커는 설치 필수 조건이 아니므로(Chrome 108+) 추가하지 않았다.

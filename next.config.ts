@@ -19,6 +19,18 @@ const nextConfig: NextConfig = {
         source: "/app.html",
         headers: [{ key: "Cache-Control", value: "no-cache" }],
       },
+      {
+        // PWA: 설치된 앱 identity(id:"/")와 아이콘 경로를 고정 유지 — manifest는 항상 재검증
+        source: "/manifest.json",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+          { key: "Content-Type", value: "application/manifest+json; charset=utf-8" },
+        ],
+      },
+      {
+        source: "/icons/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
     ];
   },
 };
