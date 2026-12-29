@@ -7,6 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start -p ${PORT:-3000}",
+    "test": "node --test tests/",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

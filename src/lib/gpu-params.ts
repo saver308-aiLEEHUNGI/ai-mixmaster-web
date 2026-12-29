@@ -83,6 +83,10 @@ export interface WorkerRenderParams {
   stems: Array<{ name: string; gain_db: number; muted: boolean; pan: number }>;
   quick_pro: null;
   add_instruments: string[];
+  /** #1 구간별 호흡 다이내믹 마스터링 (엔진 기본 ON) */
+  dynamic_breathing: boolean;
+  /** #4 Suno 메탈릭 하쉬니스·먹먹함 적응형 다듬기 (엔진 기본 ON) */
+  adaptive_cleanup: boolean;
   phase_mode: "linear" | "analog";
   reference_url: null;
   match_strength: number;
@@ -189,6 +193,8 @@ function presetRequest(): WorkerRequest {
       stems: PRESET.stems.map((s) => ({ name: s.name, gain_db: s.gain_db, muted: false, pan: 0 })),
       quick_pro: null,
       add_instruments: [],
+      dynamic_breathing: true,
+      adaptive_cleanup: true,
       phase_mode: String(PRESET.phase_mode) === "analog" ? "analog" : "linear",
       reference_url: null,
       match_strength: 0.0,
@@ -252,6 +258,8 @@ export function buildWorkerRequest(rawSettings: unknown): WorkerRequest {
       stems,
       quick_pro: null,
       add_instruments: addInstruments,
+      dynamic_breathing: true,
+      adaptive_cleanup: true,
       // 새츄레이션: 화면 안전 경고 기준(35%) 이상이면 워커의 아날로그 새츄레이션 경로를 쓴다.
       phase_mode: s.saturation >= 35 ? "analog" : "linear",
       reference_url: null,

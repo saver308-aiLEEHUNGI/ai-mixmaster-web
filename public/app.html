@@ -1568,6 +1568,17 @@
   .gpu-audio{ display:block; width:100%; height:40px; border-radius:9px; }
   .gpu-audio-err{ font-size:.7rem; color:var(--red); margin-top:6px; line-height:1.5; }
   .gpu-audio-err[hidden]{ display:none !important; }
+  .gpu-audio[hidden]{ display:none !important; }
+  .gpu-ab-row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
+  .gpu-lm{ display:inline-flex; align-items:center; gap:5px; font-size:.7rem; font-weight:800; cursor:pointer; }
+  .gpu-lm input{ width:16px; height:16px; }
+  .gpu-fair{ margin:5px 0 0; font-size:.64rem; font-weight:700; color:var(--cyan); line-height:1.4; }
+  .gpu-lm-note{ margin:3px 0 0; font-size:.62rem; color:var(--dim); line-height:1.4; }
+  .gpu-player{ display:flex; align-items:center; gap:7px; margin-top:7px; flex-wrap:wrap; }
+  .gpu-player input[type=range]{ flex:1; min-width:90px; }
+  .gpu-player .gp-time{ font-family:'JetBrains Mono',monospace; font-size:.64rem; color:var(--muted); white-space:nowrap; }
+  .gpu-result .env-box{ margin-top:7px; }
+  .gpu-result .env-bar{ margin-top:6px; }
   /* 다시 조정하기 — 재조정에 어울리는 선명한 앰버 강조 버튼 */
   .gpu-discard,
   .save-discard{
@@ -1919,7 +1930,7 @@
 <section class="panel demo-panel" id="demoPanel">
   <div class="p-head">
     <div class="p-title" data-i18n="demo.title">Before / After 샘플 듣기</div>
-    <label class="demo-lm"><input type="checkbox" id="demoLm" checked><span data-i18n="demo.lm">음량 매칭 (A/B)</span></label>
+    <label class="demo-lm"><input type="checkbox" id="demoLm" checked><span data-i18n="demo.lm">음량 맞춤 A/B</span></label>
   </div>
   <p class="hintbox" style="margin-top:0;" data-i18n="demo.sub">내 곡을 올리기 전에, 준비된 샘플 곡으로 원음과 믹싱 후를 먼저 비교해 보세요.</p>
   <div class="demo-grid" id="demoGrid"></div>
@@ -2028,24 +2039,25 @@
       </div>
     <div class="env-box" id="envBoxMix">
       <div class="env-head">
-        <span class="env-title" data-i18n="env.title">청취 환경 미리듣기</span>
+        <span class="env-title" data-i18n="env.title">4대 환경 가상 청음 · 미리듣기</span>
         <span class="env-badge" data-i18n="env.badge">미리듣기 전용</span>
       </div>
-      <div class="env-bar" id="envBarMix" role="group" aria-label="청취 환경 선택" data-i18n-aria="env.aria">
-        <button type="button" class="env-chip on" data-env="studio" aria-pressed="true" data-i18n="env.studio">🎧 스튜디오</button>
-        <button type="button" class="env-chip" data-env="phone" aria-pressed="false" data-i18n="env.phone">📱 폰 스피커</button>
-        <button type="button" class="env-chip" data-env="car" aria-pressed="false" data-i18n="env.car">🚗 차량 오디오</button>
-        <button type="button" class="env-chip" data-env="stream" aria-pressed="false" data-i18n="env.stream">📺 유튜브·스포티파이 -14 LUFS</button>
+      <div class="env-bar" id="envBarMix" role="group" aria-label="4대 환경 가상 청음" data-i18n-aria="env.aria">
+        <button type="button" class="env-chip on" data-env="orig" aria-pressed="true" data-i18n="env.orig">원음 (기본)</button>
+        <button type="button" class="env-chip" data-env="phone" aria-pressed="false" data-i18n="env.phone">📱 스마트폰 스피커</button>
+        <button type="button" class="env-chip" data-env="car" aria-pressed="false" data-i18n="env.car">🚗 승용차 카오디오</button>
+        <button type="button" class="env-chip" data-env="bt" aria-pressed="false" data-i18n="env.bt">🎧 블루투스 이어폰</button>
       </div>
-      <p class="env-status" data-env-status>스튜디오 · 필터 없이 현재 마스터를 그대로 재생합니다</p>
+      <p class="env-status" data-env-status>원음 (기본) · 필터 없이 결과물을 그대로 재생합니다</p>
     </div>
       <div class="switchrow">
         <div>
-          <div class="lb" data-i18n="tp.lm">자동 음량 매칭</div>
+          <div class="lb" data-i18n="tp.lm">음량 맞춤 A/B</div>
           <div class="sub" id="lmNote">원음도 같은 음량으로 들려줌</div>
         </div>
-        <button class="sw on" id="lmSw" type="button" role="switch" aria-checked="true" aria-label="Loudness match" data-i18n-aria="tp.lm"><i></i></button>
+        <button class="sw on" id="lmSw" type="button" role="switch" aria-checked="true" aria-label="Loudness-matched A/B" data-i18n-aria="tp.lm"><i></i></button>
       </div>
+      <p class="p-note lm-fair" data-i18n="tp.lmFair">🎚️ 커져서 좋아 보이는 착각 없이 순수 음질 차이만 듣기</p>
       <p class="hintbox" data-i18n-html="tp.hint">A↔B는 <b>재생을 끊지 않고</b> 10ms 크로스페이드로 전환됩니다. 렌더를 마치면 B는 저장될 WAV와 같은 최종본을 재생하고, 음량 매칭은 실측 음량으로 큰 쪽을 줄여 맞춥니다.</p>
     </section>
 
@@ -2404,25 +2416,26 @@
     </div>
     <div class="env-box" id="envBoxSave">
       <div class="env-head">
-        <span class="env-title" data-i18n="env.title">청취 환경 미리듣기</span>
+        <span class="env-title" data-i18n="env.title">4대 환경 가상 청음 · 미리듣기</span>
         <span class="env-badge" data-i18n="env.badge">미리듣기 전용</span>
       </div>
-      <div class="env-bar" id="envBar" role="group" aria-label="청취 환경 선택" data-i18n-aria="env.aria">
-        <button type="button" class="env-chip on" data-env="studio" aria-pressed="true" data-i18n="env.studio">🎧 스튜디오</button>
-        <button type="button" class="env-chip" data-env="phone" aria-pressed="false" data-i18n="env.phone">📱 폰 스피커</button>
-        <button type="button" class="env-chip" data-env="car" aria-pressed="false" data-i18n="env.car">🚗 차량 오디오</button>
-        <button type="button" class="env-chip" data-env="stream" aria-pressed="false" data-i18n="env.stream">📺 유튜브·스포티파이 -14 LUFS</button>
+      <div class="env-bar" id="envBar" role="group" aria-label="4대 환경 가상 청음" data-i18n-aria="env.aria">
+        <button type="button" class="env-chip on" data-env="orig" aria-pressed="true" data-i18n="env.orig">원음 (기본)</button>
+        <button type="button" class="env-chip" data-env="phone" aria-pressed="false" data-i18n="env.phone">📱 스마트폰 스피커</button>
+        <button type="button" class="env-chip" data-env="car" aria-pressed="false" data-i18n="env.car">🚗 승용차 카오디오</button>
+        <button type="button" class="env-chip" data-env="bt" aria-pressed="false" data-i18n="env.bt">🎧 블루투스 이어폰</button>
       </div>
-      <p class="env-status" data-env-status>스튜디오 · 필터 없이 현재 마스터를 그대로 재생합니다</p>
+      <p class="env-status" data-env-status>원음 (기본) · 필터 없이 결과물을 그대로 재생합니다</p>
       <p class="env-note" data-i18n="env.note">미리듣기 전용 · 저장되는 WAV 파일에는 적용되지 않습니다</p>
     </div>
     <div class="switchrow">
       <div>
-        <div class="lb" data-i18n="tp.lm">자동 음량 매칭</div>
+        <div class="lb" data-i18n="tp.lm">음량 맞춤 A/B</div>
         <div class="sub" id="svLmNote">원음도 같은 음량으로 들려줌</div>
       </div>
-      <button class="sw on" id="svLmSw" type="button" role="switch" aria-checked="true" aria-label="Loudness match" data-i18n-aria="tp.lm"><i></i></button>
+      <button class="sw on" id="svLmSw" type="button" role="switch" aria-checked="true" aria-label="Loudness-matched A/B" data-i18n-aria="tp.lm"><i></i></button>
     </div>
+    <p class="p-note lm-fair" data-i18n="tp.lmFair">🎚️ 커져서 좋아 보이는 착각 없이 순수 음질 차이만 듣기</p>
     <p class="hintbox" data-i18n-html="tp.save.hint">렌더를 마치면 <b>B · 마스터</b>로 저장될 WAV를 바로 들어보고, 마음에 안 들면 아래 <b>다시 조정하기</b>로 1단계에서 다시 만질 수 있어요(이미 처리한 1곡은 사용에 포함).</p>
   </section>
 
@@ -3101,6 +3114,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/js/mixing-env.js"></script>
 <script>
 (function(){
 'use strict';
@@ -3483,23 +3497,23 @@ var I18N = {
     "tp.abMode.a": "A 원음 듣는 중",
     "tp.abMode.b": "B 마스터 듣는 중",
     "tp.abMode.bmix": "B 믹싱 후 듣는 중",
-    "tp.lm": "자동 음량 매칭",
+    "tp.lm": "음량 맞춤 A/B",
+    "tp.lmFair": "🎚️ 커져서 좋아 보이는 착각 없이 순수 음질 차이만 듣기",
     "tp.lm.on": "원음도 같은 음량으로 들려줌",
     "tp.lm.off": "끄면 마스터가 더 크게만 들립니다",
     "tp.lm.calc": "A 재생 시 원음 {g}dB 보정",
-    "env.title": "청취 환경 미리듣기",
+    "env.title": "4대 환경 가상 청음 · 미리듣기",
     "env.badge": "미리듣기 전용",
-    "env.aria": "청취 환경 선택",
-    "env.studio": "🎧 스튜디오",
-    "env.phone": "📱 폰 스피커",
-    "env.car": "🚗 차량 오디오",
-    "env.stream": "📺 유튜브·스포티파이 -14 LUFS",
+    "env.aria": "4대 환경 가상 청음 선택",
+    "env.orig": "원음 (기본)",
+    "env.phone": "📱 스마트폰 스피커",
+    "env.car": "🚗 승용차 카오디오",
+    "env.bt": "🎧 블루투스 이어폰",
     "env.note": "미리듣기 전용 · 저장되는 WAV 파일에는 적용되지 않습니다",
-    "env.status.studio": "스튜디오 · 필터 없이 현재 마스터를 그대로 재생합니다",
-    "env.status.phone": "폰 스피커 · 모노 합산 + 280Hz 고역통과 + 4.5kHz 저역통과 + 1.8kHz +2dB",
-    "env.status.car": "차량 오디오 · 65Hz +3dB · 250Hz -1.8dB · 8kHz +1.5dB",
-    "env.status.stream": "유튜브·스포티파이 · -14 LUFS 기준 재생 음량 {g} (필터 없음)",
-    "env.status.streamNone": "유튜브·스포티파이 · 이미 -14 LUFS 이하라 음량 보정 없이 재생합니다",
+    "env.status.orig": "원음 (기본) · 필터 없이 결과물을 그대로 재생합니다",
+    "env.status.phone": "스마트폰 스피커 · 모노 합산 + 320Hz 고역통과 + 2.2kHz +2.5dB 강조",
+    "env.status.car": "승용차 카오디오 · 110Hz +3.5dB 공진 + 250Hz +1.2dB 웜 + 6.5kHz -3.5dB 롤오프",
+    "env.status.bt": "블루투스 이어폰 · 35Hz 초저역 정리 + 90Hz +2.5dB 저역 · 9kHz +2.5dB 고역(V자형)",
     "toast.env": "청취 환경: {env}",
     "tp.hint": "A↔B는 <b>재생을 끊지 않고</b> 10ms 크로스페이드로 전환됩니다. 렌더를 마치면 B는 저장될 WAV와 같은 최종본을 재생하고, 음량 매칭은 실측 음량으로 큰 쪽을 줄여 맞춥니다.",
     "rn.title": "렌더 · 저장",
@@ -4298,7 +4312,7 @@ var I18N = {
     "demo.ballad.t": "발라드 · 보컬 감성",
     "demo.pophiphop.t": "팝 · 힙합 · 기타",
     "demo.stat": "원음 {b} → 믹싱 후 {a} LUFS",
-    "demo.lm": "음량 매칭 (A/B)",
+    "demo.lm": "음량 맞춤 A/B",
     "notify.title": "유료 출시 알림 신청",
     "notify.body": "유료 요금제는 아직 준비 중입니다. 무료 베타는 2027-02-28까지 연장 운영되며, 이메일을 남겨 주시면 유료 출시 전에 먼저 알려드립니다.",
     "notify.ph": "name@example.com",
@@ -4680,23 +4694,23 @@ var I18N = {
     "tp.abMode.a": "A · hearing the original",
     "tp.abMode.b": "B · hearing the master",
     "tp.abMode.bmix": "B · hearing the mixed version",
-    "tp.lm": "Auto loudness match",
+    "tp.lm": "Loudness-matched A/B",
+    "tp.lmFair": "🎚️ Hear only the real quality difference — no illusion from louder playback",
     "tp.lm.on": "The original is played at the same loudness",
     "tp.lm.off": "Off: the master just sounds louder",
     "tp.lm.calc": "Original is trimmed {g}dB in A",
-    "env.title": "Preview listening environment",
+    "env.title": "4 virtual listening environments · preview",
     "env.badge": "PREVIEW ONLY",
-    "env.aria": "Choose listening environment",
-    "env.studio": "🎧 Studio",
-    "env.phone": "📱 Phone speaker",
+    "env.aria": "Choose virtual listening environment",
+    "env.orig": "Original (default)",
+    "env.phone": "📱 Smartphone speaker",
     "env.car": "🚗 Car audio",
-    "env.stream": "📺 YouTube·Spotify -14 LUFS",
+    "env.bt": "🎧 Bluetooth earbuds",
     "env.note": "Preview only · not applied to the saved WAV file",
-    "env.status.studio": "Studio · plays the current master as is, with no filter",
-    "env.status.phone": "Phone speaker · mono sum + 280Hz high-pass + 4.5kHz low-pass + 1.8kHz +2dB",
-    "env.status.car": "Car audio · 65Hz +3dB · 250Hz -1.8dB · 8kHz +1.5dB",
-    "env.status.stream": "YouTube·Spotify · playback level {g} against -14 LUFS (no filter)",
-    "env.status.streamNone": "YouTube·Spotify · already at or below -14 LUFS, playing with no level change",
+    "env.status.orig": "Original (default) · plays the result as is, with no filter",
+    "env.status.phone": "Smartphone speaker · mono sum + 320Hz high-pass + 2.2kHz +2.5dB boost",
+    "env.status.car": "Car audio · 110Hz +3.5dB resonance + 250Hz +1.2dB warm + 6.5kHz -3.5dB roll-off",
+    "env.status.bt": "Bluetooth earbuds · 35Hz sub cleanup + 90Hz +2.5dB low · 9kHz +2.5dB high (V-shape)",
     "toast.env": "Listening environment: {env}",
     "tp.hint": "A↔B crossfades in 10 ms without stopping playback. After rendering, B plays the exact final buffer that gets saved, and loudness matching trims the louder side using the measured loudness.",
     "rn.title": "Render · Export",
@@ -5495,7 +5509,7 @@ var I18N = {
     "demo.ballad.t": "Ballad · Vocal",
     "demo.pophiphop.t": "Pop · Hip-Hop · Others",
     "demo.stat": "Before {b} → Mixed {a} LUFS",
-    "demo.lm": "Loudness match (A/B)",
+    "demo.lm": "Loudness-matched A/B",
     "notify.title": "Get notified at paid launch",
     "notify.body": "Paid plans are not open yet; the free beta now runs to Feb 28, 2027. Leave your email and we'll tell you first before paid launch.",
     "notify.ph": "name@example.com",
@@ -5877,23 +5891,23 @@ var I18N = {
     "tp.abMode.a": "A 原音を再生中",
     "tp.abMode.b": "B マスターを再生中",
     "tp.abMode.bmix": "B ミックス後を再生中",
-    "tp.lm": "自動ラウドネス・マッチ",
+    "tp.lm": "音量合わせ A/B",
+    "tp.lmFair": "🎚️ 大きくなった錯覚なしで、純粋な音質の違いだけを聴く",
     "tp.lm.on": "原音も同じ音量で再生します",
     "tp.lm.off": "オフにするとマスターが大きく聞こえるだけになります",
     "tp.lm.calc": "A 再生時、原音を {g}dB 補正",
-    "env.title": "試聴環境プレビュー",
+    "env.title": "4大環境バーチャル試聴 · プレビュー",
     "env.badge": "試聴専用",
-    "env.aria": "試聴環境を選択",
-    "env.studio": "🎧 スタジオ",
+    "env.aria": "4大環境バーチャル試聴を選択",
+    "env.orig": "原音（基本）",
     "env.phone": "📱 スマホスピーカー",
     "env.car": "🚗 車載オーディオ",
-    "env.stream": "📺 YouTube・Spotify -14 LUFS",
+    "env.bt": "🎧 Bluetoothイヤホン",
     "env.note": "試聴専用 · 保存されるWAVファイルには適用されません",
-    "env.status.studio": "スタジオ · フィルターなしで現在のマスターをそのまま再生します",
-    "env.status.phone": "スマホスピーカー · モノラル合成 + 280Hzハイパス + 4.5kHzローパス + 1.8kHz +2dB",
-    "env.status.car": "車載オーディオ · 65Hz +3dB · 250Hz -1.8dB · 8kHz +1.5dB",
-    "env.status.stream": "YouTube・Spotify · -14 LUFS基準の再生音量 {g}（フィルターなし）",
-    "env.status.streamNone": "YouTube・Spotify · すでに-14 LUFS以下のため音量補正なしで再生します",
+    "env.status.orig": "原音（基本） · フィルターなしで結果をそのまま再生します",
+    "env.status.phone": "スマホスピーカー · モノラル合成 + 320Hzハイパス + 2.2kHz +2.5dB強調",
+    "env.status.car": "車載オーディオ · 110Hz +3.5dB共鳴 + 250Hz +1.2dBウォーム + 6.5kHz -3.5dBロールオフ",
+    "env.status.bt": "Bluetoothイヤホン · 35Hz超低域整理 + 90Hz +2.5dB低域 · 9kHz +2.5dB高域（V字）",
     "toast.env": "試聴環境: {env}",
     "tp.hint": "A↔B は<b>再生を止めず</b>10ms のクロスフェードで切り替わります。レンダー後は B が保存される WAV と同じ最終バッファを再生し、音量マッチは実測音量で大きい側を下げて揃えます。",
     "rn.title": "レンダー · 保存",
@@ -6692,7 +6706,7 @@ var I18N = {
     "demo.ballad.t": "バラード · ボーカル",
     "demo.pophiphop.t": "ポップ・ヒップホップ・その他",
     "demo.stat": "原音 {b} → ミックス後 {a} LUFS",
-    "demo.lm": "音量マッチ (A/B)",
+    "demo.lm": "音量合わせ A/B",
     "notify.title": "有料リリース通知を受け取る",
     "notify.body": "有料プランはまだ準備中です。無料ベータは2027-02-28まで延長して運営し、メールを残していただければ有料リリース前に先にお知らせします。",
     "notify.ph": "name@example.com",
@@ -7074,23 +7088,23 @@ var I18N = {
     "tp.abMode.a": "A 正在听原音",
     "tp.abMode.b": "B 正在听母带",
     "tp.abMode.bmix": "B 正在听混音后",
-    "tp.lm": "自动响度匹配",
+    "tp.lm": "响度匹配 A/B",
+    "tp.lmFair": "🎚️ 不受变大错觉影响，只听纯粹的音质差异",
     "tp.lm.on": "原音也以相同响度播放",
     "tp.lm.off": "关闭后母带只会显得更响",
     "tp.lm.calc": "A 播放时原音补偿 {g}dB",
-    "env.title": "试听环境预览",
+    "env.title": "4大环境虚拟试听 · 预览",
     "env.badge": "仅供试听",
-    "env.aria": "选择试听环境",
-    "env.studio": "🎧 录音室",
+    "env.aria": "选择4大环境虚拟试听",
+    "env.orig": "原音（默认）",
     "env.phone": "📱 手机扬声器",
-    "env.car": "🚗 车载音响",
-    "env.stream": "📺 YouTube·Spotify -14 LUFS",
+    "env.car": "🚗 轿车音响",
+    "env.bt": "🎧 蓝牙耳机",
     "env.note": "仅供试听 · 不会应用到保存的 WAV 文件",
-    "env.status.studio": "录音室 · 不经过滤镜，直接播放当前母带",
-    "env.status.phone": "手机扬声器 · 单声道合并 + 280Hz 高通 + 4.5kHz 低通 + 1.8kHz +2dB",
-    "env.status.car": "车载音响 · 65Hz +3dB · 250Hz -1.8dB · 8kHz +1.5dB",
-    "env.status.stream": "YouTube·Spotify · 按 -14 LUFS 标准播放音量 {g}（无滤镜）",
-    "env.status.streamNone": "YouTube·Spotify · 已低于 -14 LUFS，不做音量调整直接播放",
+    "env.status.orig": "原音（默认） · 不经滤镜，直接播放结果",
+    "env.status.phone": "手机扬声器 · 单声道合并 + 320Hz 高通 + 2.2kHz +2.5dB 增强",
+    "env.status.car": "轿车音响 · 110Hz +3.5dB 共鸣 + 250Hz +1.2dB 暖声 + 6.5kHz -3.5dB 滚降",
+    "env.status.bt": "蓝牙耳机 · 35Hz 超低频整理 + 90Hz +2.5dB 低频 · 9kHz +2.5dB 高频（V形）",
     "toast.env": "试听环境：{env}",
     "tp.hint": "A↔B 在不中断播放的情况下以 10ms 交叉淡入切换。渲染完成后，B 播放的就是将保存的最终 WAV，音量匹配会用实测响度压低较大的一方。",
     "rn.title": "渲染 · 导出",
@@ -7889,7 +7903,7 @@ var I18N = {
     "demo.ballad.t": "抒情 · 人声",
     "demo.pophiphop.t": "流行 · 说唱 · 其他",
     "demo.stat": "原音 {b} → 混音后 {a} LUFS",
-    "demo.lm": "响度匹配 (A/B)",
+    "demo.lm": "响度匹配 A/B",
     "notify.title": "订阅付费上线通知",
     "notify.body": "付费套餐仍在准备中。免费公测延长至 2027-02-28，留下邮箱，我们会在付费上线前提前通知您。",
     "notify.ph": "name@example.com",
@@ -8271,23 +8285,23 @@ var I18N = {
     "tp.abMode.a": "A · escuchando el original",
     "tp.abMode.b": "B · escuchando el máster",
     "tp.abMode.bmix": "B · escuchando la mezcla",
-    "tp.lm": "Igualación de sonoridad",
+    "tp.lm": "A/B con sonoridad igualada",
+    "tp.lmFair": "🎚️ Escucha solo la diferencia real de calidad, sin la ilusión de que suena más fuerte",
     "tp.lm.on": "El original suena a la misma sonoridad",
     "tp.lm.off": "Apagado: el máster solo suena más fuerte",
     "tp.lm.calc": "En A el original se ajusta {g}dB",
-    "env.title": "Vista previa del entorno de escucha",
+    "env.title": "4 entornos de escucha virtual · vista previa",
     "env.badge": "SOLO VISTA PREVIA",
-    "env.aria": "Elegir entorno de escucha",
-    "env.studio": "🎧 Estudio",
+    "env.aria": "Elegir entorno de escucha virtual",
+    "env.orig": "Original (predeterminado)",
     "env.phone": "📱 Altavoz del móvil",
     "env.car": "🚗 Audio del coche",
-    "env.stream": "📺 YouTube·Spotify -14 LUFS",
+    "env.bt": "🎧 Auriculares Bluetooth",
     "env.note": "Solo vista previa · no se aplica al archivo WAV guardado",
-    "env.status.studio": "Estudio · reproduce el máster actual tal cual, sin filtros",
-    "env.status.phone": "Altavoz del móvil · suma mono + paso alto 280Hz + paso bajo 4.5kHz + 1.8kHz +2dB",
-    "env.status.car": "Audio del coche · 65Hz +3dB · 250Hz -1.8dB · 8kHz +1.5dB",
-    "env.status.stream": "YouTube·Spotify · volumen de reproducción {g} respecto a -14 LUFS (sin filtros)",
-    "env.status.streamNone": "YouTube·Spotify · ya está en -14 LUFS o menos, se reproduce sin ajustar el volumen",
+    "env.status.orig": "Original (predeterminado) · reproduce el resultado tal cual, sin filtros",
+    "env.status.phone": "Altavoz del móvil · suma mono + paso alto 320Hz + 2.2kHz +2.5dB",
+    "env.status.car": "Audio del coche · 110Hz +3.5dB resonancia + 250Hz +1.2dB cálido + 6.5kHz -3.5dB corte",
+    "env.status.bt": "Auriculares Bluetooth · limpieza de subgraves 35Hz + 90Hz +2.5dB graves · 9kHz +2.5dB agudos (V)",
     "toast.env": "Entorno de escucha: {env}",
     "tp.hint": "A↔B cambia con un fundido de 10 ms sin cortar la reproducción. Tras renderizar, B reproduce exactamente el búfer final que se guarda, y el emparejamiento de sonoridad atenúa el lado más fuerte usando la sonoridad medida.",
     "rn.title": "Render · Exportar",
@@ -9086,7 +9100,7 @@ var I18N = {
     "demo.ballad.t": "Balada · Voz",
     "demo.pophiphop.t": "Pop · Hip-Hop · Otros",
     "demo.stat": "Original {b} → Mezclado {a} LUFS",
-    "demo.lm": "Igualar sonoridad (A/B)",
+    "demo.lm": "A/B con sonoridad igualada",
     "notify.title": "Aviso de lanzamiento de pago",
     "notify.body": "Los planes de pago aún no están disponibles; la beta gratuita se amplía hasta el 28 de febrero de 2027. Déjanos tu correo y te avisaremos antes del lanzamiento de pago.",
     "notify.ph": "name@example.com",
@@ -15634,7 +15648,7 @@ var S = {
   loudMatch: lsBool('lm', true),
   deess: lsBool('deess', false),
   ab: 'mast',
-  listenEnv: (function(){ var e0 = lsGet('listenEnv', 'studio'); return (e0 === 'phone' || e0 === 'car' || e0 === 'stream') ? e0 : 'studio'; })(),
+  listenEnv: (function(){ var e0 = lsGet('listenEnv', 'orig'); if (window.MixingEnv && window.MixingEnv.normalizeEnv) return window.MixingEnv.normalizeEnv(e0); return (e0 === 'phone' || e0 === 'car' || e0 === 'bt') ? e0 : 'orig'; })(),
   matchAmt: lsNum('matchAmt', 55),
   bit: lsNum('bit', 16),
   bpm: lsNum('bpm', 0),
@@ -16642,70 +16656,32 @@ function stemFilterActive(v){
 }
 
 /* =========================================================
-   8.5 미리듣기 청취 환경(Preview Environment) — 실시간 재생 전용
-   studio : 필터·음량 보정 없이 현재 마스터 그대로
-   phone  : 모노 합산(L+R x0.5) + 280Hz High-pass(12dB/oct)
-            + 1.8kHz Peaking +2dB + 4.5kHz Low-pass(12dB/oct)
-   car    : 65Hz Low-shelf +3dB + 250Hz Peaking -1.8dB(Q=1.2) + 8kHz High-shelf +1.5dB
-   stream : 필터 없이 -14 LUFS 기준으로 재생 음량만 정규화(감쇠만, -14 이하면 0dB)
+   8.5 4대 환경 가상 청음(Preview Environment) — 실시간 재생 전용
+   프리셋·필터 체인은 /js/mixing-env.js (window.MixingEnv, node 테스트로 검증) 가 단일 원천.
+   orig  (원음·기본) : 바이패스 — 필터 없음
+   phone (스마트폰)  : 모노 합산(L+R×0.5) + 320Hz 고역통과(12dB/oct) + 2.2kHz +2.5dB
+   car   (승용차)    : 110Hz +3.5dB 공진 + 250Hz +1.2dB 웜 + 6.5kHz -3.5dB 롤오프
+   bt    (블루투스)  : 35Hz 초저역 정리 + 90Hz +2.5dB 저역 · 9kHz +2.5dB 고역(V자형)
    ※ offline === true(실제 WAV 렌더·저장)에서는 절대 부르지 않는다 — 저장 파일에 0%도 영향을 주지 않음
    ========================================================= */
-var LISTEN_ENVS = ['studio', 'phone', 'car', 'stream'];
+var LISTEN_ENVS = ['orig', 'phone', 'car', 'bt'];
 function currentListenEnv(v){
   var st = v || ((typeof S !== 'undefined' && S) ? S : null);
-  var e = st ? st.listenEnv : 'studio';
-  return (e === 'phone' || e === 'car' || e === 'stream') ? e : 'studio';
+  var e = st ? st.listenEnv : 'orig';
+  if (window.MixingEnv && window.MixingEnv.normalizeEnv) return window.MixingEnv.normalizeEnv(e);
+  return (e === 'phone' || e === 'car' || e === 'bt') ? e : 'orig';
 }
-/* stream 환경: 현재 마스터/타깃 음압(refLufs)이 -14 LUFS보다 크면 그만큼 감쇠, -14 이하면 0dB */
-function listenEnvStreamGainDb(refLufs){
-  if (!isFinite(refLufs) || refLufs <= -14) return 0;
-  return Math.max(-24, -14 - refLufs);
-}
-/* input → (청취 환경 노드들) → dest. 적용한 노드 배열을 돌려준다(studio는 빈 배열) */
+/* input → (모노 합산 + BiquadFilter 체인) → dest. 적용한 노드 배열을 돌려준다(orig는 필터 없이 직결) */
 function buildListenEnv(ac, input, dest, env, refLufs){
-  if (env === 'phone'){
-    var split = ac.createChannelSplitter(2);
-    var gL = ac.createGain(); gL.gain.value = 0.5;
-    var gR = ac.createGain(); gR.gain.value = 0.5;
-    var mono = ac.createGain();
-    var hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 280; hp.Q.value = LR4_Q_DB; /* 2차 Butterworth = 12dB/oct */
-    var pk = ac.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 1800; pk.Q.value = 1.0; pk.gain.value = 2;
-    var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4500; lp.Q.value = LR4_Q_DB;
-    input.connect(split);
-    split.connect(gL, 0); split.connect(gR, 1);
-    gL.connect(mono); gR.connect(mono);
-    mono.connect(hp); hp.connect(pk); pk.connect(lp); lp.connect(dest);
-    return [split, gL, gR, mono, hp, pk, lp];
-  }
-  if (env === 'car'){
-    var ls = ac.createBiquadFilter(); ls.type = 'lowshelf'; ls.frequency.value = 65; ls.gain.value = 3;
-    var cpk = ac.createBiquadFilter(); cpk.type = 'peaking'; cpk.frequency.value = 250; cpk.Q.value = 1.2; cpk.gain.value = -1.8;
-    var hs = ac.createBiquadFilter(); hs.type = 'highshelf'; hs.frequency.value = 8000; hs.gain.value = 1.5;
-    input.connect(ls); ls.connect(cpk); cpk.connect(hs); hs.connect(dest);
-    return [ls, cpk, hs];
-  }
-  if (env === 'stream'){
-    var sg = ac.createGain();
-    sg.gain.value = dbToGain(listenEnvStreamGainDb(refLufs));
-    input.connect(sg); sg.connect(dest);
-    return [sg];
+  var e = currentListenEnv({ listenEnv: env });
+  if (window.MixingEnv && window.MixingEnv.buildEnvChain){
+    return window.MixingEnv.buildEnvChain(ac, input, dest, e).nodes;
   }
   input.connect(dest);
   return [];
 }
-/* stream 안내 문구에 쓸 기준 음압: 완성본이 있으면 실측 LUFS, 아니면 목표 음압 */
-function envRefLufs(){
-  if (renderState === 'done' && lastRender && lastRender.buf && isFinite(lastRender.lufs) && !lastRender.settingsChanged) return lastRender.lufs;
-  return S.target;
-}
 function envStatusText(){
-  var env = currentListenEnv();
-  if (env === 'stream'){
-    var g = listenEnvStreamGainDb(envRefLufs());
-    if (g >= -0.05) return t('env.status.streamNone');
-    return t('env.status.stream', { g: fmtDb(g, 1) });
-  }
-  return t('env.status.' + env);
+  return t('env.status.' + currentListenEnv());
 }
 /* 미리듣기 패널(3단계)·트랜스포트(1단계)의 칩·안내를 현재 환경으로 동기화 */
 function syncEnvUI(){
@@ -16722,7 +16698,7 @@ function syncEnvUI(){
 }
 /* 청취 환경 선택 — 재생 중이면 같은 위치에서 그래프를 다시 이어 즉시 전환 */
 function setListenEnv(env, silent){
-  if (env !== 'phone' && env !== 'car' && env !== 'stream') env = 'studio';
+  env = (window.MixingEnv && window.MixingEnv.normalizeEnv) ? window.MixingEnv.normalizeEnv(env) : ((env === 'phone' || env === 'car' || env === 'bt') ? env : 'orig');
   S.listenEnv = env;
   lsSet('listenEnv', env);
   syncEnvUI();
@@ -21009,7 +20985,11 @@ window.__aimxFileTrackHash = function(file){
 /* GPU 패널이 1단계 업로드 곡을 자동 연결할 수 있게 공개 (AudioBuffer + 원본 파일 + 이름 + 지문) */
 window.__aimxStepTrack = function(){
   if (!audio || !audio.orig) return null;
-  return { name: audio.name || 'track.wav', orig: audio.orig, file: audio.file || null, hash: audio.trackHash || '' };
+  return {
+    name: audio.name || 'track.wav', orig: audio.orig, file: audio.file || null, hash: audio.trackHash || '',
+    /* 원본 음량(LUFS) — GPU 결과의 음량 맞춤 A/B 에서 서버 output LUFS 와 비교한다(없으면 null → 0 dB) */
+    lufs: (audio.an && isFinite(audio.an.lufs)) ? audio.an.lufs : null
+  };
 };
 /* GPU 업로드용 WAV Blob 생성 — 필요하면 sr 로 리샘플 후 encodeWav (기본 24bit) */
 window.__aimxEncodeWavFile = function(buf, bits, sr){
@@ -22249,7 +22229,34 @@ if (document.readyState === 'loading'){
     html += '</div>';
     html += '<div class="gpu-audio-wrap">';
     html += '<div class="gpu-audio-lb">' + esc(tt('gpu.res.preview')) + '</div>';
-    html += '<audio id="gpuAudio" class="gpu-audio" controls preload="metadata" playsinline src="' + esc(d.preview_url || d.download_url || '') + '"></audio>';
+    html += '<div class="gpu-ab-row">';
+    html += '<div class="ab-switch" role="group" aria-label="A/B">';
+    html += '<button id="gpuAbA" type="button">' + esc(tt('tp.abA')) + '</button>';
+    html += '<button id="gpuAbB" type="button" class="on-b">' + esc(tt('tp.abB')) + '</button>';
+    html += '</div>';
+    html += '<label class="gpu-lm"><input type="checkbox" id="gpuLm" checked> <span>🔊 ' + esc(tt('tp.lm')) + '</span></label>';
+    html += '</div>';
+    html += '<p class="gpu-fair">🎚️ ' + esc(tt('tp.lmFair')) + '</p>';
+    html += '<p class="gpu-lm-note" id="gpuLmNote"></p>';
+    html += '<div class="env-box" id="gpuEnvBox">';
+    html += '<div class="env-head"><span class="env-title">' + esc(tt('env.title')) + '</span><span class="env-badge">' + esc(tt('env.badge')) + '</span></div>';
+    html += '<div class="env-bar" id="gpuEnvBar" role="group" aria-label="4대 환경 가상 청음">';
+    html += '<button type="button" class="env-chip on" data-gpu-env="orig" aria-pressed="true">' + esc(tt('env.orig')) + '</button>';
+    html += '<button type="button" class="env-chip" data-gpu-env="phone" aria-pressed="false">' + esc(tt('env.phone')) + '</button>';
+    html += '<button type="button" class="env-chip" data-gpu-env="car" aria-pressed="false">' + esc(tt('env.car')) + '</button>';
+    html += '<button type="button" class="env-chip" data-gpu-env="bt" aria-pressed="false">' + esc(tt('env.bt')) + '</button>';
+    html += '</div>';
+    html += '<p class="env-status" id="gpuEnvStatus">' + esc(tt('env.status.orig')) + '</p>';
+    html += '<p class="env-note">' + esc(tt('env.note')) + '</p>';
+    html += '</div>';
+    html += '<div class="gpu-player">';
+    html += '<button class="btn btn-gold" id="gpuPlayBtn" type="button">' + esc(tt('tp.play')) + '</button>';
+    html += '<span class="gp-time" id="gpuCurTime">0:00</span>';
+    html += '<input type="range" id="gpuSeekBar" min="0" max="100" step="0.1" value="0" disabled aria-label="Seek">';
+    html += '<span class="gp-time" id="gpuDurTime">0:00</span>';
+    html += '</div>';
+    html += '<p class="gpu-lm-note" id="gpuPlayerNote" hidden></p>';
+    html += '<audio id="gpuAudio" class="gpu-audio" controls preload="metadata" playsinline hidden src="' + esc(d.preview_url || d.download_url || '') + '"></audio>';
     html += '<p class="gpu-audio-err" id="gpuAudioErr" hidden>' + esc(tt('gpu.res.previewErr')) + '</p>';
     html += '</div>';
     html += '<a class="gpu-dl" href="' + esc(d.download_url || '#') + '" target="_blank" rel="noopener" download="' + esc(d.filename || 'AI_MIX_MASTERING.wav') + '">' +
@@ -22259,17 +22266,279 @@ if (document.readyState === 'loading'){
     html += '<p class="gpu-note gpu-discard-note">' + esc(tt('gpu.res.discardNote')) + '</p>';
     box.hidden = false;
     box.innerHTML = html;
-    var gAudio = el('gpuAudio');
-    if (gAudio){
-      gAudio.addEventListener('error', function(){
-        var ge = el('gpuAudioErr');
-        if (ge) ge.hidden = false;
-      });
-    }
+    initGpuPlayer(d);
     var gDiscard = el('gpuDiscardBtn');
     if (gDiscard) gDiscard.addEventListener('click', discardResult);
     var emptyNote = el('gpuResultEmpty');
     if (emptyNote) emptyNote.hidden = true;
+  }
+
+  /* =========================================================
+     GPU 결과 플레이어 — 음량 맞춤 A/B (GainNode) · 4대 환경 가상 청음 (BiquadFilter)
+     원본 버퍼는 1단계에서 디코딩해 둔 audio.orig (window.__aimxStepTrack().orig),
+     마스터는 서버 결과 preview_url 을 fetch → decodeAudioData 로 읽는다.
+     링크를 CORS 로 읽지 못하면 숨겨 둔 네이티브 <audio id="gpuAudio"> 로 자동 폴백한다.
+     ========================================================= */
+  var GP = {
+    ctx: null, buffers: null, key: '', env: 'orig', ab: 'after', match: true,
+    sources: [], beforeGain: null, afterGain: null, sum: null, envNodes: [],
+    startAt: 0, offset: 0, playing: false, raf: 0, duration: 0, fallback: false, loading: false
+  };
+  function gpuFmtTime(sec){
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function gpuStepTrackLufs(){
+    try { var st = stepTrackInfo(); return (st && typeof st.lufs === 'number' && isFinite(st.lufs)) ? st.lufs : null; }
+    catch(e){ return null; }
+  }
+  function gpuResultLufs(){
+    var d = S.result || {};
+    if (typeof d.output_lufs === 'number' && isFinite(d.output_lufs)) return d.output_lufs;
+    if (d.metrics && typeof d.metrics.lufs === 'number' && isFinite(d.metrics.lufs)) return d.metrics.lufs;
+    if (d.report && d.report.output && typeof d.report.output.lufs === 'number' && isFinite(d.report.output.lufs)) return d.report.output.lufs;
+    return null;
+  }
+  function gpuResultInputLufs(){
+    var d = S.result || {};
+    if (typeof d.input_lufs === 'number' && isFinite(d.input_lufs)) return d.input_lufs;
+    if (d.report && typeof d.report.input_lufs === 'number' && isFinite(d.report.input_lufs)) return d.report.input_lufs;
+    if (d.report && d.report.input && typeof d.report.input.lufs === 'number' && isFinite(d.report.input.lufs)) return d.report.input.lufs;
+    return gpuStepTrackLufs();
+  }
+  function gpuLmGains(){
+    var inL = gpuResultInputLufs(), outL = gpuResultLufs();
+    if (window.MixingEnv && window.MixingEnv.loudnessMatchGains) return window.MixingEnv.loudnessMatchGains(inL, outL, GP.match);
+    return { before: 1, after: 1, applied: false, reason: 'no-data' };
+  }
+  function gpuSyncLmNote(){
+    var note = el('gpuLmNote');
+    if (!note) return;
+    if (!GP.match){ note.textContent = tt('tp.lm.off'); return; }
+    var inL = gpuResultInputLufs(), outL = gpuResultLufs();
+    var g = gpuLmGains();
+    if (g.reason === 'no-data'){ note.textContent = '음량(LUFS) 정보가 없어 0 dB 기준으로 비교합니다.'; return; }
+    if (g.reason === 'equal'){ note.textContent = '원본과 마스터의 음량이 이미 같습니다.'; return; }
+    var diff = Math.abs(g.deltaDb).toFixed(1);
+    note.textContent = '원본 ' + (inL !== null ? inL.toFixed(1) : '--') + ' LUFS · 마스터 ' + (outL !== null ? outL.toFixed(1) : '--') + ' LUFS — 큰 쪽을 ' + diff + ' dB 줄여 같은 음량으로 맞췄습니다.';
+  }
+  function gpuWriteGains(instant){
+    var ctx = GP.ctx;
+    var g = gpuLmGains();
+    var hasBefore = !!(GP.buffers && GP.buffers.before);
+    var b = (GP.ab === 'before' && hasBefore) ? g.before : 0;
+    var a = GP.ab === 'after' ? g.after : 0;
+    if (ctx && GP.beforeGain && GP.afterGain){
+      if (instant){ GP.beforeGain.gain.value = b; GP.afterGain.gain.value = a; }
+      else { GP.beforeGain.gain.setTargetAtTime(b, ctx.currentTime, 0.012); GP.afterGain.gain.setTargetAtTime(a, ctx.currentTime, 0.012); }
+    }
+  }
+  function gpuSyncABUI(){
+    var a = el('gpuAbA'), b = el('gpuAbB');
+    if (a) a.className = GP.ab === 'before' ? 'on-a' : '';
+    if (b) b.className = GP.ab === 'after' ? 'on-b' : '';
+  }
+  function gpuSyncEnvUI(){
+    var btns = document.querySelectorAll('[data-gpu-env]');
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-gpu-env') === GP.env;
+      if (btns[i].classList) btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var st = el('gpuEnvStatus');
+    if (st) st.textContent = tt('env.status.' + GP.env);
+  }
+  function gpuDisconnectEnv(){
+    for (var i = 0; i < GP.envNodes.length; i++){ try { GP.envNodes[i].disconnect(); } catch(e){} }
+    GP.envNodes = [];
+    if (GP.sum){ try { GP.sum.disconnect(); } catch(e){} }
+  }
+  function gpuBuildEnv(){
+    if (!GP.ctx || !GP.sum) return;
+    gpuDisconnectEnv();
+    if (window.MixingEnv && window.MixingEnv.buildEnvChain){
+      var built = window.MixingEnv.buildEnvChain(GP.ctx, GP.sum, GP.ctx.destination, GP.env);
+      GP.envNodes = built.nodes;
+    } else {
+      GP.sum.connect(GP.ctx.destination);
+    }
+  }
+  function gpuStopSources(){
+    for (var i = 0; i < GP.sources.length; i++){
+      try { GP.sources[i].onended = null; GP.sources[i].stop(); } catch(e){}
+      try { GP.sources[i].disconnect(); } catch(e){}
+    }
+    GP.sources = [];
+  }
+  function gpuCancelRaf(){ if (GP.raf){ cancelAnimationFrame(GP.raf); GP.raf = 0; } }
+  function gpuStopPlayback(reset){
+    gpuStopSources();
+    gpuDisconnectEnv();
+    GP.beforeGain = null; GP.afterGain = null; GP.sum = null;
+    GP.playing = false;
+    gpuCancelRaf();
+    var pb = el('gpuPlayBtn'); if (pb) pb.textContent = tt('tp.play');
+    if (reset){ GP.offset = 0; var c = el('gpuCurTime'); if (c) c.textContent = '0:00'; var sb = el('gpuSeekBar'); if (sb) sb.value = '0'; }
+  }
+  function stopGpuPlayer(){
+    gpuStopPlayback(true);
+    GP.buffers = null; GP.key = ''; GP.fallback = false; GP.loading = false;
+  }
+  function gpuGainWriteFallbackVol(){
+    var au = el('gpuAudio'); if (!au) return;
+    var g = gpuLmGains();
+    au.volume = Math.max(0, Math.min(1, GP.ab === 'before' ? g.before : g.after));
+  }
+  function gpuEnableFallback(msg){
+    GP.fallback = true;
+    var au = el('gpuAudio'); if (au) au.hidden = false;
+    var note = el('gpuPlayerNote'); if (note){ note.hidden = false; note.textContent = msg || '기본 플레이어로 전환했습니다.'; }
+    gpuGainWriteFallbackVol();
+  }
+  function gpuDecodeUrl(ctx, url){
+    return fetch(url, { mode: 'cors' }).then(function(res){
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.arrayBuffer();
+    }).then(function(ab){
+      return new Promise(function(resolve, reject){
+        var p = ctx.decodeAudioData(ab.slice(0), function(b){ resolve(b); }, function(e){ reject(e); });
+        if (p && typeof p.then === 'function'){ p.then(resolve, reject); }
+      });
+    });
+  }
+  function gpuGetBuffers(ctx){
+    var d = S.result || {};
+    var url = d.preview_url || d.download_url || '';
+    var key = url;
+    if (GP.buffers && GP.key === key) return Promise.resolve(GP.buffers);
+    var st = stepTrackInfo();
+    var before = (st && st.orig) ? st.orig : null;
+    return gpuDecodeUrl(ctx, url).then(function(after){
+      GP.buffers = { before: before, after: after };
+      GP.key = key;
+      return GP.buffers;
+    });
+  }
+  function gpuUpdateTransport(cur){
+    var c = el('gpuCurTime'); if (c) c.textContent = gpuFmtTime(cur);
+    var sb = el('gpuSeekBar'); if (sb && document.activeElement !== sb) sb.value = String(cur);
+  }
+  function gpuRafTick(){
+    if (!GP.playing || !GP.ctx) return;
+    var t = Math.max(0, GP.ctx.currentTime - GP.startAt);
+    if (GP.duration > 0 && t >= GP.duration){ gpuStopPlayback(true); return; }
+    gpuUpdateTransport(t);
+    GP.raf = requestAnimationFrame(gpuRafTick);
+  }
+  function gpuStartSources(ctx, bufs, offset){
+    gpuStopSources();
+    gpuDisconnectEnv();
+    var dur = Math.max(bufs.after.duration, bufs.before ? bufs.before.duration : 0);
+    GP.duration = dur;
+    var sb = el('gpuSeekBar'); if (sb){ sb.disabled = false; sb.max = String(Math.max(0.01, dur)); }
+    var dt = el('gpuDurTime'); if (dt) dt.textContent = gpuFmtTime(dur);
+    var off = Math.max(0, Math.min(offset || 0, Math.max(0, dur - 0.05)));
+    var bg = ctx.createGain(); bg.gain.value = 0;
+    var ag = ctx.createGain(); ag.gain.value = 0;
+    var sum = ctx.createGain();
+    bg.connect(sum); ag.connect(sum);
+    var t0 = ctx.currentTime + 0.03;
+    var sources = [];
+    if (bufs.before){
+      var s1 = ctx.createBufferSource(); s1.buffer = bufs.before; s1.connect(bg);
+      s1.start(t0, Math.min(off, Math.max(0, bufs.before.duration - 0.02))); sources.push(s1);
+    }
+    var s2 = ctx.createBufferSource(); s2.buffer = bufs.after; s2.connect(ag);
+    s2.start(t0, Math.min(off, Math.max(0, bufs.after.duration - 0.02)));
+    s2.onended = function(){
+      if (GP.playing && GP.ctx && GP.ctx.currentTime - GP.startAt >= GP.duration - 0.08) gpuStopPlayback(true);
+    };
+    sources.push(s2);
+    GP.sources = sources; GP.beforeGain = bg; GP.afterGain = ag; GP.sum = sum;
+    GP.startAt = t0 - off; GP.offset = off;
+    gpuBuildEnv();
+    gpuWriteGains(true);
+    GP.playing = true;
+    var pb = el('gpuPlayBtn'); if (pb) pb.textContent = tt('tp.pause');
+    gpuCancelRaf(); GP.raf = requestAnimationFrame(gpuRafTick);
+  }
+  function gpuTogglePlay(){
+    if (GP.fallback){
+      var au = el('gpuAudio'); if (!au) return;
+      if (au.paused){ au.play().catch(function(){}); } else { au.pause(); }
+      return;
+    }
+    if (GP.loading) return;
+    if (GP.playing){
+      if (GP.ctx) GP.offset = Math.max(0, Math.min(GP.duration, GP.ctx.currentTime - GP.startAt));
+      var offNow = GP.offset;
+      gpuStopPlayback(false);
+      gpuUpdateTransport(offNow);
+      return;
+    }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC){ gpuEnableFallback('이 브라우저에서는 Web Audio 를 쓸 수 없어 기본 플레이어로 전환했습니다.'); return; }
+    if (!GP.ctx){
+      try { GP.ctx = new AC(); } catch(e){ gpuEnableFallback('오디오를 시작할 수 없어 기본 플레이어로 전환했습니다.'); return; }
+    }
+    if (GP.ctx.state === 'suspended'){ try { GP.ctx.resume(); } catch(e){} }
+    GP.loading = true;
+    var pb = el('gpuPlayBtn'); if (pb) pb.textContent = '불러오는 중…';
+    gpuGetBuffers(GP.ctx).then(function(bufs){
+      GP.loading = false;
+      gpuStartSources(GP.ctx, bufs, GP.offset);
+    }).catch(function(){
+      GP.loading = false;
+      if (pb) pb.textContent = '▶ ' + tt('tp.play');
+      gpuEnableFallback('미리듣기 링크를 Web Audio 로 읽지 못해 기본 플레이어로 전환했습니다. (환경 필터는 사용할 수 없어요)');
+    });
+  }
+  function gpuSetAb(next){
+    if (next === 'before' && !(GP.buffers && GP.buffers.before) && !GP.fallback) return;
+    if (next === GP.ab) return;
+    GP.ab = next;
+    gpuSyncABUI();
+    if (GP.fallback) gpuGainWriteFallbackVol();
+    else gpuWriteGains(false);
+  }
+  function gpuSetEnv(next){
+    if (window.MixingEnv && window.MixingEnv.normalizeEnv) next = window.MixingEnv.normalizeEnv(next);
+    GP.env = next;
+    gpuSyncEnvUI();
+    if (GP.playing && GP.ctx && GP.sum) gpuBuildEnv();
+  }
+  function initGpuPlayer(d){
+    stopGpuPlayer();
+    GP.env = 'orig'; GP.ab = 'after'; GP.match = true;
+    var a = el('gpuAbA'), b = el('gpuAbB'), lm = el('gpuLm'), pb = el('gpuPlayBtn'), sb = el('gpuSeekBar');
+    if (a) a.addEventListener('click', function(){ gpuSetAb('before'); });
+    if (b) b.addEventListener('click', function(){ gpuSetAb('after'); });
+    if (lm) lm.addEventListener('change', function(){ GP.match = !!lm.checked; gpuSyncLmNote(); if (GP.fallback) gpuGainWriteFallbackVol(); else gpuWriteGains(false); });
+    if (pb) pb.addEventListener('click', gpuTogglePlay);
+    if (sb) sb.addEventListener('input', function(){
+      var v = Number(sb.value) || 0;
+      GP.offset = v;
+      gpuUpdateTransport(v);
+      if (GP.playing && GP.ctx && GP.buffers){ gpuStartSources(GP.ctx, GP.buffers, v); }
+    });
+    var envBtns = document.querySelectorAll('[data-gpu-env]');
+    for (var i = 0; i < envBtns.length; i++){
+      (function(btn){ btn.addEventListener('click', function(){ gpuSetEnv(btn.getAttribute('data-gpu-env')); }); })(envBtns[i]);
+    }
+    var gAudio = el('gpuAudio');
+    if (gAudio){
+      gAudio.addEventListener('error', function(){ var ge = el('gpuAudioErr'); if (ge) ge.hidden = false; });
+      gAudio.addEventListener('play', function(){
+        if (!GP.fallback){ try { gAudio.pause(); } catch(e){} return; }
+        var pt = el('gpuPlayBtn'); if (pt) pt.textContent = tt('tp.pause');
+      });
+      gAudio.addEventListener('pause', function(){
+        if (!GP.fallback) return;
+        var pt = el('gpuPlayBtn'); if (pt) pt.textContent = tt('tp.play');
+      });
+    }
+    gpuSyncABUI(); gpuSyncEnvUI(); gpuSyncLmNote();
   }
 
   /* 3단계 GPU 결과 카드: 버튼을 누르면 먼저 확인 모달을 띄운다 */
@@ -22278,6 +22547,7 @@ if (document.readyState === 'loading'){
   }
   /* 확인 후 GPU 결과를 비우고 1단계 믹싱으로 이동해 다시 조정하게 한다 */
   function discardResultNow(){
+    stopGpuPlayer();
     var box = el('gpuResult');
     var au = box ? box.querySelector('audio') : null;
     if (au){
@@ -22340,6 +22610,7 @@ if (document.readyState === 'loading'){
 
   function startRun(){
     if (S.busy || !S.file) return;
+    stopGpuPlayer();
     S.busy = true;
     updateRunBtn();
     setBar(2);
