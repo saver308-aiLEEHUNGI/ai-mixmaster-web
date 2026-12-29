@@ -1669,6 +1669,8 @@
   .sab-grid button:focus-visible{ outline:2px solid var(--gold-2); outline-offset:2px; }
   .sab-grid button:disabled{ opacity:.48; cursor:not-allowed; }
   .sab-status.stale{ color:var(--amber); }
+  .sab-env-note{ margin:4px 0 0; font-size:.64rem; font-weight:700; color:var(--cyan); line-height:1.4; word-break:keep-all; }
+  .sab-env-note[hidden]{ display:none !important; }
   .sab-transport{ display:flex; align-items:center; gap:8px; margin-top:8px; }
   .sab-transport .sab-play{
     flex:0 0 auto; min-width:92px; min-height:46px; justify-content:center;
@@ -2520,6 +2522,7 @@
       </div>
       <p class="sab-lm-note" id="sabLmNote"></p>
       <p class="sab-status" id="sabStatus">마스터 렌더링을 마치면 여기서 A/B로 바로 비교하고 저장할 수 있어요.</p>
+      <p class="sab-env-note" id="sabEnvNote" hidden></p>
     </div>
     <div class="save-actions">
       <a class="save-hero pending" id="dlBtn" role="button">
@@ -3298,6 +3301,7 @@ var I18N = {
     "sab.status.ready": "렌더 완료 — A · 원본 들어보기와 B · 저장 전 들어보기를 번갈아 듣고 바로 저장하세요.",
     "sab.status.stale": "설정이 바뀌었어요 — 지금 B는 바뀐 설정의 실시간 미리듣기입니다. 다시 렌더링하면 그 결과가 저장됩니다.",
     "sab.status.readyGuest": "렌더 완료 — A · 원본 들어보기와 B · 저장 전 들어보기를 번갈아 듣고, 로그인하면 이 결과를 WAV로 저장할 수 있어요.",
+    "sab.envNote": "{env} 가상 청음으로 듣는 중 — 저장되는 WAV에는 필터가 적용되지 않아요",
     "gpu.result.title": "GPU 믹싱·마스터링 결과",
     "gpu.result.note": "서버 처리 · 링크 6시간",
     "gpu.result.empty": "GPU 서버 믹싱·마스터링을 실행하면 여기에 결과와 저장 버튼이 나옵니다.",
@@ -4510,6 +4514,7 @@ var I18N = {
     "sab.status.ready": "Render complete — switch between A · Hear original and B · Hear final master, then save.",
     "sab.status.stale": "Settings changed — B is now a live preview of the new settings. Render again to save that result.",
     "sab.status.readyGuest": "Render complete — switch between A · Hear original and B · Hear final master, then sign in to save this result as WAV.",
+    "sab.envNote": "Listening through the {env} virtual preview — the saved WAV is not filtered",
     "gpu.result.title": "GPU mixing & mastering result",
     "gpu.result.note": "Server processed · link valid 6h",
     "gpu.result.empty": "Run GPU server mixing and mastering and the result with its save button appears here.",
@@ -5722,6 +5727,7 @@ var I18N = {
     "sab.status.ready": "レンダリング完了 — A · 原音を聴くと B · 保存前に聴くを切り替えて、そのまま保存できます。",
     "sab.status.stale": "設定が変わりました — B は変更後のリアルタイムプレビューです。もう一度レンダリングすると、その結果が保存されます。",
     "sab.status.readyGuest": "レンダリング完了 — A · 原音を聴くと B · 保存前に聴くを切り替えて、ログインするとこの結果を WAV で保存できます。",
+    "sab.envNote": "{env} の仮想試聴で再生中 — 保存される WAV にはフィルターは適用されません",
     "gpu.result.title": "GPU ミックス・マスタリング結果",
     "gpu.result.note": "サーバー処理 · リンク6時間",
     "gpu.result.empty": "GPU サーバーのミックス・マスタリングを実行すると、ここに結果と保存ボタンが表示されます。",
@@ -6934,6 +6940,7 @@ var I18N = {
     "sab.status.ready": "渲染完成 — 在 A · 试听原音与 B · 试听成品之间切换，然后直接保存。",
     "sab.status.stale": "设置已更改 — B 现在是新设置的实时预览。重新渲染后才会保存该结果。",
     "sab.status.readyGuest": "渲染完成 — 在 A · 试听原音与 B · 试听成品之间切换，登录后即可把此结果保存为 WAV。",
+    "sab.envNote": "正在以 {env} 虚拟试听播放 — 保存的 WAV 不会应用此滤镜",
     "gpu.result.title": "GPU 混音 · 母带结果",
     "gpu.result.note": "服务器处理 · 链接 6 小时",
     "gpu.result.empty": "运行 GPU 服务器混音 · 母带处理后，这里会显示结果和保存按钮。",
@@ -8146,6 +8153,7 @@ var I18N = {
     "sab.status.ready": "Renderizado listo — alterna entre A · Escuchar original y B · Escuchar antes de guardar y guarda enseguida.",
     "sab.status.stale": "Cambiaste los ajustes — B ahora es una vista previa en vivo de los nuevos ajustes. Vuelve a renderizar para guardar ese resultado.",
     "sab.status.readyGuest": "Renderizado listo — alterna entre A · Escuchar original y B · Escuchar antes de guardar; al iniciar sesión podrás guardar este resultado como WAV.",
+    "sab.envNote": "Escuchando con la vista previa virtual {env} — el WAV guardado no lleva ese filtro",
     "gpu.result.title": "Resultado de mezcla y master GPU",
     "gpu.result.note": "Procesado en servidor · enlace 6 h",
     "gpu.result.empty": "Al ejecutar la mezcla y masterización en el servidor GPU, aquí aparecen el resultado y su botón de guardado.",
@@ -16843,6 +16851,12 @@ function syncEnvUI(){
   var txt = envStatusText();
   var st = document.querySelectorAll('[data-env-status]');
   for (i = 0; i < st.length; i++) st[i].textContent = txt;
+  /* 저장 전 비교 듣기 카드에도 지금 가상 청음 환경이 걸려 있음을 알린다 */
+  var en = el('sabEnvNote');
+  if (en){
+    if (env && env !== 'orig'){ en.hidden = false; en.textContent = t('sab.envNote', { env: t('env.' + env) }); }
+    else { en.hidden = true; en.textContent = ''; }
+  }
 }
 /* 청취 환경 선택 — 재생 중이면 같은 위치에서 그래프를 다시 이어 즉시 전환 */
 function setListenEnv(env, silent){

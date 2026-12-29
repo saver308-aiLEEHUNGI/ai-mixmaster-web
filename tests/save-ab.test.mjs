@@ -51,9 +51,11 @@ test("A/B 버튼 2열 그리드 · 라벨 · 재생·탐색·음량 배지 요�
   assert.ok(appHtml.includes("'sabPlay','sabSeekBar','sabA','sabB','renderBtn'"));
   // 렌더 완료 시 B 자동 선택
   assert.ok(appHtml.includes("/* 렌더 완료 후에는 자동으로 B · 저장 전 들어보기(완성본)를 선택한다 */\n      setAB('mast');"));
-  // 설정 변경(stale)·게스트 문구 분기
+  // 설정 변경(stale)·게스트 문구 분기 · 가상 청음 안내
   assert.ok(appHtml.includes("key = 'sab.status.stale'"));
   assert.ok(appHtml.includes("key = 'sab.status.readyGuest'"));
+  assert.ok(appHtml.includes('id="sabEnvNote"'));
+  assert.ok(appHtml.includes("en.textContent = t('sab.envNote', { env: t('env.' + env) });"));
 });
 
 test("GPU 결과 카드도 같은 라벨·2열 그리드", () => {
@@ -68,7 +70,7 @@ test("i18n — 5개국어 키 parity + 새 sab.* 13키 · 비한국어 한글 0"
   const langs = Object.keys(I);
   assert.deepEqual(langs.sort(), ["en", "es", "ja", "ko", "zh"]);
   const base = Object.keys(I.ko).sort();
-  const NEW = ["sab.title", "sab.abA", "sab.abB", "sab.play", "sab.pause", "sab.seek", "sab.lm", "sab.lm.on", "sab.lm.off", "sab.status.idle", "sab.status.preview", "sab.status.busy", "sab.status.ready", "sab.status.stale", "sab.status.readyGuest"];
+  const NEW = ["sab.title", "sab.abA", "sab.abB", "sab.play", "sab.pause", "sab.seek", "sab.lm", "sab.lm.on", "sab.lm.off", "sab.status.idle", "sab.status.preview", "sab.status.busy", "sab.status.ready", "sab.status.stale", "sab.status.readyGuest", "sab.envNote"];
   for (const l of langs) {
     assert.deepEqual(Object.keys(I[l]).sort(), base, l + " 키 parity");
     for (const k of NEW) {
