@@ -276,7 +276,7 @@ async function callOpenaiLyrics(
       },
       body: JSON.stringify({
         model: OPENAI_MODEL,
-        max_completion_tokens: 1400,
+        max_completion_tokens: 2000, // 긴 곡(최대 2,600자 ≈ 1,900토큰) 잘림 방지 — K-AI MUSIC과 동일
         reasoning_effort: "none",
         response_format: { type: "json_object" },
         messages: [
@@ -332,7 +332,7 @@ async function callClaudeLyrics(
       },
       body: JSON.stringify({
         model: CLAUDE_MODEL,
-        max_tokens: 1400,
+        max_tokens: 3000, // 긴 곡(최대 2,600자 ≈ 1,900토큰) 잘림 방지 — K-AI MUSIC과 동일
         temperature: 0.88,
         system: prompts.system,
         messages: [{ role: "user", content: prompts.user }],
