@@ -32,7 +32,7 @@ Next.js 16 (App Router) + Supabase Auth + Cloudflare R2 + Modal GPU(`kaim-audio-
 | POST | `/api/run/local` | 브라우저(기기 안) 렌더 1회 완료 기록 (한도·게이트 서버 강제) — `ticket` 대조·소비(403 `invalid_render_ticket`·409 `ticket_already_used`·400 `ticket_track_mismatch`·403 `plan_locked`), 멱등 run_id·proof_hash·무료 재렌더 집계 |
 | POST | `/api/account/delete` | 본인 계정 삭제 (auth.users 삭제 → aimm_* cascade) |
 | GET/POST/OPTIONS | `/api/pronounce-review` | **종료(410 Gone)** — Suno 발음 교정기 서비스 종료(2026-12-22)로 항상 `410` `{ ok: false, error: "discontinued" }`를 즉시 반환한다. 외부 AI 호출 없음(기존 라우트·구독 정리). `aimm_pronounce_runs` 테이블·함수는 데이터 보존을 위해 DROP하지 않는다 |
-| GET/POST/PATCH | `/api/cs` | 공용 CS 접수함(`public.cs_tickets`, `app_name='ai-mixmaster'`) — POST 접수 직후 5개국어 AI 응답(`src/lib/cs-ai.ts`, gpt-4o-mini 우선→claude-haiku-4-5 백업): 일반 Q&A는 `🤖 AI 자동응답` 완결 답변(`answered`·`reported_to_owner=true`), bug·policy·결제·환불 민원 Q&A는 `🤖 AI 1차 접수 안내`(`open`·`reported_to_owner=false` 유지 → 4시간 CS 감시가 대표 보고). AI 실패·타임아웃 시에도 접수는 정상 성공(`open`) |
+| GET/POST/PATCH | `/api/cs` | 공용 CS 접수함(`public.cs_tickets`, `app_name='ai-mixmaster'`) — POST 접수 직후 5개국어 AI 응답(`src/lib/cs-ai.ts`, gpt-6-luna 우선→claude-haiku-4-5 백업): 일반 Q&A는 `🤖 AI 자동응답` 완결 답변(`answered`·`reported_to_owner=true`), bug·policy·결제·환불 민원 Q&A는 `🤖 AI 1차 접수 안내`(`open`·`reported_to_owner=false` 유지 → 4시간 CS 감시가 대표 보고). AI 실패·타임아웃 시에도 접수는 정상 성공(`open`) |
 | GET | `/api/admin/survey-summary` | 관리자 전용 설문 집계 (일반 회원 403 `admin_only`) |
 
 ## 설문 게이트 규칙

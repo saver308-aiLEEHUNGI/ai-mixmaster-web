@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
-const OPENAI_MODEL = "gpt-4o-mini";
+const OPENAI_MODEL = "gpt-6-luna";
 const CLAUDE_MODEL = "claude-haiku-4-5-20251001";
 /** 전체 응답 예산 — maxDuration(30s) 안에서 주 공급자 실패 시 백업 공급자까지 시도한다. */
 const TOTAL_BUDGET_MS = 27000;
@@ -276,8 +276,8 @@ async function callOpenaiLyrics(
       },
       body: JSON.stringify({
         model: OPENAI_MODEL,
-        temperature: 0.88,
-        max_tokens: 1400,
+        max_completion_tokens: 1400,
+        reasoning_effort: "none",
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: prompts.system },

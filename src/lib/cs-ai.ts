@@ -3,7 +3,7 @@
  *
  *  · 일반 Q&A(category = 'qa', 단 결제·환불 민원 제외) → 즉시 완결 답변(answer 모드)
  *  · 오류(bug) · 정책 의견(policy) · 결제/환불 민원 Q&A → 1차 접수 안내(ack 모드)
- *  · 공급자: gpt-4o-mini 우선 → 실패(키 없음·네트워크·429·5xx·타임아웃·빈 응답) 시
+ *  · 공급자: gpt-6-luna 우선 → 실패(키 없음·네트워크·429·5xx·타임아웃·빈 응답) 시
  *            claude-haiku-4-5-20251001 로 자동 백업. 전체 예산 22초(maxDuration 30초).
  *  · 어떤 실패가 나도 예외를 던지지 않는다 — 호출한 라우트는 티켓 등록을 그대로 성공시킨다.
  *  · answer 모드에서 사실 범위를 벗어난 질문은 모델이 ESCALATE 를 돌려주고, ack 모드로 전환한다.
@@ -13,12 +13,12 @@ import { env } from "./env";
 export const CS_AI_AUTO_PREFIX = "🤖 AI 자동응답\n\n";
 export const CS_AI_ACK_PREFIX = "🤖 AI 1차 접수 안내\n\n";
 
-const OPENAI_MODEL = "gpt-4o-mini";
+const OPENAI_MODEL = "gpt-6-luna";
 const CLAUDE_MODEL = "claude-haiku-4-5-20251001";
 
 /** 전체 응답 예산(maxDuration 30s 안) — 답변 시도 + (ESCALATE 시) 접수 안내 시도까지 합산 */
 const TOTAL_BUDGET_MS = 22000;
-/** 1차(gpt-4o-mini) 시도 상한 — 백업 공급자에게 시간을 남긴다 */
+/** 1차(gpt-6-luna) 시도 상한 — 백업 공급자에게 시간을 남긴다 */
 const PRIMARY_ATTEMPT_CAP_MS = 13000;
 
 const MAX_TITLE_CHARS = 200;
@@ -163,7 +163,7 @@ const FACTS = `
 - 4 listening-environment previews: Studio, Phone, Car, YouTube/Streaming (-14 LUFS). K-POP target -11 LUFS. SMART BYPASS with 3 levels ("Keep original", "Light touch only where needed", "Active mixing & mastering"). Section-by-section AI MUSIC DOCTOR feedback (up to 4 sections).
 - Suno prompt helper: 13 genre templates that produce Style, Exclude and lyric structure in 5 languages.
 - Poetic lyrics & story generator: free.
-- AI custom lyrics: the user chooses Claude (claude-haiku-4-5) or GPT (gpt-4o-mini), with automatic backup if one fails; monthly limits Free 5 / Starter 50 / Pro 150 (admin unlimited). Lyrics are saved automatically to the lyrics vault ("My Room"); auto-save can be turned off.
+- AI custom lyrics: the user chooses Claude (claude-haiku-4-5) or GPT (gpt-6-luna), with automatic backup if one fails; monthly limits Free 5 / Starter 50 / Pro 150 (admin unlimited). Lyrics are saved automatically to the lyrics vault ("My Room"); auto-save can be turned off.
 - Distribution guide helper (step 3): file specs, AI contribution summary, copyable distribution memo, original-song origin selection, AI-generated / AI-assisted guidance. It is guidance only; each distributor's policy may differ.
 - Sound directing history with a timestamped SHA-256 proof hash; it is a work record and does not guarantee legal effect.
 - Account: email sign-up / sign-in, password reset, account deletion in the app. Changing the account email address or merging/transferring an account is not an available feature.
@@ -277,8 +277,8 @@ async function callOpenaiText(
       },
       body: JSON.stringify({
         model: OPENAI_MODEL,
-        temperature: 0.25,
-        max_tokens: 700,
+        max_completion_tokens: 700,
+        reasoning_effort: "none",
         messages: [
           { role: "system", content: prompts.system },
           { role: "user", content: prompts.user },
@@ -379,7 +379,7 @@ type ChatOutcome =
   | { ok: true; reply: string; provider: "openai" | "claude"; model: string; fallback: boolean }
   | { ok: false; reason: string; tried: string[] };
 
-/** gpt-4o-mini 우선 → 실패 시 claude-haiku-4-5-20251001 자동 백업 (남은 예산 안에서만) */
+/** gpt-6-luna 우선 → 실패 시 claude-haiku-4-5-20251001 자동 백업 (남은 예산 안에서만) */
 async function runChat(
   system: string,
   user: string,
