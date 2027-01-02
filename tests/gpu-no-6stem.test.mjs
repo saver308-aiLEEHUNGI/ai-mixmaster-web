@@ -40,3 +40,11 @@ test("화면 문구 — '공연권료 0원'·'6스템'·'6-stem' 판매·보장 
   assert.ok(code.includes("대역별 밸런서 (베타)"));
   assert.ok(code.includes("실제 스템 분리 아님"));
 });
+
+test("GPU 안내 — 세션 악기·대역별 밸런서는 GPU 결과 미포함 안내, '스템을 나눈다' 문구 제거", () => {
+  assert.ok(app.includes("Match EQ · AI 세션 악기는 브라우저 렌더에만 적용되며 GPU 서버 처리에는 반영되지 않습니다."));
+  assert.ok(app.includes("Match EQ · AI session instruments apply only to browser rendering"));
+  assert.equal(/gpu\.msg\.processing[^\n]*스템을 나누/.test(app), false);
+  assert.equal(/gpu\.msg\.processing[^\n]*splitting stems/.test(app), false);
+  assert.ok(app.includes('"gpu.msg.processing": "GPU 서버가 지금 화면 설정대로 마스터링하는 중… {elapsed}"'));
+});

@@ -2418,7 +2418,7 @@
     <div class="gp-t" id="gpTitle" data-i18n="gpu.preset.title">지금 화면 설정 (GPU 적용)</div>
     <div class="gp-chips" id="gpuPresetChips"></div>
   </div>
-  <p class="gpu-unsupported" id="gpuUnsupportedNote" data-i18n="gpu.unsupported">⚠️ GPU 서버 미지원 항목 안내: 동적 디에서 · 스테레오 폭 · 수동 BPM · 대역별 밸런서(주파수 대역) · Match EQ는 브라우저 렌더에만 적용되며 GPU 서버 처리에는 반영되지 않습니다.</p>
+  <p class="gpu-unsupported" id="gpuUnsupportedNote" data-i18n="gpu.unsupported">⚠️ GPU 서버 미지원 항목 안내: 동적 디에서 · 스테레오 폭 · 수동 BPM · 대역별 밸런서(주파수 대역) · Match EQ · AI 세션 악기는 브라우저 렌더에만 적용되며 GPU 서버 처리에는 반영되지 않습니다.</p>
   <div class="subhead"><span data-i18n="gpu.pickSong">곡 파일 (1단계 곡 자동 연결 · 다른 파일로 바꾸기)</span> <em id="gpuSongCount" style="font-style:normal;font-size:.7rem;color:var(--muted);"></em></div>
   <label class="gpu-file" for="gpuFile" style="display:flex;align-items:center;gap:8px;padding:12px;border:1px dashed var(--line-2);border-radius:12px;cursor:pointer;margin-bottom:8px;">
     <span style="font-size:1.2rem;" aria-hidden="true">📁</span>
@@ -3327,7 +3327,7 @@ var I18N = {
     "gpu.hw.fail": "연결 실패",
     "gpu.engine.cold": "콜드 스타트",
     "gpu.preset.title": "지금 화면 설정 (GPU 적용)",
-    "gpu.unsupported": "GPU 서버 미지원 항목 안내: 동적 디에서 · 스테레오 폭 · 수동 BPM · 대역별 밸런서(주파수 대역) · Match EQ는 브라우저 렌더에만 적용되며 GPU 서버 처리에는 반영되지 않습니다.",
+    "gpu.unsupported": "GPU 서버 미지원 항목 안내: 동적 디에서 · 스테레오 폭 · 수동 BPM · 대역별 밸런서(주파수 대역) · Match EQ · AI 세션 악기는 브라우저 렌더에만 적용되며 GPU 서버 처리에는 반영되지 않습니다.",
     "gpu.stem.vocals": "보컬",
     "gpu.stem.drums": "드럼",
     "gpu.stem.bass": "베이스",
@@ -3348,7 +3348,7 @@ var I18N = {
     "gpu.msg.uploadPct": "업로드 {pct}%",
     "gpu.msg.warmup": "GPU 서버를 깨우는 중입니다… (콜드 스타트는 30~60초 걸립니다)",
     "gpu.msg.handoff": "GPU 서버로 넘기는 중…",
-    "gpu.msg.processing": "GPU 서버가 스템을 나누고 지금 화면 설정대로 다시 뽑는 중… {elapsed}",
+    "gpu.msg.processing": "GPU 서버가 지금 화면 설정대로 마스터링하는 중… {elapsed}",
     "gpu.msg.elapsed": "{sec}초 경과",
     "gpu.msg.analyzing": "결과 WAV가 도착했습니다. GPU 청음 리포트를 만드는 중…",
     "gpu.msg.done": "완료 · 결과와 저장 버튼이 3단계 저장 탭에 있습니다.",
@@ -4540,7 +4540,7 @@ var I18N = {
     "gpu.hw.fail": "Not reachable",
     "gpu.engine.cold": "Cold start",
     "gpu.preset.title": "Current screen settings (applied to GPU)",
-    "gpu.unsupported": "GPU server unsupported items: Dynamic de-esser · Stereo width · Manual BPM · Band balancer (frequency bands) · Match EQ apply only to browser rendering and are not reflected in GPU server processing.",
+    "gpu.unsupported": "GPU server unsupported items: Dynamic de-esser · Stereo width · Manual BPM · Band balancer (frequency bands) · Match EQ · AI session instruments apply only to browser rendering and are not reflected in GPU server processing.",
     "gpu.stem.vocals": "Vocals",
     "gpu.stem.drums": "Drums",
     "gpu.stem.bass": "Bass",
@@ -4561,7 +4561,7 @@ var I18N = {
     "gpu.msg.uploadPct": "Upload {pct}%",
     "gpu.msg.warmup": "Waking the GPU server… (a cold start takes 30–60 s)",
     "gpu.msg.handoff": "Handing over to the GPU server…",
-    "gpu.msg.processing": "The GPU server is splitting stems and re-rendering with your current screen settings… {elapsed}",
+    "gpu.msg.processing": "The GPU server is mastering with your current screen settings… {elapsed}",
     "gpu.msg.elapsed": "{sec} s elapsed",
     "gpu.msg.analyzing": "The result WAV has arrived. Building the GPU listening report…",
     "gpu.msg.done": "Done · the result and its save button are in the Step 3 save tab.",
@@ -5753,7 +5753,7 @@ var I18N = {
     "gpu.hw.fail": "接続できません",
     "gpu.engine.cold": "コールドスタート",
     "gpu.preset.title": "現在の画面設定（GPU に適用）",
-    "gpu.unsupported": "GPU サーバー非対応項目のご案内：ダイナミックデエッサー・ステレオ幅・手動 BPM・バンド別バランサー（周波数帯）・Match EQ はブラウザレンダーにのみ適用され、GPU サーバー処理には反映されません。",
+    "gpu.unsupported": "GPU サーバー非対応項目のご案内：ダイナミックデエッサー・ステレオ幅・手動 BPM・バンド別バランサー（周波数帯）・Match EQ・AI セッション楽器はブラウザレンダーにのみ適用され、GPU サーバー処理には反映されません。",
     "gpu.stem.vocals": "ボーカル",
     "gpu.stem.drums": "ドラム",
     "gpu.stem.bass": "ベース",
@@ -5774,7 +5774,7 @@ var I18N = {
     "gpu.msg.uploadPct": "アップロード {pct}%",
     "gpu.msg.warmup": "GPU サーバーを起動しています…（コールドスタートは30〜60秒）",
     "gpu.msg.handoff": "GPU サーバーへ渡しています…",
-    "gpu.msg.processing": "GPU サーバーがステムを分けて現在の画面設定で描き直しています… {elapsed}",
+    "gpu.msg.processing": "GPU サーバーが現在の画面設定でマスタリングしています… {elapsed}",
     "gpu.msg.elapsed": "{sec}秒経過",
     "gpu.msg.analyzing": "結果 WAV が届きました。GPU 試聴レポートを作成中…",
     "gpu.msg.done": "完了 · 結果と保存ボタンはステップ3の保存タブにあります。",
@@ -6966,7 +6966,7 @@ var I18N = {
     "gpu.hw.fail": "连接失败",
     "gpu.engine.cold": "冷启动",
     "gpu.preset.title": "当前画面设置（应用于 GPU）",
-    "gpu.unsupported": "GPU 服务器不支持的项目：动态去齿音 · 立体声宽度 · 手动 BPM · 频段平衡器（频段）· Match EQ 仅应用于浏览器渲染，不会反映在 GPU 服务器处理中。",
+    "gpu.unsupported": "GPU 服务器不支持的项目：动态去齿音 · 立体声宽度 · 手动 BPM · 频段平衡器（频段）· Match EQ · AI 伴奏乐器仅应用于浏览器渲染，不会反映在 GPU 服务器处理中。",
     "gpu.stem.vocals": "人声",
     "gpu.stem.drums": "鼓",
     "gpu.stem.bass": "贝斯",
@@ -6987,7 +6987,7 @@ var I18N = {
     "gpu.msg.uploadPct": "上传 {pct}%",
     "gpu.msg.warmup": "正在唤醒 GPU 服务器…（冷启动需要 30~60 秒）",
     "gpu.msg.handoff": "正在交给 GPU 服务器…",
-    "gpu.msg.processing": "GPU 服务器正在分离分轨并按当前画面设置重新渲染… {elapsed}",
+    "gpu.msg.processing": "GPU 服务器正在按当前画面设置进行母带处理… {elapsed}",
     "gpu.msg.elapsed": "已过 {sec} 秒",
     "gpu.msg.analyzing": "结果 WAV 已到达，正在生成 GPU 试听报告…",
     "gpu.msg.done": "完成 · 结果和保存按钮在第3步的保存标签页里。",
@@ -8179,7 +8179,7 @@ var I18N = {
     "gpu.hw.fail": "Sin conexión",
     "gpu.engine.cold": "Arranque en frío",
     "gpu.preset.title": "Ajustes actuales de pantalla (aplicados a la GPU)",
-    "gpu.unsupported": "Aviso de elementos no compatibles con el servidor GPU: Des-ess dinámico · Ancho estéreo · BPM manual · Balanceador por bandas (frecuencias) · Match EQ solo se aplican al render del navegador y no se reflejan en el procesamiento del servidor GPU.",
+    "gpu.unsupported": "Aviso de elementos no compatibles con el servidor GPU: Des-ess dinámico · Ancho estéreo · BPM manual · Balanceador por bandas (frecuencias) · Match EQ · Los instrumentos de sesión IA solo se aplican al render del navegador y no se reflejan en el procesamiento del servidor GPU.",
     "gpu.stem.vocals": "Voz",
     "gpu.stem.drums": "Batería",
     "gpu.stem.bass": "Bajo",
@@ -8200,7 +8200,7 @@ var I18N = {
     "gpu.msg.uploadPct": "Subida {pct}%",
     "gpu.msg.warmup": "Despertando el servidor GPU… (el arranque en frío tarda 30–60 s)",
     "gpu.msg.handoff": "Pasando al servidor GPU…",
-    "gpu.msg.processing": "El servidor GPU está separando los stems y volviendo a renderizar con los ajustes actuales… {elapsed}",
+    "gpu.msg.processing": "El servidor GPU está masterizando con los ajustes actuales de la pantalla… {elapsed}",
     "gpu.msg.elapsed": "{sec} s transcurridos",
     "gpu.msg.analyzing": "Ya llegó el WAV del resultado. Creando el informe de escucha de la GPU…",
     "gpu.msg.done": "Listo · el resultado y su botón de guardado están en la pestaña de guardado del paso 3.",

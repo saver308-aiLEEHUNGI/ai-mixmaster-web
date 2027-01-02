@@ -6,20 +6,23 @@ import { PRESET } from "./beta";
  *
  * 프런트는 지금 화면에 적용 중인 설정 스냅샷을 `settings` 로 보낸다. 여기서는
  * 값을 범위 안으로 clamp 하고, 워커가 아는 필드 이름·타입으로만 payload 를 만든다.
- * `settings` 가 없거나 비어 있으면 예전처럼 PRESET(황금 밸런스) 로 폴백한다.
+ * `settings` 가 없거나 비어 있으면 PRESET(황금 밸런스) 기본값으로 폴백한다.
  *
  * 워커(master_pro)가 지원하는 범위
  *   - genre(프리셋 이름), key_shift, target_lufs, true_peak_dbtp
  *   - eq_bands [{type, freq, gain_db, q}]  (type: high_pass | low_shelf | peak | high_shelf)
  *   - multiband {low, mid, high}  (컴프 비율)
- *   - stems [{name, gain_db, muted, pan}]  (Demucs 6스템: vocals·chorus·drums·bass·guitar·keys)
- *   - add_instruments ["drum"|"bass"|"strings"|"piano"|"brass"|"perc"]
  *   - phase_mode "linear" | "analog"  (analog = 소프트 새츄레이션 + 최소위상 EQ)
- *   - mode "simple"(스탠다드) | "quick_pro" | "master_pro"(전문가)
+ *   - mode "simple"(스탠다드) | "master_pro"(전문가)
+ *   - stems·add_instruments 는 스키마 호환용으로만 보낸다 — **항상 무변화(0 dB·뮤트 없음·팬 0)·빈 목록 고정**.
+ *     2027-01-02 법무 차단선: 워커는 스템 게인이 0이 아니거나 뮤트/팬이 있거나 add_instruments 가 비어 있지 않으면
+ *     Demucs htdemucs_6s(가중치 상업 라이선스 없음)로 6스템을 분리하므로(separate_six_stems) 값을 보내지 않는다.
+ *     (스템 배열을 빈 배열로 보내면 워커가 기본 6스템 게인으로 폴백하므로 반드시 0 dB 배열을 보낸다)
  * 워커에 없어 보내지 않는 화면 설정: 스테레오 폭(master_pro 경로 미지원),
  * 새츄레이션 강도(analog/linear 이분법으로만 근사),
  * Match EQ(reference_url=null · match_strength=0.0 — GPU 워커 미지원),
- * 대역별 밸런서(화면 stems 는 주파수 대역 기준, 워커 stems 는 악기 분리 기준이라 보내지 않음).
+ * 대역별 밸런서(화면 stems 는 주파수 대역 기준·실제 스템 분리 아님),
+ * AI 세션 악기(화면 sessions — add_instruments 로 보내면 6스템 분리가 실행됨).
  */
 
 const GENRE_LABEL: Record<string, string> = {
