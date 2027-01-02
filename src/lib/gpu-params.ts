@@ -41,8 +41,6 @@ const UI_EQ: Array<{ type: "low_shelf" | "peak" | "high_shelf"; freq: number; q:
 
 /** 화면 4스템 순서(보컬·드럼·베이스·기타) → 워커 스템 이름 */
 const UI_STEM_NAMES = ["vocals", "drums", "bass", "guitar"] as const;
-/** 화면 세션 악기 순서(리얼 드럼·딥 서브베이스·스트링·피아노) → 워커 add_instruments */
-const UI_SESSION_NAMES = ["drum", "bass", "strings", "piano"] as const;
 
 const SETTINGS_KEYS = [
   "master_mode", "genre", "key_shift", "target_lufs", "true_peak_dbtp",
@@ -190,7 +188,9 @@ function presetRequest(): WorkerRequest {
       true_peak_dbtp: PRESET.true_peak_dbtp,
       eq_bands: PRESET.eq.map((b) => ({ type: b.type, freq: b.freq, gain_db: b.gain_db, q: b.q })),
       multiband: { ...PRESET.multiband },
-      stems: PRESET.stems.map((s) => ({ name: s.name, gain_db: s.gain_db, muted: false, pan: 0 })),
+      /* 2027-01-02 법무 차단선 — 기본값 요청도 Demucs htdemucs_6s(상업 라이선스 없음) 분리를 부르지 않도록
+         스템 게인 0(무변화)·악기 추가 없음으로 보낸다. (스템 배열이 비면 엔진이 기본 6스템 게인으로 되돌아가므로 비우면 안 된다) */
+      stems: UI_STEM_NAMES.map((name) => ({ name, gain_db: 0, muted: false, pan: 0 })),
       quick_pro: null,
       add_instruments: [],
       dynamic_breathing: true,
@@ -232,18 +232,23 @@ export function buildWorkerRequest(rawSettings: unknown): WorkerRequest {
   /* ⑨ 화면의 '대역별 밸런서'는 주파수 대역(700Hz~2.6kHz 등) 기준이고, GPU 워커의 stems 는
      Demucs 악기 분리(vocals·drums·bass·guitar) 기준이다. 뜻이 달라 화면 대역 게인·뮤트·솔로를
      악기 게인으로 보내지 않는다 — GPU 서버 처리에는 대역별 밸런서를 적용하지 않는다.
-     (app.html GPU 미지원 안내에 '대역별 밸런서'로 표시. 악기 분리 스템 연동은 별도 과제) */
-  let stems: WorkerRenderParams["stems"];
-  if (s.stems) {
-    stems = UI_STEM_NAMES.map((name) => ({ name, gain_db: 0, muted: false, pan: 0 }));
-  } else {
-    stems = PRESET.stems.map((st) => ({ name: st.name, gain_db: st.gain_db, muted: false, pan: 0 }));
-  }
+     (app.html GPU 미지원 안내에 '대역별 밸런서'로 표시. 악기 분리 스템 연동은 별도 과제)
 
+     2027-01-02 법무 차단선 — 공유 엔진(kaim-audio-engine)의 master_pro(mastering) 체인은
+     스템 게인이 0이 아니거나 뮤트/팬이 있거나 add_instruments 가 비어 있지 않으면
+     Demucs htdemucs_6s(가중치 상업 라이선스 없음)로 6스템을 분리한다(separate_six_stems).
+     → 워커에는 항상 무변화 스템(0 dB·뮤트 없음·팬 0)만, 악기 추가는 빈 목록으로 보낸다.
+     (스템 배열을 빈 배열로 보내면 엔진이 기본 6스템 게인으로 폴백하므로 반드시 0 게인 배열을 보낸다)
+     세션 악기·대역별 밸런서는 화면(브라우저)에서 계속 동작하고, GPU 렌더에서는 이 두 기능만 빠진다. */
+  const stems: WorkerRenderParams["stems"] = UI_STEM_NAMES.map((name) => ({
+    name,
+    gain_db: 0,
+    muted: false,
+    pan: 0,
+  }));
+
+  /* 세션 악기(화면 sessions)도 보내지 않는다 — add_instruments 가 있으면 엔진이 6스템 분리를 호출한다 */
   const addInstruments: string[] = [];
-  s.sessions.forEach((v, i) => {
-    if (v !== null && !addInstruments.includes(UI_SESSION_NAMES[i])) addInstruments.push(UI_SESSION_NAMES[i]);
-  });
 
   return {
     mode,
